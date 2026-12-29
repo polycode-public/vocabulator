@@ -1,0 +1,21 @@
+{
+  "name": "vocabulator-infra",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "2.280.0",
+    "constructs": "10.8.1"
+  },
+  "devDependencies": {
+    "aws-cdk": "2.1153.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "synth": "cdk synth --quiet",
+    "deploy:zone": "cdk deploy vocabulator-zone --exclusively --require-approval never --outputs-file outputs.json",
+    "deploy:site": "cdk deploy vocabulator-certificate vocabulator-site --exclusively --require-approval never --outputs-file outputs.json"
+  }
+}
