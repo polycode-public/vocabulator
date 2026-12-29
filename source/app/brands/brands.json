@@ -1,0 +1,6 @@
+[
+ { "id": "vocabulator", "name": "Polycode Vocabulator", "public": true },
+ { "id": "riverside", "name": "Riverside Library", "public": true, "sample": true, "base": "#0b7a75", "logo": "brands/riverside-logo.svg", "banner": "brands/riverside-banner.svg", "alt": "A library beside a river", "origins": [] },
+ { "id": "debrug", "name": "Taalcafé De Brug", "public": true, "sample": true, "base": "#e07a00", "logo": "brands/debrug-logo.svg", "banner": "brands/debrug-banner.svg", "alt": "A bridge over a canal with two coffee cups", "origins": [] },
+ { "id": "partner-test", "name": "Partner test", "public": false, "sample": true, "base": "#6b2fb3", "origins": ["http://localhost:8206"] }
+]

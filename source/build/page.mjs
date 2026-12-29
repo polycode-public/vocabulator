@@ -1,0 +1,19 @@
+// Turns LICENSES.md into a page. A page names its own character set, so the authors' names read right whatever type the server sends.
+// It knows headings, tables, lists and paragraphs, with code, links and bold inside them, which is all that file uses.
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const inline = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\((https:[^)\s]+)\)/g, '<a href="$2">$1</a>').replace(/&lt;(https:[^\s&]+)&gt;/g, '<a href="$1">$1</a>');
+const row = (l, tag) => `<tr>${l.replace(/^\||\|$/g, '').split('|').map(c => `<${tag}>${inline(c.trim())}</${tag}>`).join('')}</tr>`;
+const block = b => { const l = b.split('\n'), h = b.match(/^(#{1,3}) (.+)$/);
+  if (h) return `<h${h[1].length}>${inline(h[2])}</h${h[1].length}>`;
+  if (l[0].startsWith('|')) return `<div class="scroll"><table>${row(l[0], 'th')}${l.slice(2).map(x => row(x, 'td')).join('')}</table></div>`;
+  if (l.every(x => x.startsWith('- '))) return `<ul>${l.map(x => `<li>${inline(x.slice(2))}</li>`).join('')}</ul>`;
+  return `<p>${inline(l.join(' '))}</p>`; };
+export const page = md => { const title = md.match(/^# (.+)$/m)[1]; return `<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>${esc(title)}: Polycode Vocabulator</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="style.css">
+<style>.brand{color:inherit;text-decoration:none}main{max-width:900px;margin:auto;padding:28px 16px 60px;display:grid;gap:18px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-top:1px solid var(--line)}code{overflow-wrap:anywhere}</style></head><body>
+<header><div class="wrap"><div class="top"><a class="brand" href="./">Polycode Vocabulator</a><span class="preview">Preview</span></div></div></header>
+<main>
+${md.trim().split(/\n{2,}/).map(block).join('\n')}
+</main></body></html>
+`; };

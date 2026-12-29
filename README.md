@@ -1,21 +1,38 @@
-# Vocabulator
+# Polycode Vocabulator
 
-Design artefacts and source for a free, offline-first Dutch course for British English speakers. It will be presented from https://vocabulator.polycode.co.uk.
+A free, offline-first Dutch course for British English speakers. Its address is https://vocabulator.polycode.co.uk.
 
 | Path | What it is |
 |---|---|
+| [`source/`](source/README.md) | The product: the app, the lessons, the build, the tests, the MCP server and the server function |
 | [`INTENT.md`](INTENT.md) | What the owner asked for and decided |
 | `spec/` | Specification |
-| `prototype/` | Working prototype |
+| `prototype/` | The accepted prototype |
 | `studio/` | Content studio mock-up, sample data |
 | `partners/` | Partner page with a live brand builder |
 | `stats/` | Visitor stats page, sample data |
-| [`source/`](source/README.md) | Content, build scripts, tests, video scripts, MCP server and server function |
 
-Open the pages through a web server, because they load their data as separate files:
+The last five are the accepted design. No build changes them.
+
+## Run the site
+
+You need Node 24. Run these from this folder.
+
+```bash
+npm --prefix source run site
+```
+```bash
+npx serve source/dist
+```
+
+Open the address that the second command prints.
+
+## Look at the design
 
 ```bash
 npx serve .
 ```
 
-Sources and licences: [LICENSES.md](LICENSES.md). The CEFR word levels are CC BY-NC-SA 4.0, for non-commercial use only.
+## Licences
+
+Copyright (C) 2026 Polycode Limited. The code is under AGPL-3.0-only ([LICENSE](LICENSE)). The exercises, the word lists and the posts are under CC BY-SA 4.0 ([LICENSE-CONTENT](LICENSE-CONTENT)). Outside sources keep their own licences: see [LICENSES.md](LICENSES.md). The CEFR word levels are CC BY-NC-SA 4.0, for non-commercial use only.

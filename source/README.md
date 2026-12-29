@@ -1,28 +1,62 @@
 # Source
 
-What the design pages are built from. The browser code itself is in [`../prototype`](../prototype) and is shared from there.
+The product. Nothing here writes outside this folder.
 
 | Folder | What it holds |
 |---|---|
+| `app/` | The browser app: plain JavaScript modules, styles and brands. The build adds `catalogue.json`, `packs/` and `preview/` |
 | `build/` | Lesson content, quirk posts, open definitions, word levels, and the scripts that turn them into files |
 | `channel/` | Script, captions and description for each of six videos, written by the build |
+| `dist/` | The site, made by `npm run site`. It holds everything that the address serves, and nothing else |
 | `mcp/` | The MCP server for AI assistants |
 | `signal/` | The server function for visit counts and stats. Not yet deployed |
-| `test/` | Tests for marking, progress formats, branding, episodes, counting and the MCP server |
+| `test/` | Tests for marking, progress formats, branding, episodes, counting, the site and the MCP server |
 
-Needs Node 20 or later. Run from this folder.
+Git ignores `dist/` and the files that the build makes in `app/`, `mcp/` and `signal/`.
+
+## Run the site
+
+You need Node 24. Run these from this folder.
 
 ```bash
-npm --prefix mcp install
+npm run site
+```
+```bash
+npx serve dist
+```
+
+## Test
+
+The MCP server's packages are needed once:
+
+```bash
+npm --prefix mcp ci
 ```
 ```bash
 npm test
 ```
+
+The browser tests use Playwright, so they need this folder's packages and a browser once:
+
 ```bash
-npm run bundle
+npm ci
+```
+```bash
+npx playwright install chromium
+```
+```bash
+npm run test:browser
 ```
 
-`npm run build` rewrites the lesson files in `../prototype`. `npm run bundle` makes `vocabulator.mcpb`, which installs in Claude Desktop.
+## Other commands
+
+- `npm run build` makes the lesson files in `app/` and the copies in `mcp/` and `signal/`.
+- `npm run bundle` makes `vocabulator.mcpb`, which installs in Claude Desktop.
+- `node build/stats-sample.mjs` makes the sample figures that a test reads, in `test/fixtures/`.
+
+## Visit counts
+
+Counts are off. `COUNTS_ON` in `app/count.js` is the one switch. While it is `false`, the app keeps no tally, sends nothing to `/signal` and hides the setting.
 
 ## Refreshing outside data
 

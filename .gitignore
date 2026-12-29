@@ -1,6 +1,9 @@
 node_modules/
-# made by "npm run build" in source/
-prototype/packs/
+# made by "npm run site" in source/
+source/app/packs/
+source/app/preview/
+source/app/catalogue.json
+source/dist/
 source/mcp/data/
 source/mcp/core.js
 source/mcp/LICENSES.md

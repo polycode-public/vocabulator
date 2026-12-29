@@ -1,0 +1,13 @@
+{
+  "name": "vocabulator-publish",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@aws-sdk/client-cloudfront": "3.1199.0",
+    "@aws-sdk/client-s3": "3.1199.0"
+  }
+}
