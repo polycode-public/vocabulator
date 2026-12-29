@@ -1,0 +1,86 @@
+name: deploy
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**/*.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deploy at a time. A running one always finishes, because a stop in the middle can leave a stack half made.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: vars.AWS_DEPLOY_ROLE_ARN != '' && github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/check.yml
+
+  # No `environment:` here: it changes the OIDC subject, and the role trusts the subject of main alone.
+  deploy:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      SITE_URL: https://vocabulator.polycode.co.uk
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+
+      - name: Install
+        run: |
+          if [ -f source/package-lock.json ]; then npm --prefix source ci; fi
+          npm --prefix source/infra ci
+          npm --prefix source/publish ci
+          npm --prefix source/smoke ci
+          npm --prefix source/smoke exec -- playwright install --with-deps chromium
+      - name: Build the site
+        run: npm --prefix source run site
+
+      - name: Take the deploy role
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: eu-west-2
+      - name: Deploy the zone
+        run: npm --prefix source/infra run deploy:zone
+      - name: Check the public name servers
+        run: node source/publish/delegation.mjs
+      - name: Deploy the certificate and the site
+        run: npm --prefix source/infra run deploy:site
+
+      - name: Publish the release
+        run: node source/publish/publish.mjs
+      - id: journey
+        name: Smoke journey on the address
+        run: npm --prefix source/smoke test
+      - name: Record the release as good
+        run: node source/publish/good.mjs
+
+      # The failed journey keeps the run red, also when the way back works.
+      - id: back
+        name: Go back to the last good release
+        if: failure() && steps.journey.outcome == 'failure'
+        run: node source/publish/back.mjs
+      - name: Smoke journey on the restored site
+        if: failure() && steps.back.outcome == 'success'
+        run: npm --prefix source/smoke test -- --output=restored-results
+      - if: failure() && steps.journey.outcome == 'failure'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: smoke-live
+          path: |
+            source/smoke/test-results/
+            source/smoke/restored-results/
+          if-no-files-found: ignore
+          retention-days: 7
