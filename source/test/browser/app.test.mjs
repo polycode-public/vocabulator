@@ -29,3 +29,10 @@ test('a lesson runs to its end with no model: notes show, the written rules mark
   assert.ok(seen.some(u => u.includes('/packs/'))); assert.deepEqual(seen.filter(u => u.includes('/signal')), []); assert.deepEqual(errors, []); await c.close(); });
 
 test('the settings page links to the licences', async () => { const { c, page } = await visit(); await page.goto(home + '#more'); await page.getByRole('link', { name: en('licences') }).click(); await page.getByRole('heading', { name: 'Sources and licences' }).waitFor(); assert.match(await page.locator('main').innerText(), /François/); await c.close(); });
+
+test('a quick move away from the settings page is not overwritten when its device checks end', async () => { const { c, page, errors } = await visit('', () => { window.waiting = []; window.LanguageModel = { availability: () => new Promise(ok => window.waiting.push(() => ok('no'))) }; });
+  const before = await page.evaluate(() => waiting.length); await page.goto(home + '#more'); await page.waitForFunction(n => waiting.length > n, before); await page.goto(home + '#words'); await page.getByRole('heading', { name: en('words'), exact: true }).waitFor();
+  await page.evaluate(() => waiting.forEach(f => f())); await page.waitForTimeout(300); assert.equal(await page.locator('main h1').innerText(), en('words')); assert.deepEqual(errors, []); await c.close(); });
+
+test('a report stays on the device, and the app says so', async () => { const { c, page, seen } = await visit(); await page.locator('[data-l=late]').click(); await page.locator('#go').click(); await page.locator('#sk').click(); await page.locator('#rp').click(); const n = seen.length; await page.locator('#rs').click();
+  await page.locator('#rb').getByText('It stays on this device.').waitFor(); await page.waitForTimeout(200); assert.equal(seen.length, n); await c.close(); });
