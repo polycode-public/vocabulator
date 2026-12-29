@@ -2,10 +2,13 @@
   "name": "vocabulator-source",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": { "node": ">=24" },
   "scripts": {
     "build": "node build/build.mjs && node build/channel.mjs && node build/share.mjs",
-    "test": "npm run build && node --test test/*.test.mjs",
+    "site": "npm run build && node build/site.mjs",
+    "test": "npm run site && node --test test/*.test.mjs",
+    "test:browser": "npm run site && node --test test/browser/*.test.mjs",
     "bundle": "npm run build && cd mcp && npx -y @anthropic-ai/mcpb@2.1.2 pack . ../vocabulator.mcpb"
-  }
+  },
+  "devDependencies": { "playwright": "1.63.0" }
 }

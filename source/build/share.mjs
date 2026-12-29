@@ -1,4 +1,4 @@
-// Copies files that several parts use. The originals live in prototype/ and in LICENSES.md at the root.
-import { cpSync, rmSync } from 'node:fs'; const root = p => new URL('../../' + p, import.meta.url), here = p => new URL('../' + p, import.meta.url);
-rmSync(here('mcp/data'), { recursive: true, force: true }); cpSync(root('prototype/packs'), here('mcp/data/packs'), { recursive: true }); cpSync(root('prototype/catalogue.json'), here('mcp/data/catalogue.json'));
-for (const [a, b] of [['prototype/core.js', here('mcp/core.js')], ['prototype/count.js', here('signal/count.js')], ['LICENSES.md', here('mcp/LICENSES.md')], ['prototype/core.js', root('studio/core.js')], ['prototype/count.js', root('stats/count.js')], ['prototype/brand.js', root('partners/brand.js')]]) cpSync(root(a), b);
+// Copies the files that the MCP server and the server function use. The originals live in app/ and in LICENSES.md at the root.
+import { cpSync, rmSync } from 'node:fs'; const here = p => new URL('../' + p, import.meta.url);
+rmSync(here('mcp/data'), { recursive: true, force: true }); cpSync(here('app/packs'), here('mcp/data/packs'), { recursive: true }); cpSync(here('app/catalogue.json'), here('mcp/data/catalogue.json'));
+for (const [a, b] of [['app/core.js', 'mcp/core.js'], ['app/count.js', 'signal/count.js'], ['../LICENSES.md', 'mcp/LICENSES.md']]) cpSync(here(a), here(b));

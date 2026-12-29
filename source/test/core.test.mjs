@@ -1,6 +1,6 @@
 import { test } from 'node:test'; import assert from 'node:assert/strict'; 
 import { lists } from '../build/source.mjs';
-import { mark, expand, append, merge, fold, gaps, pack, unpack, fingerprint, canonical, answered, voided, REASONS, toLines, fromText, STEPS, standing, learnFrom, bookmark, snapshot, open, where, dayOf } from '../../prototype/core.js';
+import { mark, expand, append, merge, fold, gaps, pack, unpack, fingerprint, canonical, answered, voided, REASONS, toLines, fromText, STEPS, standing, learnFrom, bookmark, snapshot, open, where, dayOf } from '../app/core.js';
 const S = (l, s, g) => lists.find(x => x.id === l).sents.find(x => x.id === s).t[g];
 const vocab = g => lists.flatMap(l => [...l.words.map(w => w.t[g]), ...l.sents.flatMap(s => s.t[g].flatMap(expand))]).flatMap(x => x.toLowerCase().split(/[^\p{L}]+/u));
 const V = Object.fromEntries(['en', 'nl', 'es', 'fr'].map(g => [g, vocab(g)]));
@@ -50,7 +50,7 @@ test('link sizes, measured', async () => { const r = R(11), lists = 28; const lo
   for (const [n, d] of [['one lesson', 10], ['one day', 60], ['one week', 420], ['one month', 1800], ['one year', 21900]]) console.log('size', n, d, 'answers', ('https://vocabulator.polycode.co.uk/#' + await pack(long(d))).length, 'characters'); });
 test('a saved file reads back, and an edited one is refused', async () => { const log = history('0a1b2c3d', R(4), 25); assert.deepEqual(await fromText(toLines(log)), log); assert.deepEqual(await fromText('https://vocabulator.polycode.co.uk/#' + await pack(log)), log);
   await assert.rejects(fromText(toLines(log).replace('"success":false', '"success":true'))); await assert.rejects(fromText('hello')); });
-import { palette, contrast } from '../../prototype/brand.js'; import { parseVtt } from '../../prototype/episode.js'; import { posts, vtt } from '../build/posts.mjs';
+import { palette, contrast } from '../app/brand.js'; import { parseVtt } from '../app/episode.js'; import { posts, vtt } from '../build/posts.mjs';
 test('any brand colour gives readable text, light and dark', () => { const r = R(2); let n = 0; for (let i = 0; i < 2000; i++) { const v = palette('#' + (r() * 0xffffff | 0).toString(16).padStart(6, '0')); for (const m of [0, 1]) for (const [a, b] of [['ink', 'bg'], ['ink', 'pale'], ['ink', 'okbg'], ['soft', 'bg'], ['soft', 'pale'], ['onpink', 'pink'], ['onblue', 'blue'], ['blue', 'bg'], ['blue', 'pale']]) { n++; assert.ok(contrast(v[a][m], v[b][m]) >= 4.5, `${a} on ${b} ${m ? 'dark' : 'light'} ${contrast(v[a][m], v[b][m])}`); } } console.log('colour pairs checked', n); });
 test('episodes: captions parse back, questions sit inside, right answers pass and wrong ones do not', () => { for (const p of posts) { const l = parseVtt(vtt(p)); assert.equal(l.length, p.lines.length); assert.deepEqual(l.map(x => [x.a, x.nl, x.en]), p.lines.map(x => x.slice(0, 3))); for (const c of p.cues) { assert.ok(c.at > 0 && c.at < p.seconds); if (c.accept) assert.equal(mark(canonical(c.accept), c.accept, { side: 't', lang: 'nl' }).res, 'ok'); else assert.equal(new Set(c.options).size, 3); } } });
 

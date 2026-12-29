@@ -1,10 +1,9 @@
 // Publishes static packs in standard formats: OntoLex-Lemon JSON-LD for words, QTI 3.0 XML for exercises,
 // schema.org JSON-LD for the catalogue. File names carry a content hash, so a published file never changes.
 import { writeFileSync, readFileSync, rmSync, mkdirSync } from 'node:fs'; import { createHash } from 'node:crypto';
-import { lists } from './source.mjs'; import { posts, vtt } from './posts.mjs'; const LV = JSON.parse(readFileSync(new URL('levels.json', import.meta.url), 'utf8')), CEFR = ['A1', 'A2', 'B1', 'B2', 'C1']; import { expand, canonical } from '../../prototype/core.js';
+import { lists } from './source.mjs'; import { posts, vtt } from './posts.mjs'; const LV = JSON.parse(readFileSync(new URL('levels.json', import.meta.url), 'utf8')), CEFR = ['A1', 'A2', 'B1', 'B2', 'C1']; import { expand, canonical } from '../app/core.js';
 const TAG = { en: 'en-GB', nl: 'nl-NL', es: 'es-ES', fr: 'fr-FR' }, L = Object.keys(TAG), NS = 'https://vocabulator.polycode.co.uk/';
-const out = new URL('../../prototype/', import.meta.url), x = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-for (const d of ['packs', 'locale']) mkdirSync(new URL(d, out), { recursive: true });
+const out = new URL('../app/', import.meta.url), x = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 rmSync(new URL('packs', out), { recursive: true, force: true }); mkdirSync(new URL('packs', out));
 const media = []; const put = (key, ext, type, text, extra) => { const h = createHash('sha256').update(text).digest('hex'), file = `packs/${key}.${h.slice(0, 10)}.${ext}`;
   writeFileSync(new URL(file, out), text); const m = { '@type': 'MediaObject', name: key, contentUrl: file, encodingFormat: type, contentSize: Buffer.byteLength(text), sha256: h, ...extra }; media.push(m); return m; };
@@ -59,8 +58,8 @@ const parts = lists.map(l => { if (!NUMBER[l.id]) throw Error('no permanent numb
   for (const h of L) for (const t of L) if (h !== t) pairs.push(put(`items-${TAG[h]}-${TAG[t]}-${l.id}`, 'json', 'application/json', q(h, t, l), { inLanguage: TAG[h], about: { '@type': 'Language', alternateName: TAG[t] } }));
   return { '@type': 'LearningResource', '@id': NS + 'list/' + l.id, identifier: l.id, position: NUMBER[l.id], name: L.map(g => ({ '@value': l.title[g], '@language': TAG[g] })), keywords: [l.topic, l.channel], learningResourceType: 'vocabulary list with exercises',
     numberOfWords: l.words.length, numberOfItems: l.sents.length * 2 + 1, encoding: [...Object.values(lex), ...pairs] }; });
-writeFileSync(new URL('catalogue.json', out), JSON.stringify({ '@context': ['https://schema.org', { numberOfWords: NS + 'ns#numberOfWords' }], '@type': 'LearningResource', '@id': NS + 'catalogue', name: 'Vocabulator sample catalogue', version: '2', inLanguage: Object.values(TAG), encoding: [...lv, ...extra], hasPart: parts }));
-// The hosted review copy fetches packs in 16 groups. Production serves each file on its own.
+writeFileSync(new URL('catalogue.json', out), JSON.stringify({ '@context': ['https://schema.org', { numberOfWords: NS + 'ns#numberOfWords' }], '@type': 'LearningResource', '@id': NS + 'catalogue', name: 'Polycode Vocabulator sample catalogue', version: '2', inLanguage: Object.values(TAG), encoding: [...lv, ...extra], hasPart: parts }));
+// A review copy whose page has <meta name="packs" content="grouped"> fetches packs in 16 groups. The site serves each file on its own.
 const groups = {}; for (const m of media) (groups[m.name.startsWith('levels') ? 'levels' : /^(posts|definitions)/.test(m.name) ? 'extras' : m.name.replace(/-[a-z]+$/, '')] ??= {})[m.contentUrl] = readFileSync(new URL(m.contentUrl, out), 'utf8');
 rmSync(new URL('preview', out), { recursive: true, force: true }); mkdirSync(new URL('preview', out)); for (const [g, f] of Object.entries(groups)) writeFileSync(new URL(`preview/${g}.json`, out), JSON.stringify(f));
 console.log(Object.keys(groups).length, 'preview groups;', media.length, 'packs', media.reduce((a, p) => a + p.contentSize, 0), 'bytes');
