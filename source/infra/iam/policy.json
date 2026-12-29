@@ -1,0 +1,46 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DeployWithTheCdk",
+      "Effect": "Allow",
+      "Action": "sts:AssumeRole",
+      "Resource": [
+        "arn:aws:iam::687443513271:role/cdk-hnb659fds-deploy-role-687443513271-eu-west-2",
+        "arn:aws:iam::687443513271:role/cdk-hnb659fds-file-publishing-role-687443513271-eu-west-2",
+        "arn:aws:iam::687443513271:role/cdk-hnb659fds-lookup-role-687443513271-eu-west-2",
+        "arn:aws:iam::687443513271:role/cdk-hnb659fds-deploy-role-687443513271-us-east-1",
+        "arn:aws:iam::687443513271:role/cdk-hnb659fds-file-publishing-role-687443513271-us-east-1",
+        "arn:aws:iam::687443513271:role/cdk-hnb659fds-lookup-role-687443513271-us-east-1"
+      ]
+    },
+    {
+      "Sid": "ListTheSite",
+      "Effect": "Allow",
+      "Action": ["s3:ListBucket", "s3:ListBucketVersions"],
+      "Resource": "arn:aws:s3:::vocabulator-site-687443513271"
+    },
+    {
+      "Sid": "PublishTheSite",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:GetObjectVersion", "s3:PutObject"],
+      "Resource": "arn:aws:s3:::vocabulator-site-687443513271/*"
+    },
+    {
+      "Sid": "ClearTheCache",
+      "Effect": "Allow",
+      "Action": ["cloudfront:CreateInvalidation", "cloudfront:GetInvalidation"],
+      "Resource": "arn:aws:cloudfront::687443513271:distribution/*",
+      "Condition": { "StringEquals": { "aws:ResourceTag/project": "vocabulator" } }
+    },
+    {
+      "Sid": "ReadTheOutputs",
+      "Effect": "Allow",
+      "Action": "cloudformation:DescribeStacks",
+      "Resource": [
+        "arn:aws:cloudformation:eu-west-2:687443513271:stack/vocabulator-*/*",
+        "arn:aws:cloudformation:us-east-1:687443513271:stack/vocabulator-*/*"
+      ]
+    }
+  ]
+}
