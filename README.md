@@ -33,4 +33,6 @@ Open the address that the second command prints.
 npx serve .
 ```
 
-Sources and licences: [LICENSES.md](LICENSES.md). The CEFR word levels are CC BY-NC-SA 4.0, for non-commercial use only.
+## Licences
+
+Copyright (C) 2026 Polycode Limited. The code is under AGPL-3.0-only ([LICENSE](LICENSE)). The exercises, the word lists and the posts are under CC BY-SA 4.0 ([LICENSE-CONTENT](LICENSE-CONTENT)). Outside sources keep their own licences: see [LICENSES.md](LICENSES.md). The CEFR word levels are CC BY-NC-SA 4.0, for non-commercial use only.

@@ -1,6 +1,8 @@
 {
   "name": "vocabulator-source",
   "private": true,
+  "description": "The app, the lessons and the build. The word levels (build/levels.json and the built levels-* files) are CC-BY-NC-SA-4.0, for non-commercial use only.",
+  "license": "AGPL-3.0-only AND CC-BY-SA-4.0 AND CC-BY-NC-SA-4.0 AND MIT",
   "type": "module",
   "engines": { "node": ">=24" },
   "scripts": {
