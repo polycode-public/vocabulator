@@ -9,3 +9,9 @@
 | Server code | Vocabulator | To be chosen by the project owner |
 
 The definitions and the levels are kept in separate files because their licences can't be merged.
+
+Where the adapted data sits in this repository:
+
+- CC BY-SA 4.0: `source/build/defs/nl.json`, and the definitions inside `prototype/preview/extras.json`
+- CC BY-NC-SA 4.0: `source/build/levels.json` and `prototype/preview/levels.json`
+- MIT: `prototype/qrcode.js`, by Kazuhiko Arase

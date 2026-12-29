@@ -1,0 +1,7 @@
+// Everything a YouTube upload needs, written from the same source as the app: script, captions, description.
+import { writeFileSync, mkdirSync, rmSync } from 'node:fs'; import { posts, vtt } from './posts.mjs'; import { lists } from './source.mjs'; import { canonical } from '../../prototype/core.js';
+const out = new URL('../channel/', import.meta.url); rmSync(out, { recursive: true, force: true }); const m = n => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;
+for (const p of posts) { const d = new URL(p.id + '/', out); mkdirSync(d, { recursive: true }); writeFileSync(new URL('captions.vtt', d), vtt(p));
+  writeFileSync(new URL('script.md', d), `# ${p.title}\n\nLength: ${p.seconds} seconds. Leave two seconds of still picture at each pause, because the page stops the video there.\n\n| Time | Say in Dutch | Say or show in English | Picture |\n|---|---|---|---|\n${p.lines.map(([t, nl, en, c]) => `| ${m(t)} | ${nl} | ${en} | ${c ? 'Clock at ' + c : ''} |`).join('\n')}\n\n## Pauses\n\n${p.cues.map(c => `- ${m(c.at)} ${c.q} Answer: ${c.options ? c.options[0] : canonical(c.accept)}`).join('\n')}\n`);
+  writeFileSync(new URL('description.txt', d), `${p.hook}\n\nPractise it for free: https://vocabulator.polycode.co.uk/#q.${p.id}\nThe lesson: https://vocabulator.polycode.co.uk/#l.en-GB-nl-NL.${p.list} (${lists.find(l => l.id === p.list).title.en})\n\nWord meanings: Wiktionary contributors, CC BY-SA 4.0. ${p.cite.map(w => `https://en.wiktionary.org/wiki/${encodeURIComponent(w)}#Dutch`).join(' ')}\n`); }
+console.log(posts.length, 'episodes');

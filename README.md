@@ -1,6 +1,6 @@
 # Vocabulator
 
-Design artefacts for a free, offline-first Dutch course for British English speakers. It will be presented from https://vocabulator.polycode.co.uk.
+Design artefacts and source for a free, offline-first Dutch course for British English speakers. It will be presented from https://vocabulator.polycode.co.uk.
 
 | Path | What it is |
 |---|---|
@@ -10,6 +10,7 @@ Design artefacts for a free, offline-first Dutch course for British English spea
 | `studio/` | Content studio mock-up, sample data |
 | `partners/` | Partner page with a live brand builder |
 | `stats/` | Visitor stats page, sample data |
+| [`source/`](source/README.md) | Content, build scripts, tests, video scripts, MCP server and server function |
 
 Open the pages through a web server, because they load their data as separate files:
 

@@ -69,6 +69,7 @@ What the owner of Vocabulator asked for and decided, cleaned up from the design 
 ### Build
 
 - The CDK app is JavaScript.
+- The repository keeps the design artefacts in its root and everything else, apart from the outreach drafts, in `source/`.
 - The prototype is accepted. Everything else in the specification is to be built, apart from the items on hold.
 
 ### On hold, in this order
@@ -118,3 +119,4 @@ Spelling and wording are tidied. Struck-through text was replaced by a later pro
 10. Create it in the `polycode-public` GitHub organisation.
 11. The public repository exists. Push the design artefacts to its default branch, with no pull request.
 12. Add this file, with a cleaned-up version of all my prompts and decisions from this session.
+13. Include everything except the outreach drafts: the build source, the tests and the MCP server too.

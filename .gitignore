@@ -1,0 +1,8 @@
+node_modules/
+# made by "npm run build" in source/
+prototype/packs/
+source/mcp/data/
+source/mcp/core.js
+source/mcp/LICENSES.md
+source/signal/count.js
+*.mcpb
