@@ -2,8 +2,9 @@
 
 Design artefacts for a free, offline-first Dutch course for British English speakers. It will be presented from https://vocabulator.polycode.co.uk.
 
-| Folder | What it is |
+| Path | What it is |
 |---|---|
+| [`INTENT.md`](INTENT.md) | What the owner asked for and decided |
 | `spec/` | Specification |
 | `prototype/` | Working prototype |
 | `studio/` | Content studio mock-up, sample data |
