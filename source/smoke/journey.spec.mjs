@@ -99,3 +99,25 @@ test('each page is whole, marked as a preview and kept out of search engines', a
   }
   expect(wrong).toEqual([]);
 });
+
+test('the address sends the security headers and keeps out of search engines', async ({ request, site }) => {
+  test.skip(LOCAL, 'CloudFront adds the headers, and a local folder has none');
+  for (const name of ['', 'catalogue.json']) {
+    const headers = (await request.get(new URL(name, site).href)).headers(), at = `/${name}`;
+    expect(headers['content-security-policy'], `Content-Security-Policy on ${at}`).toBeTruthy();
+    expect(headers['strict-transport-security'], `Strict-Transport-Security on ${at}`).toMatch(/max-age=[1-9]/);
+    expect(headers['x-content-type-options'], `X-Content-Type-Options on ${at}`).toBe('nosniff');
+    expect(headers['x-robots-tag'], `X-Robots-Tag on ${at}`).toMatch(/\bnoindex\b/i);
+  }
+});
+
+test('a missing file answers 404 with the 404 page, and no cache keeps the answer for long', async ({ request, site }) => {
+  test.skip(LOCAL, 'CloudFront gives the 404 page, and a local folder does not');
+  const page = await request.get(new URL('404.html', site).href), missing = await request.get(new URL('packs/missing.jsonld', site).href), cache = missing.headers()['cache-control'] ?? '';
+  expect(page.status(), 'status of /404.html').toBe(200);
+  expect(missing.status()).toBe(404);
+  expect(await missing.text()).toBe(await page.text());
+  // A pack that is published later must be found within minutes.
+  for (const [, seconds] of cache.matchAll(/max-?age=(\d+)/gi)) expect(Number(seconds), `Cache-Control: ${cache}`).toBeLessThanOrEqual(300);
+  expect(cache).not.toMatch(/immutable/i);
+});

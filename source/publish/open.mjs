@@ -14,6 +14,8 @@ export async function openStore() {
   return bucketStore({ bucket, distribution });
 }
 
+// In a workflow the error is also shown on the page of the run, where a line break has to be written as %0A.
+const shown = text => process.env.GITHUB_ACTIONS ? `::error::${text.replaceAll('%', '%25').replaceAll('\n', '%0A')}` : text;
 export async function run(program) {
-  try { console.log(await program()); } catch (error) { console.error(error.message); process.exitCode = 1; }
+  try { console.log(await program()); } catch (error) { console.error(shown(error.message)); process.exitCode = 1; }
 }

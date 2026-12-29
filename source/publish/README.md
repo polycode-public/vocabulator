@@ -6,17 +6,19 @@ These programs put a built site on its address, and take it back.
 
 A merge to `main` starts `.github/workflows/deploy.yml`. It runs only when the repository variable `AWS_DEPLOY_ROLE_ARN` is set.
 
+A change to documents (`*.md`) alone does not deploy, with one exception. `LICENSES.md` becomes a page of the site, so a change to it deploys.
+
 1. The checks of `check.yml` run.
 2. The site is built in `source/dist/`, and the job takes the deploy role.
 3. The zone is deployed. `delegation.mjs` compares the public name servers of `vocabulator.polycode.co.uk` with those of the zone. When they differ, it stops and prints the NS record to add in `polycode.co.uk`.
 4. The certificate and the site are deployed.
 5. `publish.mjs` uploads the new packs, then the other files, then `catalogue.json`. It copies all but the packs to `releases/<commit>/` and clears the cache for those files.
 6. The smoke journey runs on the address. When it passes, `good.mjs` records the commit in `releases/good.json`.
-7. When it fails, `back.mjs` restores the last good release and the journey runs again. The run stays red.
+7. When step 5 or the journey fails, `back.mjs` restores the last good release and the journey runs again. The run stays red. Before the first good release there is nothing to go back to, and the run says so.
 
 A pack is never deleted and never written twice. A release has a `files.json`, written last, so a release without one is not whole.
 
-A publish that stops in the middle leaves the old catalogue live, but some of the other files can be new. Run the deploy again, or go back by hand.
+A publish that stops in the middle leaves the old catalogue live, but some of the other files can be new. The way back replaces them.
 
 ## Go back by hand
 
@@ -67,5 +69,7 @@ The next merge to `main` publishes again, so put the fix or the revert in `main`
 | `SITE_URL` | The address to test |
 | `LOCAL=1` | Serves `SITE_DIR` on a free port and tests that |
 | `SMOKE_PROTOTYPE=1` | Skips the checks that `prototype/` cannot pass: the "Preview" mark, noindex and plain packs |
+
+Two tests run on an address alone: the security headers, and the answer to a missing file. A local folder has neither.
 
 The right answers are in `source/smoke/answers.mjs`. Change them there when the list "At the market" changes.

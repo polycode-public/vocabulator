@@ -3,7 +3,8 @@ name: deploy
 on:
   push:
     branches: [main]
-    paths-ignore: ['**/*.md']
+    # LICENSES.md becomes a page of the site. No other document does. The order counts: the last match wins.
+    paths: ['**', '!**/*.md', 'LICENSES.md']
   workflow_dispatch:
 
 permissions:
@@ -59,7 +60,8 @@ jobs:
       - name: Deploy the certificate and the site
         run: npm --prefix source/infra run deploy:site
 
-      - name: Publish the release
+      - id: publish
+        name: Publish the release
         run: node source/publish/publish.mjs
       - id: journey
         name: Smoke journey on the address
@@ -67,15 +69,16 @@ jobs:
       - name: Record the release as good
         run: node source/publish/good.mjs
 
-      # The failed journey keeps the run red, also when the way back works.
+      # A publish that stops in the middle leaves new files beside old ones, so it goes back too.
+      # The failed step keeps the run red, also when the way back works.
       - id: back
         name: Go back to the last good release
-        if: failure() && steps.journey.outcome == 'failure'
+        if: failure() && (steps.publish.outcome == 'failure' || steps.journey.outcome == 'failure')
         run: node source/publish/back.mjs
       - name: Smoke journey on the restored site
         if: failure() && steps.back.outcome == 'success'
         run: npm --prefix source/smoke test -- --output=restored-results
-      - if: failure() && steps.journey.outcome == 'failure'
+      - if: failure() && steps.back.outcome != 'skipped'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: smoke-live

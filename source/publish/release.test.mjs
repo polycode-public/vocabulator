@@ -49,6 +49,17 @@ test('packs are kept for a year and every other file is checked again', async ()
   assert.equal(store.calls.find(c => c[1] === 'index.html')[2].type, 'text/html; charset=utf-8');
 });
 
+test('packs have a type that CloudFront compresses, and the 404 page is checked again', async () => {
+  const from = await site(1, []), store = watched(await folder()), encoding = [];
+  for (const [ext, text] of [['json', '{}'], ['jsonld', '[]']]) { const contentUrl = `packs/x.${ext}`; await mkdir(join(from, 'packs'), { recursive: true }); await writeFile(join(from, contentUrl), text); encoding.push({ contentUrl, sha256: createHash('sha256').update(text).digest('hex') }); }
+  await writeFile(join(from, 'catalogue.json'), JSON.stringify({ encoding, hasPart: [] })); await writeFile(join(from, '404.html'), 'missing');
+  await publish(store, from, A);
+  const meta = name => store.calls.find(c => c[1] === name)[2];
+  assert.equal(meta('packs/x.json').type, 'application/json');
+  assert.equal(meta('packs/x.jsonld').type, 'application/ld+json');
+  assert.deepEqual(meta('404.html'), { type: 'text/html; charset=utf-8', cache: 'no-cache' });
+});
+
 test('a pack that is already there is never written again', async () => {
   const root = await folder();
   await publish(folderStore(root), await site(1, ['one', 'two']), A);
@@ -111,6 +122,24 @@ test('the way back restores each file of the named release, with the catalogue l
   assert.equal(store.calls.filter(c => c[0] === 'copy').at(-1)[2], 'catalogue.json');
   assert.equal(store.calls.at(-1)[0], 'clear');
   assert.equal((await filesIn(root)).filter(n => n.startsWith('packs/')).length, 2);
+});
+
+test('after a publish that stops at any point, the way back restores each file of the last good release', async () => {
+  const first = await site(1, ['one']), next = await site(2, ['two']);
+  // One pack, five live files, their five copies, the list and the clearing of the cache.
+  for (let stopAt = 0; stopAt < 13; stopAt++) {
+    const root = await folder(), store = folderStore(root);
+    await publish(store, first, A); await good(store, A);
+    const before = await live(root);
+    await assert.rejects(publish(watched(root, stopAt), next, B), /stopped/, `stop at ${stopAt}`);
+    assert.equal((await back(store)).commit, A);
+    assert.deepEqual(await live(root), before, `stop at ${stopAt}`);
+  }
+});
+
+test('in a workflow, the way back says on the page of the run that there is no release to go back to', async () => {
+  const env = { ...process.env, STORE_DIR: await folder(), GITHUB_ACTIONS: 'true' };
+  await assert.rejects(promisify(execFile)(process.execPath, [fileURLToPath(new URL('back.mjs', import.meta.url))], { env }), e => e.code === 1 && /^::error::no release has passed the smoke journey yet/.test(e.stderr));
 });
 
 test('the way back with no commit takes the last release that passed the journey', async () => {
