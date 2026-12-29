@@ -14,6 +14,9 @@ import { CONTENT_SECURITY_POLICY, PERMISSIONS_POLICY } from './headers.mjs';
 import { ACCOUNT, ADDRESS, BUCKET, CERTIFICATE_REGION, HOME_REGION, PREVIEW, STACKS, TAGS } from './settings.mjs';
 
 const YEAR = Duration.days(365);
+// A delete keeps the resource. A first create that fails removes it, because a bucket that stayed would hold its fixed name
+// and stop the next deploy.
+const KEEP = RemovalPolicy.RETAIN_ON_UPDATE_OR_DELETE;
 
 // CloudFormation reads the other stack's output when it deploys, also from another region. CDK's own cross-region references
 // would add Lambda functions, and those write logs.
@@ -27,7 +30,7 @@ class ZoneStack extends Stack {
     super(scope, id, props);
     const zone = new PublicHostedZone(this, 'Zone', { zoneName: ADDRESS });
     // A new zone gets new name servers, and the record in the parent zone would then point at nothing.
-    zone.applyRemovalPolicy(RemovalPolicy.RETAIN);
+    zone.applyRemovalPolicy(KEEP);
     new CfnOutput(this, 'NameServers', { value: Fn.join(',', zone.hostedZoneNameServers) });
     new CfnOutput(this, 'HostedZoneId', { value: zone.hostedZoneId });
   }
@@ -54,7 +57,7 @@ class SiteStack extends Stack {
       objectOwnership: ObjectOwnership.BUCKET_OWNER_ENFORCED,
       blockPublicAccess: BlockPublicAccess.BLOCK_ALL,
       enforceSSL: true,
-      removalPolicy: RemovalPolicy.RETAIN,
+      removalPolicy: KEEP,
     });
 
     // With leave to list, S3 answers 404 for a missing file. Without it the answer is 403.

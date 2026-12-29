@@ -56,9 +56,9 @@ test('a reference to another stack names an output that the stack has, in the re
 
 test('a synth makes no lookup', () => assert.deepEqual(assembly.manifest.missing ?? [], []));
 
-test('the zone and the bucket stay when their stack goes', () => {
+test('the zone and the bucket stay when their stack goes, and a first create that fails leaves neither', () => {
   for (const kept of [only(templates['vocabulator-zone'], 'AWS::Route53::HostedZone'), only(site, 'AWS::S3::Bucket')]) {
-    assert.equal(kept.DeletionPolicy, 'Retain');
+    assert.equal(kept.DeletionPolicy, 'RetainExceptOnCreate');
     assert.equal(kept.UpdateReplacePolicy, 'Retain');
   }
 });
