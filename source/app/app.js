@@ -9,9 +9,15 @@ const idb = await new Promise(ok => { try { const r = indexedDB.open('vocabulato
 const tx = (s, mode, f) => new Promise((ok, no) => { const t = idb.transaction(s, mode), r = f(t.objectStore(s)); t.oncomplete = () => ok(r?.result); t.onerror = () => no(t.error); });
 const db = { get: (s, k) => idb ? tx(s, 'readonly', o => o.get(k)) : mem[s].get(k), put: (s, k, v) => idb ? tx(s, 'readwrite', o => o.put(v, k)) : mem[s].set(k, v), del: (s, k) => idb ? tx(s, 'readwrite', o => o.delete(k)) : mem[s].delete(k),
   keys: s => idb ? tx(s, 'readonly', o => o.getAllKeys()) : [...mem[s].keys()], all: s => idb ? tx(s, 'readonly', o => o.getAll()) : [...mem[s].values()] };
+/* Lesson files are in Cache Storage, by address. A private window or a page inside another site can refuse it, and then they are in the store above. */
+const shelf = await (async () => { try { return await caches.open('vocabulator-packs'); } catch { return null; } })(), packUrl = u => new URL(u, document.baseURI).href, packBase = packUrl('.');
+const packs = shelf ? { get: async u => (await shelf.match(packUrl(u)))?.text(), put: (u, text) => shelf.put(packUrl(u), new Response(text)), del: u => shelf.delete(packUrl(u)), keys: async () => (await shelf.keys()).map(r => r.url.slice(packBase.length)) }
+  : { get: u => db.get('packs', u), put: (u, text) => db.put('packs', u, text), del: u => db.del('packs', u), keys: () => db.keys('packs') };
+if (shelf) for (const u of await db.keys('packs')) { try { await packs.put(u, await db.get('packs', u)); await db.del('packs', u); } catch { break; } } // files that an earlier version kept in IndexedDB move over one time
 
 /* ---------- state ---------- */
-const set = Object.assign({ ui: 'en', home: 'en', target: 'nl', offline: false, online: false, dev: C.newDevice() }, await db.get('kv', 'settings'));
+const set = Object.assign({ ui: 'en', home: 'en', target: 'nl', online: false, dev: C.newDevice() }, await db.get('kv', 'settings'));
+delete set.offline; Object.defineProperty(set, 'offline', { get: () => !navigator.onLine }); // the browser knows, so it is no setting: it is not listed, and so never saved
 delete set.al; delete set.af; await db.del('kv', 'outbox'); // nothing reads a request for a language or a stored report, so the device keeps none
 const save = () => db.put('kv', 'settings', set);
 /* ---------- branding and embedding: ?brand=riverside&embed=1&list=market ----------
@@ -22,7 +28,9 @@ const HOST = EMBED && self.parent !== self ? (brand.origins || []).find(o => doc
 function wear(b) { brand = b; $('#brandcss')?.remove(); if (b.base) { const e = document.createElement('style'); e.id = 'brandcss'; e.textContent = `:root{${css(palette(b.base))}}`; document.head.append(e); } document.documentElement.classList.toggle('branded', !!b.base); document.documentElement.classList.toggle('embed', EMBED);
   $('.brand').innerHTML = `${b.logo ? `<img src="${esc(b.logo)}" alt="" width="36" height="36">` : ''}<span>${esc(b.name)}</span>`; }
 await save();
-const cat = await fetch('catalogue.json').then(r => r.json()).catch(() => db.get('kv', 'cat')); if (cat) db.put('kv', 'cat', cat);
+// The catalogue is the one lesson file that is asked for again. A service worker answers with the one of its release, so page and catalogue always belong together.
+const whole = c => { if (![c, ...c.hasPart].every(p => p.encoding.length && p.encoding.every(e => e.name && e.contentUrl && /^[0-9a-f]{64}$/.test(e.sha256)))) throw Error('catalogue'); return c; };
+const cat = await fetch('catalogue.json').then(r => r.json()).then(whole).catch(() => db.get('kv', 'cat')); if (cat) db.put('kv', 'cat', cat);
 /* The catalogue says which languages and courses exist. The words that marking needs come in one small file per language. */
 for (const tag of cat.inLanguage) TAG[tag.split('-')[0]] = tag;
 await Promise.all(cat.inLanguage.map(async tag => { const f = `languages/${tag}.json`, d = await fetch(f).then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(d => (db.put('kv', f, d), d)).catch(() => db.get('kv', f)); if (d) C.learnLanguage(d); }));
@@ -31,8 +39,11 @@ const byMenu = (a, b) => (UI.indexOf(a) + 1 || 99) - (UI.indexOf(b) + 1 || 99), 
 if (!isCourse(set.home, set.target)) { set.home = HOMES.includes(set.home) ? set.home : HOMES[0]; set.target = targetsOf(set.home)[0]; await save(); }
 const LISTS = cat.hasPart.map(p => ({ id: p.identifier, n: p.position, topic: p.keywords[0], channel: p.keywords[1], steps: p.steps || [], title: g => (p.name.find(n => n['@language'] === TAG[g]) || p.name[0])['@value'], words: p.numberOfWords, items: p.numberOfItems, enc: p.encoding }));
 const inCourse = () => LISTS.filter(l => l.enc.some(e => courseOf(e) === course())); // the lists that exist in the open course
-let log = await db.all('log'), have = new Set(await db.keys('packs')), lesson = await db.get('kv', 'lesson') || null;
-const listed = new Set([cat, ...cat.hasPart].flatMap(p => p.encoding.map(e => e.contentUrl))); for (const u of have) if (!listed.has(u)) { await db.del('packs', u); have.delete(u); } // clear out replaced files
+let log = await db.all('log'), have = new Set(await packs.keys()), lesson = await db.get('kv', 'lesson') || null;
+// A file that the catalogue replaced goes when the new one is here, so a list that was on the device comes back by itself. A file with no successor goes now.
+const stem = u => u.replace(/\.[0-9a-f]+\.\w+$/, ''), listed = new Map([cat, ...cat.hasPart].flatMap(p => p.encoding.map(e => [e.contentUrl, e]))), heir = new Map([...listed.values()].map(e => [stem(e.contentUrl), e]));
+const discard = async u => { await packs.del(u); have.delete(u); }, stale = [...have].filter(u => !listed.has(u)); for (const u of stale) if (!heir.has(stem(u))) await discard(u);
+async function renew() { for (const u of stale) if (have.has(u)) { try { await pull(heir.get(stem(u))); await discard(u); } catch { return; } } }
 if (lesson && !LISTS.some(l => l.id === lesson.l)) { lesson = null; await db.del('kv', 'lesson'); }
 if (log.some(e => e.verb.id === C.VERB.answered && e.result.response !== undefined)) { // version 1 log: rebuild it once in the new form, keeping typed text beside it
   const old = log.filter(e => e.verb.id === C.VERB.answered).sort((a, b) => a.timestamp < b.timestamp ? -1 : 1); set.dev = C.newDevice(); log = [];
@@ -62,18 +73,20 @@ const packsFor = (l, h = set.home, g = set.target) => [...cat.encoding.filter(e 
 const isHere = l => packsFor(l).every(p => have.has(p.contentUrl)), size = ps => ps.reduce((a, p) => a + p.contentSize, 0);
 // Review copy: packs arrive in groups. Without the meta tag each pack is fetched on its own.
 const grouped = !!$('meta[name=packs]'), group = {};
-async function fetchPack(p) { const get = async u => { const r = await fetch(u); if (!r.ok) throw Error(r.status); return r; };
+async function fetchPack(p, how) { const get = async u => { const r = await fetch(u, { cache: how }); if (!r.ok) throw Error(r.status); return r; };
   if (!grouped) return (await get(p.contentUrl)).text(); const g = p.name.startsWith('levels') ? 'levels' : /^(posts|definitions)/.test(p.name) ? 'extras' : p.name.replace(/-[a-z]+$/, ''); try { return (await (group[g] ??= get(`preview/${g}.json`).then(r => r.json())))[p.contentUrl]; } catch (e) { delete group[g]; throw e; } }
-async function pull(p) { if (have.has(p.contentUrl)) return; if (set.offline) throw Error('offline'); const text = await fetchPack(p);
-  if (crypto.subtle) { const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)))].map(b => b.toString(16).padStart(2, '0')).join(''); if (h !== p.sha256) throw Error('hash'); }
-  await db.put('packs', p.contentUrl, text); have.add(p.contentUrl); }
+const right = async (p, text) => !crypto.subtle || [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)))].map(b => b.toString(16).padStart(2, '0')).join('') === p.sha256;
+async function pull(p) { if (have.has(p.contentUrl)) return; if (set.offline) throw Error('offline'); let text = await fetchPack(p, 'default');
+  // The browser may keep a lesson file for a year, a damaged one too. So a wrong one is asked for once more, past that cache, and then refused.
+  if (!await right(p, text)) { text = await fetchPack(p, 'reload'); if (!await right(p, text)) throw Error('hash'); }
+  await packs.put(p.contentUrl, text); have.add(p.contentUrl); }
 const ensure = async l => { const need = !isHere(l); for (const p of packsFor(l)) await pull(p); if (need) count('download'); };
 /* levels come in their own file, under their own licence. Without it the app still works and shows no levels. */
 const CEFR = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'], LEV = {};
-async function levels() { const g = set.target; if (LEV[g]) return; const p = cat.encoding.find(e => e.name === 'levels-' + TAG[g]); try { await pull(p); const d = JSON.parse(await db.get('packs', p.contentUrl)); LEV[g] = { list: d['cw:list'], src: d['dct:source']['rdfs:label'], w: Object.fromEntries(d['@graph'].map(w => [w['@id'].split('/').pop(), { level: w['cw:level'], f: w['frac:frequency'].map(x => x['rdf:value']) }])) }; } catch {} }
+async function levels() { const g = set.target; if (LEV[g]) return; const p = cat.encoding.find(e => e.name === 'levels-' + TAG[g]); try { await pull(p); const d = JSON.parse(await packs.get(p.contentUrl)); LEV[g] = { list: d['cw:list'], src: d['dct:source']['rdfs:label'], w: Object.fromEntries(d['@graph'].map(w => [w['@id'].split('/').pop(), { level: w['cw:level'], f: w['frac:frequency'].map(x => x['rdf:value']) }])) }; } catch {} }
 const levelOf = l => LEV[set.target]?.list[l.id] || '';
 const cache = {};
-async function load(l) { const k = `${set.home}${set.target}${l.id}`; if (cache[k]) return cache[k]; const txt = await Promise.all(packsFor(l).map(p => Promise.resolve(db.get('packs', p.contentUrl)).then(x => [p.name, JSON.parse(x)]))), by = n => txt.find(([m]) => m.startsWith(n))[1];
+async function load(l) { const k = `${set.home}${set.target}${l.id}`; if (cache[k]) return cache[k]; const txt = await Promise.all(packsFor(l).map(p => Promise.resolve(packs.get(p.contentUrl)).then(x => [p.name, JSON.parse(x)]))), by = n => txt.find(([m]) => m.startsWith(n))[1];
   const read = lx => Object.fromEntries(lx['lime:entry'].map(e => [e['ontolex:evokes']['@id'], { label: e['rdfs:label']['@value'], pos: e['lexinfo:partOfSpeech']['@id'].split(':')[1] }]));
   const A = read(by('lexicon-' + TAG[set.target])), B = read(by('lexicon-' + TAG[set.home])), items = {};
   for (const [f, xml] of Object.entries(by('items-').files)) { const d = new DOMParser().parseFromString(xml, 'application/xml'), q = s => [...d.getElementsByTagName(s)], [, sid, mode] = f.match(/-(s\d+|passage)(?:-(\w+))?\.xml$/);
@@ -97,14 +110,14 @@ const views = { learn, words, quirks, progress, share, storage, more, about, les
 const route = () => { const h = location.hash.slice(1); return views[h] && (h !== 'lesson' || lesson) ? h : 'learn'; };
 let playing = null;
 /* ---------- tap a word: the definition is stored here, the links go out ---------- */
-let DEF = null; async function defs() { if (DEF || set.target !== 'nl') return; const p = cat.encoding.find(e => e.name === 'definitions-nl-NL'); if (p && have.has(p.contentUrl)) DEF = JSON.parse(await db.get('packs', p.contentUrl)).words; }
+let DEF = null; async function defs() { if (DEF || set.target !== 'nl') return; const p = cat.encoding.find(e => e.name === 'definitions-nl-NL'); if (p && have.has(p.contentUrl)) DEF = JSON.parse(await packs.get(p.contentUrl)).words; }
 const tap = x => set.target === 'nl' && DEF ? esc(x).replace(/[\p{L}][\p{L}’-]*/gu, w => DEF[w.toLowerCase()] ? `<button class="tw" data-w="${w.toLowerCase()}">${w}</button>` : w) : esc(x);
 const LINKS = w => { const e = encodeURIComponent(w); return [['Wiktionary', `https://en.wiktionary.org/wiki/${e}#Dutch`], ['WikiWoordenboek', `https://nl.wiktionary.org/wiki/${e}`], ['Algemeen Nederlands Woordenboek', `https://anw.ivdnt.org/article/${e}`], ['Wikipedia', `https://nl.wikipedia.org/wiki/Special:Search?search=${e}`]]; };
 function define(w) { $('#sheet')?.remove(); const back = document.activeElement, d = document.createElement('div'), e = DEF?.[w]; d.id = 'sheet'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', w); const root = e?.find(x => x.formOf)?.formOf;
   d.innerHTML = `<div class="row"><h2 class="grow" lang="nl-NL">${esc(e?.[0]?.article ? e[0].article + ' ' + w : w)}</h2><button class="btn sm" id="sx">${t('close')}</button></div>${e ? e.map(x => `<p><i>${esc(x.pos)}</i>${x.ipa ? ` <span class="note">${esc(x.ipa)}</span>` : ''}${x.plural ? ` <span class="note">${esc(t('df_pl', { x: x.plural }))}</span>` : ''}<br>${x.formOf ? `${t('df_of', { x: DEF[x.formOf] ? `<button class="tw" data-w="${esc(x.formOf)}">${esc(x.formOf)}</button>` : esc(x.formOf) })}: ` : ''}<span lang="en-GB">${esc(x.gloss.join('; '))}</span></p>`).join('') : `<p>${t('df_none')}</p>`}<p>${t('df_out')}: ${LINKS(root || w).map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(', ')}</p>${e ? `<p class="note">${t('df_src')}</p>` : ''}`;
   document.body.append(d); const shut = () => { d.remove(); back?.focus?.(); }; $('#sx').onclick = shut; d.onkeydown = x => { if (x.key === 'Escape') shut(); }; $('#sx').focus(); }
 document.addEventListener('click', e => { const b = e.target.closest('.tw'); if (b) { e.preventDefault(); define(b.dataset.w); } });
-async function draw() { t = make(set.ui); $('#sheet')?.remove(); await levels(); await defs(); document.documentElement.lang = TAG[set.ui]; $('#offl').textContent = t('offline'); $('#preview').textContent = t('preview'); $('#off').checked = set.offline;
+async function draw() { t = make(set.ui); $('#sheet')?.remove(); await levels(); await defs(); document.documentElement.lang = TAG[set.ui]; signs(); $('#preview').textContent = t('preview');
   $('#nav').innerHTML = ['learn', 'words', 'quirks', 'progress', 'share', 'storage'].map(k => `<a href="#${k}" ${route() === k || (k === 'learn' && route() === 'lesson') ? 'aria-current="page"' : ''}>${t(k)}</a>`).join(''); $('#cog').setAttribute('aria-label', t('settings')); if (route() !== 'quirks') playing?.end(); await views[route()](); $$('#nav a').forEach(a => a.onclick = () => { openId = null; if (a.hash === location.hash || (a.hash === '#learn' && route() === 'learn')) draw(); }); }
 const courseName = () => esc(t('course', { t: name(set.target)[0].toUpperCase() + name(set.target).slice(1), h: name(set.home) }));
 const itemId = (l, s, m) => `${TAG[set.home]}-${TAG[set.target]}/${l.id}-${s}-${m}/1`;
@@ -192,7 +205,7 @@ async function judge(heard, r, it, m, l) { if (C.mark(heard, it.accept, { side: 
 
 /* ---------- quirks: an article, a timed episode, its questions and its sources ---------- */
 let postId = null; const POSTS = {};
-async function posts() { const n = `posts-${TAG[set.home]}-${TAG[set.target]}`, p = cat.encoding.find(e => e.name === n); if (!p) return null; if (!POSTS[n]) { await pull(p); const d = cat.encoding.find(e => e.name === 'definitions-' + TAG[set.target]); if (d) await pull(d); await defs(); POSTS[n] = JSON.parse(await db.get('packs', p.contentUrl)).blogPost; } return POSTS[n]; }
+async function posts() { const n = `posts-${TAG[set.home]}-${TAG[set.target]}`, p = cat.encoding.find(e => e.name === n); if (!p) return null; if (!POSTS[n]) { await pull(p); const d = cat.encoding.find(e => e.name === 'definitions-' + TAG[set.target]); if (d) await pull(d); await defs(); POSTS[n] = JSON.parse(await packs.get(p.contentUrl)).blogPost; } return POSTS[n]; }
 const clockFace = x => { const [h, m] = x.split(':').map(Number), a = m * 6, b = (h % 12) * 30 + m / 2; return `<svg viewBox="0 0 200 200" class="ck" role="img" aria-label="${x}"><circle cx="100" cy="100" r="94" fill="#fff"/><circle cx="100" cy="100" r="94" fill="none" stroke="var(--blue)" stroke-width="8"/>${[...Array(12)].map((_, i) => `<path d="M100 16v${i % 3 ? 9 : 18}" stroke="#222" stroke-width="${i % 3 ? 3 : 6}" transform="rotate(${i * 30} 100 100)"/>`).join('')}<path d="M100 108V52" stroke="#222" stroke-width="11" stroke-linecap="round" transform="rotate(${b} 100 100)"/><path d="M100 112V28" stroke="var(--blue)" stroke-width="7" stroke-linecap="round" transform="rotate(${a} 100 100)"/><circle cx="100" cy="100" r="8" fill="#222"/></svg>`; };
 async function quirks() { playing?.end(); let ps; try { ps = await posts(); } catch { main.innerHTML = `<p>${t('missing')}</p>`; return; } if (!ps) { main.innerHTML = `<h1>${t('quirks')}</h1><p>${t('qk_none')}</p>`; return; } const p = ps.find(x => x.identifier === postId); if (p) return post(p);
   main.innerHTML = `<h1>${t('qk_t')}</h1><div class="posts" lang="en-GB">${ps.map(p => { const l = EP.parseVtt(p.video.captions).find(x => x.nl), c = p.video.clock[0]; return `<button data-q="${p.identifier}"><span class="pic" lang="nl-NL">${c ? clockFace(c[1]) : esc(l.nl)}</span><b>${esc(p.headline)}</b><span>${esc(p.abstract)}</span></button>`; }).join('')}</div>`; $$('[data-q]').forEach(b => b.onclick = () => { postId = b.dataset.q; quirks(); window.scrollTo(0, 0); }); }
@@ -230,7 +243,7 @@ const wireIssue = () => $('#is')?.addEventListener('click', () => count('report'
 
 /** The list to go on with: this one while it has a step that is not done, and then the next one, in the order of the learn page. */
 function goOn(l) { const open = x => place(x).mark < x.steps.length && (!set.offline || isHere(x)); if (open(l)) return l; const all = [...CEFR, ''].flatMap(v => inCourse().filter(x => levelOf(x) === v)), i = all.indexOf(l); return [...all.slice(i + 1), ...all.slice(0, i)].find(open); }
-async function finish(l) { count('lesson'); const s = lesson, to = goOn(l); lesson = null; await keep();
+async function finish(l) { count('lesson'); guard(); const s = lesson, to = goOn(l); lesson = null; await keep();
   main.innerHTML = `<div class="lesson"><svg viewBox="0 0 160 124" style="background:${(COL[l.topic] || COL.corporate)[0]};border-radius:18px;width:min(100%,420px)" aria-hidden="true">${ART[l.id] || ''}</svg><h1>${t('donehead')}</h1><p>${t('doneline', { a: s.ok, b: s.n })}</p><p>${esc(l.title(set.ui))}: ${stepText(place(l).mark, l)}</p><div class="row">${to ? `<button class="btn go" id="a">${esc(t(to === l ? 'fin_on' : 'fin_next', { x: to.title(set.ui) }))}</button>` : ''}<button class="btn${to ? '' : ' go'}" id="b">${t('fin_lists')}</button></div></div>`;
   const show = id => { openId = id; location.hash = 'learn'; }; $('#a')?.addEventListener('click', () => to === l ? begin(l) : show(to.id)); $('#b').onclick = () => show(null); }
 
@@ -270,7 +283,7 @@ async function storage() { const all = [cat, ...cat.hasPart].flatMap(p => p.enco
   <section>${groups.length ? groups.map(([l, ps]) => `<div class="li"><b class="grow">${esc(l.title(set.ui))}${levelOf(l) ? ', ' + levelOf(l) : ''}</b><span>${kb(size(ps))}</span><button class="btn sm" data-d="${l.id}">${t('remove')}</button></div>`).join('') : `<p>${t('nothing')}</p>`}<p class="note" style="margin-top:12px">${t('keeps')}</p></section>
   <div class="row">${left.length ? `<button class="btn go" id="ev" ${set.offline ? 'disabled' : ''}>${t('dlall', { s: kb(size(left)) })}</button>` : ''}${groups.length ? `<button class="btn" id="ra">${t('removeall')}</button>` : ''}<a class="btn" href="#share" style="text-decoration:none;color:inherit">${t('sh_move')}</a></div>
   <section style="display:grid;gap:14px"><p>${prot ? t('persisted') : t('notpersisted')}</p><div class="row">${prot ? '' : `<button class="btn" id="ps">${t('persist')}</button>`}<button class="btn bad" id="er">${t('erase')}</button></div></section>`;
-  const drop = async ps => { for (const p of ps) { await db.del('packs', p.contentUrl); have.delete(p.contentUrl); } for (const k in cache) delete cache[k]; for (const k in LEV) delete LEV[k]; storage(); };
+  const drop = async ps => { for (const p of ps) { await discard(p.contentUrl); } for (const k in cache) delete cache[k]; for (const k in LEV) delete LEV[k]; storage(); };
   $$('[data-d]').forEach(b => b.onclick = () => drop(groups.find(g => g[0].id === b.dataset.d)[1])); $('#ra')?.addEventListener('click', () => drop(here));
   $('#ev')?.addEventListener('click', async e => { e.target.disabled = true; let n = 0; try { for (const p of left) { await pull(p); e.target.textContent = `${++n} / ${left.length}`; } } catch { toast(t('loadfail')); } storage(); });
   $('#ps')?.addEventListener('click', async () => { const ok = await navigator.storage?.persist?.().catch(() => false); toast(ok ? t('persisted') : t('notpersisted')); storage(); });
@@ -293,6 +306,20 @@ async function more() { await levels(); await probe(); await probeSpeech(); if (
   <section><h2>${t('outbox')}</h2>${Object.values(tally.queue).map(q => `<div class="li"><code>${esc(JSON.stringify(q))}</code></div>`).join('')}${Object.keys(tally.queue).length ? '' : `<p>${t('outempty')}</p>`}<p class="note" style="margin-top:12px">${t('protosend')}</p></section><section><h2>${t('credits')}</h2><p>${t('credt')}</p><p style="margin-top:10px"><a href="https://aclanthology.org/W18-0514">Tack, François, Desmet and Fairon (2018), NT2Lex</a>, <a href="https://cental.uclouvain.be/cefrlex/">CEFRLex</a>, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, <a href="https://github.com/OpenTaal/opentaal-wordlist">OpenTaal</a></p><p style="margin-top:10px"><a href="LICENSES.html">${t('licences')}</a></p></section>`;
   wireCount(more); $('#sb')?.addEventListener('change', async e => { set.brand = e.target.value; await save(); wear(BRANDS.find(b => b.id === set.brand)); draw(); }); $('#sh').onchange = async e => { set.home = e.target.value; if (!isCourse(set.home, set.target)) set.target = targetsOf(set.home)[0]; lesson = null; await keep(); await save(); draw(); }; $('#st').onchange = async e => { set.target = e.target.value; lesson = null; await keep(); await save(); draw(); }; $('#su').onchange = async e => { set.ui = e.target.value; await save(); draw(); }; $('#on').onchange = e => { set.online = e.target.checked; save(); }; }
 
-$('#off').onchange = async e => { set.offline = e.target.checked; await save(); if (route() !== 'lesson') draw(); }; // Incoming links: #b1.… and #s1.… carry progress (#p1.… is the first format), #l.… opens a list. The address is cleaned straight away.
+/* ---------- no connection, and a new release ---------- */
+let reg = null, fresh = false;
+function signs() { const o = $('#offl'), f = $('#fresh'); o.hidden = !set.offline; o.textContent = set.offline ? t('offline') : ''; f.hidden = !fresh; f.innerHTML = fresh ? `<button class="tw">${t('fresh')}</button>` : ''; if (fresh) $('#fresh button').onclick = () => reg.waiting ? reg.waiting.postMessage('change') : location.reload(); }
+for (const e of ['online', 'offline']) addEventListener(e, () => { signs(); if (['learn', 'words', 'storage'].includes(route())) draw(); if (e === 'online') renew(); });
+// The browser is asked one time to keep the data, when there is something to lose. Some browsers put the question to the learner.
+async function guard() { if (set.guarded) return; set.guarded = true; await save(); await navigator.storage?.persist?.().catch(() => false); }
+/* The page keeps the release that it opened with. A new one waits until every page is closed or the learner asks for it, and then each open page starts again: the lesson and its draft are stored.
+   A page inside another site does not store the app, because it cannot open without that site. */
+async function serve() { try { if (EMBED || grouped || !navigator.serviceWorker) return; const sw = navigator.serviceWorker, ours = !!sw.controller; let gone = false;
+    if (ours) sw.addEventListener('controllerchange', () => { if (!gone) { gone = true; location.reload(); } });
+    reg = await sw.register('sw.js', { updateViaCache: 'none' }); const ready = () => { if (ours && reg.waiting && !fresh) { fresh = true; signs(); } }, watch = w => w?.addEventListener('statechange', ready);
+    reg.addEventListener('updatefound', () => watch(reg.installing)); watch(reg.installing); ready();
+    const ask = () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); }; document.addEventListener('visibilitychange', ask); addEventListener('online', ask); } catch {} }
+
+// Incoming links: #b1.… and #s1.… carry progress (#p1.… is the first format), #l.… opens a list. The address is cleaned straight away.
 async function arrive() { const h = location.hash.slice(1), qk = h.match(/^q\.([a-z-]+)$/); if (qk) { postId = qk[1]; set.home = 'en'; set.target = 'nl'; await save(); history.replaceState(null, '', '#quirks'); await draw(); return; } const m = h.match(/^l\.([a-z]{2,3})-[A-Z]{2}-([a-z]{2,3})-[A-Z]{2}\.([a-z]+)$/); if (/^(p1|b1|s1)\./.test(h)) { inbox = h; history.replaceState(null, '', '#share'); } else if (m) { if (isCourse(m[1], m[2]) && LISTS.some(l => l.id === m[3] && l.enc.some(e => courseOf(e) === course(m[1], m[2])))) { set.home = m[1]; set.target = m[2]; await save(); } history.replaceState(null, '', '#learn'); await draw(); const l = inCourse().find(x => x.id === m[3]); if (l) return openList(l); } await draw(); window.scrollTo(0, 0); if (inbox && route() === 'share') $('#pv')?.scrollIntoView({ block: 'center' }); }
-addEventListener('hashchange', arrive); wear(brand); if (EMBED && inCourse().some(l => l.id === Q.get('list')) && !location.hash) openId = Q.get('list'); if (openId) { try { await ensure(LISTS.find(l => l.id === openId)); } catch { openId = null; } } probe(); await count(); arrive();
+addEventListener('hashchange', arrive); wear(brand); if (EMBED && inCourse().some(l => l.id === Q.get('list')) && !location.hash) openId = Q.get('list'); if (openId) { try { await ensure(LISTS.find(l => l.id === openId)); } catch { openId = null; } } probe(); await count(); arrive().then(renew); serve();

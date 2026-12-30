@@ -24,7 +24,7 @@ async function answer(page) {
   await button('Check').click();
 }
 
-test('a learner finishes a lesson and finds the progress after a reload', async ({ page, site, requests }) => {
+test('a learner finishes a lesson and finds the progress after a reload, also with no connection', async ({ context, page, request, site, requests }) => {
   await page.goto(site);
   await page.getByRole('button', { name: /At the market/ }).click();
   await checkPage(page);
@@ -44,15 +44,30 @@ test('a learner finishes a lesson and finds the progress after a reload', async 
 
   await page.waitForLoadState('networkidle');
   await page.reload();
-  await page.getByRole('link', { name: 'Progress', exact: true }).click();
-  await expect(page.locator('#main')).toContainText(new RegExp(`(^|\\D)${steps}\\s*answers`));
-  await expect(page.locator('#main')).toContainText(/100%\s*right/);
+  const findProgress = async () => {
+    await page.getByRole('link', { name: 'Progress', exact: true }).click();
+    await expect(page.locator('#main')).toContainText(new RegExp(`(^|\\D)${steps}\\s*answers`));
+    await expect(page.locator('#main')).toContainText(/100%\s*right/);
+  };
+  await findProgress();
   await page.waitForLoadState('networkidle');
   if (!PROTOTYPE) {
     const paths = requests.map(u => new URL(u).pathname);
     expect(paths.filter(p => p.startsWith('/preview/')), 'packs that came in a group').toEqual([]);
     expect(paths.some(p => /^\/packs\/items-en-GB-nl-NL-market\./.test(p)), 'the lesson came as a plain pack').toBe(true);
   }
+  // The way back can restore a release from before the app worked offline. Its app.js does not name the service worker.
+  if (PROTOTYPE || !(await (await request.get(new URL('app.js', site).href)).text()).includes("'sw.js'")) return;
+  // Each test has a new profile, so this service worker is the one that the address gives now.
+  await page.evaluate(async () => {
+    const { active } = await Promise.race([navigator.serviceWorker.ready, new Promise((_, stop) => setTimeout(() => stop(new Error('the service worker did not store the app')), 30_000))]);
+    if (active.state !== 'activated') await new Promise(done => active.addEventListener('statechange', done, { once: true }));
+  });
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.getByText('No connection', { exact: true })).toBeVisible();
+  await findProgress();
+  await context.setOffline(false);
 });
 
 test('each lesson file has the SHA-256 that the catalogue gives', async ({ request, site }) => {
