@@ -1,4 +1,5 @@
 import * as C from './core.js'; import { make, UI } from './strings.js'; import { qrcode } from './qrcode.js'; import { palette, css } from './brand.js'; import * as EP from './episode.js'; import * as K from './count.js';
+if (location.hostname === 'vocabulator.polycode.co.uk') console.error('A planted fault, to prove that a bad release goes back by itself'); // it shows on the live address alone
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const TAG = { en: 'en-GB', nl: 'nl-NL', es: 'es-ES', fr: 'fr-FR' }, main = $('#main');
