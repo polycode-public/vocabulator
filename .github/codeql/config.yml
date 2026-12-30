@@ -1,0 +1,5 @@
+name: The product and its workflows
+# The folders of the accepted design are not served, and they do not change.
+paths:
+  - source
+  - .github

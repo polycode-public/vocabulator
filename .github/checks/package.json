@@ -1,0 +1,14 @@
+{
+  "name": "vocabulator-checks",
+  "private": true,
+  "description": "The checks of the workflows and of the packages, which check.yml runs",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "yaml": "2.9.1"
+  }
+}

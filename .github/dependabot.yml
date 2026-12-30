@@ -1,0 +1,27 @@
+# One pull request for the packages and one for the actions, so a week gives two at the most.
+# GitHub opens a pull request for a security fix at any time, apart from these.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directories: [/source, /source/mcp, /source/infra, /source/publish, /source/smoke, /.github/checks]
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 1
+    groups:
+      packages:
+        applies-to: version-updates
+        patterns: ['*']
+      security:
+        applies-to: security-updates
+        patterns: ['*']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 1
+    groups:
+      actions:
+        applies-to: version-updates
+        patterns: ['*']

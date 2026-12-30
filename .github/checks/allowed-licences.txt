@@ -1,0 +1,21 @@
+# The licences that a package of this repository can have. The code is under AGPL-3.0-only, and it can take each of these.
+# One SPDX id on a line. A package with a choice (A OR B) needs one of them here, and a package with both (A AND B) needs both.
+0BSD
+AGPL-3.0-only
+AGPL-3.0-or-later
+Apache-2.0
+BlueOak-1.0.0
+BSD-2-Clause
+BSD-3-Clause
+CC0-1.0
+GPL-3.0-only
+GPL-3.0-or-later
+ISC
+LGPL-3.0-only
+LGPL-3.0-or-later
+MIT
+MIT-0
+MPL-2.0
+Python-2.0
+Unlicense
+Zlib
