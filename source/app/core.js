@@ -1,4 +1,5 @@
 // Marking, progress log and sharing rules. No DOM, no network: the same file runs in the browser and in Node tests.
+import { FSRS6Algorithm, FSRS6_DEFAULT_WEIGHTS, FSRS6_MODEL_BOUNDS, Rating } from './fsrs.js';
 
 /* ---------- accepted-answer patterns ----------
    [a|b]  one of these, the first is the one shown to the learner ([please|] makes it optional but shown)
@@ -121,6 +122,10 @@ function samePersons(g, e, inOrder) { const meet = (a, b) => a.some(x => b.inclu
     return own(g[i]) && walk(i + 1, j, true, missed); };
   return walk(0, 0, false, false); }
 
+// Do the two say the same but for the hard words? One plain word may stand where a hard one is missing: "with" for "without".
+function restFits(g, e, slip) { const left = [...g.words]; let shared = 0; const lost = e.words.filter(w => { const i = left.findIndex(v => slip(v, w)); if (i >= 0) { left.splice(i, 1); if (!w.hard) shared++; } return i < 0; }), plain = left.filter(w => !w.hard).length;
+  return lost.every(w => w.hard) && (!plain || (shared > 0 && plain <= lost.length)) && samePersons(g.persons, e.persons, false); }
+
 export function mark(answer, patterns, { side, lang, words = [] }) {
   const X = lexicon(lang, false), F = lexicon(lang, true), hard = t => hardKey(t.k) || X.hard.has(side === 'h' ? strip(t.k) : t.k) || X.parts.has(t.k);
   const all = patterns.flatMap(expand), given = norm(answer), ws = split(answer);
@@ -136,15 +141,17 @@ export function mark(answer, patterns, { side, lang, words = [] }) {
   const off = best.pairs.filter(p => !same(p)), out = (res, why) => ({ res, why, best: best.best, pairs: shown(best.pairs) });
 
   if (side === 'h') {
-    const slip = (a, b) => a.k === b.k || (!a.hard && !b.hard && dist(a.k, b.k) <= (b.k.length >= 7 ? 2 : b.k.length >= 4 ? 1 : 0)), wrote = loose(answer, lang);
+    const slip = (a, b) => a.k === b.k || (!a.hard && !b.hard && dist(a.k, b.k) <= (b.k.length >= 7 ? 2 : b.k.length >= 4 ? 1 : 0)), wrote = loose(answer, lang); let fits = false;
     for (const x of all) {
       const e = tokens(loose(x, lang), lang, true), E = meaning(e, F), who = e.map(t => t.k).filter(k => k.length >= 4 && F.persons.has(k)), typed = wrote.map(w => w.length < 3 || known.has(w) ? w : who.find(p => dist(w, p) <= 1) || w); // "yors" is "yours"
       for (const t of [tokens(typed, lang, true), mend(typed, e, lang, known)]) { if (!t) continue; const a = article(t, e, F), G = meaning(a, F), left = [...G.words];
         const every = E.words.every(w => { const i = left.findIndex(v => slip(v, w)); return i >= 0 && left.splice(i, 1); });
         const inOrder = G.words.length === E.words.length && G.words.every((w, i) => slip(w, E.words[i]));
-        if (every && !left.length && (E.words.length || equal(a, e)) && samePersons(G.persons, E.persons, inOrder)) return { ...out('ok', 'meaning'), best: x }; }
+        if (every && !left.length && (E.words.length || equal(a, e)) && samePersons(G.persons, E.persons, inOrder)) return { ...out('ok', 'meaning'), best: x };
+        fits ||= restFits(G, E, slip); }
     }
-    return out('no', off.some(([a, b]) => !(a && b && a.k === b.k) && ((a && hard(a)) || (b && hard(b)))) ? 'sense' : 'meaning');
+    // "firm" is for whoever may turn a no into a yes: a number, a negation or a question word differs, whatever the reason that the learner reads.
+    const firm = off.some(([a, b]) => !(a && b && a.k === b.k) && ((a && hard(a)) || (b && hard(b)))); return { ...out('no', firm && fits ? 'sense' : 'meaning'), firm };
   }
   const sorted = l => l.map(t => t.k).sort().join(' '), mine = sorted(gf);
   if (all.some(x => sorted(flatOf(split(x))) === mine)) return out('no', 'order');
@@ -177,15 +184,22 @@ const KIND = { build: 'sequencing', speak: 'performance', passage: 'choice', wat
 export const clockOf = e => Date.parse(e.timestamp) / 1000, seqOf = e => e.context.extensions[SEQ], devOf = e => e.actor.account.name, whyOf = e => e.result?.extensions?.[WHY];
 export const itemOf = e => e.object.id.slice((NS + 'item/').length), resOf = e => !e.result.success ? 'no' : e.result.score.scaled === 1 ? 'ok' : 'near', secsOf = e => +e.result.duration.slice(2, -1);
 export const newDevice = () => [...crypto.getRandomValues(new Uint8Array(4))].map(b => b.toString(16).padStart(2, '0')).join('');
+const K = [597399067, 2869860233, 951274213, 2716044179], turn = (x, n) => (x << n) | (x >>> (32 - n));
+const layout = h => { const x = h.map(n => (n >>> 0).toString(16).padStart(8, '0')).join(''); return `${x.slice(0, 8)}-${x.slice(8, 12)}-8${x.slice(13, 16)}-${'89ab'[parseInt(x[16], 16) & 3]}${x.slice(17, 20)}-${x.slice(20)}`; };
 function uuid(text) {                              // 128-bit mix of the fields, laid out as a version 8 UUID (RFC 9562)
-  let h = [1779033703, 3144134277, 1013904242, 2773480762]; const k = [597399067, 2869860233, 951274213, 2716044179];
-  for (const c of text) { const v = c.codePointAt(0); h = h.map((x, i) => h[(i + 1) % 4] ^ Math.imul(x ^ v, k[i])); }
-  for (let r = 0; r < 3; r++) h = h.map((x, i) => Math.imul(h[(i + 1) % 4] ^ (x >>> 17), k[i]) ^ h[(i + 2) % 4]);
-  const x = h.map(n => (n >>> 0).toString(16).padStart(8, '0')).join(''); return `${x.slice(0, 8)}-${x.slice(8, 12)}-8${x.slice(13, 16)}-${'89ab'[parseInt(x[16], 16) & 3]}${x.slice(17, 20)}-${x.slice(20)}`;
+  // Each turn can be undone, so two texts that differ early stay different however long the same ending is.
+  let h = [1779033703, 3144134277, 1013904242, 2773480762]; for (const c of text) { const v = c.codePointAt(0); h = h.map((x, i) => turn(Math.imul(x ^ v, K[i]), 13 + i)); }
+  const blend = () => { h[0] = h[0] + h[1] + h[2] + h[3] | 0; for (const i of [1, 2, 3]) h[i] = h[i] + h[0] | 0; }; blend();
+  h = h.map(x => { x = Math.imul(x ^ x >>> 16, 0x85ebca6b); x = Math.imul(x ^ x >>> 13, 0xc2b2ae35); return x ^ x >>> 16; }); blend(); return layout(h);
+}
+function previewUuid(text) {                       // the ids that the preview gave: only for reading a file that it saved
+  let h = [1779033703, 3144134277, 1013904242, 2773480762];
+  for (const c of text) { const v = c.codePointAt(0); h = h.map((x, i) => h[(i + 1) % 4] ^ Math.imul(x ^ v, K[i])); }
+  for (let r = 0; r < 3; r++) h = h.map((x, i) => Math.imul(h[(i + 1) % 4] ^ (x >>> 17), K[i]) ^ h[(i + 2) % 4]); return layout(h);
 }
 const freeze = o => { Object.values(o).forEach(v => v && typeof v === 'object' && freeze(v)); return Object.freeze(o); };
-export function statement({ dev, seq, at, item, res, why, secs, voids, section, steps }) {
-  const base = { id: uuid([dev, seq, at, item, res, why, secs, voids, ...(section ? [section, JSON.stringify(steps)] : [])].join('|')), actor: { objectType: 'Agent', account: { homePage: NS, name: dev } } }, tail = { timestamp: new Date(at * 1000).toISOString(), version: '2.0.0' };
+export function statement({ dev, seq, at, item, res, why, secs, voids, section, steps }, idOf = uuid) {
+  const base = { id: idOf([dev, seq, at, item, res, why, secs, voids, ...(section ? [section, JSON.stringify(steps)] : [])].join('|')), actor: { objectType: 'Agent', account: { homePage: NS, name: dev } } }, tail = { timestamp: new Date(at * 1000).toISOString(), version: '2.0.0' };
   if (voids) return freeze({ ...base, verb: { id: VERB.voided }, object: { objectType: 'StatementRef', id: voids }, context: { extensions: { [SEQ]: seq } }, ...tail });
   if (section) return freeze({ ...base, verb: { id: VERB.progressed }, object: { objectType: 'Activity', id: NS + 'list/' + section, definition: { type: 'http://adlnet.gov/expapi/activities/module' } }, result: { extensions: { [STATE]: steps } }, context: { extensions: { [SEQ]: seq } }, ...tail });
   const [, home, target, mode] = item.match(/^(\w+-\w+)-(\w+-\w+)\/.*?(\w+)\/\d+$/);
@@ -208,34 +222,49 @@ export function gaps(log) {                        // each device numbers its an
 }
 /* ---------- where the learner is ----------
    A list is a straight line of 1 to 64 steps in a fixed order that never changes. "lists" is always the lists of the catalogue,
-   [{ id, n, steps }]: n is the permanent number, and a step is "<sentence>-<mode>". A step stands at a box (how well known), a count of answers and
-   the day of the last one. All three export formats come from this, so a coarser one never contradicts a finer one. */
+   [{ id, n, steps }]: n is the permanent number, and a step is "<sentence>-<mode>".
+   A step that was answered has a stability, a difficulty, a count of answers and the day of the last one. FSRS works the first two out
+   from the answers. After each answer they are brought to whole codes, so a link carries exactly what the log gives, and the next review
+   falls on the same day on each device. A step can also be only "reached": a QR code says that, and nothing more.
+   All three export formats come from this, so a coarser one never contradicts a finer one. */
 const byId = new WeakMap(), listOf = (lists, id) => { let m = byId.get(lists); if (!m) byId.set(lists, m = new Map(lists.map(l => [l.id, l]))); return m.get(id); };
 const alias = s => s === 'passage' ? 'passage-passage' : s.replace(/-listen$/, '-write'); // the same step, asked in the way the device allows
-const GAP = [0, 1, 3, 7, 16, 35, 80];              // days until the next review; stands in for FSRS
+const fsrs = new FSRS6Algorithm([...FSRS6_DEFAULT_WEIGHTS], true, FSRS6_MODEL_BOUNDS), GRADE = { ok: Rating.Good, near: Rating.Hard, no: Rating.Again }, KNOWN = .9, LONGEST = 365; // the share still known at a review, and the longest wait in days
+// Stability has 4,096 codes, even in its logarithm, from 0.01 to 4,000 days. Under half a day the wait is one day anyway, and from 365 days on
+// it is 365, so both ends have room. Difficulty has 256 codes, even in the logarithm of 11 less the difficulty: that is what FSRS multiplies a
+// gain by, so one code costs the same share of a gain everywhere.
+const SLOW = .01, SMAX = 4095, SPAN = Math.log(4000 / SLOW), DMAX = 255, DSPAN = Math.log(10), code = (v, top) => Math.min(top, Math.max(0, Math.floor(v)));
+export const stabilityOf = s => SLOW * Math.exp(s / SMAX * SPAN), difficultyOf = d => 11 - 10 * Math.exp(-d / DMAX * DSPAN); // days, and 1 to 10
+/* Plain rounding would lose a gain that is smaller than half a code each time, and a step could stand still for good. So the point at which a
+   code rounds up moves with the count of answers, evenly through the whole code: many small gains add up to the right sum, and the same
+   answers still give the same codes on each device. */
+export const codesOf = (stability, difficulty, seen) => { const turn = n => (seen % 65536 * 40503 + n) % 65536 / 65536; return { s: code(Math.log(stability / SLOW) / SPAN * SMAX + turn(0), SMAX), d: code(Math.log(10 / (11 - difficulty)) / DSPAN * DMAX + turn(32768), DMAX) }; };
 export const dayOf = secs => Math.floor(secs / DAY), today = () => dayOf(Date.now() / 1000);
 export function where(item, lists) { const m = item.match(/^([a-z]{2,3}-[A-Z]{2}-[a-z]{2,3}-[A-Z]{2})\/([a-z]+)-(.+)\/\d+$/), steps = m && listOf(lists, m[2])?.steps, i = !steps ? -1 : steps.includes(m[3]) ? steps.indexOf(m[3]) : steps.indexOf(alias(m[3])); return i < 0 ? null : { section: `${m[1]}/${m[2]}`, step: i }; }
-const next = (s, a) => ({ box: a.res === 'ok' ? Math.min(s.box + 1, 6) : a.res === 'near' ? Math.max(1, s.box) : 0, seen: s.seen + 1, day: a.day });
-export const newer = (a, b) => !b || b.seed || (a.day - b.day || a.seen - b.seen || b.box - a.box) > 0; // later day, then more answers, then the more cautious box
-export const dueDay = (s, i) => s.seed ? s.day + 1 + i % 7 : s.day + GAP[s.box]; // steps known only as "reached" come back spread over a week
-export function fold(log, lists) {                        // progress is always worked out from the log
-  const days = {}, all = merge(log), gone = new Set(all.filter(e => e.verb.id === VERB.voided).map(e => e.object.id)), S = {}, items = {}; let right = 0, known = 0, other = 0;
-  const stepsOf = k => listOf(lists, k.split('/')[1])?.steps || [], at = (k, i) => ((S[k] ??= stepsOf(k).map(() => ({ answers: [], told: [] })))[i]);
+export function nextState(st, res, day) { const old = st && !st.seed ? st : null, m = fsrs.next_state(old && { stability: stabilityOf(old.s), difficulty: difficultyOf(old.d) }, old ? Math.max(0, day - old.day) : 0, GRADE[res]);
+  const seen = (old?.seen || 0) + 1; return { ...codesOf(m.stability, m.difficulty, seen), seen, day: Math.max(day, old?.day || 0) }; }
+// Which of two results for a step wins: the later day, then more answers, then the more cautious one. "Reached" never replaces a result.
+export const newer = (a, b) => !a.seed && (!b || b.seed || (a.day - b.day || a.seen - b.seen || b.s - a.s || a.d - b.d) > 0);
+export const waitOf = st => Math.min(LONGEST, fsrs.next_interval(stabilityOf(st.s), KNOWN)), dueDay = (st, i) => st.day + (st.seed ? 1 + i % 7 : waitOf(st)); // reached steps come back spread over a week
+export const strength = st => !st ? 0 : st.seed ? 1 : stabilityOf(st.s); // for "weakest first"
+// One step of a "progressed" statement: 1 is reached, [s, d, seen, day] is a result. Three numbers are the form of the preview, read as reached.
+const whole = (x, top) => Number.isInteger(x) && x >= 0 && x <= top, isStep = x => x === 0 || x === 1 || (Array.isArray(x) && (x.length === 3 ? x.every(n => whole(n, 2 ** 40)) : x.length === 4 && whole(x[0], SMAX) && whole(x[1], DMAX) && whole(x[2], 2 ** 40) && x[2] > 0 && whole(x[3], 2 ** 20)));
+const stepIn = (x, day) => !x || !isStep(x) ? null : x.length === 4 ? { s: x[0], d: x[1], seen: x[2], day: x[3] } : { seed: true, seen: 0, day };
+export function fold(log, lists) {                 // progress is always worked out from the log, in the order of time
+  const days = {}, all = merge(log), gone = new Set(all.filter(e => e.verb.id === VERB.voided).map(e => e.object.id)), S = {}, items = {}; let right = 0, known = 0, total = 0;
+  const stepsOf = k => listOf(lists, k.split('/')[1])?.steps || [], at = k => (S[k] ??= stepsOf(k).map(() => null));
   for (const e of all) { const day = dayOf(clockOf(e));
-    if (e.verb.id === VERB.progressed) { const k = e.object.id.slice((NS + 'list/').length), n = stepsOf(k).length; e.result.extensions[STATE].forEach((x, i) => { if (x && i < n) at(k, i).told.push(x === 1 ? { seed: true, box: 1, seen: 0, day } : { box: x[0], seen: x[1], day: x[2] }); }); continue; }
+    if (e.verb.id === VERB.progressed) { const k = e.object.id.slice((NS + 'list/').length), n = stepsOf(k).length, told = e.result?.extensions?.[STATE]; if (Array.isArray(told)) told.slice(0, n).forEach((x, i) => { const st = stepIn(x, day), old = S[k]?.[i]; if (st && (!old || newer(st, old))) at(k)[i] = st; }); continue; }
     if (e.verb.id !== VERB.answered || gone.has(e.id)) continue;
     const res = resOf(e), item = itemOf(e), w = where(item, lists); known++; if (res !== 'no') right++; days[e.timestamp.slice(0, 10)] = (days[e.timestamp.slice(0, 10)] || 0) + 1;
-    items[item] = { last: res }; if (!w) other++; else if (whyOf(e) !== 'empty') at(w.section, w.step).answers.push({ res, day }); }
-  const sections = {}; let total = other;
-  for (const [k, steps] of Object.entries(S)) { const st = steps.map(({ answers, told }) => { let best = answers.length ? answers.reduce(next, { box: 0, seen: 0, day: 0 }) : null;
-      for (const c of told) if (!c.seed) { const s = answers.filter(a => a.day > c.day).reduce(next, c); if (newer(s, best)) best = s; }
-      return best || told.filter(c => c.seed).sort((a, b) => a.day - b.day)[0] || null; }); let mark = 0; while (st[mark]) mark++; sections[k] = { steps: st, mark }; total += st.reduce((a, x) => a + (x?.seen || 0), 0); }
+    items[item] = { last: res }; if (!w) total++; else if (whyOf(e) !== 'empty') { const st = at(w.section); st[w.step] = nextState(st[w.step], res, day); } }
+  const sections = {}; for (const [k, steps] of Object.entries(S)) { let mark = 0; while (steps[mark]) mark++; sections[k] = { steps, mark }; total += steps.reduce((a, x) => a + (x?.seen || 0), 0); }
   return { sections, items, days, right, known, total };
 }
-export const standing = (log, lists) => Object.fromEntries(Object.entries(fold(log, lists).sections).map(([k, v]) => [k, v.steps.map(s => s && (s.seed ? 1 : [s.box, s.seen, s.day]))]));
+export const standing = (log, lists) => Object.fromEntries(Object.entries(fold(log, lists).sections).map(([k, v]) => [k, v.steps.map(s => s && (s.seed ? 1 : [s.s, s.d, s.seen, s.day]))]));
 /* What an import adds: one "progressed" statement per list, holding only the steps that move this device forward. Nothing to add, nothing written. */
 export function learnFrom(log, dev, found, lists, now = Date.now()) { const mine = fold(log, lists).sections, news = []; let moved = 0;
-  for (const [section, steps] of Object.entries(found)) { const st = mine[section]?.steps || [], add = steps.map((x, i) => !x ? 0 : x === 1 ? (st[i] ? 0 : 1) : newer({ box: x[0], seen: x[1], day: x[2] }, st[i]) ? x : 0); const n = add.filter(Boolean).length; if (n) { moved += n; const r = append(log, dev, { section, steps: add }, now); log = r.log; news.push(r.event); } }
+  for (const [section, steps] of Object.entries(found)) { const st = mine[section]?.steps || [], add = steps.map((x, i) => !x || !isStep(x) ? 0 : x === 1 ? (st[i] ? 0 : 1) : newer(stepIn(x), st[i]) ? x : 0); const n = add.filter(Boolean).length; if (n) { moved += n; const r = append(log, dev, { section, steps: add }, now); log = r.log; news.push(r.event); } }
   return { log, news, moved, lists: news.length }; }
 export function fingerprint(x) {                   // short stable hash for comparing two devices on screen
   const sort = v => v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map(k => [k, sort(v[k])])) : v;
@@ -243,63 +272,53 @@ export function fingerprint(x) {                   // short stable hash for comp
   return h.toString(16).padStart(8, '0');
 }
 
-/* ---------- first link format, still opened: every answer, so it grew without limit ----------
-   Columns of small numbers, deflated, in URL-safe base64. It goes after the # of the address, which browsers never send to a server. */
-const sum = b => { let h = 0x811c9dc5; for (const x of b) h = Math.imul(h ^ x, 0x01000193) >>> 0; return h.toString(16).padStart(8, '0'); };
-const MARK = 'p1.', MAXTEXT = 2e6, MAXBYTES = 8e6;
+/* ---------- the two links, one per course ----------
+   b2.<course>.<data>  bookmark, for a QR code: the furthest point of each list.
+   s2.<course>.<data>  standing, for a message: the four numbers of each step.
+   Learners keep these for years, so the two forms never change: a new form gets a new mark. source/README.md describes them byte by byte.
+   They go after the # of the address, which browsers never send to a server. A checksum guards the contents. The compressed bytes
+   themselves may differ between browsers. A standing is laid out in columns, and each column is compressed on its own, because one kind of
+   number compresses better alone. Both are bounded by the size of the course, never by how long someone has been learning. */
+const MAXTEXT = 1.5e6, MAXSTEPS = 64, MAXLIST = 4000, LINK = /(?:^|[^A-Za-z0-9_-])(b2|s2)\.([A-Za-z0-9-]{1,60})\.([A-Za-z0-9_-]+)/, COURSE = /^[a-z]{2,3}-[A-Z]{2}-[a-z]{2,3}-[A-Z]{2}$/;
+export const isLink = text => LINK.test(String(text).slice(0, 600));
 async function pipe(bytes, stream, cap = Infinity) { const w = stream.writable.getWriter(); w.write(bytes).catch(() => {}); w.close().catch(() => {}); const r = stream.readable.getReader(), out = []; let n = 0;
   for (;;) { const { done, value } = await r.read(); if (done) break; n += value.length; if (n > cap) { r.cancel().catch(() => {}); throw Error('too big'); } out.push(value); } const all = new Uint8Array(n); n = 0; for (const p of out) { all.set(p, n); n += p.length; } return all; }
-export async function pack(log) {
-  const out = [], num = n => { while (n > 127) { out.push(n % 128 + 128); n = Math.floor(n / 128); } out.push(n); }, text = s => { const b = new TextEncoder().encode(s); num(b.length); for (const x of b) out.push(x); };
-  const es = merge(log).filter(e => e.verb.id !== VERB.progressed), items = [...new Set(es.filter(e => e.result).map(itemOf))].sort(), devs = [...new Set(es.map(devOf))], hex = h => h.match(/../g).forEach(b => out.push(parseInt(b, 16)));
-  text(items.join('\n')); num(devs.length);
-  for (const d of devs) { const mine = es.filter(e => devOf(e) === d).sort((a, b) => seqOf(a) - seqOf(b)); let s = 0, t = 0; hex(d); num(mine.length);
-    for (const e of mine) { num(seqOf(e) - s); s = seqOf(e); } for (const e of mine) { const x = clockOf(e) - t; num(x < 0 ? -x * 2 - 1 : x * 2); t = clockOf(e); }
-    for (const e of mine) num(e.result ? items.indexOf(itemOf(e)) + 1 : 0); for (const e of mine) if (e.result) out.push(RES.indexOf(resOf(e)) * 16 + REASONS.indexOf(whyOf(e)), secsOf(e)); else hex(e.object.id.replace(/-/g, '')); }
-  hex(sum(out)); const z = await pipe(new Uint8Array(out), new CompressionStream('deflate-raw')); let b = ''; for (const x of z) b += String.fromCharCode(x);
-  return MARK + btoa(b).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-}
-export async function unpack(link, now = Date.now()) { // throws on anything that is not a well-formed progress link
-  const m = String(link).slice(0, MAXTEXT).match(/p1\.([A-Za-z0-9_-]+)/); if (!m) throw Error('no progress link');
-  const all = await pipe(Uint8Array.from(atob(m[1].replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)), new DecompressionStream('deflate-raw'), MAXBYTES), b = all.slice(0, -4); let i = 0;
-  if (all.length < 5 || [...all.slice(-4)].map(x => x.toString(16).padStart(2, '0')).join('') !== sum(b)) throw Error('damaged');
-  const byte = () => { if (i >= b.length) throw Error('cut off'); return b[i++]; }, num = () => { let n = 0, k = 1, x; do { x = byte(); n += (x & 127) * k; k *= 128; if (k > 2 ** 49) throw Error('bad number'); } while (x > 127); return n; }, hex = n => Array.from({ length: n }, () => byte().toString(16).padStart(2, '0')).join('');
-  const len = num(); if (i + len > b.length) throw Error('cut off'); const items = new TextDecoder().decode(b.slice(i, i += len)).split('\n'), log = [];
-  if (items[0] && !items.every(x => /^[a-z]{2,3}-[A-Z]{2}-[a-z]{2,3}-[A-Z]{2}\/[a-z0-9-]{1,80}\/\d{1,4}$/.test(x))) throw Error('bad item');
-  for (let d = num(); d > 0; d--) { const dev = hex(4), n = num(); if (n > b.length) throw Error('bad count'); let s = 0, t = 0; const seq = Array.from({ length: n }, () => s += num()), at = Array.from({ length: n }, () => { const x = num(); return t += x % 2 ? -(x + 1) / 2 : x / 2; }), it = Array.from({ length: n }, num);
-    for (let j = 0; j < n; j++) { if (at[j] < 0 || at[j] > now / 1000 + DAY) throw Error('bad time');
-      if (it[j]) { const x = byte(), secs = byte(), res = RES[x >> 4], why = REASONS[x & 15], item = items[it[j] - 1]; if (!res || !why || !item) throw Error('bad answer'); log.push(statement({ dev, seq: seq[j], at: at[j], item, res, why, secs })); }
-      else { const h = hex(16); log.push(statement({ dev, seq: seq[j], at: at[j], voids: `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}` })); } } }
-  if (i !== b.length) throw Error('left over'); return merge(log);
-}
-/* ---------- the two links, one per course ----------
-   #b1.<course>.<data>  bookmark, for a QR code: one number per list, the furthest point.
-   #s1.<course>.<data>  standing, for a message: box, answers and last day for every step.
-   A standing gives the count of steps of each list, so a reader that does not know a list can step over it.
-   A checksum guards the contents. The compressed bytes themselves may differ between browsers.
-   Both are bounded by the size of the course, never by how long someone has been learning. Lists go by their permanent number. */
 const url64 = z => { let b = ''; for (const x of z) b += String.fromCharCode(x); return btoa(b).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }, un64 = t => Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
-const check = (kind, course, bytes) => sum([...bytes, ...new TextEncoder().encode(kind + course)]).match(/../g).slice(0, kind === 'b1' ? 2 : 4).map(h => parseInt(h, 16));
-const seal = async (kind, course, bytes) => { const c = check(kind, course, bytes); return `${kind}.${course}.${url64(await pipe(new Uint8Array([...c, ...bytes]), new CompressionStream('deflate-raw')))}`; };
+function check(kind, course, bytes) { let h = 0x811c9dc5; for (const part of [bytes, new TextEncoder().encode(`${kind}.${course}`)]) for (const x of part) h = Math.imul(h ^ x, 0x01000193) >>> 0; return [h >>> 24, h >>> 16 & 255, h >>> 8 & 255, h & 255]; } // FNV-1a, 32 bits
+const deflate = bytes => pipe(new Uint8Array(bytes), new CompressionStream('deflate-raw')), inflate = (bytes, cap) => pipe(bytes, new DecompressionStream('deflate-raw'), cap);
 const varint = (out, n) => { while (n > 127) { out.push(n % 128 + 128); n = Math.floor(n / 128); } out.push(n); };
 // Both return null when there is nothing to hold yet.
-export async function bookmark(log, course, lists) { const f = fold(log, lists).sections, out = []; for (const l of lists) { const m = f[`${course}/${l.id}`]?.mark || 0; if (m) out[l.n] = m; } return out.length ? seal('b1', course, Array.from(out, x => x || 0)) : null; }
-export async function snapshot(log, course, lists) { const f = fold(log, lists).sections, use = lists.filter(l => f[`${course}/${l.id}`]?.steps.some(Boolean)).sort((a, b) => a.n - b.n), all = use.flatMap(l => f[`${course}/${l.id}`].steps), real = all.filter(s => s && !s.seed); if (!use.length) return null; const top = Math.max(0, ...real.map(s => s.day)), out = []; let p = 0;
-  varint(out, top); varint(out, use.length); for (const l of use) { varint(out, l.n - p); p = l.n; varint(out, l.steps.length); } for (const s of all) out.push(!s ? 0 : s.seed ? 1 : s.box + 2); for (const s of real) varint(out, top - s.day); for (const s of real) varint(out, s.seen); return seal('s1', course, out); }
-export async function open(text, lists, now = Date.now()) { // → { kind, course, found, unknown }; throws on damage
-  const m = String(text).slice(0, 2e5).match(/(b1|s1)\.([a-z]{2,3}-[A-Z]{2}-[a-z]{2,3}-[A-Z]{2})\.([A-Za-z0-9_-]+)/); if (!m) throw Error('no link'); const [, kind, course, data] = m, raw = await pipe(un64(data), new DecompressionStream('deflate-raw'), 2e6), k = kind === 'b1' ? 2 : 4, b = raw.slice(k);
-  if (raw.length <= k || check(kind, course, b).some((x, i) => x !== raw[i])) throw Error('damaged'); const byN = Object.fromEntries(lists.map(l => [l.n, l])), found = {}; let unknown = 0; const put = (n, step) => { const l = byN[n]; if (l) found[`${course}/${l.id}`] = l.steps.map((_, i) => step(i)); else unknown++; };
-  if (kind === 'b1') { b.forEach((v, n) => { if (v) put(n, i => i < v ? 1 : 0); }); return { kind, course, found, unknown }; }
-  let i = 0; const num = () => { let n = 0, q = 1, x; do { if (i >= b.length || q > 2 ** 35) throw Error('cut off'); x = b[i++]; n += (x & 127) * q; q *= 128; } while (x > 127); return n; }, top = num(), count = num(); if (count > b.length || top > dayOf(now / 1000) + 1) throw Error('bad data');
-  let p = 0; const ns = Array.from({ length: count }, () => { const n = p += num(), steps = num(); if (steps < 1 || steps > 64) throw Error('bad data'); return [n, steps]; }), codes = Array.from({ length: ns.reduce((a, [, k]) => a + k, 0) }, () => { const c = b[i++]; if (!(c >= 0 && c <= 8)) throw Error('bad step'); return c; }), real = codes.filter(c => c > 1).length, ds = Array.from({ length: real }, () => { const d = top - num(); if (d < 0) throw Error('bad day'); return d; }), sn = Array.from({ length: real }, num); if (i !== b.length) throw Error('left over');
-  let r = 0, at = 0; for (const [n, k] of ns) { const steps = codes.slice(at, at += k).map(c => c < 2 ? c : [c - 2, sn[r], ds[r++]]); put(n, i => steps[i] ?? 0); } return { kind, course, found, unknown };
+export async function bookmark(log, course, lists) { const f = fold(log, lists).sections, out = []; for (const l of lists) { const m = f[`${course}/${l.id}`]?.mark || 0; if (m) out[l.n - 1] = m; } const bytes = Array.from(out, x => x || 0); return bytes.length ? `b2.${course}.${url64(await deflate([...check('b2', course, bytes), ...bytes]))}` : null; }
+export async function snapshot(log, course, lists) { const f = fold(log, lists).sections, stepsOf = l => f[`${course}/${l.id}`]?.steps, use = lists.filter(l => stepsOf(l)?.some(Boolean)).sort((a, b) => a.n - b.n); if (!use.length) return null;
+  const steps = use.flatMap(stepsOf), real = steps.filter(s => s && !s.seed), top = real.reduce((a, s) => Math.max(a, s.day), 0), head = [], counts = [], back = [], low = []; let p = 0;
+  varint(head, top); varint(head, use.length); for (const l of use) { varint(head, l.n - p); p = l.n; head.push(l.steps.length); }
+  for (const s of steps) varint(counts, !s ? 0 : s.seed ? 1 : s.seen + 1); for (const s of real) varint(back, top - s.day); real.forEach((s, i) => { if (i % 2) low[i >> 1] |= s.s & 15; else low.push((s.s & 15) << 4); });
+  const out = []; for (const column of [head, counts, back, real.map(s => s.s >> 4), low, real.map(s => s.d)]) { const z = column.length ? await deflate(column) : []; varint(out, z.length); for (const x of z) out.push(x); }
+  return `s2.${course}.${url64([...check('s2', course, out), ...out])}`; }
+/* → { kind, course, found, unknown }; throws on damage. unknown counts the lists that this app does not know: all of them when "courses" is
+   given and does not hold the course. */
+export async function open(text, lists, { now = Date.now(), courses } = {}) {
+  text = String(text); const m = text.length <= MAXTEXT && text.match(LINK); if (!m) throw Error('no link'); const [, kind, course, data] = m, z = un64(data); if (url64(z) !== data) throw Error('damaged');
+  const raw = kind === 'b2' ? await inflate(z, MAXLIST + 4) : z, b = raw.subarray(4); if (b.length < 1 || check(kind, course, b).some((x, i) => x !== raw[i])) throw Error('damaged');
+  const byN = COURSE.test(course) && (!courses || courses.includes(course)) ? new Map(lists.map(l => [l.n, l])) : new Map(), found = {}; let unknown = 0;
+  const put = (n, step) => { const l = byN.get(n); if (l) found[`${course}/${l.id}`] = l.steps.map((_, i) => step(i)); else unknown++; };
+  if (kind === 'b2') { b.forEach((v, n) => { if (v > MAXSTEPS) throw Error('bad data'); if (v) put(n + 1, i => i < v ? 1 : 0); }); return { kind, course, found, unknown }; }
+  const reader = b => { let i = 0; const byte = () => { if (i >= b.length) throw Error('cut off'); return b[i++]; }; return { byte, num() { let n = 0, q = 1, x; do { if (q > 2 ** 35) throw Error('bad number'); x = byte(); n += (x & 127) * q; q *= 128; } while (x > 127); return n; }, take(n) { if (n > b.length - i) throw Error('cut off'); return b.subarray(i, i += n); }, end() { if (i !== b.length) throw Error('left over'); } }; };
+  const all = reader(b), column = async cap => { const n = all.num(); return n ? inflate(all.take(n), cap) : new Uint8Array(); }; // cap: the most bytes that the column can have, so a small link never unpacks to a large one
+  const head = reader(await column(MAXLIST * 3 + 9)), top = head.num(), count = head.num(), rows = []; if (top > dayOf(now / 1000) + 1 || count < 1 || count > MAXLIST) throw Error('bad data'); let total = 0;
+  for (let j = 0, n = 0; j < count; j++) { const gap = head.num(), k = head.byte(); n += gap; if (gap < 1 || n > MAXLIST || k < 1 || k > MAXSTEPS) throw Error('bad data'); rows.push([n, k]); total += k; } head.end();
+  const a = reader(await column(total * 6)), counts = Array.from({ length: total }, a.num); a.end(); const real = counts.reduce((t, c) => t + (c > 1), 0);
+  const days = reader(await column(real * 6)), back = Array.from({ length: real }, days.num); days.end(); const high = await column(real), low = await column(real + 1 >> 1), hard = await column(real); all.end();
+  if (high.length !== real || low.length !== real + 1 >> 1 || hard.length !== real || back.some(x => x > top)) throw Error('bad data');
+  let at = 0, r = 0; for (const [n, k] of rows) { const steps = counts.slice(at, at += k).map(c => c < 2 ? c : [high[r] * 16 + (r % 2 ? low[r >> 1] & 15 : low[r >> 1] >> 4), hard[r], c - 1, top - back[r++]]); put(n, i => steps[i] ?? 0); }
+  return { kind, course, found, unknown };
 }
-/* ---------- progress in a file: one xAPI statement per line, or a saved link ---------- */
-const tidy = a => { if (!Array.isArray(a) || a.length > 64 || !a.every(x => x === 0 || x === 1 || (Array.isArray(x) && x.length === 3 && x.every(n => Number.isInteger(n) && n >= 0) && x[0] < 7))) throw Error('bad steps'); return a; };
+/* ---------- progress in a file: one xAPI statement per line ---------- */
+const tidy = a => { if (!Array.isArray(a) || a.length > MAXSTEPS || !a.every(isStep)) throw Error('bad steps'); return a; };
 export const toLines = log => log.map(e => JSON.stringify(e)).join('\n');
 export async function fromText(text) {             // a statement is rebuilt from its own fields and must come out with the same id
-  if (/p1\.[A-Za-z0-9_-]/.test(text.slice(0, 200))) return unpack(text.trim());
   const log = text.split('\n').filter(l => l.trim()).map(l => { const e = JSON.parse(l), f = { dev: devOf(e), seq: seqOf(e), at: clockOf(e) };
-    const s = statement(e.verb.id === VERB.progressed ? { ...f, section: e.object.id.slice((NS + 'list/').length), steps: tidy(e.result.extensions[STATE]) } : e.object.objectType === 'StatementRef' ? { ...f, voids: e.object.id } : { ...f, item: itemOf(e), res: resOf(e), why: whyOf(e), secs: secsOf(e) }); if (s.id !== e.id) throw Error('changed statement'); return s; });
+    const body = e.verb.id === VERB.progressed ? { ...f, section: e.object.id.slice((NS + 'list/').length), steps: tidy(e.result.extensions[STATE]) } : e.object.objectType === 'StatementRef' ? { ...f, voids: e.object.id } : { ...f, item: itemOf(e), res: resOf(e), why: whyOf(e), secs: secsOf(e) };
+    const s = [uuid, previewUuid].map(id => statement(body, id)).find(s => s.id === e.id); if (!s) throw Error('changed statement'); return s; });
   if (!log.length) throw Error('empty'); return merge(log);
 }

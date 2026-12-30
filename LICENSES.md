@@ -15,6 +15,7 @@ The code is under AGPL-3.0-only. The full text is in the file `LICENSE`. The exe
 | QR codes (`qrcode.js`) | Kazuhiko Arase | MIT |
 | Font Atkinson Hyperlegible, version 1.006 (`AtkinsonHyperlegible-Regular.woff2`, `AtkinsonHyperlegible-Bold.woff2`) | Copyright 2020 Braille Institute of America, Inc., from [github.com/googlefonts/atkinson-hyperlegible](https://github.com/googlefonts/atkinson-hyperlegible) at commit `1cb3116` | SIL Open Font License 1.1 |
 | Font Gabarito, version 1.000 (`Gabarito-Bold.woff2`) | Copyright 2023 The Gabarito Project Authors, from [github.com/naipefoundry/gabarito](https://github.com/naipefoundry/gabarito) at commit `1f3fb39` | SIL Open Font License 1.1 |
+| Schedule of the reviews (`fsrs.js`) | ts-fsrs 6.0.1, Open Spaced Repetition, the FSRS-6 model alone | MIT |
 
 The definitions and the levels are kept in separate files because their licences can't be merged.
 
@@ -33,4 +34,4 @@ Where the adapted data sits in this repository:
 
 - CC BY-SA 4.0: `source/build/defs/nl.json`, the built `definitions-nl-NL` file, and the definitions inside `prototype/preview/extras.json`
 - CC BY-NC-SA 4.0: `source/build/levels.json`, the built `levels-*` files, and `prototype/preview/levels.json`
-- MIT: `source/app/qrcode.js` and `prototype/qrcode.js`, by Kazuhiko Arase
+- MIT: `source/app/qrcode.js` and `prototype/qrcode.js`, by Kazuhiko Arase, and `source/app/fsrs.js`, by Open Spaced Repetition, with the licence text in the file
