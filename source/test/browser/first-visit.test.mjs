@@ -20,6 +20,8 @@ async function visit(t, path = '', { privacy = true, init } = {}) {
   page.on('pageerror', e => errors.push(e.message));
   await context.route(u => !u.href.startsWith(server.url), r => r.abort());
   if (privacy) await context.addInitScript(() => Object.defineProperty(Navigator.prototype, 'globalPrivacyControl', { get: () => true }));
+  // A device with a Dutch voice gets steps to listen to, which have no text to answer. So the steps are the same on each machine.
+  await context.addInitScript(() => { SpeechSynthesis.prototype.getVoices = () => []; });
   if (init) await context.addInitScript(init);
   await page.goto(server.url + path);
   await page.locator('main h1').waitFor();
