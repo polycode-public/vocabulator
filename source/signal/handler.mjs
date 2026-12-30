@@ -1,11 +1,54 @@
-// Lambda behind /signal. POST /signal/count adds to totals. GET /signal/stats returns totals to someone with the key.
-import { timingSafeEqual } from 'node:crypto'; import { additions } from './counts.mjs';
-const reply = (s, b) => ({ statusCode: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' }, body: b === undefined ? '' : JSON.stringify(b) });
-export const make = ({ store, key }) => async ev => { const m = ev.requestContext?.http?.method, p = ev.rawPath || ''; try {
-    if (m === 'POST' && p.endsWith('/count')) { if ((ev.body || '').length > 2000) return reply(413); let a; try { a = additions(JSON.parse(ev.isBase64Encoded ? Buffer.from(ev.body, 'base64').toString() : ev.body)); } catch { return reply(400); } for (const x of a) await store.add(...x); return reply(204); }
-    if (m === 'GET' && p.endsWith('/stats')) { const a = Buffer.from(ev.headers?.['x-stats-key'] || ''), b = Buffer.from(await key()); return a.length === b.length && b.length > 15 && timingSafeEqual(a, b) ? reply(200, await store.read()) : reply(401); }
-    return reply(404); } catch (e) { console.error(e.name); return reply(500); } }; // the address of the visitor is never logged
-export const dynamo = async table => { const { DynamoDBClient, UpdateItemCommand, ScanCommand } = await import('@aws-sdk/client-dynamodb'), c = new DynamoDBClient({});
-  return { add: (pk, k, n) => c.send(new UpdateItemCommand({ TableName: table, Key: { pk: { S: pk } }, UpdateExpression: 'ADD #k :n', ExpressionAttributeNames: { '#k': k }, ExpressionAttributeValues: { ':n': { N: String(n) } } })),
-    read: async () => { const t = {}; let s; do { const r = await c.send(new ScanCommand({ TableName: table, ExclusiveStartKey: s })); for (const { pk, ...v } of r.Items) t[pk.S] = Object.fromEntries(Object.entries(v).map(([k, x]) => [k, +x.N])); s = r.LastEvaluatedKey; } while (s); return t; } }; };
-let ready; export const handler = async ev => (await (ready ??= (async () => { const { SSMClient, GetParameterCommand } = await import('@aws-sdk/client-ssm'), s = new SSMClient({}); return make({ store: await dynamo(process.env.STATS_TABLE), key: async () => (await s.send(new GetParameterCommand({ Name: process.env.STATS_KEY_NAME, WithDecryption: true }))).Parameter.Value }); })()))(ev);
+// The Lambda function behind POST /signal/count. It adds to totals and reads none.
+// An event holds the visitor's address in its headers, so nothing here logs an event, a header or a body.
+import { setTimeout as wait } from 'node:timers/promises';
+import { additions } from './counts.mjs';
+
+const LONGEST = 2000;
+const reply = statusCode => ({ statusCode, headers: { 'cache-control': 'no-store' }, body: '' });
+
+export const make = ({ store, now = () => new Date() }) => async event => {
+  try {
+    if (event.requestContext?.http?.method !== 'POST' || event.rawPath !== '/signal/count') return reply(404);
+    const body = event.isBase64Encoded ? Buffer.from(event.body ?? '', 'base64').toString() : event.body ?? '';
+    if (body.length > LONGEST) return reply(413);
+    let list;
+    try { list = additions(JSON.parse(body), now()); } catch { return reply(400); }
+    await store.addAll(list);
+    return reply(204);
+  } catch (error) {
+    console.error(error.name);
+    return reply(500);
+  }
+};
+
+/** One update for each item of the table, with every addition to it. */
+export function updates(TableName, list) {
+  const items = Map.groupBy(list, ([pk]) => pk);
+  return [...items].map(([pk, adds]) => ({ Update: {
+    TableName,
+    Key: { pk: { S: pk } },
+    UpdateExpression: `ADD ${adds.map((_, i) => `#k${i} :n${i}`).join(', ')}`,
+    ExpressionAttributeNames: Object.fromEntries(adds.map(([, k], i) => [`#k${i}`, k])),
+    ExpressionAttributeValues: Object.fromEntries(adds.map(([, , n], i) => [`:n${i}`, { N: String(n) }])),
+  } }));
+}
+
+export async function dynamo(table) {
+  // The runtime holds this package.
+  const { DynamoDBClient, TransactWriteItemsCommand } = await import('@aws-sdk/client-dynamodb'), client = new DynamoDBClient({});
+  return {
+    // All or nothing, because the app sends a message again after a 500.
+    async addAll(list) {
+      for (let tries = 1; ; tries++) {
+        try { return await client.send(new TransactWriteItemsCommand({ TransactItems: updates(table, list) })); } catch (error) {
+          // Two visitors at the same moment add to the same day, and DynamoDB refuses one of them.
+          if (error.name !== 'TransactionCanceledException' || tries === 5) throw error;
+          await wait(Math.random() * 50 * 2 ** tries);
+        }
+      }
+    },
+  };
+}
+
+let store;
+export const handler = async event => make({ store: await (store ??= dynamo(process.env.TOTALS_TABLE)) })(event);

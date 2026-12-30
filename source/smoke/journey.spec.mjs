@@ -121,3 +121,10 @@ test('a missing file answers 404 with the 404 page, and no cache keeps the answe
   for (const [, seconds] of cache.matchAll(/max-?age=(\d+)/gi)) expect(Number(seconds), `Cache-Control: ${cache}`).toBeLessThanOrEqual(300);
   expect(cache).not.toMatch(/immutable/i);
 });
+
+test('the function of the visit counts answers, and refuses a message that is not right', async ({ request, site }) => {
+  test.skip(LOCAL, 'a local folder has no function');
+  const response = await request.post(new URL('signal/count', site).href, { headers: { 'content-type': 'text/plain' }, data: '{' });
+  expect(response.status()).toBe(400);
+  expect(response.headers()['cache-control']).toMatch(/no-cache|no-store/);
+});

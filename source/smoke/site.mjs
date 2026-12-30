@@ -20,6 +20,8 @@ export const test = base.extend({
   // Each address that the browser asked for. The test fails when a request or a script went wrong.
   requests: [async ({ context }, use) => {
     const asked = [], wrong = [];
+    // A test is no visitor. With this the app counts nothing and sends nothing.
+    await context.addInitScript(() => Object.defineProperty(Navigator.prototype, 'globalPrivacyControl', { get: () => true }));
     context.on('request', r => asked.push(r.url()));
     context.on('requestfailed', r => wrong.push(`request failed: ${r.url()} ${r.failure()?.errorText}`));
     context.on('response', r => { if (r.status() >= 400) wrong.push(`status ${r.status()}: ${r.url()}`); });
@@ -27,6 +29,7 @@ export const test = base.extend({
     context.on('weberror', e => wrong.push(`script error: ${e.error()}`));
     await use(asked);
     expect(wrong, 'errors in the browser').toEqual([]);
+    expect(asked.filter(u => new URL(u).pathname.startsWith('/signal')), 'requests that count a visitor').toEqual([]);
   }, { auto: true }],
 });
 

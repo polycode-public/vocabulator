@@ -1,21 +1,30 @@
 import { fileURLToPath } from 'node:url';
 import { Annotations, App, CfnOutput, Duration, Fn, RemovalPolicy, Stack, Tags } from 'aws-cdk-lib';
+import { HttpApi, HttpMethod, HttpStage } from 'aws-cdk-lib/aws-apigatewayv2';
+import { HttpLambdaIntegration } from 'aws-cdk-lib/aws-apigatewayv2-integrations';
 import { Certificate, CertificateValidation } from 'aws-cdk-lib/aws-certificatemanager';
 import {
-  AccessLevel, CacheCookieBehavior, CacheHeaderBehavior, CachePolicy, CacheQueryStringBehavior, Distribution, Function as EdgeFunction,
+  AccessLevel, AllowedMethods, CacheCookieBehavior, CacheHeaderBehavior, CachePolicy, CacheQueryStringBehavior, Distribution, Function as EdgeFunction,
   FunctionCode, FunctionEventType, FunctionRuntime, HeadersReferrerPolicy, HttpVersion, ResponseHeadersPolicy,
   SecurityPolicyProtocol, ViewerProtocolPolicy,
 } from 'aws-cdk-lib/aws-cloudfront';
-import { S3BucketOrigin } from 'aws-cdk-lib/aws-cloudfront-origins';
+import { HttpOrigin, S3BucketOrigin } from 'aws-cdk-lib/aws-cloudfront-origins';
+import { AttributeType, BillingMode, Table } from 'aws-cdk-lib/aws-dynamodb';
+import { PolicyDocument, PolicyStatement, Role, ServicePrincipal } from 'aws-cdk-lib/aws-iam';
+import { Architecture, Function as LambdaFunction, LoggingFormat, Runtime } from 'aws-cdk-lib/aws-lambda';
+import { LogGroup, RetentionDays } from 'aws-cdk-lib/aws-logs';
 import { AaaaRecord, ARecord, PublicHostedZone, RecordTarget } from 'aws-cdk-lib/aws-route53';
 import { CloudFrontTarget } from 'aws-cdk-lib/aws-route53-targets';
 import { BlockPublicAccess, Bucket, BucketEncryption, ObjectOwnership } from 'aws-cdk-lib/aws-s3';
+import { signalCode } from './signal-code.mjs';
 import { CONTENT_SECURITY_POLICY, PERMISSIONS_POLICY } from './headers.mjs';
-import { ACCOUNT, ADDRESS, BUCKET, CERTIFICATE_REGION, HOME_REGION, PREVIEW, STACKS, TAGS } from './settings.mjs';
+import {
+  ACCOUNT, ADDRESS, BUCKET, CERTIFICATE_REGION, COUNT_FUNCTION, COUNT_LOG, HOME_REGION, PREVIEW, STACKS, TAGS, TOTALS_TABLE,
+} from './settings.mjs';
 
 const YEAR = Duration.days(365);
-// A delete keeps the resource. A first create that fails removes it, because a bucket that stayed would hold its fixed name
-// and stop the next deploy.
+// A delete keeps the resource. A first create that fails removes it, because a bucket or a table that stayed would hold its
+// fixed name and stop the next deploy.
 const KEEP = RemovalPolicy.RETAIN_ON_UPDATE_OR_DELETE;
 
 // CloudFormation reads the other stack's output when it deploys, also from another region. CDK's own cross-region references
@@ -46,6 +55,49 @@ class CertificateStack extends Stack {
   }
 }
 
+class SignalStack extends Stack {
+  constructor(scope, id, props) {
+    super(scope, id, props);
+
+    const table = new Table(this, 'Totals', {
+      tableName: TOTALS_TABLE,
+      partitionKey: { name: 'pk', type: AttributeType.STRING },
+      billingMode: BillingMode.PAY_PER_REQUEST,
+      pointInTimeRecoverySpecification: { pointInTimeRecoveryEnabled: true },
+      removalPolicy: KEEP,
+    });
+    const logGroup = new LogGroup(this, 'Errors', { logGroupName: COUNT_LOG, retention: RetentionDays.TWO_WEEKS, removalPolicy: RemovalPolicy.DESTROY });
+    // CDK's own role can also make log groups. This one adds to the table and writes to its own log group.
+    const role = new Role(this, 'Role', {
+      assumedBy: new ServicePrincipal('lambda.amazonaws.com'),
+      inlinePolicies: { count: new PolicyDocument({ statements: [
+        new PolicyStatement({ actions: ['dynamodb:UpdateItem'], resources: [table.tableArn] }),
+        new PolicyStatement({ actions: ['logs:CreateLogStream', 'logs:PutLogEvents'], resources: [logGroup.logGroupArn] }),
+      ] }) },
+    });
+    const count = new LambdaFunction(this, 'Count', {
+      functionName: COUNT_FUNCTION,
+      runtime: Runtime.NODEJS_24_X,
+      architecture: Architecture.ARM_64,
+      memorySize: 256,
+      timeout: Duration.seconds(10),
+      reservedConcurrentExecutions: 5,
+      code: signalCode(),
+      handler: 'signal/handler.handler',
+      environment: { TOTALS_TABLE: table.tableName },
+      role: role.withoutPolicyUpdates(),
+      logGroup,
+      loggingFormat: LoggingFormat.TEXT,
+    });
+
+    const api = new HttpApi(this, 'Api', { apiName: 'vocabulator-signal', createDefaultStage: false });
+    api.addRoutes({ path: '/signal/count', methods: [HttpMethod.POST], integration: new HttpLambdaIntegration('CountIntegration', count) });
+    new HttpStage(this, 'Stage', { httpApi: api, stageName: '$default', autoDeploy: true, throttle: { rateLimit: 20, burstLimit: 40 } });
+
+    new CfnOutput(this, 'ApiHost', { value: `${api.apiId}.execute-api.${this.region}.${this.urlSuffix}` });
+  }
+}
+
 class SiteStack extends Stack {
   constructor(scope, id, props) {
     super(scope, id, props);
@@ -64,6 +116,7 @@ class SiteStack extends Stack {
     const origin = S3BucketOrigin.withOriginAccessControl(bucket, { originAccessLevels: [AccessLevel.READ, AccessLevel.LIST] });
     const shared = { origin, compress: true, viewerProtocolPolicy: ViewerProtocolPolicy.REDIRECT_TO_HTTPS };
 
+    const headers = this.headersPolicy('Headers', { header: 'Cache-Control', value: 'no-cache', override: true });
     const distribution = new Distribution(this, 'Distribution', {
       comment: ADDRESS,
       domainNames: [ADDRESS],
@@ -77,7 +130,7 @@ class SiteStack extends Stack {
         ...shared,
         // The longest time is one second because CloudFront compresses nothing when all three are zero.
         cachePolicy: this.cachePolicy('Checked', { minTtl: Duration.seconds(0), defaultTtl: Duration.seconds(0), maxTtl: Duration.seconds(1) }),
-        responseHeadersPolicy: this.headersPolicy('Headers', { header: 'Cache-Control', value: 'no-cache', override: true }),
+        responseHeadersPolicy: headers,
       },
       additionalBehaviors: {
         'packs/*': {
@@ -93,6 +146,16 @@ class SiteStack extends Stack {
               code: FunctionCode.fromFile({ filePath: fileURLToPath(new URL('./keep-pack.js', import.meta.url)) }),
             }),
           }],
+        },
+        // With no origin request policy, CloudFront passes on no cookie, no query string and no header that names the browser.
+        // It always adds X-Forwarded-For with the visitor's address, and nothing behind it writes that down.
+        '/signal/*': {
+          origin: new HttpOrigin(outputOf(STACKS.signal, 'ApiHost', HOME_REGION)),
+          viewerProtocolPolicy: ViewerProtocolPolicy.HTTPS_ONLY,
+          allowedMethods: AllowedMethods.ALLOW_ALL,
+          cachePolicy: CachePolicy.CACHING_DISABLED,
+          responseHeadersPolicy: headers,
+          compress: false,
         },
       },
       errorResponses: [{ httpStatus: 404, responseHttpStatus: 404, responsePagePath: '/404.html', ttl: Duration.seconds(0) }],
@@ -146,9 +209,12 @@ export function build(props) {
   const at = region => ({ env: { account: ACCOUNT, region } });
   const zone = new ZoneStack(app, STACKS.zone, at(HOME_REGION));
   const certificate = new CertificateStack(app, STACKS.certificate, at(CERTIFICATE_REGION));
+  const signal = new SignalStack(app, STACKS.signal, at(HOME_REGION));
   const site = new SiteStack(app, STACKS.site, at(HOME_REGION));
   certificate.addStackDependency(zone);
-  site.addStackDependency(certificate);
+  // The function does not need the certificate. This fixes the order of deploy:site.
+  signal.addStackDependency(certificate);
+  site.addStackDependency(signal);
   for (const [key, value] of Object.entries(TAGS)) Tags.of(app).add(key, value);
   return app;
 }
