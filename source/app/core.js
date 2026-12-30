@@ -12,14 +12,13 @@ export function expand(p) {
 export const canonical = patterns => expand(patterns[0])[0];
 
 /* ---------- normalising ---------- */
-const CONTRACT = { "i'm": 'i am', "i'd": 'i would', "i've": 'i have', "i'll": 'i will', "it's": 'it is', "that's": 'that is',
-  "there's": 'there is', "where's": 'where is', "isn't": 'is not', "don't": 'do not', "can't": 'can not', cannot: 'can not',
-  "you'll": 'you will', "we're": 'we are', "name's": 'name is',
-  ive: 'i have', ill: 'i will', im: 'i am', dont: 'do not', cant: 'can not', isnt: 'is not', theres: 'there is', wheres: 'where is' };
+const NOT = { "can't": 'can not', "won't": 'will not', cannot: 'can not' }, SHORT = { "'m": ' am', "'re": ' are', "'ll": ' will', "'ve": ' have', "'d": ' would', "'s": ' is' };
+const BARE = { ive: 'i have', ill: 'i will', im: 'i am', dont: 'do not', cant: 'can not', isnt: 'is not', theres: 'there is', wheres: 'where is', youre: 'you are', hes: 'he is', shes: 'she is', theyre: 'they are', weve: 'we have', youve: 'you have', theyve: 'they have' };
+const BEFORE_S = new Set("it that there where what who here how he she name".split(' ')); // after any other word, 's marks an owner
+const long = w => { if (NOT[w] || BARE[w]) return NOT[w] || BARE[w]; if (/n't$/.test(w)) return w.slice(0, -3) + ' not'; const m = w.match(/^(\w+)('m|'re|'ll|'ve|'d|'s)$/); return m && (m[2] !== "'s" || BEFORE_S.has(m[1])) ? m[1] + SHORT[m[2]] : w; };
 export const norm = s => s.normalize('NFC').toLowerCase().replace(/[’‘`´]/g, "'").replace(/œ/g, 'oe')
   .replace(/[¿?¡!.,;:«»"“”()…]/g, ' ').replace(/\s+/g, ' ').trim();
 const strip = s => s.normalize('NFD').replace(/\p{M}/gu, '');
-const loose = s => strip(norm(s)).split(' ').map(w => CONTRACT[w] || w).join(' ').replace(/['-]/g, ' ').split(' ').filter(Boolean);
 export function dist(a, b) {                       // edit distance with adjacent swaps
   const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
   for (let j = 1; j <= b.length; j++) d[0][j] = j;
@@ -29,9 +28,10 @@ export function dist(a, b) {                       // edit distance with adjacen
   }
   return d[a.length][b.length];
 }
-function align(a, b) {                             // word alignment: [typed, expected] pairs, null = missing or extra
+const hardKey = k => /[#\d]/.test(k);
+function align(a, b) {                          // word alignment: [typed, expected] pairs of tokens, null = missing or extra
   const c = Array.from({ length: a.length + 1 }, (_, i) => [i]);
-  const sub = (x, y) => x === y ? 0 : dist(x, y) <= Math.max(1, y.length / 3) ? .6 : 1.2;
+  const sub = (x, y) => x.k === y.k ? x.slip ? .6 : 0 : hardKey(x.k) || hardKey(y.k) ? 1.2 : dist(x.k, y.k) <= Math.max(1, y.k.length / 3) ? .6 : 1.2;
   for (let j = 1; j <= b.length; j++) c[0][j] = j;
   for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
     c[i][j] = Math.min(c[i - 1][j] + 1, c[i][j - 1] + 1, c[i - 1][j - 1] + sub(a[i - 1], b[j - 1]));
@@ -43,50 +43,136 @@ function align(a, b) {                             // word alignment: [typed, ex
   }
   return { cost: c[a.length][b.length], pairs: out };
 }
+const same = ([a, b]) => !!a && !!b && a.k === b.k && !a.slip, shown = pairs => pairs.map(p => same(p) ? [p[0].w, p[0].w] : [p[0]?.w ?? null, p[1]?.w ?? null]);
 
 /* ---------- marking ----------
    side 't': the language being learned. Any legal form in the patterns is right; accents and slips get a note;
              a real but different word, an ending or a missing word is wrong.
    side 'h': the home language. Meaning is what counts: articles, politeness, typos and order are forgiven;
-             negation, numbers and question words are not.                                                       */
-const SMALL = { en: 'a an the some please i we you it to of for my our that this these do does is are am be will would so just very there your here',
-  nl: 'de het een er u je jij ik we wij jullie mijn onze uw jouw me mij dit dat deze die is zijn ben bent alstublieft alsjeblieft graag maar om van op in',
-  es: 'el la los las un una unos unas por favor yo nosotros tu usted lo le les de del a al que es son esta estan mi se me',
-  fr: 'le la les l un une des du de d s il te vous plait je j on nous tu ce c ca est sont a au aux que qu mon ma se me' };
-const HARD = { en: 'no not never without nothing one two nine ten who what when where why how',
-  nl: 'niet geen nooit zonder niets twee negen tien wie wat wanneer waar waarom hoe hoeveel',
-  es: 'no nunca jamas sin nada uno dos nueve diez quien que cuando donde cuanto',
-  fr: 'ne n pas jamais sans rien plus deux neuf dix qui quand ou combien quel' };
-const setOf = (o, l) => new Set((o[l] || '').split(' '));
+             negation, numbers, question words and persons are not. */
+// The words of each language. In names and ordinals a word stands at its number: "-" is a hyphen or a space, "|" parts two spellings of
+// one form, and "/" parts forms that differ in grammar. "alone": a multiple that needs no count before it. "one": an article that can also
+// mean one. "real": words that are one slip away from a number. persons: subject/object/possessive.
+const LANG = {
+  en: { names: 'zero|nought one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty twenty-one twenty-two twenty-three twenty-four twenty-five twenty-six twenty-seven twenty-eight twenty-nine thirty thirty-one thirty-two thirty-three thirty-four thirty-five thirty-six thirty-seven thirty-eight thirty-nine forty forty-one forty-two forty-three forty-four forty-five forty-six forty-seven forty-eight forty-nine fifty fifty-one fifty-two fifty-three fifty-four fifty-five fifty-six fifty-seven fifty-eight fifty-nine sixty sixty-one sixty-two sixty-three sixty-four sixty-five sixty-six sixty-seven sixty-eight sixty-nine seventy seventy-one seventy-two seventy-three seventy-four seventy-five seventy-six seventy-seven seventy-eight seventy-nine eighty eighty-one eighty-two eighty-three eighty-four eighty-five eighty-six eighty-seven eighty-eight eighty-nine ninety ninety-one ninety-two ninety-three ninety-four ninety-five ninety-six ninety-seven ninety-eight ninety-nine',
+    ordinals: 'first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth twentieth twenty-first twenty-second twenty-third twenty-fourth twenty-fifth twenty-sixth twenty-seventh twenty-eighth twenty-ninth thirtieth thirty-first thirty-second thirty-third thirty-fourth thirty-fifth thirty-sixth thirty-seventh thirty-eighth thirty-ninth fortieth forty-first forty-second forty-third forty-fourth forty-fifth forty-sixth forty-seventh forty-eighth forty-ninth fiftieth fifty-first fifty-second fifty-third fifty-fourth fifty-fifth fifty-sixth fifty-seventh fifty-eighth fifty-ninth sixtieth sixty-first sixty-second sixty-third sixty-fourth sixty-fifth sixty-sixth sixty-seventh sixty-eighth sixty-ninth seventieth seventy-first seventy-second seventy-third seventy-fourth seventy-fifth seventy-sixth seventy-seventh seventy-eighth seventy-ninth eightieth eighty-first eighty-second eighty-third eighty-fourth eighty-fifth eighty-sixth eighty-seventh eighty-eighth eighty-ninth ninetieth ninety-first ninety-second ninety-third ninety-fourth ninety-fifth ninety-sixth ninety-seventh ninety-eighth ninety-ninth hundredth',
+    times: { hundred: 100, thousand: 1e3, million: 1e6, billion: 1e9 }, alone: '', and: 'and', article: 'a an', one: '', suffix: 'st nd rd th', parts: 'half quarter',
+    small: 'a an the some please to of for that this these do does is are am be will would so just very there here',
+    hard: 'no not never without nothing who what when where why how',
+    real: 'live life give gives dive hive fire fine file mine line wine pine vine hour pour tour sour foul night right light sight fight weight height even severe then tent party month mouth',
+    persons: { I: 'i/me myself/my mine', you: 'you/you yourself yourselves/your yours', he: 'he/him himself/his', she: 'she/her herself/her hers', it: 'it/it itself/its', we: 'we/us ourselves/our ours', they: 'they/them themselves/their theirs' },
+    pointers: { it: 'this that', they: 'these those' }, be: 'is was are were', either: '', set: ['thank you'] },
+  nl: { names: 'nul één twee drie vier vijf zes zeven acht negen tien elf twaalf dertien veertien vijftien zestien zeventien achttien negentien twintig eenentwintig tweeëntwintig drieëntwintig vierentwintig vijfentwintig zesentwintig zevenentwintig achtentwintig negenentwintig dertig eenendertig tweeëndertig drieëndertig vierendertig vijfendertig zesendertig zevenendertig achtendertig negenendertig veertig eenenveertig tweeënveertig drieënveertig vierenveertig vijfenveertig zesenveertig zevenenveertig achtenveertig negenenveertig vijftig eenenvijftig tweeënvijftig drieënvijftig vierenvijftig vijfenvijftig zesenvijftig zevenenvijftig achtenvijftig negenenvijftig zestig eenenzestig tweeënzestig drieënzestig vierenzestig vijfenzestig zesenzestig zevenenzestig achtenzestig negenenzestig zeventig eenenzeventig tweeënzeventig drieënzeventig vierenzeventig vijfenzeventig zesenzeventig zevenenzeventig achtenzeventig negenenzeventig tachtig eenentachtig tweeëntachtig drieëntachtig vierentachtig vijfentachtig zesentachtig zevenentachtig achtentachtig negenentachtig negentig eenennegentig tweeënnegentig drieënnegentig vierennegentig vijfennegentig zesennegentig zevenennegentig achtennegentig negenennegentig',
+    ordinals: 'eerste tweede derde vierde vijfde zesde zevende achtste negende tiende elfde twaalfde dertiende veertiende vijftiende zestiende zeventiende achttiende negentiende twintigste eenentwintigste tweeëntwintigste drieëntwintigste vierentwintigste vijfentwintigste zesentwintigste zevenentwintigste achtentwintigste negenentwintigste dertigste eenendertigste tweeëndertigste drieëndertigste vierendertigste vijfendertigste zesendertigste zevenendertigste achtendertigste negenendertigste veertigste eenenveertigste tweeënveertigste drieënveertigste vierenveertigste vijfenveertigste zesenveertigste zevenenveertigste achtenveertigste negenenveertigste vijftigste eenenvijftigste tweeënvijftigste drieënvijftigste vierenvijftigste vijfenvijftigste zesenvijftigste zevenenvijftigste achtenvijftigste negenenvijftigste zestigste eenenzestigste tweeënzestigste drieënzestigste vierenzestigste vijfenzestigste zesenzestigste zevenenzestigste achtenzestigste negenenzestigste zeventigste eenenzeventigste tweeënzeventigste drieënzeventigste vierenzeventigste vijfenzeventigste zesenzeventigste zevenenzeventigste achtenzeventigste negenenzeventigste tachtigste eenentachtigste tweeëntachtigste drieëntachtigste vierentachtigste vijfentachtigste zesentachtigste zevenentachtigste achtentachtigste negenentachtigste negentigste eenennegentigste tweeënnegentigste drieënnegentigste vierennegentigste vijfennegentigste zesennegentigste zevenennegentigste achtennegentigste negenennegentigste honderdste',
+    times: { honderd: 100, duizend: 1e3, miljoen: 1e6, miljard: 1e9 }, alone: 'honderd duizend', and: 'en', solid: true, article: 'een', one: 'een', suffix: 'e de ste', parts: 'half halve kwart',
+    small: 'de het een er dit dat deze die is zijn ben bent alstublieft alsjeblieft graag maar om van op in',
+    hard: 'niet geen nooit zonder niets wie wat wanneer waar waarom hoe hoeveel',
+    real: 'hier bier dier lijf wijf vijg echt zacht nacht macht wacht zien dien leven geven even regen tegen wegen eigen',
+    persons: { I: 'ik/me mij/mijn', you: 'je jij u jullie/je jou u jullie/je jouw uw jullie', he: 'hij/hem/zijn', she: 'ze zij/ze haar/haar', it: '', we: 'we wij/ons/ons onze', they: 'ze zij/ze hen hun/hun' },
+    pointers: { it: 'het dit dat', they: 'deze die' }, be: 'is was kost zijn waren kosten', either: 'zijn', set: ['dank u', 'dank je'] },
+  es: { names: 'cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis diecisiete dieciocho diecinueve veinte veintiuno|veintiún/veintiuna veintidós veintitrés veinticuatro veinticinco veintiséis veintisiete veintiocho veintinueve treinta treinta-y-uno|treinta-y-un/treinta-y-una treinta-y-dos treinta-y-tres treinta-y-cuatro treinta-y-cinco treinta-y-seis treinta-y-siete treinta-y-ocho treinta-y-nueve cuarenta cuarenta-y-uno|cuarenta-y-un/cuarenta-y-una cuarenta-y-dos cuarenta-y-tres cuarenta-y-cuatro cuarenta-y-cinco cuarenta-y-seis cuarenta-y-siete cuarenta-y-ocho cuarenta-y-nueve cincuenta cincuenta-y-uno|cincuenta-y-un/cincuenta-y-una cincuenta-y-dos cincuenta-y-tres cincuenta-y-cuatro cincuenta-y-cinco cincuenta-y-seis cincuenta-y-siete cincuenta-y-ocho cincuenta-y-nueve sesenta sesenta-y-uno|sesenta-y-un/sesenta-y-una sesenta-y-dos sesenta-y-tres sesenta-y-cuatro sesenta-y-cinco sesenta-y-seis sesenta-y-siete sesenta-y-ocho sesenta-y-nueve setenta setenta-y-uno|setenta-y-un/setenta-y-una setenta-y-dos setenta-y-tres setenta-y-cuatro setenta-y-cinco setenta-y-seis setenta-y-siete setenta-y-ocho setenta-y-nueve ochenta ochenta-y-uno|ochenta-y-un/ochenta-y-una ochenta-y-dos ochenta-y-tres ochenta-y-cuatro ochenta-y-cinco ochenta-y-seis ochenta-y-siete ochenta-y-ocho ochenta-y-nueve noventa noventa-y-uno|noventa-y-un/noventa-y-una noventa-y-dos noventa-y-tres noventa-y-cuatro noventa-y-cinco noventa-y-seis noventa-y-siete noventa-y-ocho noventa-y-nueve',
+    more: { 100: 'cien|ciento', 200: 'doscientos/doscientas', 300: 'trescientos/trescientas', 400: 'cuatrocientos/cuatrocientas', 500: 'quinientos/quinientas', 600: 'seiscientos/seiscientas', 700: 'setecientos/setecientas', 800: 'ochocientos/ochocientas', 900: 'novecientos/novecientas' },
+    ordinals: 'primero/primera/primer segundo/segunda tercero/tercera/tercer cuarto/cuarta quinto/quinta sexto/sexta séptimo/séptima octavo/octava noveno/novena décimo/décima',
+    times: { mil: 1e3, millón: 1e6, millones: 1e6 }, alone: 'mil', and: '', article: 'un', one: 'un una', suffix: 'º ª', parts: 'medio media',
+    small: 'el la los las un una unos unas por favor yo nosotros tu usted lo le les de del a al que es son esta estan mi se me', hard: 'no nunca jamas sin nada quien que cuando donde cuanto', real: 'dios tras eres' },
+  fr: { names: 'zéro un deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze seize dix-sept dix-huit dix-neuf vingt vingt-et-un/vingt-et-une vingt-deux vingt-trois vingt-quatre vingt-cinq vingt-six vingt-sept vingt-huit vingt-neuf trente trente-et-un/trente-et-une trente-deux trente-trois trente-quatre trente-cinq trente-six trente-sept trente-huit trente-neuf quarante quarante-et-un/quarante-et-une quarante-deux quarante-trois quarante-quatre quarante-cinq quarante-six quarante-sept quarante-huit quarante-neuf cinquante cinquante-et-un/cinquante-et-une cinquante-deux cinquante-trois cinquante-quatre cinquante-cinq cinquante-six cinquante-sept cinquante-huit cinquante-neuf soixante soixante-et-un/soixante-et-une soixante-deux soixante-trois soixante-quatre soixante-cinq soixante-six soixante-sept soixante-huit soixante-neuf soixante-dix soixante-et-onze soixante-douze soixante-treize soixante-quatorze soixante-quinze soixante-seize soixante-dix-sept soixante-dix-huit soixante-dix-neuf quatre-vingts|quatre-vingt quatre-vingt-un/quatre-vingt-une quatre-vingt-deux quatre-vingt-trois quatre-vingt-quatre quatre-vingt-cinq quatre-vingt-six quatre-vingt-sept quatre-vingt-huit quatre-vingt-neuf quatre-vingt-dix quatre-vingt-onze quatre-vingt-douze quatre-vingt-treize quatre-vingt-quatorze quatre-vingt-quinze quatre-vingt-seize quatre-vingt-dix-sept quatre-vingt-dix-huit quatre-vingt-dix-neuf',
+    ordinals: 'premier/première deuxième|second/seconde troisième quatrième cinquième sixième septième huitième neuvième dixième',
+    times: { cent: 100, cents: 100, mille: 1e3, million: 1e6, millions: 1e6 }, alone: 'cent mille', and: '', article: 'un', one: 'un une', suffix: 'er ère e ème', parts: 'demi demie quart',
+    small: 'le la les l un une des du de d s il te vous plait je j on nous tu ce c ca est sont a au aux que qu mon ma se me', hard: 'ne n pas jamais sans rien plus quel qui quand ou combien', real: 'cette sent' } };
+const wordsOf = s => (s || '').split(' ').filter(Boolean), strips = f => s => f ? strip(s) : s;
+const lexicons = {};
+function lexicon(lang, flat) {                     // flat: with the accents taken off
+  return lexicons[lang + flat] ??= (() => { const L = LANG[lang] || {}, f = strips(flat), names = new Map(), ordinals = new Map(), one = new Set(wordsOf(L.one)), set = s => new Set(wordsOf(s).map(f));
+    const put = (map, s, n) => s.split('/').forEach((forms, i) => forms.split('|').forEach(w => { w = f(w).replace(/-/g, ' '); if (!one.has(w)) map.set(w, { n, form: "'".repeat(i) }); }));
+    wordsOf(L.names).forEach((s, n) => put(names, s, n)); for (const [n, s] of Object.entries(L.more || {})) put(names, s, +n); wordsOf(L.ordinals).forEach((s, i) => put(ordinals, s, i + 1));
+    const persons = new Map(); for (const [who, s] of Object.entries(L.persons || {})) s.split('/').forEach((ws, role) => wordsOf(ws).forEach(w => { const p = persons.get(w) || { who: [], roles: [] }; persons.set(w, { who: [...new Set([...p.who, who])], roles: [...p.roles, who + role] }); }));
+    return { L, names, ordinals, one, persons, times: new Map(Object.entries(L.times || {}).map(([w, n]) => [f(w), n])), alone: set(L.alone), article: set(L.article), and: set(L.and), parts: set(L.parts), suffix: set(L.suffix), small: set(L.small), hard: set(L.hard), be: set(L.be), either: set(L.either),
+      pointers: new Map(Object.entries(L.pointers || {}).flatMap(([who, s]) => wordsOf(s).map(w => [w, who]))) }; })();
+}
+const phrase = (map, ws, i) => { for (let n = Math.min(4, ws.length - i); n > 0; n--) { const v = map.get(ws.slice(i, i + n).join(' ').replace(/-/g, ' ')); if (v) return { ...v, len: n }; } return null; };
+function solid(w, X) {                             // "tweehonderdvijftig" → twee, honderd, vijftig
+  if (X.names.has(w) || X.times.has(w) || X.one.has(w)) return [w];
+  for (const t of X.times.keys()) { const i = w.indexOf(t); if (i < 0) continue; const l = i ? solid(w.slice(0, i), X) : [], rest = w.slice(i + t.length); if (!l) continue;
+    for (const r of [rest, ...[...X.and].filter(a => rest.startsWith(a) && rest !== a).map(a => rest.slice(a.length))]) { const s = r ? solid(r, X) : []; if (s) return [...l, t, ...s]; } }
+  return null;
+}
+function readNumber(ws, i, X) {                    // the longest number that starts at word i: { key, len }
+  const parts = [], ends = new Set(); for (let j = i; j < ws.length && j < i + 12; j++) { parts.push(...(X.L.solid && solid(ws[j], X) || [ws[j]])); ends.add(parts.length); }
+  let j = 0, total = 0, cur = null, big = Infinity, times = false, bare = false, form = '', done = null; const found = () => { if (ends.has(j)) done = { key: `#${bare ? 'x' : ''}${total + (cur ?? 0)}${form}`, len: [...ends].filter(e => e <= j).length }; };
+  const name = k => /^\d+$/.test(parts[k] || '') ? { n: +parts[k], len: 1, digit: true, form: '' } : phrase(X.names, parts, k) || (times && X.one.has(parts[k]) ? { n: 1, len: 1, form: '' } : null);
+  if (X.article.has(parts[0]) && X.times.has(parts[1])) { cur = 1; j = 1; }
+  for (;;) { const t = X.times.get(parts[j]);
+    if (t && (t === 100 ? cur === null || cur < 100 : t < big)) { if (!j && !X.alone.has(parts[j])) bare = true; if (t === 100) cur = (cur ?? 1) * 100; else { total += (cur ?? 1) * t; cur = null; big = t; } times = true; j++; found(); continue; }
+    const and = times && X.and.has(parts[j]) ? 1 : 0, m = name(j + and);
+    if (!m || (cur !== null && !(times && cur % 100 === 0 && m.n < 100)) || (total && cur === null && m.n >= big)) break;
+    cur = (cur ?? 0) + m.n; form += m.form; times = !m.digit && m.n >= 100; j += and + m.len; found(); }
+  const o = phrase(X.ordinals, ws, i); if (o && o.len >= (done?.len || 0)) return { key: `#${o.n}e${o.form}`, len: o.len };
+  const d = ws[i].match(/^(\d+)(\D+)$/); return done || (d && X.suffix.has(d[2]) ? { key: `#${+d[1]}e`, len: 1 } : null);
+}
+// A token is { w: the word as typed, k: what it is compared by }. A number's k is "#" and its value, so "9" and "negen" are the same.
+function tokens(ws, lang, flat = false) {
+  const X = lexicon(lang, flat), out = []; for (let i = 0; i < ws.length;) { const n = readNumber(ws, i, X), len = n?.len || 1; out.push({ w: ws.slice(i, i + len).join(' '), k: n ? n.key : ws[i] }); i += len; } return out;
+}
+const split = s => norm(s.replace(/(\d)[.,](?=\d{3}(?!\d))/g, '$1')).split(' ').filter(Boolean); // 1.000 and 1,000 are one number
+/* A slip in a number is forgiven when one number is clearly the nearest: "veertein" is 14, and "zestin" could be 16 or 60. */
+function mend(ws, want, lang, known) {
+  const X = lexicon(lang, false), nums = want.filter(t => t.k[0] === '#'); if (!nums.length) return null;
+  const said = new Set(want.map(t => t.w)), all = X.atoms ??= [...new Set([...X.names.keys(), ...X.ordinals.keys(), ...X.times.keys(), ...X.parts].flatMap(w => [w, w.replace(/ /g, '-'), ...w.split(' ')]))], spell = X.spell ??= Object.groupBy([...X.names].concat([...X.ordinals].map(([w, v]) => [w, { n: v.n + 'e', form: v.form }])), ([, v]) => `#${v.n}${v.form}`);
+  const near = new Set(nums.flatMap(t => [t.w, ...(spell[t.k] || []).map(([w]) => w)]).flatMap(w => [w, w.replace(/ /g, '-'), ...w.split(/[ -]/)]).filter(w => w.length >= 4 && !/\d/.test(w)));
+  let hit = false; const out = ws.map(w => { if (w.length < 4 || said.has(w) || /\d/.test(w) || known.has(strip(w)) || all.includes(w)) return w;
+    const to = [...near].find(n => { const d = dist(strip(w), strip(n)); return d <= (n.length >= 8 ? 2 : 1) && Math.abs(w.length - n.length) <= 1 && all.every(o => strip(o) === strip(n) || dist(strip(w), strip(o)) > d); }); if (to) hit = true; return to || w; });
+  if (!hit) return null; const g = tokens(out, lang); let i = 0; return g.map(t => { const n = t.w.split(' ').length, w = ws.slice(i, i + n).join(' '); i += n; return { w, k: t.k, slip: w !== t.w }; });
+}
+/* ---------- meaning, for the home language ---------- */
+const loose = (text, lang) => { const ws = split(text).map(strip); return (lang === 'en' ? ws.map(long) : ws).join(' ').replace(/['-]/g, ' ').split(' ').filter(Boolean); };
+function meaning(ts, X) {                          // the words that carry the meaning, and each person with its place among them
+  const words = [], persons = []; ts.forEach((t, i) => { const next = ts[i + 1]?.k, k = t.k.replace(/^#x?/, '#').replace(/'+$/, '');
+    if (X.pointers.has(t.k) && X.be.has(next)) persons.push({ who: [X.pointers.get(t.k)], roles: [X.pointers.get(t.k) + 0], at: words.length });
+    else if (X.persons.has(t.k)) { if (!X.L.set?.some(p => { const [a, b] = p.split(' '); return b === t.k && i && dist(ts[i - 1].k, a) <= 1; })) persons.push({ ...X.persons.get(t.k), at: words.length, either: X.either.has(t.k) }); }
+    else if (!X.small.has(t.k)) words.push({ k, hard: k[0] === '#' || X.hard.has(k) || X.parts.has(k) || /\d/.test(k) }); });
+  return { words, persons }; }
+// An article can stand for "one" before the same word, and the other way round.
+function article(ts, want, X) { const is = k => X.article.has(k) || X.one.has(k), before = (list, test) => new Set(list.flatMap((t, i) => test(t.k) && list[i + 1] ? [list[i + 1].k] : []));
+  const ones = before(want, k => k === '#1'), arts = before(want, is); return ts.filter((t, i) => { const n = ts[i + 1]?.k; return !(t.k === '#1' && arts.has(n) && !ones.has(n)); }).map((t, i, l) => is(t.k) && ones.has(l[i + 1]?.k) ? { ...t, k: '#1' } : t); }
+/* A person left out is forgiven, and so is "my" for "the" beside "I". Any other difference says something about someone else.
+   Someone who fills another place in the sentence is another person too: "you gave a book" for "he gave you a book". */
+function samePersons(g, e, inOrder) { const meet = (a, b) => a.some(x => b.includes(x)); if (g.length === e.length && g.every((x, i) => meet(x.who, e[i].who))) return true;
+  const own = x => x.either || x.who.includes('it') || (x.roles.some(r => r.endsWith('2')) && e.some(y => meet(x.who, y.who)));
+  const walk = (i, j, extra, missed) => { if (extra && missed) return false; if (i === g.length) return !extra || e.slice(j).every(y => y.either);
+    for (let k = j; k < e.length; k++) if (meet(g[i].roles, e[k].roles) && (!inOrder || g[i].at === e[k].at) && walk(i + 1, k + 1, extra, missed || e.slice(j, k).some(y => !y.either))) return true;
+    return own(g[i]) && walk(i + 1, j, true, missed); };
+  return walk(0, 0, false, false); }
 
 export function mark(answer, patterns, { side, lang, words = [] }) {
-  const hard = setOf(HARD, lang), isHard = w => hard.has(w) || /\d/.test(w);
-  const all = patterns.flatMap(expand), given = norm(answer);
+  const X = lexicon(lang, false), F = lexicon(lang, true), hard = t => hardKey(t.k) || X.hard.has(side === 'h' ? strip(t.k) : t.k) || X.parts.has(t.k);
+  const all = patterns.flatMap(expand), given = norm(answer), ws = split(answer);
   if (!given) return { res: 'no', why: 'empty', best: canonical(patterns), pairs: [] };
-  const hit = all.find(x => norm(x) === given);
+  const g = tokens(ws, lang), want = all.map(x => tokens(split(x), lang)), equal = (a, b, one) => a.length === b.length && a.every((t, i) => t.k === b[i].k || (one && b[i].k === '#1' && X.one.has(t.k)));
+  const hit = all.find(x => norm(x) === given) ?? all.find((_, i) => equal(g, want[i]));
   if (hit) return { res: 'ok', why: 'exact', best: hit, pairs: [] };
-  const flat = all.find(x => strip(norm(x)) === strip(given));
-  if (flat) return { res: side === 'h' ? 'ok' : 'near', why: 'accent', best: flat, pairs: align(given.split(' '), norm(flat).split(' ')).pairs };
+  const flatOf = l => tokens(l.map(strip), lang, true), gf = flatOf(ws), flat = all.findIndex(x => equal(gf, flatOf(split(x)), true));
+  if (flat >= 0) return { res: side === 'h' ? 'ok' : 'near', why: 'accent', best: all[flat], pairs: shown(align(g, want[flat]).pairs) };
+  const known = new Set([...words.map(w => strip(norm(w))), ...F.small, ...F.hard, ...F.persons.keys(), ...F.pointers.keys(), ...wordsOf(F.L.real)]);
   let best = null;
-  for (const x of all) { const r = align(given.split(' '), norm(x).split(' ')); if (!best || r.cost < best.cost) best = { ...r, best: x }; }
-  const off = best.pairs.filter(([a, b]) => a !== b), out = (res, why) => ({ res, why, best: best.best, pairs: best.pairs });
+  all.forEach((x, i) => { for (const t of [g, mend(ws, want[i], lang, known)]) if (t) { const r = align(t, want[i]); if (!best || r.cost < best.cost) best = { ...r, best: x }; } });
+  const off = best.pairs.filter(p => !same(p)), out = (res, why) => ({ res, why, best: best.best, pairs: shown(best.pairs) });
 
   if (side === 'h') {
-    const small = setOf(SMALL, lang), g = loose(answer);
-    const slip = (a, b) => a === b || (!isHard(a) && !isHard(b) && dist(a, b) <= (b.length >= 7 ? 2 : b.length >= 4 ? 1 : 0));
+    const slip = (a, b) => a.k === b.k || (!a.hard && !b.hard && dist(a.k, b.k) <= (b.k.length >= 7 ? 2 : b.k.length >= 4 ? 1 : 0)), wrote = loose(answer, lang);
     for (const x of all) {
-      const want = loose(x), need = want.filter(w => !small.has(w) || isHard(w)), left = g.filter(w => !small.has(w) || isHard(w));
-      const every = need.every(w => { const i = left.findIndex(v => slip(v, w)); return i >= 0 && left.splice(i, 1); });
-      if (need.length && every && !left.length) return { ...out('ok', 'meaning'), best: x };
+      const e = tokens(loose(x, lang), lang, true), E = meaning(e, F), who = e.map(t => t.k).filter(k => k.length >= 4 && F.persons.has(k)), typed = wrote.map(w => w.length < 3 || known.has(w) ? w : who.find(p => dist(w, p) <= 1) || w); // "yors" is "yours"
+      for (const t of [tokens(typed, lang, true), mend(typed, e, lang, known)]) { if (!t) continue; const a = article(t, e, F), G = meaning(a, F), left = [...G.words];
+        const every = E.words.every(w => { const i = left.findIndex(v => slip(v, w)); return i >= 0 && left.splice(i, 1); });
+        const inOrder = G.words.length === E.words.length && G.words.every((w, i) => slip(w, E.words[i]));
+        if (every && !left.length && (E.words.length || equal(a, e)) && samePersons(G.persons, E.persons, inOrder)) return { ...out('ok', 'meaning'), best: x }; }
     }
-    return out('no', off.some(([a, b]) => (a && isHard(a)) || (b && isHard(b))) ? 'sense' : 'meaning');
+    return out('no', off.some(([a, b]) => !(a && b && a.k === b.k) && ((a && hard(a)) || (b && hard(b)))) ? 'sense' : 'meaning');
   }
-  const sorted = s => strip(norm(s)).split(' ').sort().join(' ');
-  if (all.some(x => sorted(x) === sorted(answer))) return out('no', 'order');
-  const known = new Set(words.map(w => strip(norm(w))));
+  const sorted = l => l.map(t => t.k).sort().join(' '), mine = sorted(gf);
+  if (all.some(x => sorted(flatOf(split(x))) === mine)) return out('no', 'order');
   const typo = ([a, b]) => {
-    if (!a || !b || isHard(b)) return false;
-    const p = strip(a), q = strip(b); if (p === q) return true;
+    if (a?.slip && b && a.k === b.k) return true; if (!a || !b || hard(b) || hard(a)) return false;
+    const p = strip(a.k), q = strip(b.k); if (p === q) return true;
     let n = 0; while (n < Math.min(p.length, q.length) && p[n] === q[n]) n++;
     const swapped = [...p].sort().join('') === [...q].sort().join('');
     if (n >= 3 && n >= q.length - 3 && !swapped) return false;        // the slip is in the ending: grammar, so it counts
@@ -95,8 +181,8 @@ export function mark(answer, patterns, { side, lang, words = [] }) {
   if (off.length <= 2 && off.every(typo)) return out('near', 'typo');
   if (off.length === 1) {
     const [a, b] = off[0];
-    if (!a) return out('no', 'missing'); if (!b) return out('no', 'extra');
-    const p = strip(a), q = strip(b); let n = 0; while (n < Math.min(p.length, q.length) && p[n] === q[n]) n++;
+    if (!a) return out('no', 'missing'); if (!b) return out('no', 'extra'); if (hard(a) || hard(b)) return out('no', 'word');
+    const p = strip(a.k), q = strip(b.k); let n = 0; while (n < Math.min(p.length, q.length) && p[n] === q[n]) n++;
     if (n >= 3 && n >= q.length - 3) return out('no', 'ending');
   }
   return out('no', 'word');
