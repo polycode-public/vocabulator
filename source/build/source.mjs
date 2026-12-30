@@ -93,7 +93,9 @@ export const lists = [
     q: { en: 'What should Marc do?', es: '¿Qué tiene que hacer Marc?', fr: 'Que doit faire Marc ?' }, o: { en: ['Start the meeting', 'Wait at the office', 'Take a train'], es: ['Empezar la reunión', 'Esperar en la oficina', 'Coger un tren'], fr: ['Commencer la réunion', 'Attendre au bureau', 'Prendre un train'] } } }
 ];
 
-for (const l of lists) { const d = nl[l.id]; l.title.nl = d.title; [l.read.t.nl, l.read.q.nl, l.read.o.nl] = d.read;
+// The order in which a learner meets the exercises. lists.json holds the same steps, and the build fails when the two differ.
+const STEPS = ['s1-read', 's2-build', 's1-write', 's3-read', 's2-write', 's4-speak', 's3-write', 'passage-passage', 's2-read', 's4-read', 's3-build', 's4-write'];
+for (const l of lists) { l.steps = [...STEPS]; const d = nl[l.id]; l.title.nl = d.title; [l.read.t.nl, l.read.q.nl, l.read.o.nl] = d.read;
   l.words.forEach((w, i) => { w.t.nl = d.words[i]; w.pos = pos[w.id]; });
   l.sents.forEach((s, i) => { s.t.nl = d.s[i]; if (s.id === d.tip[0]) (s.tip = s.tip || {}).nl = { en: d.tip[1] }; }); }
 

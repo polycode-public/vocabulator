@@ -1,0 +1,8 @@
+[
+ {"id":"market","n":1,"steps":["s1-read","s2-build","s1-write","s3-read","s2-write","s4-speak","s3-write","passage-passage","s2-read","s4-read","s3-build","s4-write"]},
+ {"id":"groceries","n":2,"steps":["s1-read","s2-build","s1-write","s3-read","s2-write","s4-speak","s3-write","passage-passage","s2-read","s4-read","s3-build","s4-write"]},
+ {"id":"firstday","n":3,"steps":["s1-read","s2-build","s1-write","s3-read","s2-write","s4-speak","s3-write","passage-passage","s2-read","s4-read","s3-build","s4-write"]},
+ {"id":"client","n":4,"steps":["s1-read","s2-build","s1-write","s3-read","s2-write","s4-speak","s3-write","passage-passage","s2-read","s4-read","s3-build","s4-write"]},
+ {"id":"returns","n":5,"steps":["s1-read","s2-build","s1-write","s3-read","s2-write","s4-speak","s3-write","passage-passage","s2-read","s4-read","s3-build","s4-write"]},
+ {"id":"late","n":6,"steps":["s1-read","s2-build","s1-write","s3-read","s2-write","s4-speak","s3-write","passage-passage","s2-read","s4-read","s3-build","s4-write"]}
+]

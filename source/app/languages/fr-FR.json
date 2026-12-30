@@ -1,0 +1,30 @@
+{
+ "tag": "fr-FR",
+ "small": "le la les l un une des du de d s il te vous plait je j on nous tu ce c ca est sont a au aux que qu mon ma se me",
+ "hard": "ne n pas jamais sans rien plus quel qui quand ou combien",
+ "real": "cette sent",
+ "numbers": {
+  "names": "zéro un deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze seize dix-sept dix-huit dix-neuf vingt vingt-et-un/vingt-et-une vingt-deux vingt-trois vingt-quatre vingt-cinq vingt-six vingt-sept vingt-huit vingt-neuf trente trente-et-un/trente-et-une trente-deux trente-trois trente-quatre trente-cinq trente-six trente-sept trente-huit trente-neuf quarante quarante-et-un/quarante-et-une quarante-deux quarante-trois quarante-quatre quarante-cinq quarante-six quarante-sept quarante-huit quarante-neuf cinquante cinquante-et-un/cinquante-et-une cinquante-deux cinquante-trois cinquante-quatre cinquante-cinq cinquante-six cinquante-sept cinquante-huit cinquante-neuf soixante soixante-et-un/soixante-et-une soixante-deux soixante-trois soixante-quatre soixante-cinq soixante-six soixante-sept soixante-huit soixante-neuf soixante-dix soixante-et-onze soixante-douze soixante-treize soixante-quatorze soixante-quinze soixante-seize soixante-dix-sept soixante-dix-huit soixante-dix-neuf quatre-vingts|quatre-vingt quatre-vingt-un/quatre-vingt-une quatre-vingt-deux quatre-vingt-trois quatre-vingt-quatre quatre-vingt-cinq quatre-vingt-six quatre-vingt-sept quatre-vingt-huit quatre-vingt-neuf quatre-vingt-dix quatre-vingt-onze quatre-vingt-douze quatre-vingt-treize quatre-vingt-quatorze quatre-vingt-quinze quatre-vingt-seize quatre-vingt-dix-sept quatre-vingt-dix-huit quatre-vingt-dix-neuf",
+  "ordinals": "premier/première deuxième|second/seconde troisième quatrième cinquième sixième septième huitième neuvième dixième",
+  "times": {
+   "cent": 100,
+   "cents": 100,
+   "mille": 1000,
+   "million": 1000000,
+   "millions": 1000000
+  },
+  "alone": "cent mille",
+  "and": "",
+  "solid": false,
+  "article": "un",
+  "one": "un une",
+  "suffix": "er ère e ème",
+  "parts": "demi demie quart"
+ },
+ "articles": {
+  "le": "masculine",
+  "la": "feminine",
+  "les": null,
+  "l’": null
+ }
+}
