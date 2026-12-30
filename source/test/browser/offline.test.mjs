@@ -77,11 +77,13 @@ async function steps(page) {
 const answers = async page => { await page.locator('#nav a[href="#progress"]').click(); return Number(await page.locator('.nums .big').first().innerText()); };
 
 for (const engine of ['chromium', 'firefox', 'webkit']) {
-  const type = playwright[engine], skip = existsSync(type.executablePath()) ? false : `${engine} is not installed`;
+  // A laptop can lack an engine. In a workflow the test runs all the same and fails, so that no engine drops out unseen.
+  const type = playwright[engine], skip = process.env.CI || existsSync(type.executablePath()) ? false : `${engine} is not installed`;
   // Playwright's offline mode stops a page of WebKit before its service worker can answer. There the server alone goes, and the page is told.
   const cut = async (context, page, gone) => { if (engine !== 'webkit') return context.setOffline(gone); await context.addInitScript(g => Object.defineProperty(navigator, 'onLine', { configurable: true, get: () => !g }), gone); };
   const run = (name, body, root = dist, change, count) => test(`${engine}: ${name}`, { skip }, async () => {
-    const net = await serve(root === empty ? folder() : root, change, count), browser = await type.launch(), context = await browser.newContext({ locale: 'en-GB' }), page = await context.newPage(), errors = [];
+    // The browser comes first: a server that waits would keep the run open when an engine is missing.
+    const browser = await type.launch(), net = await serve(root === empty ? folder() : root, change, count), context = await browser.newContext({ locale: 'en-GB' }), page = await context.newPage(), errors = [];
     page.setDefaultTimeout(15000);
     page.on('pageerror', e => errors.push(e.message));
     try { await body({ net, context, page, browser }); assert.deepEqual(errors, []); } finally { await browser.close(); await net.stop(); }
@@ -212,7 +214,7 @@ for (const engine of ['chromium', 'firefox', 'webkit']) {
 
 
 
-const chromium = (name, body) => test(name, async () => { const net = await serve(dist), browser = await playwright.chromium.launch(), context = await browser.newContext(), page = await context.newPage(); page.setDefaultTimeout(15000); try { await body({ net, context, page }); } finally { await browser.close(); await net.stop(); } });
+const chromium = (name, body) => test(name, async () => { const browser = await playwright.chromium.launch(), net = await serve(dist), context = await browser.newContext(), page = await context.newPage(); page.setDefaultTimeout(15000); try { await body({ net, context, page }); } finally { await browser.close(); await net.stop(); } });
 
 chromium('the browser is asked to keep the data after the first finished lesson, one time, and never before', async ({ net, page }) => {
   await page.addInitScript(() => { navigator.storage.persist = async () => { localStorage.asked = Number(localStorage.asked ?? 0) + 1; return false; }; });

@@ -82,7 +82,7 @@ jobs:
         with:
           node-version: 24
       - run: npm --prefix source ci
-      - run: npm --prefix source exec -- playwright install --with-deps chromium
+      - run: npm --prefix source exec -- playwright install --with-deps chromium firefox webkit
       # The built files are not in git, and the suite can need them.
       - run: npm --prefix source run site --if-present
       - run: npm --prefix source run test:browser
