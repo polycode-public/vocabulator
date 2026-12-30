@@ -12,5 +12,5 @@
     "test:browser": "npm run site && node --test test/browser/*.test.mjs",
     "bundle": "npm run build && cd mcp && npx -y @anthropic-ai/mcpb@2.1.2 pack . ../vocabulator.mcpb"
   },
-  "devDependencies": { "playwright": "1.63.0" }
+  "devDependencies": { "playwright": "1.66.1" }
 }
