@@ -6,6 +6,7 @@ source/app/catalogue.json
 source/dist/
 source/mcp/data/
 source/mcp/core.js
+source/mcp/fsrs.js
 source/mcp/LICENSES.md
 source/signal/count.js
 *.mcpb

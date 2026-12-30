@@ -4,12 +4,12 @@ The product. Nothing here writes outside this folder.
 
 | Folder | What it holds |
 |---|---|
-| `app/` | The browser app: plain JavaScript modules, styles and brands. The build adds `catalogue.json`, `packs/` and `preview/` |
-| `build/` | Lesson content, quirk posts, open definitions, word levels, and the scripts that turn them into files |
+| `app/` | The browser app: plain JavaScript modules, styles and brands. `languages/` holds the words of each language that marking needs, and `fsrs.js` the schedule of the reviews. The build adds `catalogue.json`, `packs/` and `preview/` |
+| `build/` | Lesson content, quirk posts, open definitions, word levels, and the scripts that turn them into files. `lists.json` is the permanent register of lists and steps |
 | `channel/` | Script, captions and description for each of six videos, written by the build |
 | `dist/` | The site, made by `npm run site`. It holds everything that the address serves, and nothing else |
 | `mcp/` | The MCP server for AI assistants |
-| `signal/` | The server function for visit counts and stats. Not yet deployed |
+| `signal/` | The server function for the visit counts, and the program that prints the totals |
 | `test/` | Tests for marking, progress formats, branding, episodes, counting, the site and the MCP server |
 
 Git ignores `dist/` and the files that the build makes in `app/`, `mcp/` and `signal/`.
@@ -54,9 +54,103 @@ npm run test:browser
 - `npm run bundle` makes `vocabulator.mcpb`, which installs in Claude Desktop.
 - `node build/stats-sample.mjs` makes the sample figures that a test reads, in `test/fixtures/`.
 
+## Progress: the code, the link and the file
+
+An app keeps a log of answers. Three formats carry it, and each one is worked out from the next finer one.
+
+| Format | Holds | Mark |
+|---|---|---|
+| Code, as a QR code | The furthest point of each list, one course | `b2` |
+| Link | Four numbers for each step, one course | `s2` |
+| File | Every answer in every course, one xAPI statement on each line | none |
+
+**These forms never change**, because learners keep them for years. A new form gets a new mark. `test/fixtures/progress-formats.json` holds one code and one link that must always open.
+
+Sizes, measured with `node test/sizes.mjs` on a made-up learner who finishes the course. The characters include the address.
+
+| Course, finished | Steps in a list | Answers | Code, characters | Link, characters | File |
+|---|---|---|---|---|---|
+| A1, 28 lists | 12 | 1,298 | 63 | 1,391 | 0.9 MB |
+| A1, 28 lists | 28 | 3,978 | 63 | 3,251 | 2.9 MB |
+| A1 and A2, 104 lists | 12 | 7,378 | 63 | 5,213 | 5.3 MB |
+| A1 and A2, 104 lists | 28 | 23,224 | 63 | 13,122 | 16.8 MB |
+| A1 to C1, 233 lists | 12 | 22,087 | 63 | 12,478 | 16.0 MB |
+| A1 to C1, 233 lists | 28 | 74,275 | 63 | 31,690 | 53.8 MB |
+
+A code is longest when each list stops at a different point. With 28 steps in a list it then measures 97 characters for A1, 174 for A1 and A2, and 278 for A1 to C1. The app offers the file when a link is over 4,000 characters. `LINK_MAX` in `app/app.js` gives the sources of that limit.
+
+### The parts of a code and a link
+
+```
+https://vocabulator.polycode.co.uk/#s2.en-GB-nl-NL.<data>
+```
+
+- The mark is `b2` or `s2`.
+- The course is the tag of the home language, a hyphen, and the tag of the language to learn.
+- The data is URL-safe base64 with no `=` (RFC 4648, section 5).
+
+"Deflate" below is raw deflate (RFC 1951). Two browsers can compress the same contents to different bytes.
+
+A **varint** is a whole number, seven bits to a byte, low bits first. The top bit is set on each byte but the last. A **day** is the number of whole days since 1 January 1970, UTC.
+
+The **checksum** is FNV-1a, 32 bits, written in four bytes, high byte first. It covers the bytes that follow it, and then the ASCII text `<mark>.<course>`. The start value is 0x811C9DC5 and the prime is 0x01000193.
+
+### The contents of `b2`
+
+The data is one deflate stream. It unpacks to the checksum and then one byte for each list number: the first is list 1, the second is list 2. The value is the furthest point, which is the count of steps reached with none skipped, from 0 to 64. The bytes end at the last list that has a value. There are at most 4,000.
+
+### The contents of `s2`
+
+The data is the checksum and then six columns, with no deflate around the whole. Each column is a varint, its length in bytes, and then that many bytes: one deflate stream. A column with nothing in it has the length 0 and no stream. Each column is compressed on its own, because one kind of number compresses better alone.
+
+| Column | Holds, after it is unpacked |
+|---|---|
+| 1. Lists | Varint: the last day, which is the latest day of any answer, or 0 when there is none. Varint: the count of lists, 1 to 4,000. Then for each list, in the order of the numbers: a varint, its number less the number of the list before it (less 0 for the first), and one byte, its count of steps, 1 to 64. Numbers go up to 4,000 |
+| 2. Counts | A varint `a` for each step of each list, in order. 0: not reached. 1: reached, with no answer known. 2 or more: `a - 1` answers |
+| 3. Days back | A varint for each step with an answer. The day of its last answer is the last day less this number |
+| 4. Stability, high part | One byte for each step with an answer: the code of the stability divided by 16 |
+| 5. Stability, low part | The other four bits of each code, two steps to a byte. The first step has the high four bits. With an odd count, the last four bits are 0 |
+| 6. Difficulty | One byte for each step with an answer: the code of the difficulty |
+
+- **Stability** has the codes 0 to 4,095. Code `k` is `0.01 × 400,000 ^ (k / 4,095)` days: from 0.01 to 4,000.
+- **Difficulty** has the codes 0 to 255. Code `k` is `11 - 10 ^ (1 - k / 255)`: from 1 to 10.
+
+A reader refuses a checksum that does not match, a number out of its range, a last day later than tomorrow, a column that is too long or too short, and bytes that are left over. It steps over a list that it does not know, because column 1 gives its count of steps.
+
+### The rules
+
+- The schedule is FSRS-6 with its standard weights, from `app/fsrs.js`. A right answer is Good, a slip is Hard and a wrong one is Again. The next review comes when 90% is still known, after 1 to 365 days.
+- After each answer, stability and difficulty are brought to the codes above. So the log and the link give the same numbers, and the next review is on the same day on each device.
+- The point at which a code rounds up moves with the count of answers `n`. For stability, `t = (n × 40,503 mod 65,536) / 65,536`. For difficulty, `t = ((n × 40,503 + 32,768) mod 65,536) / 65,536`. The code is the exact place on the scale plus `t`, rounded down. Many small gains then add up to the right sum. With plain rounding a step could stand still.
+- Against FSRS with no codes, the wait differs by at most one day up to 60 days, and by at most 3% above.
+- A stability under 0.01 days becomes 0.01. The wait is one day for anything under a day and a half, so nothing changes for the learner. A stability over 4,000 days becomes 4,000. The wait is 365 days from a stability of 365 on.
+- For each step the later day wins, then more answers, then the lower stability, then the higher difficulty. A step that is only reached never replaces a result.
+
 ## Visit counts
 
-Counts are off. `COUNTS_ON` in `app/count.js` is the one switch. While it is `false`, the app keeps no tally, sends nothing to `/signal` and hides the setting.
+The app counts visits with no identifier. The device keeps the date of its last visit. On the first visit of a day it sends one message, and the function adds it to totals and drops it. No totals can be joined up into one person.
+
+A message can hold these fields and no other:
+
+| Field | What it holds |
+|---|---|
+| `d` | The date, in UTC |
+| `visit.new`, `visit.week`, `visit.month` | Yes or no: the first visit ever, of that week, of that month |
+| `visit.course`, `visit.app`, `visit.brand` | The course, the app language and the look, each from a known list |
+| `visit.from` | `home`, `browser` or `embed` |
+| `n.lesson`, `n.download`, `n.quirk`, `n.share`, `n.report` | How many of each since the last message, at most 50 |
+
+The switch in Settings, Global Privacy Control and Do Not Track each stop the count. The app then sends nothing and stores nothing for it. `COUNTS_ON` in `app/count.js` turns counting off for everybody. The browser tests and the smoke journey run with Global Privacy Control on, so a test is no visitor.
+
+To read the totals, sign in to AWS and run this from the root of the repository:
+
+```bash
+AWS_PROFILE=polycode-sandbox node source/signal/totals.mjs
+```
+
+It prints the visitors and the new visitors of today, this week and this month, the visits of each of the last 30 days, and the events. `--json` prints JSON. It needs the `aws` command.
+
+A visitor is one browser on one device. A phone and a laptop count as two, and a cleared browser counts as new. Anybody can send false counts to a public address, so the numbers are a guide.
 
 ## Refreshing outside data
 

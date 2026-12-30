@@ -1,5 +1,5 @@
 // Each check reads the templates and returns the faults that it sees, one line for each.
-import { TAGS } from '../lib/settings.mjs';
+import { COUNT_FUNCTION, COUNT_LOG, TAGS } from '../lib/settings.mjs';
 
 const YEAR = 31536000;
 const list = value => (value === undefined ? [] : [value].flat());
@@ -19,19 +19,47 @@ export function publicBuckets(templates) {
 }
 
 const LOG_TYPES = /^AWS::(Logs|CloudTrail|KinesisFirehose|Kinesis)::|^AWS::CloudFront::RealtimeLogConfig$|LoggingConfiguration$/;
-export function logs(templates) {
+// The runtime writes nothing but what the code writes, and the code may write the name of an error alone.
+const ALLOWED_WRITE = 'console.error(error.name);';
+const WRITES = /\bconsole\b|\bprocess\s*(\.|\[\s*['"`])\s*(stdout|stderr|_rawDebug|report)|\bdebuglog\b|\bwriteFile|\bwriteSync\b|\bfetch\s*\(/;
+
+/** The faults of the one function that may log its own errors. `code` holds its files as { name: text }. */
+function countFunction(name, p, template, code) {
+  const faults = [], fault = text => faults.push(`${name}: ${text}`), group = template.Resources[p.LoggingConfig?.LogGroup?.Ref];
+  if (group?.Type !== 'AWS::Logs::LogGroup' || group.Properties.LogGroupName !== COUNT_LOG) fault('it does not write to its own log group');
+  for (const key of Object.keys(p.Environment?.Variables ?? {})) if (key !== 'TOTALS_TABLE') fault(`the environment has ${key}, which can turn a log on`);
+  if (p.Layers) fault('a layer can write the event');
+  if (p.TracingConfig) fault('a trace holds the address');
+  if (p.DeadLetterConfig) fault('a dead-letter queue keeps the event');
+  if (!Object.keys(code).length) fault('its code was not read');
+  for (const [file, text] of Object.entries(code)) {
+    // The browser's own sender is in count.js, and the function never calls it.
+    const own = file === 'app/count.js' ? text.replace("await fetch('/signal/count'", '') : text, rest = own.replaceAll(ALLOWED_WRITE, '');
+    if (WRITES.test(rest)) fault(`${file} can write the event`);
+  }
+  return faults;
+}
+
+export function logs(templates, code) {
   const faults = [];
-  for (const { name, type, properties: p } of resources(templates)) {
-    if (LOG_TYPES.test(type)) faults.push(`${name}: ${type} keeps a log`);
-    // A function of either kind can write to a server log.
-    if (type === 'AWS::Lambda::Function') faults.push(`${name}: a Lambda function writes a log`);
-    if (type === 'AWS::CloudFront::Function' && /console\s*[.[]/.test(p.FunctionCode)) faults.push(`${name}: the function writes to the console`);
-    if (type === 'AWS::S3::Bucket' && p.LoggingConfiguration) faults.push(`${name}: the bucket has an access log`);
-    if (type === 'AWS::Route53::HostedZone' && p.QueryLoggingConfig) faults.push(`${name}: the zone has a query log`);
+  for (const { name, type, properties: p, template } of resources(templates)) {
+    const fault = text => faults.push(`${name}: ${text}`);
+    if (type === 'AWS::Logs::LogGroup' && p.LogGroupName === COUNT_LOG) {
+      if (p.RetentionInDays !== 14) fault(`the log is kept for ${p.RetentionInDays ?? 'an unlimited number of'} days`);
+    } else if (LOG_TYPES.test(type)) fault(`${type} keeps a log`);
+    if (type === 'AWS::Lambda::Function') {
+      if (p.FunctionName === COUNT_FUNCTION) faults.push(...countFunction(name, p, template, code));
+      else fault('another Lambda function writes a log');
+    }
+    if (type === 'AWS::Lambda::EventInvokeConfig') fault('a destination keeps the event');
+    if (/^AWS::ApiGateway/.test(type) && /AccessLogSetting|DataTraceEnabled|LoggingLevel/.test(JSON.stringify(p))) fault('the API has a log');
+    if (type === 'AWS::CloudFront::Function' && /\bconsole\b/.test(p.FunctionCode)) fault('the function writes to the console');
+    if (type === 'AWS::S3::Bucket' && p.LoggingConfiguration) fault('the bucket has an access log');
+    if (type === 'AWS::Route53::HostedZone' && p.QueryLoggingConfig) fault('the zone has a query log');
     if (type === 'AWS::CloudFront::Distribution') {
       const c = p.DistributionConfig;
-      if (c.Logging) faults.push(`${name}: the distribution has an access log`);
-      for (const b of [c.DefaultCacheBehavior, ...list(c.CacheBehaviors)]) if (b.RealtimeLogConfigArn) faults.push(`${name}: a behaviour has a real-time log`);
+      if (c.Logging) fault('the distribution has an access log');
+      for (const b of [c.DefaultCacheBehavior, ...list(c.CacheBehaviors)]) if (b.RealtimeLogConfigArn) fault('a behaviour has a real-time log');
     }
   }
   return faults;
@@ -40,13 +68,15 @@ export function logs(templates) {
 // CloudFormation has no tags for these types. Any other type must carry them.
 const NO_TAGS = new Set([
   'AWS::S3::BucketPolicy', 'AWS::Route53::RecordSet', 'AWS::CloudFront::CachePolicy',
-  'AWS::CloudFront::ResponseHeadersPolicy', 'AWS::CloudFront::OriginAccessControl',
+  'AWS::CloudFront::ResponseHeadersPolicy', 'AWS::CloudFront::OriginAccessControl', 'AWS::Lambda::Permission', 'AWS::ApiGatewayV2::Integration', 'AWS::ApiGatewayV2::Route',
 ]);
 export function missingTags(templates) {
   const faults = [];
   for (const { name, type, properties: p } of resources(templates)) {
     if (NO_TAGS.has(type)) continue;
-    const tags = Object.fromEntries(list(type === 'AWS::Route53::HostedZone' ? p.HostedZoneTags : p.Tags).map(t => [t.Key, t.Value]));
+    const own = type === 'AWS::Route53::HostedZone' ? p.HostedZoneTags : p.Tags;
+    // API Gateway takes an object in place of a list.
+    const tags = own && !Array.isArray(own) ? own : Object.fromEntries(list(own).map(t => [t.Key, t.Value]));
     for (const [key, value] of Object.entries(TAGS)) if (tags[key] !== value) faults.push(`${name}: the tag ${key} is not ${value}`);
   }
   return faults;
@@ -65,7 +95,7 @@ export function wildcardPrincipals(templates) {
   return faults;
 }
 
-const matches = (pattern, path) => new RegExp(`^/?${pattern.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\?/g, '.')}$`).test(path);
+const matches = (pattern, path) => new RegExp(`^/?${pattern.replace(/^\//, '').replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\?/g, '.')}$`).test(path);
 /** The behaviour that answers a path, with its cache policy, its headers and its functions. */
 export function answerFor(template, path) {
   const [{ properties }] = ofType({ template }, 'AWS::CloudFront::Distribution'), c = properties.DistributionConfig;

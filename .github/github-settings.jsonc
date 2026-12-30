@@ -1,0 +1,40 @@
+// The settings that this repository should have. A person applies them with a tool that runs from elsewhere.
+{
+  "repository": {
+    "allow_merge_commit": true,
+    "allow_squash_merge": false,
+    "allow_rebase_merge": false,
+    "allow_auto_merge": false,
+    "delete_branch_on_merge": false
+  },
+  "actions": {
+    "enabled": true,
+    "allowed_actions": "selected",
+    "github_owned_allowed": true,
+    "verified_allowed": false,
+    // Each action of a workflow that is not of the owners actions and github.
+    "patterns_allowed": ["aws-actions/configure-aws-credentials@*"],
+    "sha_pinning_required": true,
+    "default_workflow_permissions": "read",
+    "can_approve_pull_request_reviews": false
+  },
+  "security": {
+    "secret_scanning": true,
+    "secret_scanning_push_protection": true,
+    "dependabot_alerts": true,
+    "dependabot_security_updates": true,
+    "private_vulnerability_reporting": true,
+    "pay_in_a_private_repository": false
+  },
+  "ruleset": {
+    "name": "main",
+    "enforcement": "active",
+    "require_pull_request": true,
+    "required_approvals": 0,
+    // "all" is the last job of check.yml and stands for the others. The other two are the jobs of codeql.yml.
+    "required_checks": ["all", "codeql javascript-typescript", "codeql actions"],
+    "block_force_push": true,
+    "block_deletion": true,
+    "admin_bypass": true
+  }
+}

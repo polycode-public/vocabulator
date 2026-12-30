@@ -2,8 +2,8 @@ const POLICY = {
   'default-src': "'none'",
   'script-src': "'self' https://www.youtube.com",
   // The app sets colours and widths in style attributes, and a brand's palette in a style element.
-  'style-src': "'self' 'unsafe-inline' https://fonts.googleapis.com",
-  'font-src': "'self' https://fonts.gstatic.com",
+  'style-src': "'self' 'unsafe-inline'",
+  'font-src': "'self'",
   'img-src': "'self' data: blob: https://i.ytimg.com",
   'connect-src': "'self'",
   'frame-src': 'https://www.youtube-nocookie.com',

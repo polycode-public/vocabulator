@@ -6,9 +6,10 @@ A CDK app in plain JavaScript. It serves https://vocabulator.polycode.co.uk from
 |---|---|---|---|
 | `vocabulator-zone` | eu-west-2 | The public hosted zone of the address | `NameServers`, `HostedZoneId` |
 | `vocabulator-certificate` | us-east-1 | The certificate, validated by DNS in that zone | `CertificateArn` |
+| `vocabulator-signal` | eu-west-2 | The visit counts: one function, one table of totals, and an API with one route | `ApiHost` |
 | `vocabulator-site` | eu-west-2 | The private bucket, CloudFront, and the A and AAAA records | `SiteBucket`, `DistributionId`, `SiteUrl` |
 
-The zone and the bucket stay when their stack goes. No stack keeps a log, because a log holds visitors' addresses.
+The zone, the bucket and the table of totals stay when their stack goes. No log holds a visitor's address. The one log is for the errors of the function.
 
 ## Commands
 
@@ -20,7 +21,7 @@ Run them from the root of the repository. The first three need no AWS sign-in.
 | `npm --prefix source/infra test` | Tests the templates |
 | `npm --prefix source/infra run synth` | Writes the templates to `source/infra/cdk.out/` |
 | `npm --prefix source/infra run deploy:zone` | Deploys the zone |
-| `npm --prefix source/infra run deploy:site` | Deploys the certificate, then the site |
+| `npm --prefix source/infra run deploy:site` | Deploys the certificate, then the function, then the site |
 | `source/infra/setup.sh --budget-mail <address> --dry-run` | Prints what the setup would write, and writes nothing |
 | `source/infra/setup.sh --budget-mail <address>` | Lets the deploy workflow deploy |
 
@@ -60,6 +61,22 @@ GitHub puts the numbers of the owner and the repository in the OIDC subject of a
 - `404.html` at the root of the bucket is the page of a missing file. Without it the status is still 404, with S3's own short text.
 - CloudFront sets the `Cache-Control` that a browser sees. Files under `packs/` are kept for one year. A browser checks every other file each time.
 - CloudFront also keeps a file under `packs/` for one year. A file with the same name and new content does not show.
+
+## The visit counts
+
+The app sends `POST /signal/count` to our own address. CloudFront passes it to the API, the API calls the function, and the function adds to the totals and drops the message.
+
+| Part | What it is |
+|---|---|
+| The table `vocabulator-totals` | One item for each day (`D#2026-12-30`), week (`W#2026-W53`) and month (`M#2026-12`). It holds numbers alone |
+| The function `vocabulator-count` | At most 5 runs at the same time. It may add to the table, and cannot read it |
+| The API `vocabulator-signal` | One route, with a throttle of 20 requests a second and a burst of 40 |
+| The log `/aws/lambda/vocabulator-count` | The names of the function's own errors, and the runtime's lines on each run. AWS deletes them after 14 days |
+
+- CloudFront passes on no cookie, no query string and no header that names the browser. It always adds the visitor's address in `X-Forwarded-For`. The function never reads that header, and no part writes it down.
+- The API has no access log. `test/checks.mjs` refuses one, and it refuses another function, a log with no end, and code or an environment that can write a message.
+- The function's code is a copy of five source files, so a test and a synth need no build.
+- `AWS_PROFILE=polycode-sandbox node source/signal/totals.mjs` prints the totals. `source/README.md` says what they mean.
 
 ## Settings
 

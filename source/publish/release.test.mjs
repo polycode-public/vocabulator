@@ -153,6 +153,28 @@ test('the way back with no commit takes the last release that passed the journey
   assert.deepEqual(await live(root), before);
 });
 
+test('the service worker goes last, after the catalogue, out and back, and is always asked for again', async () => {
+  const root = await folder(), first = await site(1, ['one']), store = watched(root);
+  await writeFile(join(first, 'sw.js'), 'worker 1');
+  await publish(store, first, A);
+  assert.deepEqual(store.calls.filter(c => c[0] === 'write').slice(-3, -1).map(c => c[1]), ['catalogue.json', 'sw.js']);
+  assert.deepEqual(store.calls.find(c => c[1] === 'sw.js')[2], { type: 'text/javascript; charset=utf-8', cache: 'no-cache' });
+  const again = watched(root);
+  await back(again, A);
+  assert.deepEqual(again.calls.filter(c => c[0] === 'copy').slice(-2).map(c => c[2]), ['catalogue.json', 'sw.js']);
+});
+
+test('the way back to a release with no service worker leaves one that ends itself', async () => {
+  const root = await folder(), next = await site(2, ['two']);
+  await publish(folderStore(root), await site(1, ['one']), A);
+  await writeFile(join(next, 'sw.js'), 'worker 2');
+  await publish(folderStore(root), next, B);
+  const store = watched(root);
+  await back(store, A);
+  assert.match(await readFile(join(root, 'sw.js'), 'utf8'), /registration\.unregister\(\)/);
+  assert.deepEqual([store.calls.at(-2)[1], store.calls.at(-1)[1].at(-1)], ['sw.js', 'sw.js']);
+});
+
 test('only a release that is there can be recorded as good', async () => {
   await assert.rejects(good(folderStore(await folder()), A), /there is no release/);
   await assert.rejects(good(folderStore(await folder()), '../x'), /not a full commit id/);

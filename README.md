@@ -2,6 +2,14 @@
 
 A free, offline-first Dutch course for British English speakers. Its address is https://vocabulator.polycode.co.uk.
 
+It is a preview. The page [About this preview](https://vocabulator.polycode.co.uk/#about) says what that means.
+
+## Something wrong?
+
+A wrong answer in the app has a link that opens an issue with the question filled in. You can also [open one yourself](https://github.com/polycode-public/vocabulator/issues/new?template=wrong-question.yml). An issue is public, and you need a GitHub account.
+
+## Where things are
+
 | Path | What it is |
 |---|---|
 | [`source/`](source/README.md) | The product: the app, the lessons, the build, the tests, the MCP server and the server function |

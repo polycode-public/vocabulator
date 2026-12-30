@@ -1,0 +1,39 @@
+{
+ "tag": "es-ES",
+ "small": "el la los las un una unos unas por favor yo nosotros tu usted lo le les de del a al que es son esta estan mi se me",
+ "hard": "no nunca jamas sin nada quien que cuando donde cuanto",
+ "real": "dios tras eres",
+ "numbers": {
+  "names": "cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis diecisiete dieciocho diecinueve veinte veintiuno|veintiún/veintiuna veintidós veintitrés veinticuatro veinticinco veintiséis veintisiete veintiocho veintinueve treinta treinta-y-uno|treinta-y-un/treinta-y-una treinta-y-dos treinta-y-tres treinta-y-cuatro treinta-y-cinco treinta-y-seis treinta-y-siete treinta-y-ocho treinta-y-nueve cuarenta cuarenta-y-uno|cuarenta-y-un/cuarenta-y-una cuarenta-y-dos cuarenta-y-tres cuarenta-y-cuatro cuarenta-y-cinco cuarenta-y-seis cuarenta-y-siete cuarenta-y-ocho cuarenta-y-nueve cincuenta cincuenta-y-uno|cincuenta-y-un/cincuenta-y-una cincuenta-y-dos cincuenta-y-tres cincuenta-y-cuatro cincuenta-y-cinco cincuenta-y-seis cincuenta-y-siete cincuenta-y-ocho cincuenta-y-nueve sesenta sesenta-y-uno|sesenta-y-un/sesenta-y-una sesenta-y-dos sesenta-y-tres sesenta-y-cuatro sesenta-y-cinco sesenta-y-seis sesenta-y-siete sesenta-y-ocho sesenta-y-nueve setenta setenta-y-uno|setenta-y-un/setenta-y-una setenta-y-dos setenta-y-tres setenta-y-cuatro setenta-y-cinco setenta-y-seis setenta-y-siete setenta-y-ocho setenta-y-nueve ochenta ochenta-y-uno|ochenta-y-un/ochenta-y-una ochenta-y-dos ochenta-y-tres ochenta-y-cuatro ochenta-y-cinco ochenta-y-seis ochenta-y-siete ochenta-y-ocho ochenta-y-nueve noventa noventa-y-uno|noventa-y-un/noventa-y-una noventa-y-dos noventa-y-tres noventa-y-cuatro noventa-y-cinco noventa-y-seis noventa-y-siete noventa-y-ocho noventa-y-nueve",
+  "more": {
+   "100": "cien|ciento",
+   "200": "doscientos/doscientas",
+   "300": "trescientos/trescientas",
+   "400": "cuatrocientos/cuatrocientas",
+   "500": "quinientos/quinientas",
+   "600": "seiscientos/seiscientas",
+   "700": "setecientos/setecientas",
+   "800": "ochocientos/ochocientas",
+   "900": "novecientos/novecientas"
+  },
+  "ordinals": "primero/primera/primer segundo/segunda tercero/tercera/tercer cuarto/cuarta quinto/quinta sexto/sexta séptimo/séptima octavo/octava noveno/novena décimo/décima",
+  "times": {
+   "mil": 1000,
+   "millón": 1000000,
+   "millones": 1000000
+  },
+  "alone": "mil",
+  "and": "",
+  "solid": false,
+  "article": "un",
+  "one": "un una",
+  "suffix": "º ª",
+  "parts": "medio media"
+ },
+ "articles": {
+  "el": "masculine",
+  "los": "masculine",
+  "la": "feminine",
+  "las": "feminine"
+ }
+}

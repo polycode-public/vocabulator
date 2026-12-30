@@ -1,0 +1,49 @@
+name: codeql
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 4 * * 3'
+
+permissions:
+  contents: read
+
+jobs:
+  codeql:
+    name: codeql ${{ matrix.language }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [javascript-typescript, actions]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+          config-file: ./.github/codeql/config.yml
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          category: /language:${{ matrix.language }}
+          output: ${{ runner.temp }}/results
+      # The action passes whatever it finds, so this step makes an error or a high fault fail the job.
+      - name: Fail on an error or a high fault
+        run: |
+          found=$(jq -r '.runs[] | ([.tool.driver.rules[]?, .tool.extensions[]?.rules[]?] | map({(.id): .}) | add) as $rules
+            | .results[] | $rules[.ruleId] as $rule
+            | select((.level // $rule.defaultConfiguration.level) == "error" or (($rule.properties["security-severity"] // "0") | tonumber) >= 7)
+            | .locations[0].physicalLocation as $at
+            | "::error file=\($at.artifactLocation.uri),line=\($at.region.startLine // 1)::\(.ruleId)"' "$RUNNER_TEMP"/results/*.sarif)
+          if [ -n "$found" ]; then
+            echo "$found"
+            exit 1
+          fi

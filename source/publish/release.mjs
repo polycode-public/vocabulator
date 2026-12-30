@@ -1,15 +1,18 @@
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { filesIn } from './store.mjs';
 import { typeOf } from './types.mjs';
 
-const CATALOGUE = 'catalogue.json', GOOD = 'releases/good.json';
+const CATALOGUE = 'catalogue.json', WORKER = 'sw.js', GOOD = 'releases/good.json';
 const PACK = 'public, max-age=31536000, immutable', CHANGES = 'no-cache';
 const listOf = commit => `releases/${commit}/files.json`;
 const json = value => JSON.stringify(value, null, 1) + '\n';
 const meta = name => ({ type: typeOf(name), cache: name.startsWith('packs/') ? PACK : CHANGES });
-const plain = names => names.filter(n => n !== CATALOGUE);
+// The catalogue names the packs of a release, so it goes after the other files: until then the old one is live and complete.
+// The service worker names every other file, so it goes last: a device that finds it then finds each file that it names.
+const inOrder = names => [...names.filter(n => n !== CATALOGUE && n !== WORKER), CATALOGUE, ...names.filter(n => n === WORKER)];
 
 export function checkCommit(commit) {
   if (!/^[0-9a-f]{40}$/.test(commit ?? '')) throw new Error(`"${commit}" is not a full commit id of 40 characters`);
@@ -35,8 +38,7 @@ export async function publish(store, site, commit) {
   const there = new Set(await store.names('packs/'));
   let added = 0;
   for (const name of packs) if (!there.has(name) && await store.create(name, await readFile(join(site, name)), meta(name))) added++;
-  // The catalogue names the packs of a release, so it goes last: until then the old one is live and complete.
-  const order = [...plain(files), CATALOGUE];
+  const order = inOrder(files);
   for (const name of order) await store.write(name, await readFile(join(site, name)), meta(name));
 
   for (const name of order) await store.copy(name, `releases/${commit}/${name}`);
@@ -64,7 +66,9 @@ export async function back(store, commit) {
     commit = JSON.parse(last).commit;
   }
   const files = await filesOf(store, commit);
-  for (const name of [...plain(files), CATALOGUE]) await store.copy(`releases/${commit}/${name}`, name);
-  await store.clear(files);
+  for (const name of inOrder(files)) await store.copy(`releases/${commit}/${name}`, name);
+  const retire = !files.includes(WORKER) && await store.read(WORKER) !== null;
+  if (retire) await store.write(WORKER, await readFile(fileURLToPath(new URL('retired-sw.js', import.meta.url))), meta(WORKER));
+  await store.clear(retire ? [...files, WORKER] : files);
   return { commit, files: files.length };
 }

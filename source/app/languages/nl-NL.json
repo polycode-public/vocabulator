@@ -1,0 +1,45 @@
+{
+ "tag": "nl-NL",
+ "small": "de het een er dit dat deze die is zijn ben bent alstublieft alsjeblieft graag maar om van op in",
+ "hard": "niet geen nooit zonder niets wie wat wanneer waar waarom hoe hoeveel",
+ "real": "hier bier dier lijf wijf vijg echt zacht nacht macht wacht zien dien leven geven even regen tegen wegen eigen",
+ "numbers": {
+  "names": "nul één twee drie vier vijf zes zeven acht negen tien elf twaalf dertien veertien vijftien zestien zeventien achttien negentien twintig eenentwintig tweeëntwintig drieëntwintig vierentwintig vijfentwintig zesentwintig zevenentwintig achtentwintig negenentwintig dertig eenendertig tweeëndertig drieëndertig vierendertig vijfendertig zesendertig zevenendertig achtendertig negenendertig veertig eenenveertig tweeënveertig drieënveertig vierenveertig vijfenveertig zesenveertig zevenenveertig achtenveertig negenenveertig vijftig eenenvijftig tweeënvijftig drieënvijftig vierenvijftig vijfenvijftig zesenvijftig zevenenvijftig achtenvijftig negenenvijftig zestig eenenzestig tweeënzestig drieënzestig vierenzestig vijfenzestig zesenzestig zevenenzestig achtenzestig negenenzestig zeventig eenenzeventig tweeënzeventig drieënzeventig vierenzeventig vijfenzeventig zesenzeventig zevenenzeventig achtenzeventig negenenzeventig tachtig eenentachtig tweeëntachtig drieëntachtig vierentachtig vijfentachtig zesentachtig zevenentachtig achtentachtig negenentachtig negentig eenennegentig tweeënnegentig drieënnegentig vierennegentig vijfennegentig zesennegentig zevenennegentig achtennegentig negenennegentig",
+  "ordinals": "eerste tweede derde vierde vijfde zesde zevende achtste negende tiende elfde twaalfde dertiende veertiende vijftiende zestiende zeventiende achttiende negentiende twintigste eenentwintigste tweeëntwintigste drieëntwintigste vierentwintigste vijfentwintigste zesentwintigste zevenentwintigste achtentwintigste negenentwintigste dertigste eenendertigste tweeëndertigste drieëndertigste vierendertigste vijfendertigste zesendertigste zevenendertigste achtendertigste negenendertigste veertigste eenenveertigste tweeënveertigste drieënveertigste vierenveertigste vijfenveertigste zesenveertigste zevenenveertigste achtenveertigste negenenveertigste vijftigste eenenvijftigste tweeënvijftigste drieënvijftigste vierenvijftigste vijfenvijftigste zesenvijftigste zevenenvijftigste achtenvijftigste negenenvijftigste zestigste eenenzestigste tweeënzestigste drieënzestigste vierenzestigste vijfenzestigste zesenzestigste zevenenzestigste achtenzestigste negenenzestigste zeventigste eenenzeventigste tweeënzeventigste drieënzeventigste vierenzeventigste vijfenzeventigste zesenzeventigste zevenenzeventigste achtenzeventigste negenenzeventigste tachtigste eenentachtigste tweeëntachtigste drieëntachtigste vierentachtigste vijfentachtigste zesentachtigste zevenentachtigste achtentachtigste negenentachtigste negentigste eenennegentigste tweeënnegentigste drieënnegentigste vierennegentigste vijfennegentigste zesennegentigste zevenennegentigste achtennegentigste negenennegentigste honderdste",
+  "times": {
+   "honderd": 100,
+   "duizend": 1000,
+   "miljoen": 1000000,
+   "miljard": 1000000000
+  },
+  "alone": "honderd duizend",
+  "and": "en",
+  "solid": true,
+  "article": "een",
+  "one": "een",
+  "suffix": "e de ste",
+  "parts": "half halve kwart"
+ },
+ "persons": {
+  "2": "je jij u jullie/je jou u jullie/je jouw uw jullie",
+  "1s": "ik/me mij/mijn",
+  "3m": "hij/hem/zijn",
+  "3f": "ze zij/ze haar/haar",
+  "1p": "we wij/ons/ons onze",
+  "3p": "ze zij/ze hen hun/hun"
+ },
+ "pointers": {
+  "3n": "het dit dat",
+  "3p": "deze die"
+ },
+ "be": "is was kost zijn waren kosten",
+ "either": "zijn",
+ "idioms": [
+  "dank u",
+  "dank je"
+ ],
+ "articles": {
+  "de": "commonGender",
+  "het": "neuter"
+ }
+}
