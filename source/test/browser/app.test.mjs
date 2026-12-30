@@ -1,7 +1,7 @@
 // Drives dist/ in Chromium, with no model, no download helper and no server function.
-import { test, before, after } from 'node:test'; import assert from 'node:assert/strict'; import { createServer } from 'node:http'; import { readFile } from 'node:fs/promises'; import { extname } from 'node:path'; import { chromium } from 'playwright';
+import { test, before, after } from 'node:test'; import assert from 'node:assert/strict'; import { createServer } from 'node:http'; import { mkdtemp, readFile, rm } from 'node:fs/promises'; import { tmpdir } from 'node:os'; import { extname, join } from 'node:path'; import { chromium } from 'playwright';
 import { lists } from '../../build/source.mjs'; import { canonical } from '../../app/core.js'; import { make, UI } from '../../app/strings.js';
-const dist = new URL('../../dist/', import.meta.url), TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json' };
+const dist = new URL('../../dist/', import.meta.url), TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
 const late = lists.find(l => l.id === 'late'), said = (s, g) => canonical(late.sents.find(x => x.id === s).t[g]), en = make('en'); let server, browser, home;
 before(async () => { server = createServer(async (q, r) => { const p = new URL(q.url, 'http://x').pathname; try { const b = await readFile(new URL('.' + (p === '/' ? '/index.html' : p), dist)); r.writeHead(200, { 'content-type': TYPE[extname(p) || '.html'] || 'application/octet-stream' }).end(b); } catch { r.writeHead(404).end(); } });
   await new Promise(ok => server.listen(0, '127.0.0.1', ok)); home = `http://localhost:${server.address().port}/`; browser = await chromium.launch(); });
@@ -36,3 +36,11 @@ test('a quick move away from the settings page is not overwritten when its devic
 
 test('a report stays on the device, and the app says so', async () => { const { c, page, seen } = await visit(); await page.locator('[data-l=late]').click(); await page.locator('#go').click(); await page.locator('#sk').click(); await page.locator('#rp').click(); const n = seen.length; await page.locator('#rs').click();
   await page.locator('#rb').getByText('It stays on this device.').waitFor(); await page.waitForTimeout(200); assert.equal(seen.length, n); await c.close(); });
+
+test('with every other host blocked, both font families load from our own address, and nothing asks another host', async () => { const { c, page, seen, errors } = await visit(); await page.evaluate(() => document.fonts.ready);
+  assert.deepEqual(await page.evaluate(() => [...document.fonts].filter(f => f.status === 'loaded').map(f => `${f.family.replace(/"/g, '')} ${f.weight}`).sort()), ['Atkinson Hyperlegible 400', 'Atkinson Hyperlegible 700', 'Gabarito 700']);
+  assert.deepEqual(seen.filter(u => u.endsWith('.woff2')).sort(), ['AtkinsonHyperlegible-Bold', 'AtkinsonHyperlegible-Regular', 'Gabarito-Bold'].map(f => `${home}fonts/${f}.woff2`)); assert.deepEqual(seen.filter(u => !u.startsWith(home)), []); assert.deepEqual(errors, []); await c.close(); });
+
+test('Chromium finds the app ready to install, apart from its service worker', async () => { const folder = await mkdtemp(join(tmpdir(), 'install-')), c = await chromium.launchPersistentContext(folder, { channel: 'chromium' }); // the headless shell reports no fault at all, and a private window can never install: so the whole browser, with a profile
+  try { const page = c.pages()[0] ?? await c.newPage(); await page.goto(home); const cdp = await c.newCDPSession(page), m = await cdp.send('Page.getAppManifest'); assert.equal(m.url, home + 'manifest.webmanifest'); assert.deepEqual(m.errors, []);
+    const { installabilityErrors: found } = await cdp.send('Page.getInstallabilityErrors'); assert.deepEqual(found.map(e => e.errorId).filter(id => !/service-worker|offline/.test(id)), []); } finally { await c.close(); await rm(folder, { recursive: true, force: true }); } });

@@ -144,8 +144,8 @@ test('each answer carries the security headers', () => {
     assert.equal(custom['permissions-policy'].Value, 'microphone=(self)');
     assert.equal(custom['x-robots-tag'].Value, 'noindex');
     assert.equal(security.ContentSecurityPolicy.ContentSecurityPolicy, [
-      "default-src 'none'", "script-src 'self' https://www.youtube.com", "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-      "font-src 'self' https://fonts.gstatic.com", "img-src 'self' data: blob: https://i.ytimg.com", "connect-src 'self'",
+      "default-src 'none'", "script-src 'self' https://www.youtube.com", "style-src 'self' 'unsafe-inline'",
+      "font-src 'self'", "img-src 'self' data: blob: https://i.ytimg.com", "connect-src 'self'",
       'frame-src https://www.youtube-nocookie.com', "media-src 'self' blob:", "manifest-src 'self'", "worker-src 'self'", "base-uri 'none'",
       "form-action 'none'", "frame-ancestors 'none'",
     ].join('; '));
