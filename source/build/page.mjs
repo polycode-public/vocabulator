@@ -10,7 +10,7 @@ const block = b => { const l = b.split('\n'), h = b.match(/^(#{1,3}) (.+)$/);
   return `<p>${inline(l.join(' '))}</p>`; };
 export const page = md => { const title = md.match(/^# (.+)$/m)[1]; return `<!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><title>${esc(title)}: Polycode Vocabulator</title>
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="style.css">
 <style>.brand{color:inherit;text-decoration:none}main{max-width:900px;margin:auto;padding:28px 16px 60px;display:grid;gap:18px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-top:1px solid var(--line)}code{overflow-wrap:anywhere}</style></head><body>
 <header><div class="wrap"><div class="top"><a class="brand" href="./">Polycode Vocabulator</a><span class="preview">Preview</span></div></div></header>
 <main>
