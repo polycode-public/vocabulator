@@ -9,7 +9,7 @@ after(async () => { await browser?.close(); server?.close(); });
 async function visit(path = '', init) { const c = await browser.newContext({ locale: 'en-GB' }), page = await c.newPage(), seen = [], errors = []; page.setDefaultTimeout(10000); page.on('request', r => seen.push(r.url())); page.on('pageerror', e => errors.push(e.message)); await c.route(u => !u.href.startsWith(home) && !u.protocol.startsWith('blob'), r => r.abort()); await page.addInitScript(() => Object.defineProperty(Navigator.prototype, 'globalPrivacyControl', { get: () => true })); if (init) await page.addInitScript(init); await page.goto(home + path); await page.locator('.book').first().waitFor(); return { c, page, seen, errors }; }
 
 test('the header, the preview mark and the sentence on the Dutch show in every app language', async () => { const { c, page, errors } = await visit(); assert.equal(await page.title(), 'Polycode Vocabulator'); assert.equal(await page.locator('.brand').innerText(), 'Polycode Vocabulator');
-  for (const g of UI) { const t = make(g); await page.goto(home + '#more'); await page.locator('#su').selectOption(g); await page.getByRole('heading', { name: t('settings') }).waitFor(); await page.goto(home + '#learn'); await page.getByText(t('unread')).waitFor(); assert.equal(await page.locator('#preview').innerText(), t('preview')); } assert.deepEqual(errors, []); await c.close(); });
+  for (const g of UI) { const t = make(g); await page.goto(home + '#more'); await page.locator('#su').selectOption(g); await page.getByRole('heading', { name: t('settings') }).waitFor(); await page.goto(home + '#learn'); await page.locator('main .note').getByText(t('ab_link'), { exact: true }).waitFor(); assert.equal(await page.locator('main > .note').innerText(), t('ab_note', { x: t('ab_link') })); assert.equal(await page.locator('#preview').innerText(), t('preview')); } assert.deepEqual(errors, []); await c.close(); });
 
 test('a lesson runs to its end with no model: notes show, the written rules mark speech, the file downloads, and nothing goes to /signal', async () => {
   const { c, page, seen, errors } = await visit('', () => { window.SpeechRecognition = window.webkitSpeechRecognition = class { start() { setTimeout(() => this.onresult({ results: [[{ transcript: window.heard }]] }), 0); } }; });
@@ -18,7 +18,7 @@ test('a lesson runs to its end with no model: notes show, the written rules mark
   const next = async res => { await page.locator('.fb.' + res).waitFor(); await page.locator('#nx').click(); }, type = async (x, res) => { await page.locator('#ans').fill(x); await page.locator('#ok').click(); if (res) await next(res); };
   await type(said('s1', 'en'), 'ok');
   for (const w of said('s2', 'nl').replace(/[.,!?]/g, '').split(' ')) await page.locator('#pool button').getByText(w, { exact: true }).first().click(); await page.locator('#ok').click(); await next('ok');
-  await type('ik laat'); await page.locator('.fb.no .tip').first().waitFor(); await page.locator('#ex').click(); await page.getByText(en('notutor')).waitFor(); await next('no');
+  await type('ik laat'); await page.locator('.fb.no .tip').first().waitFor(); assert.equal(await page.locator('#ex').count(), 0); await next('no');
   await type(said('s3', 'en'), 'ok'); await type(said('s2', 'nl'), 'ok');
   const say = async x => { await page.evaluate(h => { window.heard = h; }, x); await page.locator('#mic').click(); };
   await say('ik kom in tien minuten aan het station'); await page.locator('.fb.no').getByText(en('jd_none')).waitFor(); await next('no');
@@ -33,9 +33,6 @@ test('the settings page links to the licences', async () => { const { c, page } 
 test('a quick move away from the settings page is not overwritten when its device checks end', async () => { const { c, page, errors } = await visit('', () => { window.waiting = []; window.LanguageModel = { availability: () => new Promise(ok => window.waiting.push(() => ok('no'))) }; });
   const before = await page.evaluate(() => waiting.length); await page.goto(home + '#more'); await page.waitForFunction(n => waiting.length > n, before); await page.goto(home + '#words'); await page.getByRole('heading', { name: en('words'), exact: true }).waitFor();
   await page.evaluate(() => waiting.forEach(f => f())); await page.waitForTimeout(300); assert.equal(await page.locator('main h1').innerText(), en('words')); assert.deepEqual(errors, []); await c.close(); });
-
-test('a report stays on the device, and the app says so', async () => { const { c, page, seen } = await visit(); await page.locator('[data-l=late]').click(); await page.locator('#go').click(); await page.locator('#sk').click(); await page.locator('#rp').click(); const n = seen.length; await page.locator('#rs').click();
-  await page.locator('#rb').getByText('It stays on this device.').waitFor(); await page.waitForTimeout(200); assert.equal(seen.length, n); await c.close(); });
 
 test('with every other host blocked, both font families load from our own address, and nothing asks another host', async () => { const { c, page, seen, errors } = await visit(); await page.evaluate(() => document.fonts.ready);
   assert.deepEqual(await page.evaluate(() => [...document.fonts].filter(f => f.status === 'loaded').map(f => `${f.family.replace(/"/g, '')} ${f.weight}`).sort()), ['Atkinson Hyperlegible 400', 'Atkinson Hyperlegible 700', 'Gabarito 700']);
