@@ -34,7 +34,7 @@ function countFunction(name, p, template, code) {
   if (!Object.keys(code).length) fault('its code was not read');
   for (const [file, text] of Object.entries(code)) {
     // The browser's own sender is in count.js, and the function never calls it.
-    const rest = text.replaceAll(ALLOWED_WRITE, '').replace(file === 'app/count.js' ? /await fetch\('\/signal\/count'/ : /$^/, '');
+    const own = file === 'app/count.js' ? text.replace("await fetch('/signal/count'", '') : text, rest = own.replaceAll(ALLOWED_WRITE, '');
     if (WRITES.test(rest)) fault(`${file} can write the event`);
   }
   return faults;
