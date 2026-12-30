@@ -179,7 +179,7 @@ test('the page about the preview has at most 150 words, says who makes it, and h
   assert.ok(words <= 150, `${words} words`);
   assert.equal(await page.locator('main').getByRole('link', { name: 'Polycode Limited' }).getAttribute('href'), 'https://polycode.co.uk/');
   assert.equal(await page.getByRole('link', { name: en('licences') }).getAttribute('href'), 'LICENSES.html');
-  for (const k of ['ab_free', 'ab_ai', 'ab_dev', 'ct_t', 'is_note']) assert.ok(text.includes(en(k)), k);
+  for (const k of ['ab_free', 'ab_ai', 'ab_dev', 'ct_t', 'is_note']) assert.ok(text.includes(en(k, { t: en('nl') })), k);
   await page.locator('#ck').uncheck();
   await page.waitForFunction(() => document.querySelector('#ck')?.checked === false);
   await heading(page, en('ab_h')).waitFor();

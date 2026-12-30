@@ -57,8 +57,7 @@ test('a visit and its events reach the totals, and a second page or a reload is 
   await Promise.all([s.visit(), s.visit(), page.reload()]);
   const last = await s.visit();
   await s.go(last, 'quirks');
-  await last.locator('main [data-q], main .book, main button').first().waitFor();
-  await last.locator('main button').first().click();
+  await last.locator('[data-q]').first().click();
   await s.settled(() => s.store.t[D].quirk === 1);
   assert.deepEqual(s.store.t[D], { visitors: 1, new: 1, 'course:en-nl': 1, 'app:en': 1, 'brand:vocabulator': 1, 'from:browser': 1, quirk: 1 });
   assert.deepEqual(Object.keys(await s.stored(last)).sort(), ['last', 'queue']);
@@ -103,7 +102,7 @@ test('the switch in Settings says what is counted, and off means that nothing is
   const before = s.posts.length;
   await page.reload();
   await s.go(page, 'quirks');
-  await page.locator('main button').first().click();
+  await page.locator('[data-q]').first().click();
   await quiet(page);
   assert.equal(s.posts.length, before);
   assert.equal(await s.stored(page), null);
