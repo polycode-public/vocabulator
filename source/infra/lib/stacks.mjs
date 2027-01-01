@@ -5,7 +5,8 @@ import { HttpLambdaIntegration } from 'aws-cdk-lib/aws-apigatewayv2-integrations
 import { Certificate, CertificateValidation } from 'aws-cdk-lib/aws-certificatemanager';
 import {
   AccessLevel, AllowedMethods, CacheCookieBehavior, CacheHeaderBehavior, CachePolicy, CacheQueryStringBehavior, Distribution, Function as EdgeFunction,
-  FunctionCode, FunctionEventType, FunctionRuntime, HeadersReferrerPolicy, HttpVersion, ResponseHeadersPolicy,
+  FunctionCode, FunctionEventType, FunctionRuntime, HeadersReferrerPolicy, HttpVersion, OriginRequestCookieBehavior,
+  OriginRequestHeaderBehavior, OriginRequestPolicy, OriginRequestQueryStringBehavior, ResponseHeadersPolicy,
   SecurityPolicyProtocol, ViewerProtocolPolicy,
 } from 'aws-cdk-lib/aws-cloudfront';
 import { HttpOrigin, S3BucketOrigin } from 'aws-cdk-lib/aws-cloudfront-origins';
@@ -16,10 +17,12 @@ import { LogGroup, RetentionDays } from 'aws-cdk-lib/aws-logs';
 import { AaaaRecord, ARecord, PublicHostedZone, RecordTarget } from 'aws-cdk-lib/aws-route53';
 import { CloudFrontTarget } from 'aws-cdk-lib/aws-route53-targets';
 import { BlockPublicAccess, Bucket, BucketEncryption, ObjectOwnership } from 'aws-cdk-lib/aws-s3';
-import { COUNT_FILES, REPORT_FILES, signalCode } from './signal-code.mjs';
+import { Secret } from 'aws-cdk-lib/aws-secretsmanager';
+import { COUNT_FILES, REPORT_FILES, signalCode, STATS_FILES } from './signal-code.mjs';
 import { CONTENT_SECURITY_POLICY, PERMISSIONS_POLICY } from './headers.mjs';
 import {
-  ACCOUNT, ADDRESS, BUCKET, CERTIFICATE_REGION, COUNT_FUNCTION, HOME_REGION, logOf, PREVIEW, REPORT_FUNCTION, REPORTS_TABLE, STACKS, TAGS, TOTALS_TABLE,
+  ACCOUNT, ADDRESS, BUCKET, CERTIFICATE_REGION, COUNT_FUNCTION, HOME_REGION, logOf, PREVIEW, REPORT_FUNCTION, REPORTS_TABLE, STACKS,
+  STATS_FUNCTION, STATS_HEADER, STATS_KEY, TAGS, TOTALS_TABLE,
 } from './settings.mjs';
 
 const YEAR = Duration.days(365);
@@ -75,11 +78,16 @@ class SignalStack extends Stack {
       removalPolicy: KEEP,
     });
 
-    const count = this.writer({ log: 'Errors', role: 'Role', id: 'Count' }, {
+    // AWS makes the value, and no template, output or file holds it. secrets.toml says how to replace it.
+    const key = new Secret(this, 'StatsKey', {
+      secretName: STATS_KEY, description: 'Opens the totals of /stats.html', generateSecretString: { passwordLength: 48, excludePunctuation: true }, removalPolicy: KEEP,
+    });
+
+    const count = this.small({ log: 'Errors', role: 'Role', id: 'Count' }, {
       functionName: COUNT_FUNCTION, reservedConcurrentExecutions: 5, code: signalCode(COUNT_FILES), handler: 'signal/handler.handler',
       environment: { TOTALS_TABLE: table.tableName },
     }, [new PolicyStatement({ actions: ['dynamodb:UpdateItem'], resources: [table.tableArn] })]);
-    const report = this.writer({ log: 'ReportErrors', role: 'ReportRole', id: 'Report' }, {
+    const report = this.small({ log: 'ReportErrors', role: 'ReportRole', id: 'Report' }, {
       functionName: REPORT_FUNCTION, reservedConcurrentExecutions: 2, code: signalCode(REPORT_FILES), handler: 'signal/ask.handler',
       environment: { REPORTS_TABLE: reports.tableName, TOTALS_TABLE: table.tableName },
     }, [
@@ -87,21 +95,30 @@ class SignalStack extends Stack {
       // The counts of the language requests, and no other total.
       new PolicyStatement({ actions: ['dynamodb:UpdateItem'], resources: [table.tableArn], conditions: { 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': ['L#*'] } } }),
     ]);
+    const stats = this.small({ log: 'StatsErrors', role: 'StatsRole', id: 'Stats' }, {
+      functionName: STATS_FUNCTION, reservedConcurrentExecutions: 1, code: signalCode(STATS_FILES), handler: 'signal/stats.handler',
+      environment: { STATS_KEY_NAME: key.secretName, TOTALS_TABLE: table.tableName },
+    }, [
+      new PolicyStatement({ actions: ['dynamodb:Scan'], resources: [table.tableArn] }),
+      new PolicyStatement({ actions: ['secretsmanager:GetSecretValue'], resources: [key.secretArn] }),
+    ]);
 
     const api = new HttpApi(this, 'Api', { apiName: 'vocabulator-signal', createDefaultStage: false });
-    const post = (path, integration) => api.addRoutes({ path, methods: [HttpMethod.POST], integration });
-    post('/signal/count', new HttpLambdaIntegration('CountIntegration', count));
-    const asks = new HttpLambdaIntegration('ReportIntegration', report), slow = ['/signal/report', '/signal/request'], routes = slow.flatMap(path => post(path, asks));
+    const route = (method, path, integration) => api.addRoutes({ path, methods: [method], integration });
+    route(HttpMethod.POST, '/signal/count', new HttpLambdaIntegration('CountIntegration', count));
+    const asks = new HttpLambdaIntegration('ReportIntegration', report);
+    const routes = [...['/signal/report', '/signal/request'].flatMap(path => route(HttpMethod.POST, path, asks)), ...route(HttpMethod.GET, '/signal/stats', new HttpLambdaIntegration('StatsIntegration', stats))];
     const stage = new HttpStage(this, 'Stage', { httpApi: api, stageName: '$default', autoDeploy: true, throttle: { rateLimit: 20, burstLimit: 40 } });
-    // People send these two seldom, so a flood of them costs little. A route must exist before the stage can name it.
-    stage.node.defaultChild.routeSettings = Object.fromEntries(slow.map(path => [`POST ${path}`, { ThrottlingRateLimit: 2, ThrottlingBurstLimit: 10 }]));
+    // People send these seldom, so a flood of them costs little, and nobody can try many keys. A route must exist before the stage can name it.
+    const slow = (rate, burst) => ({ ThrottlingRateLimit: rate, ThrottlingBurstLimit: burst });
+    stage.node.defaultChild.routeSettings = { 'POST /signal/report': slow(2, 10), 'POST /signal/request': slow(2, 10), 'GET /signal/stats': slow(1, 5) };
     stage.node.addDependency(...routes);
 
     new CfnOutput(this, 'ApiHost', { value: `${api.apiId}.execute-api.${this.region}.${this.urlSuffix}` });
   }
 
   /** A function with a log group and a role of its own. CDK's own role can also make log groups, and this one has the given rights and its own log alone. */
-  writer(ids, props, rights) {
+  small(ids, props, rights) {
     const logGroup = new LogGroup(this, ids.log, { logGroupName: logOf(props.functionName), retention: RetentionDays.TWO_WEEKS, removalPolicy: RemovalPolicy.DESTROY });
     const role = new Role(this, ids.role, {
       assumedBy: new ServicePrincipal('lambda.amazonaws.com'),
@@ -139,6 +156,13 @@ class SiteStack extends Stack {
     const shared = { origin, compress: true, viewerProtocolPolicy: ViewerProtocolPolicy.REDIRECT_TO_HTTPS };
 
     const headers = this.headersPolicy('Headers', { header: 'Cache-Control', value: 'no-cache', override: true });
+    const signal = {
+      origin: new HttpOrigin(outputOf(STACKS.signal, 'ApiHost', HOME_REGION)),
+      viewerProtocolPolicy: ViewerProtocolPolicy.HTTPS_ONLY,
+      cachePolicy: CachePolicy.CACHING_DISABLED,
+      responseHeadersPolicy: headers,
+      compress: false,
+    };
     const distribution = new Distribution(this, 'Distribution', {
       comment: ADDRESS,
       domainNames: [ADDRESS],
@@ -169,16 +193,16 @@ class SiteStack extends Stack {
             }),
           }],
         },
+        // The order counts: this path is also one of the next behaviour. It passes on the header with the key, and nothing else of the caller's.
+        '/signal/stats': {
+          ...signal, allowedMethods: AllowedMethods.ALLOW_GET_HEAD,
+          originRequestPolicy: new OriginRequestPolicy(this, 'StatsHeader', {
+            headerBehavior: OriginRequestHeaderBehavior.allowList(STATS_HEADER), cookieBehavior: OriginRequestCookieBehavior.none(), queryStringBehavior: OriginRequestQueryStringBehavior.none(),
+          }),
+        },
         // With no origin request policy, CloudFront passes on no cookie, no query string and no header that names the browser.
         // It always adds X-Forwarded-For with the visitor's address, and nothing behind it writes that down.
-        '/signal/*': {
-          origin: new HttpOrigin(outputOf(STACKS.signal, 'ApiHost', HOME_REGION)),
-          viewerProtocolPolicy: ViewerProtocolPolicy.HTTPS_ONLY,
-          allowedMethods: AllowedMethods.ALLOW_ALL,
-          cachePolicy: CachePolicy.CACHING_DISABLED,
-          responseHeadersPolicy: headers,
-          compress: false,
-        },
+        '/signal/*': { ...signal, allowedMethods: AllowedMethods.ALLOW_ALL },
       },
       errorResponses: [{ httpStatus: 404, responseHttpStatus: 404, responsePagePath: '/404.html', ttl: Duration.seconds(0) }],
     });

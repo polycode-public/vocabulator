@@ -1,10 +1,12 @@
 // Each check reads the templates and returns the faults that it sees, one line for each.
-import { COUNT_FUNCTION, logOf, REPORT_FUNCTION, REPORTS_TABLE, TAGS, TOTALS_TABLE } from '../lib/settings.mjs';
+import { COUNT_FUNCTION, logOf, REPORT_FUNCTION, REPORTS_TABLE, STATS_FUNCTION, STATS_KEY, TAGS, TOTALS_TABLE } from '../lib/settings.mjs';
 
-/** The functions that there can be: the names in the environment of each, and every table that it writes to, with the items that it can reach there. */
+const ADD = 'dynamodb:UpdateItem';
+/** The functions that there can be: the names in the environment of each, and the one thing that it can do with each table or secret. `keys` are the items that it can reach. */
 export const FUNCTIONS = {
-  [COUNT_FUNCTION]: { environment: ['TOTALS_TABLE'], updates: { [TOTALS_TABLE]: null } },
-  [REPORT_FUNCTION]: { environment: ['REPORTS_TABLE', 'TOTALS_TABLE'], updates: { [REPORTS_TABLE]: null, [TOTALS_TABLE]: 'L#*' } },
+  [COUNT_FUNCTION]: { environment: ['TOTALS_TABLE'], rights: { [TOTALS_TABLE]: { action: ADD } } },
+  [REPORT_FUNCTION]: { environment: ['REPORTS_TABLE', 'TOTALS_TABLE'], rights: { [REPORTS_TABLE]: { action: ADD }, [TOTALS_TABLE]: { action: ADD, keys: 'L#*' } } },
+  [STATS_FUNCTION]: { environment: ['STATS_KEY_NAME', 'TOTALS_TABLE'], rights: { [TOTALS_TABLE]: { action: 'dynamodb:Scan' }, [STATS_KEY]: { action: 'secretsmanager:GetSecretValue' } } },
 };
 
 const YEAR = 31536000;
@@ -81,22 +83,37 @@ export function wideRights(templates) {
     if (roles.has(id)) fault('it shares its role');
     roles.add(id);
     if (role.ManagedPolicyArns) fault('its role has a managed policy');
-    const on = arn => template.Resources[arn?.['Fn::GetAtt']?.[0]]?.Properties ?? {}, left = new Set(Object.keys(own.updates));
+    const on = arn => template.Resources[arn?.['Fn::GetAtt']?.[0] ?? arn?.Ref]?.Properties ?? {}, left = new Set(Object.keys(own.rights));
     for (const s of list(role.Policies).flatMap(x => x.PolicyDocument.Statement)) {
-      const { TableName, LogGroupName } = on(s.Resource), actions = list(s.Action).sort().join();
+      const { TableName, Name: Secret, LogGroupName } = on(s.Resource), target = TableName ?? Secret, actions = list(s.Action).sort().join();
       if (s.Effect !== 'Allow' || s.NotAction || s.NotResource) fault('a statement is not a plain right');
       else if (LogGroupName === logOf(p.FunctionName)) { if (actions !== 'logs:CreateLogStream,logs:PutLogEvents') fault(`it can do ${actions} on its log`); }
-      else if (!Object.hasOwn(own.updates, TableName ?? '')) fault(`it can do ${actions} on ${TableName ?? JSON.stringify(s.Resource)}`);
+      else if (!Object.hasOwn(own.rights, target ?? '')) fault(`it can do ${actions} on ${target ?? JSON.stringify(s.Resource)}`);
       else {
-        const keys = own.updates[TableName];
-        if (actions !== 'dynamodb:UpdateItem') fault(`it can do ${actions} on ${TableName}`);
-        if (keys && JSON.stringify(s.Condition) !== JSON.stringify({ 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': [keys] } })) fault(`it can reach more of ${TableName} than ${keys}`);
-        left.delete(TableName);
+        const { action, keys } = own.rights[target];
+        if (actions !== action) fault(`it can do ${actions} on ${target}`);
+        if (keys && JSON.stringify(s.Condition) !== JSON.stringify({ 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': [keys] } })) fault(`it can reach more of ${target} than ${keys}`);
+        left.delete(target);
       }
     }
     if (left.size) fault(`it has no right on ${[...left].join()}`);
   }
   for (const { name, type } of resources(templates)) if (/^AWS::IAM::(Policy|ManagedPolicy|RolePolicy|UserPolicy|GroupPolicy)$/.test(type)) faults.push(`${name}: a policy apart from its role`);
+  return faults;
+}
+
+/** AWS makes the value of a secret. No template gives it, reads it or puts it in an output. */
+export function shownSecrets(templates) {
+  const faults = [];
+  for (const { name, properties: p } of ofType(templates, 'AWS::SecretsManager::Secret')) {
+    if (p.SecretString !== undefined) faults.push(`${name}: its value is in the template`);
+    if (!(p.GenerateSecretString?.PasswordLength >= 32)) faults.push(`${name}: AWS does not make a long value`);
+  }
+  for (const [stack, template] of Object.entries(templates)) {
+    const text = JSON.stringify(template);
+    if (/resolve:secretsmanager/.test(text)) faults.push(`${stack}: it reads the value of a secret`);
+    if (/Secret|StatsKey/.test(JSON.stringify(template.Outputs ?? {}))) faults.push(`${stack}: an output names a secret`);
+  }
   return faults;
 }
 
@@ -115,7 +132,7 @@ export function reportsKept(templates) {
 // CloudFormation has no tags for these types. Any other type must carry them.
 const NO_TAGS = new Set([
   'AWS::S3::BucketPolicy', 'AWS::Route53::RecordSet', 'AWS::CloudFront::CachePolicy',
-  'AWS::CloudFront::ResponseHeadersPolicy', 'AWS::CloudFront::OriginAccessControl', 'AWS::Lambda::Permission', 'AWS::ApiGatewayV2::Integration', 'AWS::ApiGatewayV2::Route',
+  'AWS::CloudFront::ResponseHeadersPolicy', 'AWS::CloudFront::OriginAccessControl', 'AWS::CloudFront::OriginRequestPolicy', 'AWS::Lambda::Permission', 'AWS::ApiGatewayV2::Integration', 'AWS::ApiGatewayV2::Route',
 ]);
 export function missingTags(templates) {
   const faults = [];

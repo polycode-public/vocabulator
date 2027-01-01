@@ -6,10 +6,10 @@ A CDK app in plain JavaScript. It serves https://vocabulator.polycode.co.uk from
 |---|---|---|---|
 | `vocabulator-zone` | eu-west-2 | The public hosted zone of the address | `NameServers`, `HostedZoneId` |
 | `vocabulator-certificate` | us-east-1 | The certificate, validated by DNS in that zone | `CertificateArn` |
-| `vocabulator-signal` | eu-west-2 | The visit counts, the reports and the language requests: two functions, two tables, and an API with three routes | `ApiHost` |
+| `vocabulator-signal` | eu-west-2 | The visit counts, the reports, the language requests and the stats: three functions, two tables, the stats key, and an API with four routes | `ApiHost` |
 | `vocabulator-site` | eu-west-2 | The private bucket, CloudFront, and the A and AAAA records | `SiteBucket`, `DistributionId`, `SiteUrl` |
 
-The zone, the bucket and the two tables stay when their stack goes. No log holds a visitor's address or what a learner typed. The only logs are for the errors of the functions.
+The zone, the bucket, the two tables and the stats key stay when their stack goes. No log holds a visitor's address or what a learner typed. The only logs are for the errors of the functions.
 
 ## Commands
 
@@ -70,7 +70,7 @@ The app sends `POST /signal/count` to our own address. CloudFront passes it to t
 |---|---|
 | The table `vocabulator-totals` | One item for each day (`D#2026-12-30`), week (`W#2026-W53`) and month (`M#2026-12`). It holds numbers alone |
 | The function `vocabulator-count` | At most 5 runs at the same time. It may add to the table, and cannot read it |
-| The API `vocabulator-signal` | Three routes, with a throttle of 20 requests a second and a burst of 40 |
+| The API `vocabulator-signal` | Four routes, with a throttle of 20 requests a second and a burst of 40 |
 | The log `/aws/lambda/vocabulator-count` | The names of the function's own errors, and the runtime's lines on each run. AWS deletes them after 14 days |
 
 - CloudFront passes on no cookie, no query string and no header that names the browser. It always adds the visitor's address in `X-Forwarded-For`. The function never reads that header, and no part writes it down.
@@ -91,7 +91,18 @@ The app sends `POST /signal/count` to our own address. CloudFront passes it to t
 
 **What a flood costs.** A day at the full throttle is 172,800 messages on each route. By the prices of eu-west-2 on 1 January 2027, that is at most about 1.30 USD a day: 0.64 for the tables, 0.40 for the API, and the rest for the function and its log. CloudFront also takes its price for each request, as for any address of the site. The table takes 200 reports of a flood and no more. For the rest of that day, a real report then waits on its device.
 
-A function's reserved runs come out of the account's limit in the region. The two functions take 7.
+## The stats
+
+`source/README.md` says how to open the page.
+
+| Part | What it is |
+|---|---|
+| The page `/stats.html` | From `source/stats/`. Anybody can load it, and it holds no number without the key |
+| The function `vocabulator-stats` | At most 1 run at a time. It may read the table of totals and the one secret, and can write nothing but its log |
+| The secret `vocabulator/stats-key` | 48 letters and digits that AWS makes. The function reads it again after one minute. It costs 0.40 USD a month |
+| The route `GET /signal/stats` | A throttle of 1 request a second and a burst of 5. CloudFront passes on the header `x-stats-key` for this path alone |
+
+A function's reserved runs come out of the account's limit in the region, and AWS keeps 100 of that limit free. The three functions take 8.
 
 ## Settings
 

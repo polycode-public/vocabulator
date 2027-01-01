@@ -11,6 +11,7 @@ The product. Nothing here writes outside this folder.
 | `dist/` | The site, made by `npm run site`. It holds everything that the address serves, and nothing else |
 | `mcp/` | The MCP server for AI assistants |
 | `signal/` | The server functions for the visit counts, the reports and the language requests, and the program that prints the totals |
+| `stats/` | The private stats page |
 | `test/` | Tests for marking, progress formats, branding, episodes, counting, the site and the MCP server |
 
 Git ignores `dist/` and the files that the build makes in `app/`, `mcp/` and `signal/`.
@@ -149,9 +150,24 @@ To read the totals, sign in to AWS and run this from the root of the repository:
 AWS_PROFILE=polycode-sandbox node source/signal/totals.mjs
 ```
 
-It prints the visitors and the new visitors of today, this week and this month, the visits of each of the last 30 days, and the events. `--json` prints JSON. It needs the `aws` command.
+It prints the visitors and the new visitors of today, this week and this month, the visits of each of the last 30 days, and the events. `--json` prints JSON. It needs the `aws` command. A page shows more, and the next section says how to open it.
 
 A visitor is one browser on one device. A phone and a laptop count as two, and a cleared browser counts as new. Anybody can send false counts to a public address, so the numbers are a guide.
+
+## The stats page
+
+https://vocabulator.polycode.co.uk/stats.html shows the visitors of today, this week and this month, the new visitors, the visits of each of 30 or 90 days, the events, the visits by course, look, app language and way in, and the language requests by pair. It is not in the app's menu, and the service worker does not store it.
+
+The page opens with a key. AWS made the key, and it is in Secrets Manager under the name `vocabulator/stats-key`. Sign in to AWS, and copy the key with this command. On macOS `pbcopy` puts it on the clipboard, so the terminal does not show it:
+
+```bash
+aws secretsmanager get-secret-value --secret-id vocabulator/stats-key --query SecretString --output text --region eu-west-2 --profile polycode-sandbox | pbcopy
+```
+
+- The key goes in the header `x-stats-key` and never in an address. The page keeps it in the session storage of the tab, and it goes when the tab closes.
+- A wrong key gets 401. The address takes one try a second, so nobody can try many keys. Somebody who floods it can also keep you out for that time. `node source/signal/totals.mjs` works all the same.
+- `secrets.toml` in the root of the repository says how to replace the key. The new one works after one minute, with no deploy.
+- No log of ours holds the key. AWS CloudTrail notes that somebody read it, and not its value.
 
 ## Reports and language requests
 

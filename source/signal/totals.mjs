@@ -3,9 +3,9 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { day, EVENTS, month, week } from '../app/count.js';
 import { HOME_REGION, TOTALS_TABLE } from '../infra/lib/settings.mjs';
+import { table } from './stats.mjs';
 
-/** The items of a scan as { item: { name: number } }. */
-export const table = items => Object.fromEntries(items.map(({ pk, ...rest }) => [pk.S, Object.fromEntries(Object.entries(rest).map(([k, v]) => [k, Number(v.N)]))]));
+export { table };
 
 export function summary(t, now = new Date()) {
   const today = day(now), back = n => day(new Date(Date.parse(today) - n * 864e5)), of = (item, name) => t[item]?.[name] ?? 0;

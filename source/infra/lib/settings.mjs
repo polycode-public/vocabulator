@@ -10,6 +10,9 @@ export const TOTALS_TABLE = 'vocabulator-totals';
 export const REPORTS_TABLE = 'vocabulator-reports';
 export const COUNT_FUNCTION = 'vocabulator-count';
 export const REPORT_FUNCTION = 'vocabulator-report';
+export const STATS_FUNCTION = 'vocabulator-stats';
+export const STATS_KEY = 'vocabulator/stats-key';
+export const STATS_HEADER = 'x-stats-key';
 export const logOf = name => `/aws/lambda/${name}`;
 export const TAGS = { project: 'vocabulator', repository: 'polycode-public/vocabulator' };
 
