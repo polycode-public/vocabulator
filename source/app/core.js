@@ -256,7 +256,7 @@ export function fold(log, lists) {                 // progress is always worked 
   for (const e of all) { const day = dayOf(clockOf(e));
     if (e.verb.id === VERB.progressed) { const k = e.object.id.slice((NS + 'list/').length), n = stepsOf(k).length, told = e.result?.extensions?.[STATE]; if (Array.isArray(told)) told.slice(0, n).forEach((x, i) => { const st = stepIn(x, day), old = S[k]?.[i]; if (st && (!old || newer(st, old))) at(k)[i] = st; }); continue; }
     if (e.verb.id !== VERB.answered || gone.has(e.id)) continue;
-    const res = resOf(e), item = itemOf(e), w = where(item, lists); known++; if (res !== 'no') right++; days[e.timestamp.slice(0, 10)] = (days[e.timestamp.slice(0, 10)] || 0) + 1;
+    const res = resOf(e), item = itemOf(e), w = where(item, lists); if (whyOf(e) !== 'empty') { known++; if (res !== 'no') right++; } days[e.timestamp.slice(0, 10)] = (days[e.timestamp.slice(0, 10)] || 0) + 1;
     items[item] = { last: res }; if (!w) total++; else if (whyOf(e) !== 'empty') { const st = at(w.section); st[w.step] = nextState(st[w.step], res, day); } }
   const sections = {}; for (const [k, steps] of Object.entries(S)) { let mark = 0; while (steps[mark]) mark++; sections[k] = { steps, mark }; total += steps.reduce((a, x) => a + (x?.seen || 0), 0); }
   return { sections, items, days, right, known, total };
