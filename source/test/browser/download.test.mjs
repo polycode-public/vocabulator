@@ -65,6 +65,22 @@ test('a stored file that the browser has lost is fetched again, and the list ope
   await again.locator('.learnt div').nth(5).waitFor();
 });
 
+test('a download takes what the app reads, the corrections too, and its button names the size of what it fetches', async t => {
+  const c = catalogue(), files = new Map([c, ...c.hasPart].flatMap(p => p.encoding).map(e => [e.contentUrl, e])), label = n => n > 1e6 ? `${(n / 1e6).toFixed(1)} MB` : `${Math.round(n / 1e3)} kB`;
+  for (const [name, button, text] of [['learn', '#dl', 'dlall'], ['storage', '#ev', 'dlevery']]) {
+    const { page, asked } = await device(t, s, plain);
+    await view(page, name);
+    const before = packs(asked).length, says = await page.locator(button).innerText();
+    await page.locator(button).click();
+    await page.locator(button).waitFor({ state: 'detached' });
+    await page.locator('#dx').waitFor({ state: 'detached' });
+    const came = packs(asked).slice(before).map(u => files.get(u)), names = came.map(e => e.name);
+    assert.equal(says, en(text, { s: label(came.reduce((sum, e) => sum + e.contentSize, 0)) }));
+    assert.ok(names.includes('corrections')); assert.ok(!names.includes('schemes'));
+    assert.deepEqual((await held(page)).sort(), [...new Set(packs(asked))].sort());
+  }
+});
+
 test('the download shows its progress, and a stop ends it for good', async t => {
   const { page, context } = await device(t, s, plain);
   const open = await gate(context, 5);

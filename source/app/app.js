@@ -74,7 +74,7 @@ const isHere = l => packsFor(l).every(p => have.has(p.contentUrl)), size = ps =>
 // Review copy: packs arrive in groups. Without the meta tag each pack is fetched on its own.
 const grouped = !!$('meta[name=packs]'), group = {};
 async function fetchPack(p, how, signal) { const get = async u => { const r = await fetch(u, { cache: how, signal }); if (!r.ok) throw fault(r.status === 429 || r.status >= 500 ? 'net' : 'refused', r.status); return r; };
-  if (!grouped) return (await get(p.contentUrl)).arrayBuffer(); const g = p.name.startsWith('levels') ? 'levels' : /^(posts|definitions)/.test(p.name) ? 'extras' : p.name.replace(/-[a-z]+$/, ''); try { return new TextEncoder().encode((await (group[g] ??= get(`preview/${g}.json`).then(r => r.json())))[p.contentUrl]).buffer; } catch (e) { delete group[g]; throw e; } }
+  if (!grouped) return (await get(p.contentUrl)).arrayBuffer(); const g = p.name.startsWith('levels') ? 'levels' : /^(posts|definitions|schemes|corrections)/.test(p.name) ? 'extras' : p.name.replace(/-[a-z]+$/, ''); try { return new TextEncoder().encode((await (group[g] ??= get(`preview/${g}.json`).then(r => r.json())))[p.contentUrl]).buffer; } catch (e) { delete group[g]; throw e; } }
 const right = async (p, bytes) => !crypto.subtle || [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map(b => b.toString(16).padStart(2, '0')).join('') === p.sha256;
 const flying = new Map(); // a file that two parts of the app want at the same time is asked for once
 async function pull(p, signal) { const u = p.contentUrl;
@@ -96,8 +96,9 @@ const fetchAudio = l => { if (!saver()) for (const p of audioFor(l)) pull(p).cat
 /* ---------- download all: one at a time, and it goes on after a lost connection or a closed page ----------
    `wish` in the store is what the learner asked for. It goes when all is here or when the learner stops. */
 let job = null, jobSays = '';
+const UNREAD = new Set(['schemes']); // the app reads nothing of these files, so no download takes them along
 const scopeNow = () => `${set.home}-${set.target}`;
-function filesOf(scope) { let all; if (scope === 'all') all = [...listed.values()].filter(p => kindOf(p) !== 'model'); else { const [h, g] = scope.split('-'); all = [...cat.encoding.filter(p => [`levels-${TAG[g]}`, `posts-${course(h, g)}`].includes(p.name)), ...inCourse(h, g).flatMap(l => [...packsFor(l, h, g), ...audioFor(l, g)])]; }
+function filesOf(scope) { let all; if (scope === 'all') all = [...listed.values()].filter(p => kindOf(p) !== 'model' && !UNREAD.has(p.name)); else { const [h, g] = scope.split('-'); all = [...cat.encoding.filter(p => [`levels-${TAG[g]}`, `posts-${course(h, g)}`, 'corrections'].includes(p.name)), ...inCourse(h, g).flatMap(l => [...packsFor(l, h, g), ...audioFor(l, g)])]; }
   return [...new Set(all)].filter(p => !have.has(p.contentUrl) && !(saver() && kindOf(p) === 'audio')); }
 async function download(scope, asked = true) { if (job) return; const files = filesOf(scope), stop = new AbortController(), me = job = { scope, stop, got: 0, total: size(files), state: 'run' }; jobSays = ''; drawJob(); let run = null;
   const room = await navigator.storage?.estimate?.().catch(() => null), free = room?.quota ? room.quota - (room.usage || 0) : Infinity;
