@@ -173,6 +173,8 @@ The table `vocabulator-reports` keeps a report with two more fields:
 | `day` | The day that the report came in, in UTC |
 | `expires` | The day 90 days later, in seconds since 1970. DynamoDB deletes the report after it, as a rule within two days |
 
+- A list that is still a draft in `build/lists.json` is on no device, so a report about it is refused.
+- The `id` is the number of the report for good. A correction in `content/corrections/` names it, and the app finds the outcome by it in the lesson file `corrections`.
 - The same `id` twice is stored once, and the first one stays. So a device can send a report again when it got no answer.
 - A day takes 200 reports. After that the answer is 429, and the device can send the report on another day.
 - The table also holds one item for each day, `day#2027-01-02`, with the count of its reports. It has no `item`.

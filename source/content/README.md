@@ -84,7 +84,7 @@ A published lesson file never changes, so a correction is a record of its own. T
   "direction": "write",
   "kind": "accept",
   "answer": "Wat is de prijs?",
-  "reports": [12, 15]
+  "reports": ["q3Zx0_-9AbCdEfGh", "Yb7-kP2mRt5_wXzA"]
 }
 ```
 
@@ -95,7 +95,7 @@ A published lesson file never changes, so a correction is a record of its own. T
 | `direction` | `read` for a read step, `passage` for the passage, and `write` for every other step. It says which question changes. The steps build, write, speak and listen of a sentence share one question |
 | `kind` | `accept`: one more answer is right, for the question. `withdraw`: the question no longer counts. `none`: we read the report, and nothing changes |
 | `answer` | For `accept` alone: the answer, in plain words with no pattern |
-| `reports` | The numbers of the reports, which are the numbers of the issues on GitHub. Each report has one outcome |
+| `reports` | The ids of the reports. The device makes the `id` of a report: 16 characters of URL-safe base64. `isReportId` in `../signal/reports.mjs` is the one place of its form. Each report has one outcome |
 
 There is no field for anything else that a learner wrote.
 
@@ -111,12 +111,12 @@ The build writes one file, `packs/corrections.<hash>.json`. The catalogue names 
     { "id": "market-price", "kind": "accept", "list": "market", "step": "s1-write", "course": "en-GB-nl-NL", "direction": "write", "answer": "Wat is de prijs?" }
   ],
   "reports": {
-    "12": { "outcome": "accept", "change": "market-price" },
-    "15": { "outcome": "accept", "change": "market-price" }
+    "q3Zx0_-9AbCdEfGh": { "outcome": "accept", "change": "market-price" },
+    "Yb7-kP2mRt5_wXzA": { "outcome": "accept", "change": "market-price" }
   }
 }
 ```
 
 - `changes` has each `accept` and each `withdraw`, in the order of the ids. A `withdraw` has no `answer`.
-- `reports` has each report by its number. `outcome` is `accept`, `withdraw` or `none`. `none` has no `change`.
+- `reports` has each report by its id, so a device finds the outcome of a report that it sent. `outcome` is `accept`, `withdraw` or `none`. `none` has no `change`.
 - `format` is 1. A reader that meets another number leaves the file alone.

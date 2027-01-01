@@ -1,6 +1,6 @@
 // The forms of the records in content/, checked by code. content/README.md describes them. Each check gives back messages that name the place,
 // so a writer sees every fault of a file at one time.
-import { expand } from '../app/core.js';
+import { expand } from '../app/core.js'; import { isReportId } from '../signal/reports.mjs';
 export const POS = ['noun', 'properNoun', 'verb', 'adjective', 'adverb', 'pronoun', 'determiner', 'article', 'preposition', 'conjunction', 'numeral', 'interjection', 'particle'];
 export const MODES = ['read', 'write', 'build', 'speak', 'listen'], STEP = /^(s[1-9]\d*-(read|write|build|speak|listen)|passage-passage)$/;
 const CODE = /^[a-z]{2,3}$/, CONCEPT = /^[a-z][a-z0-9-]*$/, isMap = o => !!o && typeof o === 'object' && !Array.isArray(o), text = s => typeof s === 'string' && !!s.trim() && s === s.trim();
@@ -38,4 +38,4 @@ export function checkCorrection(c, { register, courses }, name) { return collect
   const e = register.find(x => x.id === c.list); if (!e) say('list', `"${c.list}" is not in lists.json`); else if (e.draft) say('list', `"${c.list}" is a draft: change the list itself`); else if (!e.steps.includes(c.step)) say('step', `"${c.step}" is no step of ${c.list}`);
   if (!courses.includes(c.course)) say('course', `"${c.course}" is no course. Write it as in a link, such as en-GB-nl-NL`); const right = c.step === 'passage-passage' ? 'passage' : /-read$/.test(c.step) ? 'read' : 'write'; if (c.direction !== right) say('direction', `must be "${right}" for the step ${c.step}`);
   if (c.kind === 'accept') { if (right === 'passage') say('kind', 'cannot be "accept" for a passage, because its answers are fixed'); if (!text(c.answer) || /[[\]{}|]/.test(c.answer)) say('answer', 'must be one answer as a learner writes it, with no pattern'); }
-  if (!Array.isArray(c.reports) || !c.reports.length || !c.reports.every(n => Number.isInteger(n) && n > 0) || new Set(c.reports).size !== c.reports.length) say('reports', 'must be the numbers of the reports: [12, 15]'); }); }
+  if (!Array.isArray(c.reports) || !c.reports.length || !c.reports.every(isReportId) || new Set(c.reports).size !== c.reports.length) say('reports', 'must be the ids of the reports, each one time and of 16 characters: ["q3Zx0_-9AbCdEfGh"]'); }); }

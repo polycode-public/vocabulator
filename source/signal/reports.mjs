@@ -4,6 +4,8 @@ import { where } from '../app/core.js';
 import lists from '../build/lists.json' with { type: 'json' };
 import known from './languages.json' with { type: 'json' };
 
+/** The number of a report: 96 random bits in URL-safe base64, made on the device. A correction in content/corrections/ names the report by it, and the device finds the outcome by it. */
+export const isReportId = id => typeof id === 'string' && /^[A-Za-z0-9_-]{16}$/.test(id);
 /** my-answer: my answer should be right. question: the question or its answer is wrong. other: something else is wrong with it. */
 export const REASONS = ['my-answer', 'question', 'other'];
 /** Four times the longest answer that a lesson accepts, so a learner's own way to say it fits. */
@@ -22,13 +24,13 @@ function only(message, fields) {
   return message;
 }
 
-/** A report as the queue keeps it. A message that is not right throws. */
-export function report(message, now = new Date()) {
+/** A report as the queue keeps it. A message that is not right throws. `register` is the register of lists, and a draft in it is on no device. */
+export function report(message, now = new Date(), register = lists) {
   const { id, item, answer, reason } = only(message, ['id', 'item', 'answer', 'reason']);
-  if (!/^[A-Za-z0-9_-]{16}$/.test(id)) throw Error('bad id'); // 96 bits in URL-safe base64
+  if (!isReportId(id)) throw Error('bad id');
   // The form of itemOf in app/core.js: en-GB-nl-NL/market-s1-read/1.
-  const [, speak, learn] = item.match(/^([a-z]{2,3}-[A-Z]{2})-([a-z]{2,3}-[A-Z]{2})\/[a-z]+-[a-z0-9-]+\/1$/) ?? [];
-  if (!isCourse(speak, learn) || !where(item, lists)) throw Error('bad item');
+  const [, speak, learn, list] = item.match(/^([a-z]{2,3}-[A-Z]{2})-([a-z]{2,3}-[A-Z]{2})\/([a-z]+)-[a-z0-9-]+\/1$/) ?? [];
+  if (!isCourse(speak, learn) || !where(item, register) || register.find(l => l.id === list).draft) throw Error('bad item');
   if (answer.length > LONGEST_ANSWER || !answer.isWellFormed()) throw Error('bad answer');
   if (!REASONS.includes(reason)) throw Error('bad reason');
   const day = now.toISOString().slice(0, 10);

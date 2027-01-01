@@ -34,10 +34,16 @@ test('each refusal of a report has its status, an empty body, and stores nothing
   assert.deepEqual([store.reports, store.totals], [{}, {}]);
 });
 
-test('each step of each list can be reported in each course, also a listening step and an empty answer', () => {
+test('each step of each published list can be reported in each course, also a listening step and an empty answer', () => {
   const lists = JSON.parse(readFileSync(new URL('../build/lists.json', import.meta.url)));
-  for (const { id: list, steps } of lists) for (const step of [...steps, 's2-listen']) for (const course of ['en-GB-nl-NL', 'fr-FR-es-ES']) assert.ok(report(right({ item: `${course}/${list}-${step}/1`, answer: '' }), NOW));
+  for (const { id: list, steps } of lists.filter(l => !l.draft)) for (const step of [...steps, 's2-listen']) for (const course of ['en-GB-nl-NL', 'fr-FR-es-ES']) assert.ok(report(right({ item: `${course}/${list}-${step}/1`, answer: '' }), NOW));
   for (const reason of REASONS) assert.equal(report(right({ reason }), NOW).reason, reason);
+});
+
+test('a report about a list that is a draft is refused, and it is taken when the list is published', () => {
+  const steps = ['s1-read', 's1-write'], item = 'en-GB-nl-NL/harbour-s1-write/1', out = [{ id: 'market', n: 1, steps }], entry = { id: 'harbour', n: 2, steps };
+  assert.throws(() => report(right({ item }), NOW, [...out, { ...entry, draft: true }]), /bad item/); assert.throws(() => report(right({ item }), NOW, out), /bad item/);
+  assert.equal(report(right({ item }), NOW, [...out, entry]).item, item); assert.equal(report(right(), NOW, [...out, { ...entry, draft: true }]).item, right().item);
 });
 
 test('an answer has room for four times the longest one that a lesson accepts', () => {
