@@ -1,6 +1,6 @@
 // Drives dist/ in Chromium, with no model, no download helper and no server function.
 import { test, before, after } from 'node:test'; import assert from 'node:assert/strict'; import { createServer } from 'node:http'; import { mkdtemp, readFile, rm } from 'node:fs/promises'; import { tmpdir } from 'node:os'; import { extname, join } from 'node:path'; import { chromium } from 'playwright';
-import { lists } from '../../build/source.mjs'; import { canonical } from '../../app/core.js'; import { make, UI } from '../../app/strings.js';
+import { lists } from '../../build/content.mjs'; import { canonical } from '../../app/core.js'; import { make, UI } from '../../app/strings.js';
 const dist = new URL('../../dist/', import.meta.url), TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
 const late = lists.find(l => l.id === 'late'), said = (s, g) => canonical(late.sents.find(x => x.id === s).t[g]), en = make('en'); let server, browser, home;
 before(async () => { server = createServer(async (q, r) => { const p = new URL(q.url, 'http://x').pathname; try { const b = await readFile(new URL('.' + (p === '/' ? '/index.html' : p), dist)); r.writeHead(200, { 'content-type': TYPE[extname(p) || '.html'] || 'application/octet-stream' }).end(b); } catch { r.writeHead(404).end(); } });

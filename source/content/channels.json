@@ -1,0 +1,9 @@
+{
+  "scheme": "channel",
+  "label": { "en": "Channel", "nl": "Kanaal", "es": "Canal", "fr": "Canal" },
+  "concepts": {
+    "speech": { "en": "Speech", "nl": "Spreektaal", "es": "Conversación", "fr": "Conversation" },
+    "texting": { "en": "Texting", "nl": "Appen", "es": "Mensajes", "fr": "SMS" },
+    "letters": { "en": "Letters", "nl": "Brieven", "es": "Cartas", "fr": "Lettres" }
+  }
+}

@@ -5,8 +5,9 @@ The product. Nothing here writes outside this folder.
 | Folder | What it holds |
 |---|---|
 | `app/` | The browser app: plain JavaScript modules, styles and brands. `languages/` holds the words of each language that marking needs, and `fsrs.js` the schedule of the reviews. The build adds `catalogue.json`, `packs/` and `preview/` |
-| `build/` | Lesson content, quirk posts, open definitions, word levels, and the scripts that turn them into files. `lists.json` is the permanent register of lists and steps |
+| `build/` | Quirk posts, open definitions, word levels, and the scripts that turn the content into files. `lists.json` is the permanent register of lists and steps |
 | `channel/` | Script, captions and description for each of six videos, written by the build |
+| `content/` | The lessons as records: lists, topics, channels, levels and corrections. [Its own README](content/README.md) says how to write them |
 | `dist/` | The site, made by `npm run site`. It holds everything that the address serves, and nothing else |
 | `mcp/` | The MCP server for AI assistants |
 | `signal/` | The server function for the visit counts, and the program that prints the totals |

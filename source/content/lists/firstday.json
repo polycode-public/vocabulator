@@ -1,0 +1,86 @@
+{
+  "id": "firstday",
+  "kind": "short",
+  "level": "A1",
+  "topic": "corporate",
+  "channel": "speech",
+  "title": {
+    "en": "First day at work",
+    "nl": "Eerste werkdag",
+    "es": "El primer día de trabajo",
+    "fr": "Premier jour au travail"
+  },
+  "can": {
+    "en": "I can say who I am at work and ask when and where something is.",
+    "nl": "Ik kan op het werk zeggen wie ik ben en vragen wanneer en waar iets is.",
+    "es": "Puedo decir quién soy en el trabajo y preguntar cuándo y dónde es algo.",
+    "fr": "Je peux dire qui je suis au travail et demander quand et où se passe quelque chose."
+  },
+  "words": [
+    { "concept": "name", "pos": "noun", "en": "the name", "nl": "de naam", "es": "el nombre", "fr": "le nom" },
+    { "concept": "work", "pos": "verb", "en": "to work", "nl": "werken", "es": "trabajar", "fr": "travailler" },
+    { "concept": "office", "pos": "noun", "en": "the office", "nl": "het kantoor", "es": "la oficina", "fr": "le bureau" },
+    { "concept": "computer", "pos": "noun", "en": "the computer", "nl": "de computer", "es": "el ordenador", "fr": "l’ordinateur" },
+    { "concept": "meeting", "pos": "noun", "en": "the meeting", "nl": "de vergadering", "es": "la reunión", "fr": "la réunion" },
+    { "concept": "colleague", "pos": "noun", "en": "the colleague", "nl": "de collega", "es": "el compañero", "fr": "le collègue" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["[My name is|My name's|I'm|I am|I'm called|I am called] Ana"],
+      "nl": ["[Ik heet|Mijn naam is|Ik ben] Ana"],
+      "es": ["[Me llamo|Mi nombre es|Soy] Ana"],
+      "fr": ["[Je m’appelle|Mon nom est|Je suis|Moi c’est] Ana"]
+    },
+    {
+      "id": "s2",
+      "en": ["I work in this office", "I work here in this office", "[I'm|I am] working in this office"],
+      "nl": ["Ik werk {hier} [op|in] dit kantoor"],
+      "es": ["{Yo} [trabajo|estoy trabajando] en esta oficina"],
+      "fr": ["Je travaille dans ce bureau"]
+    },
+    {
+      "id": "s3",
+      "en": ["The meeting [is|starts] at [nine|9] {o'clock}"],
+      "nl": ["De vergadering [is|begint] om [negen|9] uur"],
+      "es": ["La reunión [es|empieza] a las [nueve|9]"],
+      "fr": ["La réunion [est|commence] à [neuf heures|9 heures|9h|9 h]"],
+      "tips": {
+        "en-es": "Events take “es”: “la reunión es a las nueve”. “Está” is for where a thing is.",
+        "fr-es": "Pour l’heure d’un événement, l’espagnol emploie « es », jamais « está ».",
+        "en-fr": "French keeps the word “heures” after the number.",
+        "es-fr": "En francés la palabra «heures» no se puede omitir.",
+        "es-en": "La hora lleva «at» y ningún artículo: «at nine».",
+        "fr-en": "L’heure prend « at », et « o’clock » est facultatif.",
+        "en-nl": "Clock times take “om”, and “uur” stays in: “om negen uur”."
+      }
+    },
+    {
+      "id": "s4",
+      "en": ["[Where is|Where's] my [computer|PC]?"],
+      "nl": ["Waar [is|staat] mijn [computer|pc]?"],
+      "es": ["¿Dónde está mi [ordenador|computadora|computador]?"],
+      "fr": ["Où [est|se trouve] mon ordinateur ?", "Mon ordinateur est où ?"]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Welcome, Ana! Your desk is next to the window. The team meeting is at ten. Lunch is at one.",
+      "nl": "Welkom, Ana! Je bureau staat naast het raam. De vergadering van het team is om tien uur. De lunch is om één uur.",
+      "es": "¡Bienvenida, Ana! Tu mesa está al lado de la ventana. La reunión del equipo es a las diez. La comida es a la una.",
+      "fr": "Bienvenue, Ana ! Ton bureau est à côté de la fenêtre. La réunion d’équipe est à dix heures. Le déjeuner est à une heure."
+    },
+    "question": {
+      "en": "When is the team meeting?",
+      "nl": "Hoe laat is de vergadering van het team?",
+      "es": "¿A qué hora es la reunión del equipo?",
+      "fr": "À quelle heure est la réunion d’équipe ?"
+    },
+    "options": {
+      "en": ["At ten", "At nine", "At one"],
+      "nl": ["Om tien uur", "Om negen uur", "Om één uur"],
+      "es": ["A las diez", "A las nueve", "A la una"],
+      "fr": ["À dix heures", "À neuf heures", "À une heure"]
+    }
+  }
+}

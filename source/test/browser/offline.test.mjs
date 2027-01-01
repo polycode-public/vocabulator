@@ -11,7 +11,7 @@ import * as playwright from 'playwright';
 import { canonical } from '../../app/core.js';
 import { day } from '../../app/count.js';
 import { make } from '../../app/strings.js';
-import { lists } from '../../build/source.mjs';
+import { lists } from '../../build/content.mjs';
 import { back, publish } from '../../publish/release.mjs';
 import { folderStore } from '../../publish/store.mjs';
 import { typeOf } from '../../publish/types.mjs';

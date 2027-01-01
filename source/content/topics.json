@@ -1,0 +1,8 @@
+{
+  "scheme": "topic",
+  "label": { "en": "Topic", "nl": "Onderwerp", "es": "Tema", "fr": "Thème" },
+  "concepts": {
+    "shopping": { "en": "Shopping", "nl": "Winkelen", "es": "Compras", "fr": "Achats" },
+    "corporate": { "en": "Corporate life", "nl": "Kantoorleven", "es": "Vida de empresa", "fr": "Vie de bureau" }
+  }
+}

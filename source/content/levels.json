@@ -1,0 +1,11 @@
+{
+  "scheme": "level",
+  "label": { "en": "Level", "nl": "Niveau", "es": "Nivel", "fr": "Niveau" },
+  "concepts": {
+    "A1": { "en": "A1, first steps", "nl": "A1, eerste stappen", "es": "A1, primeros pasos", "fr": "A1, premiers pas" },
+    "A2": { "en": "A2, everyday basics", "nl": "A2, dagelijkse basis", "es": "A2, lo básico de cada día", "fr": "A2, les bases du quotidien" },
+    "B1": { "en": "B1, on your own", "nl": "B1, zelfstandig", "es": "B1, por tu cuenta", "fr": "B1, en autonomie" },
+    "B2": { "en": "B2, at ease", "nl": "B2, op je gemak", "es": "B2, con soltura", "fr": "B2, à l’aise" },
+    "C1": { "en": "C1, fluent", "nl": "C1, vloeiend", "es": "C1, con fluidez", "fr": "C1, couramment" }
+  }
+}

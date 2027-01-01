@@ -1,17 +1,21 @@
 // Publishes static packs in standard formats: OntoLex-Lemon JSON-LD for words, QTI 3.0 XML for exercises,
 // schema.org JSON-LD for the catalogue. File names carry a content hash, so a published file never changes.
-// Usage: node build/build.mjs [--out <folder>] [--data <folder>]. A data folder adds lists/*.json and languages/*.json, and its lists.json takes
-// the place of the one here. A language or a list needs data files alone.
+// The lessons come from the records in content/. Usage: node build/build.mjs [--out <folder>] [--data <folder>] [--drafts].
+// A data folder adds lists/*.json, corrections/*.json and languages/*.json, and its lists.json takes the place of the one here. A language or a
+// list needs data files alone. A draft of lists.json stays out, unless --drafts asks for it: a learner must never hold a number that can change.
 import { writeFileSync, readFileSync, readdirSync, existsSync, rmSync, mkdirSync } from 'node:fs'; import { createHash } from 'node:crypto'; import { pathToFileURL } from 'node:url'; import { parseArgs } from 'node:util'; import { resolve } from 'node:path';
-import { lists as written } from './source.mjs'; import { posts, vtt } from './posts.mjs'; import { expand, canonical } from '../app/core.js'; import { checkRegister, published, readRegister } from './lists.mjs';
-const { values: arg } = parseArgs({ options: { out: { type: 'string' }, data: { type: 'string' } } }), folder = p => pathToFileURL(resolve(p) + '/'), app = new URL('../app/', import.meta.url), out = arg.out ? folder(arg.out) : app, data = arg.data && folder(arg.data);
+import { answersOf, known, readCorrections, readLists, readSchemes } from './content.mjs'; import { posts, vtt } from './posts.mjs'; import { expand, canonical } from '../app/core.js'; import { checkRegister, entryOf, readRegister } from './lists.mjs';
+const { values: arg } = parseArgs({ options: { out: { type: 'string' }, data: { type: 'string' }, drafts: { type: 'boolean' } } }), folder = p => pathToFileURL(resolve(p) + '/'), app = new URL('../app/', import.meta.url), out = arg.out ? folder(arg.out) : app, data = arg.data && folder(arg.data);
 const jsonIn = dir => existsSync(dir) ? readdirSync(dir).filter(f => f.endsWith('.json')).sort().map(f => JSON.parse(readFileSync(new URL(f, dir), 'utf8'))) : [];
-const languages = [new URL('languages/', app), ...(data ? [new URL('languages/', data)] : [])].flatMap(jsonIn), lists = [...written, ...jsonIn(new URL('lists/', import.meta.url)), ...(data ? jsonIn(new URL('lists/', data)) : [])];
+const languages = [new URL('languages/', app), ...(data ? [new URL('languages/', data)] : [])].flatMap(jsonIn);
 const own = data && new URL('lists.json', data), register = checkRegister(readRegister(own && existsSync(own) ? own : undefined), own ? readRegister() : []);
+const schemes = readSchemes(), content = new URL('../content/', import.meta.url), written = readLists([new URL('lists/', content), ...(data ? [new URL('lists/', data)] : [])], known(schemes, languages.map(l => l.tag.split('-')[0]))), entries = new Map(written.map(l => [l.id, entryOf(l, register)]));
+for (const e of register) if (!entries.has(e.id) && !e.draft) throw Error(`${e.id} is published, and content/lists/ has no such list`);
+const drafts = written.filter(l => entries.get(l.id).draft), lists = written.filter(l => arg.drafts || !entries.get(l.id).draft).sort((a, b) => entries.get(a.id).n - entries.get(b.id).n);
 const LV = JSON.parse(readFileSync(new URL('levels.json', import.meta.url), 'utf8')), CEFR = ['A1', 'A2', 'B1', 'B2', 'C1'];
 const TAG = Object.fromEntries(languages.map(l => [l.tag.split('-')[0], l.tag])), ARTICLES = Object.fromEntries(languages.map(l => [l.tag.split('-')[0], l.articles || {}])), NS = 'https://vocabulator.polycode.co.uk/';
 if (Object.keys(TAG).length !== languages.length) throw Error('two language files share a language');
-const L = Object.keys(TAG), writtenIn = l => L.filter(g => l.title[g] && l.words.every(w => w.t[g]) && l.sents.every(s => s.t[g]) && (!l.read || (l.read.t[g] && l.read.q[g] && l.read.o[g]))); // the languages that have the whole list
+const L = Object.keys(TAG), writtenIn = l => L.filter(g => l.title[g]);
 const x = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 rmSync(new URL('packs', out), { recursive: true, force: true }); mkdirSync(new URL('packs', out), { recursive: true });
 if (out.href !== app.href) { mkdirSync(new URL('languages', out), { recursive: true }); for (const l of languages) writeFileSync(new URL(`languages/${l.tag}.json`, out), JSON.stringify(l)); }
@@ -51,8 +55,8 @@ const TEXT = all => `<qti-response-declaration identifier="RESPONSE" cardinality
 const pick = (q, opts) => `<qti-choice-interaction response-identifier="RESPONSE" shuffle="true" max-choices="1"><qti-prompt>${x(q)}</qti-prompt>${opts.map((o, i) => `<qti-simple-choice identifier="${'ABC'[i]}">${x(o)}</qti-simple-choice>`).join('')}</qti-choice-interaction>`;
 const uniq = ps => { const seen = new Set(); return ps.flatMap(expand).filter(v => !seen.has(v.toLowerCase()) && seen.add(v.toLowerCase())); };
 const q = (h, t, l) => { const files = {}, base = `${TAG[h]}-${TAG[t]}`, item = writer(files, h);
-  for (const s of l.sents) for (const [mode, from, to] of [['write', h, t], ['read', t, h]]) { const all = uniq(s.t[to]);
-    item(`${l.id}-${s.id}-${mode}`, canonical(s.t[from]), TEXT(all), `<p xml:lang="${TAG[from]}">${x(canonical(s.t[from]))}</p><p><qti-text-entry-interaction response-identifier="RESPONSE" expected-length="${Math.ceil(all[0].length * 1.5)}"/></p>`, s.tip?.[t]?.[h], 'map_response'); }
+  for (const s of l.sents) for (const [mode, from, to] of [['write', h, t], ['read', t, h]]) { const all = uniq(answersOf(s, h, t, to)), ask = canonical(answersOf(s, h, t, from));
+    item(`${l.id}-${s.id}-${mode}`, ask, TEXT(all), `<p xml:lang="${TAG[from]}">${x(ask)}</p><p><qti-text-entry-interaction response-identifier="RESPONSE" expected-length="${Math.ceil(all[0].length * 1.5)}"/></p>`, s.tip?.[t]?.[h], 'map_response'); }
   if (l.read) item(`${l.id}-passage`, l.title[h], CHOICE, `<div xml:lang="${TAG[t]}">${l.read.t[t].split('\n').map(p => `<p>${x(p)}</p>`).join('')}</div>${pick(l.read.q[h], l.read.o[h])}`, null, 'match_correct');
   return JSON.stringify({ id: `${base}/${l.id}`, rev: 1, license: BYSA, format: 'QTI 3.0, one qti-assessment-item per file', files }); };
 
@@ -61,14 +65,21 @@ const postPack = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Bl
   p.cues.forEach((c, i) => c.options ? item(`q-${p.id}-${i + 1}-watch`, c.q, CHOICE, pick(c.q, c.options), null, 'match_correct') : item(`q-${p.id}-${i + 1}-type`, c.q, TEXT(uniq(c.accept)), `<p>${x(c.q)}</p><p><qti-text-entry-interaction response-identifier="RESPONSE" expected-length="40"/></p>`, null, 'map_response'));
   return { '@type': 'BlogPosting', '@id': `${NS}#q.${p.id}`, identifier: p.id, headline: p.title, abstract: p.hook, articleBody: p.body, workExample: p.examples, about: p.cite, isPartOf: p.list,
     video: { '@type': 'VideoObject', name: p.title, duration: `PT${p.seconds}S`, embedUrl: p.youtube, captions: vtt(p), clock: p.lines.filter(l => l[3]).map(l => [l[0], l[3]]), hasPart: p.cues.map((c, i) => ({ '@type': 'Clip', startOffset: c.at, item: `q-${p.id}-${i + 1}-${c.options ? 'watch' : 'type'}` })) }, files }; }) });
-const extra = [put('posts-en-GB-nl-NL', 'jsonld', 'application/ld+json', postPack, { license: BYSA }), put('definitions-nl-NL', 'json', 'application/json', readFileSync(new URL('defs/nl.json', import.meta.url), 'utf8'), { inLanguage: 'nl-NL', license: BYSA })];
+/* topics, channels and levels: SKOS concept schemes */
+const label = o => L.filter(g => o[g]).map(g => ({ '@value': o[g], '@language': TAG[g] })), skos = JSON.stringify({ '@context': { skos: CTX.skos, dct: CTX.dct, cw: CTX.cw }, 'dct:license': { '@id': BYSA }, '@graph': Object.values(schemes).flatMap(s => { const at = 'cw:' + s.scheme, ids = Object.keys(s.concepts); return [
+  { '@id': at, '@type': 'skos:ConceptScheme', 'skos:prefLabel': label(s.label), 'skos:hasTopConcept': ids.map(id => ({ '@id': `${at}/${id}` })) }, ...ids.map(id => ({ '@id': `${at}/${id}`, '@type': 'skos:Concept', 'skos:notation': id, 'skos:prefLabel': label(s.concepts[id]), 'skos:inScheme': { '@id': at }, 'skos:topConceptOf': { '@id': at } }))]; }) }, null, 1);
+
+/* corrections: what learners' reports changed. The file is there with no correction too, so a reader needs no second case. */
+const COURSES = L.flatMap(h => L.filter(t => t !== h).map(t => `${TAG[h]}-${TAG[t]}`)), fixes = [new URL('corrections/', content), ...(data ? [new URL('corrections/', data)] : [])].flatMap(d => readCorrections({ register, courses: COURSES }, d));
+const corrections = JSON.stringify({ format: 1, license: BYSA, changes: fixes.filter(c => c.kind !== 'none').map(c => ({ id: c.id, kind: c.kind, list: c.list, step: c.step, course: c.course, direction: c.direction, ...(c.kind === 'accept' ? { answer: c.answer } : {}) })), reports: Object.fromEntries(fixes.flatMap(c => c.reports.map(n => [n, c.kind === 'none' ? { outcome: 'none' } : { outcome: c.kind, change: c.id }]))) }, null, 1);
+const extra = [put('posts-en-GB-nl-NL', 'jsonld', 'application/ld+json', postPack, { license: BYSA }), put('definitions-nl-NL', 'json', 'application/json', readFileSync(new URL('defs/nl.json', import.meta.url), 'utf8'), { inLanguage: 'nl-NL', license: BYSA }), put('schemes', 'jsonld', 'application/ld+json', skos, { license: BYSA }), put('corrections', 'json', 'application/json', corrections, { license: BYSA })];
 const lv = L.filter(g => LV[g]).map(g => put(`levels-${TAG[g]}`, 'jsonld', 'application/ld+json', levels(g), { inLanguage: TAG[g], license: NCSA }));
-const parts = lists.map(l => { const { n, steps } = published(l, register), here = writtenIn(l), lex = Object.fromEntries(here.map(g => [g, put(`lexicon-${TAG[g]}-${l.id}`, 'jsonld', 'application/ld+json', lexicon(l, g), { inLanguage: TAG[g], license: BYSA })])), pairs = [];
+const parts = lists.map(l => { const { n, steps } = entries.get(l.id), here = writtenIn(l), lex = Object.fromEntries(here.map(g => [g, put(`lexicon-${TAG[g]}-${l.id}`, 'jsonld', 'application/ld+json', lexicon(l, g), { inLanguage: TAG[g], license: BYSA })])), pairs = [];
   for (const h of here) for (const t of here) if (h !== t) pairs.push(put(`items-${TAG[h]}-${TAG[t]}-${l.id}`, 'json', 'application/json', q(h, t, l), { inLanguage: TAG[h], about: { '@type': 'Language', alternateName: TAG[t] }, license: BYSA }));
-  return { '@type': 'LearningResource', '@id': NS + 'list/' + l.id, identifier: l.id, position: n, steps, name: here.map(g => ({ '@value': l.title[g], '@language': TAG[g] })), keywords: [l.topic, l.channel], learningResourceType: 'vocabulary list with exercises',
+  return { '@type': 'LearningResource', '@id': NS + 'list/' + l.id, identifier: l.id, position: n, steps, name: here.map(g => ({ '@value': l.title[g], '@language': TAG[g] })), keywords: [l.topic, l.channel], ...(l.can ? { teaches: here.map(g => ({ '@value': l.can[g], '@language': TAG[g] })) } : {}), learningResourceType: 'vocabulary list with exercises',
     numberOfWords: l.words.length, numberOfItems: l.sents.length * 2 + (l.read ? 1 : 0), encoding: [...Object.values(lex), ...pairs] }; });
 writeFileSync(new URL('catalogue.json', out), JSON.stringify({ '@context': ['https://schema.org', { numberOfWords: NS + 'ns#numberOfWords', steps: { '@id': NS + 'ns#steps', '@container': '@list' } }], '@type': 'LearningResource', '@id': NS + 'catalogue', name: 'Polycode Vocabulator sample catalogue', version: '2', license: BYSA, inLanguage: Object.values(TAG), encoding: [...lv, ...extra], hasPart: parts }));
 // A review copy whose page has <meta name="packs" content="grouped"> fetches packs in 16 groups. The site serves each file on its own.
-const groups = {}; for (const m of media) (groups[m.name.startsWith('levels') ? 'levels' : /^(posts|definitions)/.test(m.name) ? 'extras' : m.name.replace(/-[a-z]+$/, '')] ??= {})[m.contentUrl] = readFileSync(new URL(m.contentUrl, out), 'utf8');
+const groups = {}; for (const m of media) (groups[m.name.startsWith('levels') ? 'levels' : /^(posts|definitions|schemes|corrections)/.test(m.name) ? 'extras' : m.name.replace(/-[a-z]+$/, '')] ??= {})[m.contentUrl] = readFileSync(new URL(m.contentUrl, out), 'utf8');
 rmSync(new URL('preview', out), { recursive: true, force: true }); mkdirSync(new URL('preview', out)); for (const [g, f] of Object.entries(groups)) writeFileSync(new URL(`preview/${g}.json`, out), JSON.stringify(f));
-console.log(Object.keys(groups).length, 'preview groups;', media.length, 'packs', media.reduce((a, p) => a + p.contentSize, 0), 'bytes');
+console.log(Object.keys(groups).length, 'preview groups;', media.length, 'packs', media.reduce((a, p) => a + p.contentSize, 0), 'bytes;', drafts.length ? `${drafts.length} drafts ${arg.drafts ? 'in' : 'left out'}: ${drafts.map(l => l.id).join(', ')}` : 'no drafts');

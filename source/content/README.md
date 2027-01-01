@@ -1,0 +1,122 @@
+# Content
+
+The records that the lessons are built from. People and agents write them, and a review reads them. The licence of everything here is CC BY-SA 4.0.
+
+| Path | What it holds |
+|---|---|
+| `lists/<id>.json` | One list: its words, its sentence pairs and its passage |
+| `topics.json`, `channels.json`, `levels.json` | What a list can be tagged with, with a label in each language of the app. The build writes them out as SKOS |
+| `kinds.json` | The two sizes of a list, and the steps of each, in the order that a learner meets them |
+| `corrections/<name>.json` | What the learners' reports changed in lists that are published |
+
+`npm run build` checks each record, and its messages name the file and the place. `../build/records.mjs` holds the checks.
+
+**No level data here.** A list has a level as a whole, and that is our own choice. The level of a word comes from NT2Lex, under another licence, in files of its own.
+
+## A list
+
+```json
+{
+  "id": "example",
+  "steps": ["s1-read", "s2-build", "s1-write", "passage-passage"],
+  "level": "A1",
+  "topic": "shopping",
+  "channel": "speech",
+  "title": { "en": "At the market", "nl": "Op de markt" },
+  "can": { "en": "I can ask the price.", "nl": "Ik kan naar de prijs vragen." },
+  "words": [
+    { "concept": "price", "pos": "noun", "en": "the price", "nl": "de prijs" },
+    { "concept": "buy", "pos": "verb", "en": "to buy", "nl": "kopen" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["How much [is this|does this cost]?"],
+      "nl": ["[Hoeveel|Wat] kost [dit|dat]?"],
+      "tips": { "en-nl": "Dutch has no “does”." }
+    },
+    {
+      "id": "s2",
+      "en": ["I [want|would like] {some} bread"],
+      "nl": ["Ik wil {graag} brood"]
+    }
+  ],
+  "passage": {
+    "text": { "en": "The bag costs ten cents.", "nl": "De tas kost tien cent." },
+    "question": { "en": "How much is the bag?", "nl": "Hoeveel kost de tas?" },
+    "options": { "en": ["Ten cents", "Two euros", "It is free"], "nl": ["Tien cent", "Twee euro", "Het is gratis"] }
+  }
+}
+```
+
+| Field | Rule |
+|---|---|
+| `id` | Small letters alone. It is the name of the file, and links hold it for good |
+| `kind` | `"full"` for a list of the course: 18 to 22 words, 10 pairs, a passage and 28 steps. `"short"` is the size of the six lists of the preview. A list with a size of its own has `steps` in its place |
+| `level`, `topic`, `channel` | An id of `levels.json`, `topics.json` and `channels.json` |
+| `title` | Its languages are the languages of the list. Every text below then has all of them |
+| `can` | What the learner can do after the list, in our own words, from “I can” |
+| `words` | One line for each word. `concept` is the meaning, the same for all languages and all lists. A noun has its article, and an English verb has “to”. `pos` is the word class of LexInfo |
+| `pairs` | `s1`, `s2` and so on. Each language has the answers that are right in it |
+| `tips` | A note for one course, written `<home>-<target>`, in the home language |
+| `only` | Seldom needed: answers for one course alone, such as `{ "en-nl": { "nl": ["…"] } }`. They take the place of the answers above |
+| `passage` | `options` has three answers, and the first one is right. The app mixes them |
+
+**Answers are patterns.** `[a|b]` is one of these, and the learner sees the first. `{a}` can be left out, and the learner does not see it. `[a|]` can be left out, and the learner sees it. Patterns do not go inside each other. The first form of the first pattern is the prompt and the shown answer.
+
+## The register
+
+`../build/lists.json` holds the number and the steps of each list. A new list goes in with the next number and `"draft": true`. A draft can change, and it stays off the site. `node build/build.mjs --drafts` builds it too. This command makes it published, for good:
+
+```bash
+node build/lists.mjs publish <id>
+```
+
+## A correction
+
+A published lesson file never changes, so a correction is a record of its own. The file name is the id of the change.
+
+```json
+{
+  "list": "market",
+  "step": "s1-write",
+  "course": "en-GB-nl-NL",
+  "direction": "write",
+  "kind": "accept",
+  "answer": "Wat is de prijs?",
+  "reports": [12, 15]
+}
+```
+
+| Field | Rule |
+|---|---|
+| `list`, `step` | A published list, and the step that was reported |
+| `course` | As in a link: the home language and then the language to learn |
+| `direction` | `read` for a read step, `passage` for the passage, and `write` for every other step. It says which question changes. The steps build, write, speak and listen of a sentence share one question |
+| `kind` | `accept`: one more answer is right, for the question. `withdraw`: the question no longer counts. `none`: we read the report, and nothing changes |
+| `answer` | For `accept` alone: the answer, in plain words with no pattern |
+| `reports` | The numbers of the reports, which are the numbers of the issues on GitHub. Each report has one outcome |
+
+There is no field for anything else that a learner wrote.
+
+### The public file
+
+The build writes one file, `packs/corrections.<hash>.json`. The catalogue names it as `corrections`, with its SHA-256. It is there when there is no correction too: then `changes` is `[]` and `reports` is `{}`.
+
+```json
+{
+  "format": 1,
+  "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "changes": [
+    { "id": "market-price", "kind": "accept", "list": "market", "step": "s1-write", "course": "en-GB-nl-NL", "direction": "write", "answer": "Wat is de prijs?" }
+  ],
+  "reports": {
+    "12": { "outcome": "accept", "change": "market-price" },
+    "15": { "outcome": "accept", "change": "market-price" }
+  }
+}
+```
+
+- `changes` has each `accept` and each `withdraw`, in the order of the ids. A `withdraw` has no `answer`.
+- `reports` has each report by its number. `outcome` is `accept`, `withdraw` or `none`. `none` has no `change`.
+- `format` is 1. A reader that meets another number leaves the file alone.

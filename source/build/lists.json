@@ -1,8 +1,8 @@
 [
- {"id":"market","n":1,"steps":["s1-read","s2-build","s1-write","s3-read","s2-write","s4-speak","s3-write","passage-passage","s2-read","s4-read","s3-build","s4-write"]},
- {"id":"groceries","n":2,"steps":["s1-read","s2-build","s1-write","s3-read","s2-write","s4-speak","s3-write","passage-passage","s2-read","s4-read","s3-build","s4-write"]},
- {"id":"firstday","n":3,"steps":["s1-read","s2-build","s1-write","s3-read","s2-write","s4-speak","s3-write","passage-passage","s2-read","s4-read","s3-build","s4-write"]},
- {"id":"client","n":4,"steps":["s1-read","s2-build","s1-write","s3-read","s2-write","s4-speak","s3-write","passage-passage","s2-read","s4-read","s3-build","s4-write"]},
- {"id":"returns","n":5,"steps":["s1-read","s2-build","s1-write","s3-read","s2-write","s4-speak","s3-write","passage-passage","s2-read","s4-read","s3-build","s4-write"]},
- {"id":"late","n":6,"steps":["s1-read","s2-build","s1-write","s3-read","s2-write","s4-speak","s3-write","passage-passage","s2-read","s4-read","s3-build","s4-write"]}
+ {"id":"market","n":1,"steps":["s1-read","s2-build","s1-write","s3-read","s2-write","s4-speak","s3-write","passage-passage","s2-read","s4-read","s3-build","s4-write"],"published":1,"seal":"96f98897ad4d5200"},
+ {"id":"groceries","n":2,"steps":["s1-read","s2-build","s1-write","s3-read","s2-write","s4-speak","s3-write","passage-passage","s2-read","s4-read","s3-build","s4-write"],"published":2,"seal":"ff50acf62161e90b"},
+ {"id":"firstday","n":3,"steps":["s1-read","s2-build","s1-write","s3-read","s2-write","s4-speak","s3-write","passage-passage","s2-read","s4-read","s3-build","s4-write"],"published":3,"seal":"92eea8418f3a26db"},
+ {"id":"client","n":4,"steps":["s1-read","s2-build","s1-write","s3-read","s2-write","s4-speak","s3-write","passage-passage","s2-read","s4-read","s3-build","s4-write"],"published":4,"seal":"d75fc07a2ccbf05a"},
+ {"id":"returns","n":5,"steps":["s1-read","s2-build","s1-write","s3-read","s2-write","s4-speak","s3-write","passage-passage","s2-read","s4-read","s3-build","s4-write"],"published":5,"seal":"0778a5deb42a4777"},
+ {"id":"late","n":6,"steps":["s1-read","s2-build","s1-write","s3-read","s2-write","s4-speak","s3-write","passage-passage","s2-read","s4-read","s3-build","s4-write"],"published":6,"seal":"6b370e15acb7788f"}
 ]

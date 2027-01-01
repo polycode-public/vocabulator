@@ -1,0 +1,12 @@
+{
+  "short": {
+    "words": [6, 6],
+    "pairs": 4,
+    "steps": ["s1-read", "s2-build", "s1-write", "s3-read", "s2-write", "s4-speak", "s3-write", "passage-passage", "s2-read", "s4-read", "s3-build", "s4-write"]
+  },
+  "full": {
+    "words": [18, 22],
+    "pairs": 10,
+    "steps": ["s1-read", "s2-read", "s1-build", "s3-read", "s2-speak", "s1-write", "s4-read", "s3-build", "s2-write", "s5-read", "s4-write", "s3-write", "s6-read", "s5-speak", "s6-build", "s7-read", "s5-write", "passage-passage", "s8-read", "s7-write", "s6-write", "s9-read", "s8-speak", "s9-build", "s10-read", "s8-write", "s9-write", "s10-write"]
+  }
+}
