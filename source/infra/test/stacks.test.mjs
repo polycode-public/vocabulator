@@ -6,6 +6,7 @@ import { test } from 'node:test';
 import { pathToFileURL } from 'node:url';
 import { runInNewContext } from 'node:vm';
 import { ALARMS } from '../lib/alarms.mjs';
+import { COUNT_FILES, REPORT_FILES, STATS_FILES } from '../lib/signal-code.mjs';
 import { build } from '../lib/stacks.mjs';
 import { answerFor, keptTooLong, logs, missingTags, publicBuckets, reportsKept, shownSecrets, wideRights, wildcardPrincipals } from './checks.mjs';
 
@@ -271,49 +272,93 @@ test('deploy:site deploys the certificate, then the function, then the site', ()
   assert.ok(needs('vocabulator-site').includes('vocabulator-signal'));
 });
 
-test('the bundle runs alone: it adds a visit to the table, and tries again when two visits meet', async t => {
-  const folder = mkdtempSync(join(tmpdir(), 'bundle-')), sdk = join(folder, 'node_modules/@aws-sdk/client-dynamodb');
+/** How each function is tried with its bundle alone: in an empty folder, with pretended AWS packages that put each call in `sent`. */
+const ALONE = {
+  'vocabulator-count': {
+    does: 'it adds a visit to the table, and tries again when two visits meet', files: COUNT_FILES, environment: { TOTALS_TABLE: 'a-table' },
+    packages: { 'client-dynamodb': `export class DynamoDBClient { async send(c) { globalThis.sent.push(c.input); if (globalThis.sent.length === 1) throw Object.assign(new Error('x'), { name: 'TransactionCanceledException' }); } }
+export class TransactWriteItemsCommand { constructor(input) { this.input = input; } }` },
+    async use(handler, sent) {
+      const d = new Date().toISOString().slice(0, 10), post = body => handler({ rawPath: '/signal/count', requestContext: { http: { method: 'POST' } }, body });
+      assert.equal((await post(JSON.stringify({ d, visit: { new: false, week: false, month: true, course: 'en-nl' }, n: { lesson: 2 } }))).statusCode, 204);
+      assert.equal(sent.length, 2); // the first was refused, and the second is the same
+      assert.deepEqual(sent[1], sent[0]);
+      assert.deepEqual(sent[1].TransactItems.map(i => i.Update), [
+        { TableName: 'a-table', Key: { pk: { S: `D#${d}` } }, UpdateExpression: 'ADD #k0 :n0, #k1 :n1, #k2 :n2', ExpressionAttributeNames: { '#k0': 'visitors', '#k1': 'course:en-nl', '#k2': 'lesson' }, ExpressionAttributeValues: { ':n0': { N: '1' }, ':n1': { N: '1' }, ':n2': { N: '2' } } },
+        { TableName: 'a-table', Key: { pk: { S: `M#${d.slice(0, 7)}` } }, UpdateExpression: 'ADD #k0 :n0', ExpressionAttributeNames: { '#k0': 'visitors' }, ExpressionAttributeValues: { ':n0': { N: '1' } } },
+      ]);
+      assert.equal((await post('{')).statusCode, 400);
+      assert.equal(sent.length, 2);
+    },
+  },
+  'vocabulator-report': {
+    does: 'it stores a report with its last day, and counts a request', files: REPORT_FILES, environment: { TOTALS_TABLE: 'the-totals', REPORTS_TABLE: 'the-reports' },
+    packages: { 'client-dynamodb': `export class DynamoDBClient { async send(c) { globalThis.sent.push(c.input); } }
+export class TransactWriteItemsCommand { constructor(input) { this.input = input; } }
+export class UpdateItemCommand { constructor(input) { this.input = input; } }` },
+    async use(handler, sent) {
+      const day = new Date().toISOString().slice(0, 10), post = (rawPath, body) => handler({ rawPath, requestContext: { http: { method: 'POST' } }, body: JSON.stringify(body) });
+      assert.equal((await post('/signal/report', { id: 'AAAAAAAAAAAAAAAA', item: 'en-GB-nl-NL/market-s1-read/1', answer: 'x', reason: 'other' })).statusCode, 204);
+      const [count, report] = sent[0].TransactItems.map(i => i.Update), expires = { N: String(Date.parse(day) / 1000 + 90 * 86400) };
+      assert.deepEqual([count.TableName, count.Key, report.TableName, report.Key], ['the-reports', { id: { S: `day#${day}` } }, 'the-reports', { id: { S: 'AAAAAAAAAAAAAAAA' } }]);
+      assert.deepEqual([count.ExpressionAttributeValues[':expires'], report.ExpressionAttributeValues[':expires']], [expires, expires]);
+      assert.equal((await post('/signal/request', { speak: 'en-GB', learn: 'cy' })).statusCode, 204);
+      assert.deepEqual([sent[1].TableName, sent[1].Key], ['the-totals', { pk: { S: 'L#en-GB>cy' } }]);
+      assert.equal((await post('/signal/count', {})).statusCode, 404);
+    },
+  },
+  'vocabulator-stats': {
+    does: 'it refuses a wrong key before it reads the table, and gives the totals to the right one', files: STATS_FILES, environment: { TOTALS_TABLE: 'the-totals', STATS_KEY_NAME: 'the-key' },
+    packages: {
+      'client-dynamodb': `export class DynamoDBClient { async send(c) { globalThis.sent.push(c.input); return { Items: [{ pk: { S: 'L#en-GB>cy' }, requests: { N: '2' } }] }; } }
+export class ScanCommand { constructor(input) { this.input = input; } }`,
+      'client-secrets-manager': `export class SecretsManagerClient { async send(c) { globalThis.sent.push(c.input); return { SecretString: 'right' }; } }
+export class GetSecretValueCommand { constructor(input) { this.input = input; } }`,
+    },
+    async use(handler, sent) {
+      const get = (key, rawPath = '/signal/stats') => handler({ rawPath, requestContext: { http: { method: 'GET' } }, headers: { 'x-stats-key': key } });
+      assert.equal((await get('wrong')).statusCode, 401);
+      assert.deepEqual(sent, [{ SecretId: 'the-key' }]);
+      const right = await get('right');
+      assert.deepEqual([right.statusCode, JSON.parse(right.body)], [200, { 'L#en-GB>cy': { requests: 2 } }]);
+      assert.deepEqual(sent.slice(1).map(x => x.TableName), ['the-totals']);
+      assert.equal((await get('right', '/signal/count')).statusCode, 404);
+    },
+  },
+};
+
+/** The handler of a function from its bundle alone. `without` takes one of its files out first. */
+async function alone(t, name, without) {
+  const folder = mkdtempSync(join(tmpdir(), 'bundle-')), { packages, environment } = ALONE[name];
   t.after(() => rmSync(folder, { recursive: true, force: true }));
-  cpSync(bundleOf('vocabulator-count'), folder, { recursive: true });
-  mkdirSync(sdk, { recursive: true });
-  writeFileSync(join(sdk, 'package.json'), '{"type":"module","exports":"./index.js"}');
-  writeFileSync(join(sdk, 'index.js'), `export class DynamoDBClient { async send(c) { globalThis.sent.push(c.input); if (globalThis.sent.length === 1) throw Object.assign(new Error('x'), { name: 'TransactionCanceledException' }); } }
-export class TransactWriteItemsCommand { constructor(input) { this.input = input; } }`);
+  cpSync(bundleOf(name), folder, { recursive: true });
+  if (without) rmSync(join(folder, without), { recursive: true });
+  for (const [p, text] of Object.entries(packages)) {
+    const at = join(folder, 'node_modules/@aws-sdk', p);
+    mkdirSync(at, { recursive: true });
+    writeFileSync(join(at, 'package.json'), '{"type":"module","exports":"./index.js"}');
+    writeFileSync(join(at, 'index.js'), text);
+  }
   globalThis.sent = [];
-  process.env.TOTALS_TABLE = 'a-table';
-  const { handler } = await import(pathToFileURL(join(folder, functionOf('vocabulator-count').Handler.replace(/\.handler$/, '.mjs')))), d = new Date().toISOString().slice(0, 10);
-  const post = body => handler({ rawPath: '/signal/count', requestContext: { http: { method: 'POST' } }, body });
-  assert.equal((await post(JSON.stringify({ d, visit: { new: false, week: false, month: true, course: 'en-nl' }, n: { lesson: 2 } }))).statusCode, 204);
-  assert.equal(globalThis.sent.length, 2); // the first was refused, and the second is the same
-  assert.deepEqual(globalThis.sent[1], globalThis.sent[0]);
-  assert.deepEqual(globalThis.sent[1].TransactItems.map(i => i.Update), [
-    { TableName: 'a-table', Key: { pk: { S: `D#${d}` } }, UpdateExpression: 'ADD #k0 :n0, #k1 :n1, #k2 :n2', ExpressionAttributeNames: { '#k0': 'visitors', '#k1': 'course:en-nl', '#k2': 'lesson' }, ExpressionAttributeValues: { ':n0': { N: '1' }, ':n1': { N: '1' }, ':n2': { N: '2' } } },
-    { TableName: 'a-table', Key: { pk: { S: `M#${d.slice(0, 7)}` } }, UpdateExpression: 'ADD #k0 :n0', ExpressionAttributeNames: { '#k0': 'visitors' }, ExpressionAttributeValues: { ':n0': { N: '1' } } },
-  ]);
-  assert.equal((await post('{')).statusCode, 400);
-  assert.equal(globalThis.sent.length, 2);
+  Object.assign(process.env, environment);
+  return (await import(pathToFileURL(join(folder, functionOf(name).Handler.replace(/\.handler$/, '.mjs'))))).handler;
+}
+/** The functions of the templates that ALONE does not try. */
+const untried = all => Object.values(all).flatMap(s => Object.values(s.Resources)).filter(r => r.Type === 'AWS::Lambda::Function').map(r => r.Properties.FunctionName ?? 'a function with no name').filter(name => !Object.hasOwn(ALONE, name));
+
+for (const [name, { does, use }] of Object.entries(ALONE)) test(`the bundle of ${name} runs alone: ${does}`, async t => use(await alone(t, name), globalThis.sent));
+
+test('a bundle with one of its files taken out does not run', async t => {
+  for (const [name, { files }] of Object.entries(ALONE)) for (const file of files) await assert.rejects(alone(t, name, file), { code: /^(ERR_MODULE_NOT_FOUND|ENOENT)$/ }, `${name} with no ${file}`);
 });
 
-test('the bundle of the second function runs alone: it stores a report with its last day, and counts a request', async t => {
-  const folder = mkdtempSync(join(tmpdir(), 'bundle-')), sdk = join(folder, 'node_modules/@aws-sdk/client-dynamodb');
-  t.after(() => rmSync(folder, { recursive: true, force: true }));
-  cpSync(bundleOf('vocabulator-report'), folder, { recursive: true });
-  mkdirSync(sdk, { recursive: true });
-  writeFileSync(join(sdk, 'package.json'), '{"type":"module","exports":"./index.js"}');
-  writeFileSync(join(sdk, 'index.js'), `export class DynamoDBClient { async send(c) { globalThis.sent.push(c.input); } }
-export class TransactWriteItemsCommand { constructor(input) { this.input = input; } }
-export class UpdateItemCommand { constructor(input) { this.input = input; } }`);
-  globalThis.sent = [];
-  Object.assign(process.env, { TOTALS_TABLE: 'the-totals', REPORTS_TABLE: 'the-reports' });
-  const { handler } = await import(pathToFileURL(join(folder, functionOf('vocabulator-report').Handler.replace(/\.handler$/, '.mjs')))), day = new Date().toISOString().slice(0, 10);
-  const post = (rawPath, body) => handler({ rawPath, requestContext: { http: { method: 'POST' } }, body: JSON.stringify(body) });
-  assert.equal((await post('/signal/report', { id: 'AAAAAAAAAAAAAAAA', item: 'en-GB-nl-NL/market-s1-read/1', answer: 'x', reason: 'other' })).statusCode, 204);
-  const [count, report] = globalThis.sent[0].TransactItems.map(i => i.Update), expires = { N: String(Date.parse(day) / 1000 + 90 * 86400) };
-  assert.deepEqual([count.TableName, count.Key, report.TableName, report.Key], ['the-reports', { id: { S: `day#${day}` } }, 'the-reports', { id: { S: 'AAAAAAAAAAAAAAAA' } }]);
-  assert.deepEqual([count.ExpressionAttributeValues[':expires'], report.ExpressionAttributeValues[':expires']], [expires, expires]);
-  assert.equal((await post('/signal/request', { speak: 'en-GB', learn: 'cy' })).statusCode, 204);
-  assert.deepEqual([globalThis.sent[1].TableName, globalThis.sent[1].Key], ['the-totals', { pk: { S: 'L#en-GB>cy' } }]);
-  assert.equal((await post('/signal/count', {})).statusCode, 404);
+test('the bundle of every function is run alone, and a new function with no such test is refused', () => {
+  assert.deepEqual(untried(templates), []);
+  for (const [stack, Properties, name] of [['vocabulator-signal', { FunctionName: 'vocabulator-fourth' }, 'vocabulator-fourth'], ['vocabulator-site', {}, 'a function with no name']]) {
+    const copy = structuredClone(templates);
+    copy[stack].Resources.Fourth = { Type: 'AWS::Lambda::Function', Properties };
+    assert.deepEqual(untried(copy), [name]);
+  }
 });
 
 test('a public bucket is refused', () => refuses(publicBuckets, {
