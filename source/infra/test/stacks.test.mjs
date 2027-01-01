@@ -6,25 +6,28 @@ import { test } from 'node:test';
 import { pathToFileURL } from 'node:url';
 import { runInNewContext } from 'node:vm';
 import { build } from '../lib/stacks.mjs';
-import { answerFor, keptTooLong, logs, missingTags, publicBuckets, wildcardPrincipals } from './checks.mjs';
+import { answerFor, keptTooLong, logs, missingTags, publicBuckets, reportsKept, wideRights, wildcardPrincipals } from './checks.mjs';
 
 const assembly = build().synth();
 const templates = Object.fromEntries(assembly.stacks.map(s => [s.stackName, s.template]));
 const site = templates['vocabulator-site'], signal = templates['vocabulator-signal'];
 const only = (template, type) => { const found = Object.values(template.Resources).filter(r => r.Type === type); assert.equal(found.length, 1, type); return found[0]; };
-const theFunction = only(signal, 'AWS::Lambda::Function').Properties;
-const bundle = join(assembly.directory, `asset.${theFunction.Code.S3Key.replace('.zip', '')}`);
-const code = Object.fromEntries(readdirSync(bundle, { recursive: true, withFileTypes: true }).filter(f => f.isFile())
-  .map(f => join(f.parentPath, f.name)).map(f => [f.slice(bundle.length + 1), readFileSync(f, 'utf8')]));
+// `name` is what the resource is called in AWS: the one property of its kind.
+const named = (template, type, name) => { const found = Object.values(template.Resources).filter(r => r.Type === type && Object.values(r.Properties).includes(name)); assert.equal(found.length, 1, `${type} ${name}`); return found[0].Properties; };
+const functionOf = name => named(signal, 'AWS::Lambda::Function', name), bundleOf = name => join(assembly.directory, `asset.${functionOf(name).Code.S3Key.replace('.zip', '')}`);
+const code = Object.fromEntries(['vocabulator-count', 'vocabulator-report'].map(name => { const bundle = bundleOf(name); return [name, Object.fromEntries(readdirSync(bundle, { recursive: true, withFileTypes: true }).filter(f => f.isFile())
+  .map(f => join(f.parentPath, f.name)).map(f => [f.slice(bundle.length + 1), readFileSync(f, 'utf8')]))]; }));
 const config = only(site, 'AWS::CloudFront::Distribution').Properties.DistributionConfig;
 
 /** The faults of a check on a copy of the templates, after one change. */
 function seeded(check, change) {
-  const copy = structuredClone(templates), files = { ...code }, s = copy['vocabulator-site'], g = copy['vocabulator-signal'];
+  const copy = structuredClone(templates), files = structuredClone(code), s = copy['vocabulator-site'], g = copy['vocabulator-signal'];
   change({
     site: s, all: copy, bucket: only(s, 'AWS::S3::Bucket').Properties, distribution: only(s, 'AWS::CloudFront::Distribution').Properties,
     policy: only(s, 'AWS::S3::BucketPolicy').Properties.PolicyDocument, zone: only(copy['vocabulator-zone'], 'AWS::Route53::HostedZone').Properties,
-    answer: path => answerFor(s, path), files, signal: g, count: only(g, 'AWS::Lambda::Function').Properties, group: only(g, 'AWS::Logs::LogGroup').Properties,
+    answer: path => answerFor(s, path), files: files['vocabulator-count'], reportFiles: files['vocabulator-report'], signal: g,
+    count: named(g, 'AWS::Lambda::Function', 'vocabulator-count'), report: named(g, 'AWS::Lambda::Function', 'vocabulator-report'), group: named(g, 'AWS::Logs::LogGroup', '/aws/lambda/vocabulator-count'),
+    reports: named(g, 'AWS::DynamoDB::Table', 'vocabulator-reports'), rights: name => g.Resources[named(g, 'AWS::Lambda::Function', name).Role['Fn::GetAtt'][0]].Properties.Policies[0].PolicyDocument.Statement,
     stage: only(g, 'AWS::ApiGatewayV2::Stage').Properties,
   });
   return check(copy, files);
@@ -66,8 +69,10 @@ test('a reference to another stack names an output that the stack has, in the re
 
 test('a synth makes no lookup', () => assert.deepEqual(assembly.manifest.missing ?? [], []));
 
-test('the zone, the bucket and the totals stay when their stack goes, and a first create that fails leaves none of them', () => {
-  for (const kept of [only(templates['vocabulator-zone'], 'AWS::Route53::HostedZone'), only(site, 'AWS::S3::Bucket'), only(signal, 'AWS::DynamoDB::Table')]) {
+test('the zone, the bucket and the two tables stay when their stack goes, and a first create that fails leaves none of them', () => {
+  const tables = Object.values(signal.Resources).filter(r => r.Type === 'AWS::DynamoDB::Table');
+  assert.equal(tables.length, 2);
+  for (const kept of [only(templates['vocabulator-zone'], 'AWS::Route53::HostedZone'), only(site, 'AWS::S3::Bucket'), ...tables]) {
     assert.equal(kept.DeletionPolicy, 'RetainExceptOnCreate');
     assert.equal(kept.UpdateReplacePolicy, 'Retain');
   }
@@ -152,30 +157,56 @@ test('each answer carries the security headers', () => {
   }
 });
 
-test('the function is small, runs at most five times at once, and gets the name of the table alone', () => {
-  const { Runtime, Architectures, MemorySize, Timeout, ReservedConcurrentExecutions, Environment } = theFunction;
-  assert.deepEqual({ Runtime, Architectures, MemorySize, Timeout, ReservedConcurrentExecutions }, { Runtime: 'nodejs24.x', Architectures: ['arm64'], MemorySize: 256, Timeout: 10, ReservedConcurrentExecutions: 5 });
-  assert.deepEqual(Object.keys(Environment.Variables), ['TOTALS_TABLE']);
+test('each function is small, runs a few times at once at most, and gets the names of its tables alone', () => {
+  for (const [name, runs, environment] of [['vocabulator-count', 5, ['TOTALS_TABLE']], ['vocabulator-report', 2, ['REPORTS_TABLE', 'TOTALS_TABLE']]]) {
+    const { Runtime, Architectures, MemorySize, Timeout, ReservedConcurrentExecutions, Environment } = functionOf(name);
+    assert.deepEqual({ Runtime, Architectures, MemorySize, Timeout, ReservedConcurrentExecutions }, { Runtime: 'nodejs24.x', Architectures: ['arm64'], MemorySize: 256, Timeout: 10, ReservedConcurrentExecutions: runs });
+    assert.deepEqual(Object.keys(Environment.Variables), environment);
+  }
 });
 
-test('the function may add to the table and write its own log, and nothing else', () => {
-  const role = only(signal, 'AWS::IAM::Role').Properties, id = type => Object.keys(signal.Resources).find(k => signal.Resources[k].Type === type), arn = type => ({ 'Fn::GetAtt': [id(type), 'Arn'] });
-  assert.equal(role.ManagedPolicyArns, undefined);
-  assert.deepEqual(Object.values(signal.Resources).filter(r => /IAM::(Policy|ManagedPolicy)/.test(r.Type)), []);
-  assert.deepEqual(role.Policies.flatMap(p => p.PolicyDocument.Statement), [
-    { Effect: 'Allow', Action: 'dynamodb:UpdateItem', Resource: arn('AWS::DynamoDB::Table') },
-    { Effect: 'Allow', Action: ['logs:CreateLogStream', 'logs:PutLogEvents'], Resource: arn('AWS::Logs::LogGroup') },
-  ]);
-});
+test('each function may add to its tables and write its own log, and a wider right is refused', () => refuses(wideRights, {
+  'a read': ({ rights }) => { rights('vocabulator-report')[0].Action = ['dynamodb:UpdateItem', 'dynamodb:GetItem']; },
+  'every action on the table': ({ rights }) => { rights('vocabulator-report')[0].Action = 'dynamodb:*'; },
+  'every table': ({ rights }) => { rights('vocabulator-count')[0].Resource = '*'; },
+  'every total for the second function': ({ rights }) => { delete rights('vocabulator-report')[1].Condition; },
+  'the reports for the first function': ({ rights }) => { rights('vocabulator-count').push(rights('vocabulator-report')[0]); },
+  'the log of the other function': ({ rights }) => { rights('vocabulator-count').at(-1).Resource = rights('vocabulator-report').at(-1).Resource; },
+  'a right to read its log': ({ rights }) => { rights('vocabulator-report').at(-1).Action.push('logs:GetLogEvents'); },
+  'one role for both': ({ count, report }) => { report.Role = count.Role; },
+  'a managed policy': ({ signal, report }) => { signal.Resources[report.Role['Fn::GetAtt'][0]].Properties.ManagedPolicyArns = ['arn:aws:iam::aws:policy/AdministratorAccess']; },
+  'a policy beside the role': ({ signal }) => { signal.Resources.X = { Type: 'AWS::IAM::Policy', Properties: {} }; },
+}));
+
+test('a table of reports that keeps them for longer than 90 days is refused', () => refuses(reportsKept, {
+  'no time to live': ({ reports }) => { delete reports.TimeToLiveSpecification; },
+  'a time to live that is off': ({ reports }) => { reports.TimeToLiveSpecification.Enabled = false; },
+  'a time to live on another field': ({ reports }) => { reports.TimeToLiveSpecification.AttributeName = 'ttl'; },
+  'a backup in time': ({ reports }) => { reports.PointInTimeRecoverySpecification = { PointInTimeRecoveryEnabled: true }; },
+  'a stream': ({ reports }) => { reports.StreamSpecification = { StreamViewType: 'NEW_IMAGE' }; },
+}));
 
 test('the totals are one on-demand table that can go back in time', () => {
-  const p = only(signal, 'AWS::DynamoDB::Table').Properties;
+  const p = named(signal, 'AWS::DynamoDB::Table', 'vocabulator-totals');
   assert.deepEqual([p.TableName, p.BillingMode, p.KeySchema, p.PointInTimeRecoverySpecification], ['vocabulator-totals', 'PAY_PER_REQUEST', [{ AttributeName: 'pk', KeyType: 'HASH' }], { PointInTimeRecoveryEnabled: true }]);
 });
 
-test('the API has one route and a throttle', () => {
-  assert.equal(only(signal, 'AWS::ApiGatewayV2::Route').Properties.RouteKey, 'POST /signal/count');
-  assert.deepEqual(only(signal, 'AWS::ApiGatewayV2::Stage').Properties.DefaultRouteSettings, { ThrottlingRateLimit: 20, ThrottlingBurstLimit: 40 });
+test('the reports are one on-demand table, by id', () => {
+  const p = named(signal, 'AWS::DynamoDB::Table', 'vocabulator-reports');
+  assert.deepEqual([p.BillingMode, p.KeySchema], ['PAY_PER_REQUEST', [{ AttributeName: 'id', KeyType: 'HASH' }]]);
+});
+
+test('the API has three routes and a throttle, and reports and requests have a slower one', () => {
+  const of = type => Object.entries(signal.Resources).filter(([, r]) => r.Type === type), routes = of('AWS::ApiGatewayV2::Route'), stage = only(signal, 'AWS::ApiGatewayV2::Stage');
+  assert.deepEqual(routes.map(([, r]) => r.Properties.RouteKey).sort(), ['POST /signal/count', 'POST /signal/report', 'POST /signal/request']);
+  assert.deepEqual(stage.Properties.DefaultRouteSettings, { ThrottlingRateLimit: 20, ThrottlingBurstLimit: 40 });
+  const slow = { ThrottlingRateLimit: 2, ThrottlingBurstLimit: 10 };
+  assert.deepEqual(stage.Properties.RouteSettings, { 'POST /signal/report': slow, 'POST /signal/request': slow });
+  // AWS refuses a stage that names a route before the route is there.
+  for (const [id, r] of routes) if (stage.Properties.RouteSettings[r.Properties.RouteKey]) assert.ok(stage.DependsOn.includes(id), id);
+  // Each route reaches its own function.
+  const reached = route => { const integration = route.Properties.Target['Fn::Join'][1][1].Ref; return signal.Resources[signal.Resources[integration].Properties.IntegrationUri['Fn::GetAtt'][0]].Properties.FunctionName; };
+  assert.deepEqual(routes.map(([, r]) => [r.Properties.RouteKey, reached(r)]).sort(), [['POST /signal/count', 'vocabulator-count'], ['POST /signal/report', 'vocabulator-report'], ['POST /signal/request', 'vocabulator-report']]);
 });
 
 test('CloudFront sends /signal/* to the API with POST, keeps nothing and passes on no cookie, query string or viewer header', () => {
@@ -201,14 +232,14 @@ test('deploy:site deploys the certificate, then the function, then the site', ()
 test('the bundle runs alone: it adds a visit to the table, and tries again when two visits meet', async t => {
   const folder = mkdtempSync(join(tmpdir(), 'bundle-')), sdk = join(folder, 'node_modules/@aws-sdk/client-dynamodb');
   t.after(() => rmSync(folder, { recursive: true, force: true }));
-  cpSync(bundle, folder, { recursive: true });
+  cpSync(bundleOf('vocabulator-count'), folder, { recursive: true });
   mkdirSync(sdk, { recursive: true });
   writeFileSync(join(sdk, 'package.json'), '{"type":"module","exports":"./index.js"}');
   writeFileSync(join(sdk, 'index.js'), `export class DynamoDBClient { async send(c) { globalThis.sent.push(c.input); if (globalThis.sent.length === 1) throw Object.assign(new Error('x'), { name: 'TransactionCanceledException' }); } }
 export class TransactWriteItemsCommand { constructor(input) { this.input = input; } }`);
   globalThis.sent = [];
   process.env.TOTALS_TABLE = 'a-table';
-  const { handler } = await import(pathToFileURL(join(folder, theFunction.Handler.replace(/\.handler$/, '.mjs')))), d = new Date().toISOString().slice(0, 10);
+  const { handler } = await import(pathToFileURL(join(folder, functionOf('vocabulator-count').Handler.replace(/\.handler$/, '.mjs')))), d = new Date().toISOString().slice(0, 10);
   const post = body => handler({ rawPath: '/signal/count', requestContext: { http: { method: 'POST' } }, body });
   assert.equal((await post(JSON.stringify({ d, visit: { new: false, week: false, month: true, course: 'en-nl' }, n: { lesson: 2 } }))).statusCode, 204);
   assert.equal(globalThis.sent.length, 2); // the first was refused, and the second is the same
@@ -219,6 +250,28 @@ export class TransactWriteItemsCommand { constructor(input) { this.input = input
   ]);
   assert.equal((await post('{')).statusCode, 400);
   assert.equal(globalThis.sent.length, 2);
+});
+
+test('the bundle of the second function runs alone: it stores a report with its last day, and counts a request', async t => {
+  const folder = mkdtempSync(join(tmpdir(), 'bundle-')), sdk = join(folder, 'node_modules/@aws-sdk/client-dynamodb');
+  t.after(() => rmSync(folder, { recursive: true, force: true }));
+  cpSync(bundleOf('vocabulator-report'), folder, { recursive: true });
+  mkdirSync(sdk, { recursive: true });
+  writeFileSync(join(sdk, 'package.json'), '{"type":"module","exports":"./index.js"}');
+  writeFileSync(join(sdk, 'index.js'), `export class DynamoDBClient { async send(c) { globalThis.sent.push(c.input); } }
+export class TransactWriteItemsCommand { constructor(input) { this.input = input; } }
+export class UpdateItemCommand { constructor(input) { this.input = input; } }`);
+  globalThis.sent = [];
+  Object.assign(process.env, { TOTALS_TABLE: 'the-totals', REPORTS_TABLE: 'the-reports' });
+  const { handler } = await import(pathToFileURL(join(folder, functionOf('vocabulator-report').Handler.replace(/\.handler$/, '.mjs')))), day = new Date().toISOString().slice(0, 10);
+  const post = (rawPath, body) => handler({ rawPath, requestContext: { http: { method: 'POST' } }, body: JSON.stringify(body) });
+  assert.equal((await post('/signal/report', { id: 'AAAAAAAAAAAAAAAA', item: 'en-GB-nl-NL/market-s1-read/1', answer: 'x', reason: 'other' })).statusCode, 204);
+  const [count, report] = globalThis.sent[0].TransactItems.map(i => i.Update), expires = { N: String(Date.parse(day) / 1000 + 90 * 86400) };
+  assert.deepEqual([count.TableName, count.Key, report.TableName, report.Key], ['the-reports', { id: { S: `day#${day}` } }, 'the-reports', { id: { S: 'AAAAAAAAAAAAAAAA' } }]);
+  assert.deepEqual([count.ExpressionAttributeValues[':expires'], report.ExpressionAttributeValues[':expires']], [expires, expires]);
+  assert.equal((await post('/signal/request', { speak: 'en-GB', learn: 'cy' })).statusCode, 204);
+  assert.deepEqual([globalThis.sent[1].TableName, globalThis.sent[1].Key], ['the-totals', { pk: { S: 'L#en-GB>cy' } }]);
+  assert.equal((await post('/signal/count', {})).statusCode, 404);
 });
 
 test('a public bucket is refused', () => refuses(publicBuckets, {
@@ -248,8 +301,11 @@ test('a server log of any kind is refused', () => refuses(logs, {
   'a trace': ({ count }) => { count.TracingConfig = { Mode: 'Active' }; },
   'a queue of failed events': ({ count }) => { count.DeadLetterConfig = { TargetArn: 'arn' }; },
   'code that writes the event': ({ files }) => { files['signal/handler.mjs'] += 'console.log(event)'; },
-  'code that writes the whole error': ({ files }) => { files['signal/handler.mjs'] = files['signal/handler.mjs'].replace('error.name', 'error'); },
+  'code that writes the whole error': ({ files }) => { files['signal/http.mjs'] = files['signal/http.mjs'].replace('error.name', 'error'); },
   'code that writes to stdout': ({ files }) => { files['signal/counts.mjs'] += 'process.stdout.write(m)'; },
+  'code of the second function that writes an answer': ({ reportFiles }) => { reportFiles['signal/reports.mjs'] += 'console.log(answer)'; },
+  'an environment that the second function may not have': ({ report }) => { report.Environment.Variables.NODE_DEBUG = 'http'; },
+  'the second function in the log of the first': ({ count, report }) => { report.LoggingConfig = count.LoggingConfig; },
   'an edge function that writes': ({ site }) => { only(site, 'AWS::CloudFront::Function').Properties.FunctionCode += 'console.log(event.viewer.ip)'; },
 }));
 
@@ -258,7 +314,7 @@ test('a missing tag is refused', () => refuses(missingTags, {
   'the zone has no tags': ({ zone }) => { delete zone.HostedZoneTags; },
   'the distribution names another repository': ({ distribution }) => { distribution.Tags.find(t => t.Key === 'repository').Value = 'other/other'; },
   'the API names another project': ({ stage }) => { stage.Tags.project = 'other'; },
-  'the totals have no tags': ({ signal }) => { delete only(signal, 'AWS::DynamoDB::Table').Properties.Tags; },
+  'the totals have no tags': ({ signal }) => { delete named(signal, 'AWS::DynamoDB::Table', 'vocabulator-totals').Tags; },
   'a new resource has no tags': ({ site }) => { site.Resources.X = { Type: 'AWS::SQS::Queue' }; },
 }));
 

@@ -10,7 +10,7 @@ The product. Nothing here writes outside this folder.
 | `content/` | The lessons as records: lists, topics, channels, levels and corrections. [Its own README](content/README.md) says how to write them |
 | `dist/` | The site, made by `npm run site`. It holds everything that the address serves, and nothing else |
 | `mcp/` | The MCP server for AI assistants |
-| `signal/` | The server function for the visit counts, and the program that prints the totals |
+| `signal/` | The server functions for the visit counts, the reports and the language requests, and the program that prints the totals |
 | `test/` | Tests for marking, progress formats, branding, episodes, counting, the site and the MCP server |
 
 Git ignores `dist/` and the files that the build makes in `app/`, `mcp/` and `signal/`.
@@ -152,6 +152,39 @@ AWS_PROFILE=polycode-sandbox node source/signal/totals.mjs
 It prints the visitors and the new visitors of today, this week and this month, the visits of each of the last 30 days, and the events. `--json` prints JSON. It needs the `aws` command.
 
 A visitor is one browser on one device. A phone and a laptop count as two, and a cleared browser counts as new. Anybody can send false counts to a public address, so the numbers are a guide.
+
+## Reports and language requests
+
+A learner can report a question, or ask for a language. Neither needs an account. The app sends one message to our own address. A right message gets 204. A wrong one gets 400 or 413, with an empty body.
+
+A report goes to `POST /signal/report`. It holds these four fields, each one a text, and no other:
+
+| Field | What it holds |
+|---|---|
+| `id` | A random number that the device makes for this report alone: 96 bits, as 16 characters of URL-safe base64 |
+| `item` | The question, in the form of `itemOf` in `app/core.js`: the course, the list, the step with its direction, and `1`. Example: `en-GB-nl-NL/market-s1-write/1` |
+| `answer` | What the learner typed, at most 200 characters. That is four times the longest answer of a lesson. It can be empty |
+| `reason` | `my-answer`: my answer should be right. `question`: the question or its answer is wrong. `other`: something else is wrong with it |
+
+The table `vocabulator-reports` keeps a report with two more fields:
+
+| Field | What it holds |
+|---|---|
+| `day` | The day that the report came in, in UTC |
+| `expires` | The day 90 days later, in seconds since 1970. DynamoDB deletes the report after it, as a rule within two days |
+
+- The same `id` twice is stored once, and the first one stays. So a device can send a report again when it got no answer.
+- A day takes 200 reports. After that the answer is 429, and the device can send the report on another day.
+- The table also holds one item for each day, `day#2027-01-02`, with the count of its reports. It has no `item`.
+- An answer can hold something that a person typed by mistake. No log holds it, and the table has no backup that keeps it longer.
+
+A request goes to `POST /signal/request`, with two fields and no other:
+
+| Field | What it holds |
+|---|---|
+| `speak`, `learn` | Two different languages from `signal/languages.json`, as BCP 47 tags. Example: `en-GB` and `cy` |
+
+The function adds one to the count of that pair in the table of totals, in the item `L#en-GB>cy`, and drops the message. A pair that is a course already is refused. Anybody can ask many times, so read a count as interest.
 
 ## Refreshing outside data
 

@@ -1,5 +1,11 @@
 // Each check reads the templates and returns the faults that it sees, one line for each.
-import { COUNT_FUNCTION, COUNT_LOG, TAGS } from '../lib/settings.mjs';
+import { COUNT_FUNCTION, logOf, REPORT_FUNCTION, REPORTS_TABLE, TAGS, TOTALS_TABLE } from '../lib/settings.mjs';
+
+/** The functions that there can be: the names in the environment of each, and every table that it writes to, with the items that it can reach there. */
+export const FUNCTIONS = {
+  [COUNT_FUNCTION]: { environment: ['TOTALS_TABLE'], updates: { [TOTALS_TABLE]: null } },
+  [REPORT_FUNCTION]: { environment: ['REPORTS_TABLE', 'TOTALS_TABLE'], updates: { [REPORTS_TABLE]: null, [TOTALS_TABLE]: 'L#*' } },
+};
 
 const YEAR = 31536000;
 const list = value => (value === undefined ? [] : [value].flat());
@@ -23,11 +29,11 @@ const LOG_TYPES = /^AWS::(Logs|CloudTrail|KinesisFirehose|Kinesis)::|^AWS::Cloud
 const ALLOWED_WRITE = 'console.error(error.name);';
 const WRITES = /\bconsole\b|\bprocess\s*(\.|\[\s*['"`])\s*(stdout|stderr|_rawDebug|report)|\bdebuglog\b|\bwriteFile|\bwriteSync\b|\bfetch\s*\(/;
 
-/** The faults of the one function that may log its own errors. `code` holds its files as { name: text }. */
-function countFunction(name, p, template, code) {
+/** The faults of a function that may log its own errors. `code` holds its files as { name: text }. */
+function ownFunction(name, p, template, code = {}) {
   const faults = [], fault = text => faults.push(`${name}: ${text}`), group = template.Resources[p.LoggingConfig?.LogGroup?.Ref];
-  if (group?.Type !== 'AWS::Logs::LogGroup' || group.Properties.LogGroupName !== COUNT_LOG) fault('it does not write to its own log group');
-  for (const key of Object.keys(p.Environment?.Variables ?? {})) if (key !== 'TOTALS_TABLE') fault(`the environment has ${key}, which can turn a log on`);
+  if (group?.Type !== 'AWS::Logs::LogGroup' || group.Properties.LogGroupName !== logOf(p.FunctionName)) fault('it does not write to its own log group');
+  for (const key of Object.keys(p.Environment?.Variables ?? {})) if (!FUNCTIONS[p.FunctionName].environment.includes(key)) fault(`the environment has ${key}, which can turn a log on`);
   if (p.Layers) fault('a layer can write the event');
   if (p.TracingConfig) fault('a trace holds the address');
   if (p.DeadLetterConfig) fault('a dead-letter queue keeps the event');
@@ -40,15 +46,16 @@ function countFunction(name, p, template, code) {
   return faults;
 }
 
+/** `code` holds the files of each function, under its name. */
 export function logs(templates, code) {
-  const faults = [];
+  const faults = [], own = Object.keys(FUNCTIONS).map(logOf);
   for (const { name, type, properties: p, template } of resources(templates)) {
     const fault = text => faults.push(`${name}: ${text}`);
-    if (type === 'AWS::Logs::LogGroup' && p.LogGroupName === COUNT_LOG) {
+    if (type === 'AWS::Logs::LogGroup' && own.includes(p.LogGroupName)) {
       if (p.RetentionInDays !== 14) fault(`the log is kept for ${p.RetentionInDays ?? 'an unlimited number of'} days`);
     } else if (LOG_TYPES.test(type)) fault(`${type} keeps a log`);
     if (type === 'AWS::Lambda::Function') {
-      if (p.FunctionName === COUNT_FUNCTION) faults.push(...countFunction(name, p, template, code));
+      if (Object.hasOwn(FUNCTIONS, p.FunctionName)) faults.push(...ownFunction(name, p, template, code[p.FunctionName]));
       else fault('another Lambda function writes a log');
     }
     if (type === 'AWS::Lambda::EventInvokeConfig') fault('a destination keeps the event');
@@ -61,6 +68,46 @@ export function logs(templates, code) {
       if (c.Logging) fault('the distribution has an access log');
       for (const b of [c.DefaultCacheBehavior, ...list(c.CacheBehaviors)]) if (b.RealtimeLogConfigArn) fault('a behaviour has a real-time log');
     }
+  }
+  return faults;
+}
+
+/** Each function has a role of its own, with the rights of FUNCTIONS, its own log and nothing else. */
+export function wideRights(templates) {
+  const faults = [], roles = new Set();
+  for (const { name, properties: p, template } of ofType(templates, 'AWS::Lambda::Function')) {
+    const fault = text => faults.push(`${name}: ${text}`), id = p.Role?.['Fn::GetAtt']?.[0], role = template.Resources[id]?.Properties, own = FUNCTIONS[p.FunctionName];
+    if (!role || !own) { fault('its role or its list of rights is not known'); continue; }
+    if (roles.has(id)) fault('it shares its role');
+    roles.add(id);
+    if (role.ManagedPolicyArns) fault('its role has a managed policy');
+    const on = arn => template.Resources[arn?.['Fn::GetAtt']?.[0]]?.Properties ?? {}, left = new Set(Object.keys(own.updates));
+    for (const s of list(role.Policies).flatMap(x => x.PolicyDocument.Statement)) {
+      const { TableName, LogGroupName } = on(s.Resource), actions = list(s.Action).sort().join();
+      if (s.Effect !== 'Allow' || s.NotAction || s.NotResource) fault('a statement is not a plain right');
+      else if (LogGroupName === logOf(p.FunctionName)) { if (actions !== 'logs:CreateLogStream,logs:PutLogEvents') fault(`it can do ${actions} on its log`); }
+      else if (!Object.hasOwn(own.updates, TableName ?? '')) fault(`it can do ${actions} on ${TableName ?? JSON.stringify(s.Resource)}`);
+      else {
+        const keys = own.updates[TableName];
+        if (actions !== 'dynamodb:UpdateItem') fault(`it can do ${actions} on ${TableName}`);
+        if (keys && JSON.stringify(s.Condition) !== JSON.stringify({ 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': [keys] } })) fault(`it can reach more of ${TableName} than ${keys}`);
+        left.delete(TableName);
+      }
+    }
+    if (left.size) fault(`it has no right on ${[...left].join()}`);
+  }
+  for (const { name, type } of resources(templates)) if (/^AWS::IAM::(Policy|ManagedPolicy|RolePolicy|UserPolicy|GroupPolicy)$/.test(type)) faults.push(`${name}: a policy apart from its role`);
+  return faults;
+}
+
+/** The reports go after 90 days, so their table ends each item by itself and has no backup that holds it longer. */
+export function reportsKept(templates) {
+  const faults = [];
+  for (const { name, properties: p } of ofType(templates, 'AWS::DynamoDB::Table').filter(t => t.properties.TableName !== TOTALS_TABLE)) {
+    const ttl = p.TimeToLiveSpecification;
+    if (ttl?.Enabled !== true || ttl.AttributeName !== 'expires') faults.push(`${name}: its items never end`);
+    if (p.PointInTimeRecoverySpecification?.PointInTimeRecoveryEnabled) faults.push(`${name}: a backup in time holds what has ended`);
+    if (p.StreamSpecification) faults.push(`${name}: a stream copies its items`);
   }
   return faults;
 }

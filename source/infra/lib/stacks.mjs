@@ -16,10 +16,10 @@ import { LogGroup, RetentionDays } from 'aws-cdk-lib/aws-logs';
 import { AaaaRecord, ARecord, PublicHostedZone, RecordTarget } from 'aws-cdk-lib/aws-route53';
 import { CloudFrontTarget } from 'aws-cdk-lib/aws-route53-targets';
 import { BlockPublicAccess, Bucket, BucketEncryption, ObjectOwnership } from 'aws-cdk-lib/aws-s3';
-import { signalCode } from './signal-code.mjs';
+import { COUNT_FILES, REPORT_FILES, signalCode } from './signal-code.mjs';
 import { CONTENT_SECURITY_POLICY, PERMISSIONS_POLICY } from './headers.mjs';
 import {
-  ACCOUNT, ADDRESS, BUCKET, CERTIFICATE_REGION, COUNT_FUNCTION, COUNT_LOG, HOME_REGION, PREVIEW, STACKS, TAGS, TOTALS_TABLE,
+  ACCOUNT, ADDRESS, BUCKET, CERTIFICATE_REGION, COUNT_FUNCTION, HOME_REGION, logOf, PREVIEW, REPORT_FUNCTION, REPORTS_TABLE, STACKS, TAGS, TOTALS_TABLE,
 } from './settings.mjs';
 
 const YEAR = Duration.days(365);
@@ -66,35 +66,57 @@ class SignalStack extends Stack {
       pointInTimeRecoverySpecification: { pointInTimeRecoveryEnabled: true },
       removalPolicy: KEEP,
     });
-    const logGroup = new LogGroup(this, 'Errors', { logGroupName: COUNT_LOG, retention: RetentionDays.TWO_WEEKS, removalPolicy: RemovalPolicy.DESTROY });
-    // CDK's own role can also make log groups. This one adds to the table and writes to its own log group.
-    const role = new Role(this, 'Role', {
-      assumedBy: new ServicePrincipal('lambda.amazonaws.com'),
-      inlinePolicies: { count: new PolicyDocument({ statements: [
-        new PolicyStatement({ actions: ['dynamodb:UpdateItem'], resources: [table.tableArn] }),
-        new PolicyStatement({ actions: ['logs:CreateLogStream', 'logs:PutLogEvents'], resources: [logGroup.logGroupArn] }),
-      ] }) },
+    // It has no backup in time, because a backup would hold a report after its 90 days.
+    const reports = new Table(this, 'Reports', {
+      tableName: REPORTS_TABLE,
+      partitionKey: { name: 'id', type: AttributeType.STRING },
+      timeToLiveAttribute: 'expires',
+      billingMode: BillingMode.PAY_PER_REQUEST,
+      removalPolicy: KEEP,
     });
-    const count = new LambdaFunction(this, 'Count', {
-      functionName: COUNT_FUNCTION,
+
+    const count = this.writer({ log: 'Errors', role: 'Role', id: 'Count' }, {
+      functionName: COUNT_FUNCTION, reservedConcurrentExecutions: 5, code: signalCode(COUNT_FILES), handler: 'signal/handler.handler',
+      environment: { TOTALS_TABLE: table.tableName },
+    }, [new PolicyStatement({ actions: ['dynamodb:UpdateItem'], resources: [table.tableArn] })]);
+    const report = this.writer({ log: 'ReportErrors', role: 'ReportRole', id: 'Report' }, {
+      functionName: REPORT_FUNCTION, reservedConcurrentExecutions: 2, code: signalCode(REPORT_FILES), handler: 'signal/ask.handler',
+      environment: { REPORTS_TABLE: reports.tableName, TOTALS_TABLE: table.tableName },
+    }, [
+      new PolicyStatement({ actions: ['dynamodb:UpdateItem'], resources: [reports.tableArn] }),
+      // The counts of the language requests, and no other total.
+      new PolicyStatement({ actions: ['dynamodb:UpdateItem'], resources: [table.tableArn], conditions: { 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': ['L#*'] } } }),
+    ]);
+
+    const api = new HttpApi(this, 'Api', { apiName: 'vocabulator-signal', createDefaultStage: false });
+    const post = (path, integration) => api.addRoutes({ path, methods: [HttpMethod.POST], integration });
+    post('/signal/count', new HttpLambdaIntegration('CountIntegration', count));
+    const asks = new HttpLambdaIntegration('ReportIntegration', report), slow = ['/signal/report', '/signal/request'], routes = slow.flatMap(path => post(path, asks));
+    const stage = new HttpStage(this, 'Stage', { httpApi: api, stageName: '$default', autoDeploy: true, throttle: { rateLimit: 20, burstLimit: 40 } });
+    // People send these two seldom, so a flood of them costs little. A route must exist before the stage can name it.
+    stage.node.defaultChild.routeSettings = Object.fromEntries(slow.map(path => [`POST ${path}`, { ThrottlingRateLimit: 2, ThrottlingBurstLimit: 10 }]));
+    stage.node.addDependency(...routes);
+
+    new CfnOutput(this, 'ApiHost', { value: `${api.apiId}.execute-api.${this.region}.${this.urlSuffix}` });
+  }
+
+  /** A function with a log group and a role of its own. CDK's own role can also make log groups, and this one has the given rights and its own log alone. */
+  writer(ids, props, rights) {
+    const logGroup = new LogGroup(this, ids.log, { logGroupName: logOf(props.functionName), retention: RetentionDays.TWO_WEEKS, removalPolicy: RemovalPolicy.DESTROY });
+    const role = new Role(this, ids.role, {
+      assumedBy: new ServicePrincipal('lambda.amazonaws.com'),
+      inlinePolicies: { [ids.id.toLowerCase()]: new PolicyDocument({ statements: [...rights, new PolicyStatement({ actions: ['logs:CreateLogStream', 'logs:PutLogEvents'], resources: [logGroup.logGroupArn] })] }) },
+    });
+    return new LambdaFunction(this, ids.id, {
       runtime: Runtime.NODEJS_24_X,
       architecture: Architecture.ARM_64,
       memorySize: 256,
       timeout: Duration.seconds(10),
-      reservedConcurrentExecutions: 5,
-      code: signalCode(),
-      handler: 'signal/handler.handler',
-      environment: { TOTALS_TABLE: table.tableName },
+      ...props,
       role: role.withoutPolicyUpdates(),
       logGroup,
       loggingFormat: LoggingFormat.TEXT,
     });
-
-    const api = new HttpApi(this, 'Api', { apiName: 'vocabulator-signal', createDefaultStage: false });
-    api.addRoutes({ path: '/signal/count', methods: [HttpMethod.POST], integration: new HttpLambdaIntegration('CountIntegration', count) });
-    new HttpStage(this, 'Stage', { httpApi: api, stageName: '$default', autoDeploy: true, throttle: { rateLimit: 20, burstLimit: 40 } });
-
-    new CfnOutput(this, 'ApiHost', { value: `${api.apiId}.execute-api.${this.region}.${this.urlSuffix}` });
   }
 }
 
