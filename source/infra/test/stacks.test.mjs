@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { pathToFileURL } from 'node:url';
 import { runInNewContext } from 'node:vm';
+import { ALARMS } from '../lib/alarms.mjs';
 import { build } from '../lib/stacks.mjs';
 import { answerFor, keptTooLong, logs, missingTags, publicBuckets, reportsKept, shownSecrets, wideRights, wildcardPrincipals } from './checks.mjs';
 
@@ -192,6 +193,22 @@ test('the value of the stats key is nowhere in a template', () => {
     'a template that reads it': ({ report }) => { report.Environment.Variables.X = '{{resolve:secretsmanager:vocabulator/stats-key}}'; },
     'an output': ({ signal }) => { signal.Outputs.Key = { Value: { Ref: Object.keys(signal.Resources).find(k => signal.Resources[k].Type === 'AWS::SecretsManager::Secret') } }; },
   });
+});
+
+test('each function has its three alarms, the API and the certificate have one, none sends anything, and no data is no alarm', () => {
+  const alarms = stack => Object.values(templates[stack].Resources).filter(r => r.Type === 'AWS::CloudWatch::Alarm').map(r => r.Properties), home = alarms('vocabulator-signal'), [expiry, ...more] = alarms('vocabulator-certificate');
+  assert.deepEqual([home.map(a => a.AlarmName).sort(), [expiry.AlarmName], more], [ALARMS['eu-west-2'].toSorted(), ALARMS['us-east-1'], []]);
+  for (const a of [...home, expiry]) { assert.equal(a.TreatMissingData, 'notBreaching'); assert.deepEqual([a.AlarmActions, a.OKActions, a.InsufficientDataActions], [undefined, undefined, undefined]); }
+  for (const name of Object.keys(code)) for (const [what, metric] of [['errors', 'Errors'], ['throttles', 'Throttles'], ['calls', 'Invocations']]) {
+    const a = home.find(x => x.AlarmName === `${name}-${what}`);
+    assert.deepEqual([a.Namespace, a.MetricName, a.Statistic, a.Period, a.DatapointsToAlarm], ['AWS/Lambda', metric, 'Sum', 3600, 1]);
+    assert.equal(signal.Resources[a.Dimensions[0].Value.Ref].Properties.FunctionName, name);
+    // CloudWatch takes at most seven days, and the daily check must see an hour that is a day old.
+    assert.ok(a.EvaluationPeriods > 24 && a.EvaluationPeriods * a.Period <= 7 * 86400);
+  }
+  const faults = home.find(a => a.AlarmName === 'vocabulator-signal-faults');
+  assert.deepEqual([faults.Namespace, faults.MetricName, faults.Threshold, faults.Dimensions[0].Name], ['AWS/ApiGateway', '5xx', 1, 'ApiId']);
+  assert.deepEqual([expiry.Namespace, expiry.MetricName, expiry.Statistic, expiry.ComparisonOperator, expiry.Threshold], ['AWS/CertificateManager', 'DaysToExpiry', 'Minimum', 'LessThanThreshold', 30]);
 });
 
 test('a table of reports that keeps them for longer than 90 days is refused', () => refuses(reportsKept, {

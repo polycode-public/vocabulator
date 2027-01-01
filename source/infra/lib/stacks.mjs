@@ -10,6 +10,7 @@ import {
   SecurityPolicyProtocol, ViewerProtocolPolicy,
 } from 'aws-cdk-lib/aws-cloudfront';
 import { HttpOrigin, S3BucketOrigin } from 'aws-cdk-lib/aws-cloudfront-origins';
+import { Alarm, ComparisonOperator, Stats, TreatMissingData } from 'aws-cdk-lib/aws-cloudwatch';
 import { AttributeType, BillingMode, Table } from 'aws-cdk-lib/aws-dynamodb';
 import { PolicyDocument, PolicyStatement, Role, ServicePrincipal } from 'aws-cdk-lib/aws-iam';
 import { Architecture, Function as LambdaFunction, LoggingFormat, Runtime } from 'aws-cdk-lib/aws-lambda';
@@ -18,6 +19,7 @@ import { AaaaRecord, ARecord, PublicHostedZone, RecordTarget } from 'aws-cdk-lib
 import { CloudFrontTarget } from 'aws-cdk-lib/aws-route53-targets';
 import { BlockPublicAccess, Bucket, BucketEncryption, ObjectOwnership } from 'aws-cdk-lib/aws-s3';
 import { Secret } from 'aws-cdk-lib/aws-secretsmanager';
+import { CERTIFICATE_ALARM, DAYS_LEFT, FAULTS_ALARM, FUNCTION_ALARMS, HOURS_ON } from './alarms.mjs';
 import { COUNT_FILES, REPORT_FILES, signalCode, STATS_FILES } from './signal-code.mjs';
 import { CONTENT_SECURITY_POLICY, PERMISSIONS_POLICY } from './headers.mjs';
 import {
@@ -53,6 +55,11 @@ class CertificateStack extends Stack {
     super(scope, id, props);
     const certificate = new Certificate(this, 'Certificate', {
       domainName: ADDRESS, validation: CertificateValidation.fromDns(theZone(this)),
+    });
+    // Its metric is in this region alone. No alarm here has an action, because an action needs somebody's address. daily.yml reads them.
+    new Alarm(this, 'Expiry', {
+      alarmName: CERTIFICATE_ALARM, metric: certificate.metricDaysToExpiry({ statistic: Stats.MINIMUM, period: Duration.days(1) }),
+      threshold: DAYS_LEFT, comparisonOperator: ComparisonOperator.LESS_THAN_THRESHOLD, evaluationPeriods: 1, treatMissingData: TreatMissingData.NOT_BREACHING,
     });
     new CfnOutput(this, 'CertificateArn', { value: certificate.certificateArn });
   }
@@ -114,7 +121,19 @@ class SignalStack extends Stack {
     stage.node.defaultChild.routeSettings = { 'POST /signal/report': slow(2, 10), 'POST /signal/request': slow(2, 10), 'GET /signal/stats': slow(1, 5) };
     stage.node.addDependency(...routes);
 
+    const functions = { [COUNT_FUNCTION]: count, [REPORT_FUNCTION]: report, [STATS_FUNCTION]: stats }, hourly = { statistic: Stats.SUM, period: Duration.hours(1) };
+    for (const a of FUNCTION_ALARMS) this.alarm(a.name, functions[a.function].metric(a.metric, hourly), a.threshold);
+    this.alarm(FAULTS_ALARM, api.metricServerError(hourly), 1);
+
     new CfnOutput(this, 'ApiHost', { value: `${api.apiId}.execute-api.${this.region}.${this.urlSuffix}` });
+  }
+
+  /** On when one of the last hours reached the threshold. */
+  alarm(alarmName, metric, threshold) {
+    return new Alarm(this, alarmName, {
+      alarmName, metric, threshold, comparisonOperator: ComparisonOperator.GREATER_THAN_OR_EQUAL_TO_THRESHOLD,
+      evaluationPeriods: HOURS_ON, datapointsToAlarm: 1, treatMissingData: TreatMissingData.NOT_BREACHING,
+    });
   }
 
   /** A function with a log group and a role of its own. CDK's own role can also make log groups, and this one has the given rights and its own log alone. */

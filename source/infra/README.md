@@ -46,9 +46,16 @@ Step 7 waits for the certificate, and the certificate waits for the NS record of
 | Thing | What it is |
 |---|---|
 | The CDK bootstrap in us-east-1 | Made when it is missing. eu-west-2 must have one already |
-| The role `vocabulator-deploy` | `iam/trust.json` says who can take it, and `iam/policy.json` says what it can do |
+| The role `vocabulator-deploy` | `iam/trust.json` says who can take it, and `iam/policy.json` says what it can do. Two of its rights are reads for the daily workflow, in the next table |
 | The budget `vocabulator-monthly` | `iam/budget.json`: 10 USD a month, with a mail at 80% |
 | The repository variable `AWS_DEPLOY_ROLE_ARN` | The last write, because the deploy workflow starts to work when it is there |
+
+| Read of the role | Why, and how narrow it is |
+|---|---|
+| `ReadTheAlarms` | `daily.yml` looks once a day whether an alarm is on. IAM can limit `cloudwatch:DescribeAlarms` to names, so it sees the alarms `vocabulator-*` of the two regions and no other. It can change none |
+| `ReadTheReports` | A workflow reads the reports of learners from `vocabulator-reports`. `dynamodb:Scan` is the one action that gives all items. It covers that table and no index, and it can write and delete nothing |
+
+After a change of `iam/policy.json`, run `setup.sh` again. It writes that change alone.
 
 The setup reads first, and stops with no write when something is not as it expects. A second run changes only what is not right.
 
@@ -103,6 +110,13 @@ The app sends `POST /signal/count` to our own address. CloudFront passes it to t
 | The route `GET /signal/stats` | A throttle of 1 request a second and a burst of 5. CloudFront passes on the header `x-stats-key` for this path alone |
 
 A function's reserved runs come out of the account's limit in the region, and AWS keeps 100 of that limit free. The three functions take 8.
+
+## The alarms and the daily check
+
+`lib/alarms.mjs` holds the alarms, and `../RUNBOOK.md` says what each one means. An alarm sends nothing to anybody, because that needs somebody's address in a file. `.github/workflows/daily.yml` reads them once a day with the programs in `daily/`, and keeps one issue while something is wrong.
+
+- There are eleven alarms. Each costs 0.10 USD a month, so they cost 1.10 USD at most. AWS gives ten alarms free in each account.
+- An alarm looks at the last 30 hours, hour by hour, and is on when one of them was over the limit. So a check once a day sees it. No data is no alarm.
 
 ## Settings
 
