@@ -28,7 +28,7 @@ const save = () => db.put('kv', 'settings', set); main.innerHTML = `<p>${make(se
 const Q = new URLSearchParams(location.search), EMBED = Q.get('embed') === '1', BRANDS = await fetch('brands/brands.json').then(r => r.json()).then(b => (db.put('kv', 'brands', b), b)).catch(() => db.get('kv', 'brands')) || [{ id: 'vocabulator', name: 'Polycode Vocabulator', public: true }];
 const fromUrl = BRANDS.find(b => b.id === Q.get('brand')); let brand = fromUrl || BRANDS.find(b => b.id === set.brand) || BRANDS[0];
 const HOST = EMBED && self.parent !== self ? (brand.origins || []).find(o => document.referrer.startsWith(o + '/') || document.referrer === o) : null; // a host page hears results only if its brand entry lists it
-function wear(b) { brand = b; $('#brandcss')?.remove(); if (b.base) { const e = document.createElement('style'); e.id = 'brandcss'; e.textContent = `:root{${css(palette(b.base))}}`; document.head.append(e); } document.documentElement.classList.toggle('branded', !!b.base); document.documentElement.classList.toggle('embed', EMBED);
+function wear(b) { brand = b; $('#brandcss')?.remove(); if (b.base) { const e = document.createElement('style'); e.id = 'brandcss'; e.textContent = css(palette(b.base)); document.head.append(e); } document.documentElement.classList.toggle('branded', !!b.base); document.documentElement.classList.toggle('embed', EMBED);
   $('.brand').innerHTML = `${b.logo ? `<img src="${esc(b.logo)}" alt="" width="36" height="36">` : ''}<span>${esc(b.name)}</span>`; }
 await save();
 // The catalogue is the one lesson file that is asked for again. A service worker answers with the one of its release, so page and catalogue always belong together.

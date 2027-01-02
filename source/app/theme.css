@@ -1,8 +1,9 @@
 @font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-display:swap;src:url("fonts/AtkinsonHyperlegible-Regular.woff2") format("woff2")}
 @font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-display:swap;src:url("fonts/AtkinsonHyperlegible-Bold.woff2") format("woff2")}
 @font-face{font-family:Gabarito;font-weight:700;font-display:swap;src:url("fonts/Gabarito-Bold.woff2") format("woff2")}
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0813);--ink:light-dark(#3a0a22,#ffe4ec);--soft:light-dark(#7a4a60,#d9a9bb);--pink:light-dark(#ffb1c8,#6d1c40);--onpink:light-dark(#3a0a22,#ffe4ec);--pale:light-dark(#ffe9f0,#33101f);--line:light-dark(#f0c3d2,#5a2439);--blue:light-dark(#1f3fff,#8fa2ff);--onblue:light-dark(#fff,#160611);--bad:light-dark(#b3260b,#ff9b80);--badbg:light-dark(#ffe3da,#4a1a10);--okbg:light-dark(#e2e8ff,#1f2560);--plum:light-dark(#4a0d2b,#4a0d2b);--head:Gabarito,"Trebuchet MS",sans-serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Two lists in place of light-dark(), which a browser of 2023 does not know. */
+:root{color-scheme:light dark;--bg:#fff;--ink:#3a0a22;--soft:#7a4a60;--pink:#ffb1c8;--onpink:#3a0a22;--pale:#ffe9f0;--line:#f0c3d2;--blue:#1f3fff;--onblue:#fff;--bad:#b3260b;--badbg:#ffe3da;--okbg:#e2e8ff;--plum:#4a0d2b;--head:Gabarito,"Trebuchet MS",sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#1d0813;--ink:#ffe4ec;--soft:#d9a9bb;--pink:#6d1c40;--onpink:#ffe4ec;--pale:#33101f;--line:#5a2439;--blue:#8fa2ff;--onblue:#160611;--bad:#ff9b80;--badbg:#4a1a10;--okbg:#1f2560}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:var(--head);line-height:1.08;margin:0;font-weight:700;text-wrap:balance}

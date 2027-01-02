@@ -13,7 +13,7 @@ People under 18 are likely to use a language app. This record takes that as its 
 | 1. Best interests of the child | It teaches with no account, no name, no advert and no payment. Progress stays on the device | Nobody has written down how the interests of a child were weighed |
 | 2. Data protection impact assessment | `../README.md` lists each field that can reach us, and a test keeps it true (`../test/browser/privacy.test.mjs`) | There is no such assessment in this repository |
 | 3. Age appropriate application | It asks no age, and everybody gets the same settings | Read whether that is enough, or whether the age range must be stated |
-| 4. Transparency | `/privacy.html` is in short words for a reader of 12, and it opens with no connection | No child has read it. It is in English alone, and the app has four languages. The app does not link to it yet |
+| 4. Transparency | `/privacy.html` is in short words for a reader of 12, and it opens with no connection. The app links to it beside the switch of the count, in Settings and on the page about the preview | No child has read it. It is in English alone, and the app has four languages |
 | 5. Detrimental use of data | We hold totals, and reports that end after 90 days. Nothing else uses them | Read the text |
 | 6. Policies and community standards | The privacy page says what we do. Learners cannot write to each other | There are no terms of use |
 | 7. Default settings | Online speech recognition is off until the learner allows it. A video loads after a tap. The visit count is on until somebody switches it off, and it has no identifier | Read whether a count that is on by default fits this standard |
