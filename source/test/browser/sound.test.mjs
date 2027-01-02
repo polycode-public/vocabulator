@@ -152,3 +152,16 @@ test('a word with no sound in the file has the button of the voice of the device
     if (voices.length) { await button.click(); assert.deepEqual(await page.evaluate(() => [window.spoken.at(-1).text, window.played.length]), [LEFT_OUT.text, 0]); }
   }
 });
+
+// On a slow device the file of the sound comes while the page still reads the words, and it is opened after they stand there. The first look at the file only asks whether it is there.
+const slow = () => { const match = Cache.prototype.match; let looks = 0; Cache.prototype.match = async function (...a) { const u = String(a[0]?.url ?? a[0]); await new Promise(ok => setTimeout(ok, /large\/audio/.test(u) ? looks++ && 1500 : /lexicon/.test(u) ? 500 : 0)); return match.apply(this, a); }; };
+test('on a slow device a button waits until the file says that it has the word, and a word that it leaves out never gets one', { skip: REAL && 'the real file is another one' }, async t => {
+  const { page } = await device(t, s, { init: slow }), left = () => page.locator(`.hear[data-i="${LEFT_OUT.id}"]:not([hidden])`).count(), shown = () => page.locator('.learnt .hear:not([hidden])').count();
+  await page.evaluate(id => { window.early = 0; new MutationObserver(() => { const all = [...document.querySelectorAll('.hear:not([hidden])')]; if (all.some(b => b.dataset.i === id)) window.early++; }).observe(document.body, { childList: true, subtree: true, attributes: true }); }, LEFT_OUT.id);
+  await open(page); await ready(page);
+  assert.equal(await left(), 0); assert.equal(await shown(), hello.words.length - 1);
+  await view(page, 'words'); await page.locator('#fw').fill(LEFT_OUT.text); await page.locator('.hit').first().waitFor();
+  await page.waitForTimeout(1500); assert.equal(await left(), 0);
+  await page.locator('#fw').fill(hello.words[0].t.nl); await page.locator('.hit .hear:not([hidden])').first().waitFor();
+  assert.equal(await page.evaluate(() => window.early), 0);
+});

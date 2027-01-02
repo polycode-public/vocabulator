@@ -294,7 +294,7 @@ async function words() { const me = ++asking, all = inCourse(), long = isLong(),
     for (const d of $$('.wl', box)) { const l = sel.find(l => l.id === d.dataset.w), fill = async () => { const x = $('.in', d); if (!x.innerHTML) { if (!isHere(l) && !set.offline) try { await ensure(l); } catch { toast(t('loadfail')); } const h = await body(l); if (!gone()) { x.innerHTML = h; wire(); } } }; d.ontoggle = () => { if (d.open) { shown.add(l.id); fill(); } else shown.delete(l.id); }; if (shown.has(l.id) || (!shown.size && l === first)) d.open = true; } };
   const search = async () => { const me = ++turn, here = sel.filter(l => isHere(l)), hits = await findWords(wanted, here); if (gone() || me !== turn) return; const away = sel.length - here.length;
     box.innerHTML = `<p id="wn">${t('wd_hits', { n: hits.length })}${hits.length > MOST ? ` ${t('wd_first', { n: MOST })}` : ''}</p>${hits.slice(0, MOST).map(([w, l]) => `<div class="w hit">${wordWithSound(l, w)}<span ${lg(set.home)}>${esc(w.h)}</span><button class="btn sm" data-o="${l.id}" ${lg(l.lang(set.ui))}>${esc(l.title(set.ui))}</button></div>`).join('')}${away ? `<p class="note" id="wa">${t('wd_away', { n: away })}</p>${jobBox(scopeNow(), false)}` : ''}`;
-    say($('#wn').textContent); drawJob(); $$('[data-o]', box).forEach(b => b.onclick = () => { openId = b.dataset.o; from = 0; location.hash = 'learn'; }); };
+    say($('#wn').textContent); drawJob(); openSounds(new Set(hits.slice(0, MOST).map(h => h[1]))); $$('[data-o]', box).forEach(b => b.onclick = () => { openId = b.dataset.o; from = 0; location.hash = 'learn'; }); };
   show = () => wanted.trim() ? search() : lists(); await show(); }
 const shown = new Set(); // the lists that are open on the page of words
 
@@ -313,14 +313,17 @@ async function probe() { try { can.voice = !!voice(); } catch {}
   can.ai = 'no'; try { if (self.LanguageModel) can.ai = await LanguageModel.availability({ expectedInputs: [{ type: 'text', languages: [set.home, set.target] }], expectedOutputs: [{ type: 'text', languages: [set.home] }] }); } catch {} }
 try { speechSynthesis.addEventListener('voiceschanged', probe); } catch {}
 /* ---------- sound: the recording of the list, then a voice of the device. With neither, no button shows, and a step to listen to becomes one to write ---------- */
-const sounds = new Map(); let player = null; // the sounds that are open. A tap must play at once, because Safari lets a page play only right after one
-async function soundOf(l) { const p = audioFor(l)[0]; if (!p || !have.has(p.contentUrl)) { sounds.delete(l.id); return null; } const old = sounds.get(l.id); if (old?.url === p.contentUrl) return old; const bytes = await packs.bytes(p.contentUrl), s = bytes && readSound(bytes); if (!bytes) have.delete(p.contentUrl); if (!s) return null;
+const sounds = new Map(), spokenIn = new Map(); let player = null; // the sounds that are open. A tap must play at once, because Safari lets a page play only right after one
+async function soundOf(l) { const p = audioFor(l)[0]; if (!p || !have.has(p.contentUrl)) { sounds.delete(l.id); return null; } const old = sounds.get(l.id); if (old?.url === p.contentUrl) return old; const bytes = await packs.bytes(p.contentUrl), s = bytes && readSound(bytes); if (!bytes) have.delete(p.contentUrl); if (!s) return null; spokenIn.set(p.contentUrl, s.index);
   while (sounds.size > 3) sounds.delete(sounds.keys().next().value); s.url = p.contentUrl; sounds.set(l.id, s); return s; }
-const recorded = (l, id) => { const s = sounds.get(l.id); return s ? have.has(s.url) && !!partIn(s, id) : !!id && audioFor(l).some(p => have.has(p.contentUrl)); }, canHear = (l, id) => can.voice || recorded(l, id);
+// A file can leave a word out. So only a file that was opened says what it has: until then there is no button, because a button that says nothing would stay.
+const recorded = (l, id) => audioFor(l).some(p => have.has(p.contentUrl) && Object.hasOwn(spokenIn.get(p.contentUrl) ?? {}, id === 'passage' ? 'p1' : id)), canHear = (l, id) => can.voice || recorded(l, id);
 const hush = () => { player?.pause(); try { speechSynthesis.cancel(); } catch {} };
 /** Says a part of a list. `text` is what a voice of the device says when there is no recording of it. */
 async function hear(l, id, text) { hush(); try { const s = sounds.get(l.id) ?? await soundOf(l), part = s && partIn(s, id); if (part) { player ??= new Audio(); if (player.src) URL.revokeObjectURL(player.src); player.src = URL.createObjectURL(new Blob([part], { type: 'audio/mpeg' })); await player.play(); return; } } catch (e) { if (e?.name === 'AbortError') return; } if (can.voice) speak(text); }
 const hearButton = (l, id, text, label = text) => `<button class="hear" data-h="${l.id}" data-i="${id}" data-t="${esc(text)}" ${canHear(l, id) ? '' : 'hidden'}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span class="sr">${t('play')}${label ? ` <bdi ${lg(set.target)}>${esc(label)}</bdi>` : ''}</span></button>`;
+/** Opens the sound of these lists, and shows the buttons that it has. */
+const openSounds = async lists => { for (const l of lists) if (audioFor(l).some(p => have.has(p.contentUrl) && !spokenIn.has(p.contentUrl))) await soundOf(l).catch(() => {}); showHear(); };
 const showHear = () => $$('.hear[hidden]').forEach(b => { b.hidden = !canHear(LISTS.find(l => l.id === b.dataset.h), b.dataset.i); });
 document.addEventListener('click', e => { const b = e.target.closest('.hear'); if (b) hear(LISTS.find(l => l.id === b.dataset.h), b.dataset.i, b.dataset.t); });
 const speak = x => { try { const u = new SpeechSynthesisUtterance(x), v = voice(); u.lang = TAG[set.target]; if (v) u.voice = v; u.rate = .9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch {} };
