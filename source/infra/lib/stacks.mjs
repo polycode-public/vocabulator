@@ -182,6 +182,21 @@ class SiteStack extends Stack {
       responseHeadersPolicy: headers,
       compress: false,
     };
+    // For the files whose name carries their hash. CloudFront answers a part of such a file, so a cut download goes on.
+    const kept = {
+      ...shared,
+      cachePolicy: this.cachePolicy('Kept', { minTtl: YEAR, defaultTtl: YEAR, maxTtl: YEAR }),
+      // This is what a missing file gets. It gives way to the header that the function sets on a file that exists.
+      responseHeadersPolicy: this.headersPolicy('PackHeaders', { header: 'Cache-Control', value: 'no-cache', override: false }),
+      functionAssociations: [{
+        eventType: FunctionEventType.VIEWER_RESPONSE,
+        function: new EdgeFunction(this, 'KeepPack', {
+          functionName: 'vocabulator-keep-pack',
+          runtime: FunctionRuntime.JS_2_0,
+          code: FunctionCode.fromFile({ filePath: fileURLToPath(new URL('./keep-pack.js', import.meta.url)) }),
+        }),
+      }],
+    };
     const distribution = new Distribution(this, 'Distribution', {
       comment: ADDRESS,
       domainNames: [ADDRESS],
@@ -198,20 +213,8 @@ class SiteStack extends Stack {
         responseHeadersPolicy: headers,
       },
       additionalBehaviors: {
-        'packs/*': {
-          ...shared,
-          cachePolicy: this.cachePolicy('Kept', { minTtl: YEAR, defaultTtl: YEAR, maxTtl: YEAR }),
-          // This is what a missing pack gets. It gives way to the header that the function sets on a pack that exists.
-          responseHeadersPolicy: this.headersPolicy('PackHeaders', { header: 'Cache-Control', value: 'no-cache', override: false }),
-          functionAssociations: [{
-            eventType: FunctionEventType.VIEWER_RESPONSE,
-            function: new EdgeFunction(this, 'KeepPack', {
-              functionName: 'vocabulator-keep-pack',
-              runtime: FunctionRuntime.JS_2_0,
-              code: FunctionCode.fromFile({ filePath: fileURLToPath(new URL('./keep-pack.js', import.meta.url)) }),
-            }),
-          }],
-        },
+        'packs/*': kept,
+        'large/*': kept,
         // The order counts: this path is also one of the next behaviour. It passes on the header with the key, and nothing else of the caller's.
         '/signal/stats': {
           ...signal, allowedMethods: AllowedMethods.ALLOW_GET_HEAD,

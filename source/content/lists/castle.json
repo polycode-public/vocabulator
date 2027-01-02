@@ -1,0 +1,303 @@
+{
+  "id": "castle",
+  "kind": "full",
+  "level": "A2",
+  "topic": "tales",
+  "channel": "notices",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "A visit to the castle",
+    "nl": "Een bezoek aan het kasteel"
+  },
+  "can": {
+    "en": "I can read the signs in an old castle and say who lived there.",
+    "nl": "Ik kan de borden in een oud kasteel lezen en zeggen wie er woonden."
+  },
+  "words": [
+    {
+      "concept": "fortress",
+      "pos": "noun",
+      "en": "the fortress",
+      "nl": "de burcht"
+    },
+    {
+      "concept": "palace",
+      "pos": "noun",
+      "en": "the palace",
+      "nl": "het paleis"
+    },
+    {
+      "concept": "count-noun",
+      "pos": "noun",
+      "en": "the count",
+      "nl": "de graaf"
+    },
+    {
+      "concept": "countess",
+      "pos": "noun",
+      "en": "the countess",
+      "nl": "de gravin"
+    },
+    {
+      "concept": "nobleman",
+      "pos": "noun",
+      "en": "the nobleman",
+      "nl": "de edelman"
+    },
+    {
+      "concept": "young-noblewoman",
+      "pos": "noun",
+      "en": "the young noblewoman",
+      "nl": "de jonkvrouw"
+    },
+    {
+      "concept": "city-wall",
+      "pos": "noun",
+      "en": "the city wall",
+      "nl": "de stadsmuur"
+    },
+    {
+      "concept": "ballroom",
+      "pos": "noun",
+      "en": "the ballroom",
+      "nl": "de balzaal"
+    },
+    {
+      "concept": "fireplace",
+      "pos": "noun",
+      "en": "the fireplace",
+      "nl": "de haard"
+    },
+    {
+      "concept": "torch",
+      "pos": "noun",
+      "en": "the torch",
+      "nl": "de fakkel"
+    },
+    {
+      "concept": "chest",
+      "pos": "noun",
+      "en": "the chest",
+      "nl": "de kist"
+    },
+    {
+      "concept": "court",
+      "pos": "noun",
+      "en": "the court",
+      "nl": "het hof"
+    },
+    {
+      "concept": "carriage",
+      "pos": "noun",
+      "en": "the carriage",
+      "nl": "de koets"
+    },
+    {
+      "concept": "precious",
+      "pos": "adjective",
+      "en": "precious, valuable",
+      "nl": "kostbaar"
+    },
+    {
+      "concept": "powerful",
+      "pos": "adjective",
+      "en": "powerful",
+      "nl": "machtig"
+    },
+    {
+      "concept": "noble",
+      "pos": "adjective",
+      "en": "noble",
+      "nl": "edel"
+    },
+    {
+      "concept": "distinguished",
+      "pos": "adjective",
+      "en": "distinguished, posh",
+      "nl": "deftig"
+    },
+    {
+      "concept": "nobility",
+      "pos": "noun",
+      "en": "the nobility",
+      "nl": "de adel"
+    },
+    {
+      "concept": "lock-up",
+      "pos": "verb",
+      "en": "to lock up",
+      "nl": "opsluiten"
+    },
+    {
+      "concept": "enter",
+      "pos": "verb",
+      "en": "to enter, to go into",
+      "nl": "ingaan"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "After [the meal|dinner|the dinner]{,} the guests [may|can|are allowed to] [enter|go into] the ballroom.",
+        "The guests [may|can|are allowed to] [enter|go into] the ballroom after [the meal|dinner|the dinner]."
+      ],
+      "nl": [
+        "Na [de maaltijd|het eten] mogen de gasten de balzaal [ingaan|in gaan|in|binnengaan|binnen|betreden].",
+        "De gasten mogen na [de maaltijd|het eten] de balzaal [ingaan|in gaan|in|binnengaan|binnen|betreden].",
+        "De gasten mogen de balzaal na [de maaltijd|het eten] [ingaan|in gaan|in|binnengaan|binnen|betreden].",
+        "De gasten mogen de balzaal [ingaan|in gaan|in|binnengaan|binnen|betreden] na [de maaltijd|het eten]."
+      ],
+      "tips": {
+        "en-nl": "After “mogen”, “ingaan” is one word at the end. With no such verb it splits: “de gasten gaan de balzaal in”."
+      }
+    },
+    {
+      "id": "s2",
+      "en": [
+        "Do not touch the [precious|valuable] [chest|trunk|box]."
+      ],
+      "nl": [
+        "Raak de [kostbare|waardevolle] kist niet aan.",
+        "De [kostbare|waardevolle] kist niet aanraken.",
+        "Kom niet aan de [kostbare|waardevolle] kist."
+      ]
+    },
+    {
+      "id": "s3",
+      "en": [
+        "The count and the countess [lived|used to live] in this palace."
+      ],
+      "nl": [
+        "De graaf en {de} gravin woonden in dit paleis.",
+        "In dit paleis woonden de graaf en {de} gravin.",
+        "De graaf en {de} gravin hebben in dit paleis gewoond.",
+        "In dit paleis hebben de graaf en {de} gravin gewoond."
+      ]
+    },
+    {
+      "id": "s4",
+      "en": [
+        "This [castle|fortress|stronghold|fort] was built in {the year} 1250."
+      ],
+      "nl": [
+        "[Dit kasteel|Deze burcht|Deze vesting|Dit fort] [werd|is] in {het jaar} 1250 gebouwd.",
+        "[Dit kasteel|Deze burcht|Deze vesting|Dit fort] [werd|is] gebouwd in {het jaar} 1250.",
+        "In {het jaar} 1250 [werd|is] [dit kasteel|deze burcht|deze vesting|dit fort] gebouwd."
+      ],
+      "tips": {
+        "en-nl": "“Werd” with “gebouwd” is “was built”: it says what was done, not who did it. “Gebouwd” usually stands at the end."
+      }
+    },
+    {
+      "id": "s5",
+      "en": [
+        "[Distinguished|Posh] guests always [came|arrived] [by|in a|in the] [carriage|coach]."
+      ],
+      "nl": [
+        "[Deftige|Voorname] gasten kwamen altijd [met de koets|met een koets|in een koets|in de koets|per koets].",
+        "[Deftige|Voorname] gasten kwamen altijd [met de koets|met een koets|in een koets|in de koets|per koets] aan."
+      ],
+      "tips": {
+        "en-nl": "Dutch says “met de koets”, with an article, where English says “by carriage”. It is the same in “met de trein”."
+      }
+    },
+    {
+      "id": "s6",
+      "en": [
+        "A [powerful|mighty] [nobleman|noble] [was allowed to|could] [lock up|imprison|lock] thieves in his tower."
+      ],
+      "nl": [
+        "Een machtige [edelman|edele] mocht dieven in zijn toren [opsluiten|vastzetten].",
+        "Een machtige [edelman|edele] mocht dieven [opsluiten|vastzetten] in zijn toren.",
+        "Een machtige [edelman|edele] mocht in zijn toren dieven [opsluiten|vastzetten].",
+        "Een machtige [edelman|edele] heeft dieven in zijn toren mogen [opsluiten|vastzetten]."
+      ]
+    },
+    {
+      "id": "s7",
+      "en": [
+        "[At night|During the night] the [city|town] wall was [lit|lit up|illuminated] [with|by] torches."
+      ],
+      "nl": [
+        "[’s Nachts|In de nacht] [werd|was] de stadsmuur [met|door] fakkels verlicht.",
+        "[’s Nachts|In de nacht] [werd|was] de stadsmuur verlicht [met|door] fakkels.",
+        "De stadsmuur [werd|was] [’s nachts|in de nacht] [met|door] fakkels verlicht.",
+        "De stadsmuur [werd|was] [’s nachts|in de nacht] verlicht [met|door] fakkels."
+      ]
+    },
+    {
+      "id": "s8",
+      "en": [
+        "The food for the court was [cooked|prepared|made] in this [fireplace|hearth].",
+        "The meals for the court were [cooked|prepared|made] in this [fireplace|hearth]."
+      ],
+      "nl": [
+        "In deze [haard|open haard] werd het eten voor het hof [gekookt|klaargemaakt|bereid].",
+        "Het eten voor het hof werd in deze [haard|open haard] [gekookt|klaargemaakt|bereid].",
+        "In deze [haard|open haard] is het eten voor het hof [gekookt|klaargemaakt|bereid].",
+        "Het eten voor het hof is in deze [haard|open haard] [gekookt|klaargemaakt|bereid]."
+      ]
+    },
+    {
+      "id": "s9",
+      "en": [
+        "A [young noblewoman|noblewoman|young noble lady|noble lady|young noble woman|noble young lady|noble young woman|young woman of noble birth|young lady of noble birth|damsel] with a noble heart [lived|used to live] here.",
+        "Here lived a [young noblewoman|noblewoman|young noble lady|noble lady|young noble woman|noble young lady|noble young woman|young woman of noble birth|young lady of noble birth|damsel] with a noble heart."
+      ],
+      "nl": [
+        "Hier woonde een [jonkvrouw|jonge vrouw van adel|jonge dame van adel|jonge edelvrouw|jonge adellijke vrouw|jonge adellijke dame] met een [edel|nobel] hart.",
+        "Een [jonkvrouw|jonge vrouw van adel|jonge dame van adel|jonge edelvrouw|jonge adellijke vrouw|jonge adellijke dame] met een [edel|nobel] hart woonde hier.",
+        "Er woonde hier een [jonkvrouw|jonge vrouw van adel|jonge dame van adel|jonge edelvrouw|jonge adellijke vrouw|jonge adellijke dame] met een [edel|nobel] hart.",
+        "Hier heeft een [jonkvrouw|jonge vrouw van adel|jonge dame van adel|jonge edelvrouw|jonge adellijke vrouw|jonge adellijke dame] met een [edel|nobel] hart gewoond.",
+        "Een [jonkvrouw|jonge vrouw van adel|jonge dame van adel|jonge edelvrouw|jonge adellijke vrouw|jonge adellijke dame] met een [edel|nobel] hart heeft hier gewoond."
+      ],
+      "tips": {
+        "en-nl": "“Jonkvrouw” is an old word that you still see in castles: a young woman “van adel”, from a noble family. “Edel” is often about a good character."
+      }
+    },
+    {
+      "id": "s10",
+      "en": [
+        "In 1390 a [big|large] [party|feast] for the nobility was [held|given] here."
+      ],
+      "nl": [
+        "In 1390 werd hier een groot feest voor de adel [gehouden|gegeven].",
+        "In 1390 is hier een groot feest voor de adel [gehouden|gegeven].",
+        "In 1390 werd er hier een groot feest voor de adel [gehouden|gegeven].",
+        "Hier [werd|is] in 1390 een groot feest voor de adel [gehouden|gegeven].",
+        "Een groot feest voor de adel [werd|is] hier in 1390 [gehouden|gegeven].",
+        "Er [werd|is] hier in 1390 een groot feest voor de adel [gehouden|gegeven]."
+      ],
+      "tips": {
+        "en-nl": "A Dutch speaker says a year in hundreds: “dertienhonderdnegentig”. English splits it into “thirteen” and “ninety”."
+      }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Welcome to the palace of the count. In 1260 a small fortress was built here. The count and the countess lived in it with their three children. In the winter the whole family sat by the fireplace. A hundred years ago the old tower was destroyed by a fire. After that, a ballroom was built in the same place. You may enter the ballroom, but do not touch the precious paintings.",
+      "nl": "Welkom in het paleis van de graaf. In 1260 werd hier een kleine burcht gebouwd. De graaf en de gravin woonden er met hun drie kinderen. In de winter zat de hele familie bij de haard. Honderd jaar geleden werd de oude toren door een brand verwoest. Daarna werd op dezelfde plek een balzaal gebouwd. U mag de balzaal ingaan, maar raak de kostbare schilderijen niet aan."
+    },
+    "question": {
+      "en": "What was built after the fire?",
+      "nl": "Wat werd er na de brand gebouwd?"
+    },
+    "options": {
+      "en": [
+        "A ballroom",
+        "A new tower",
+        "A city wall"
+      ],
+      "nl": [
+        "Een balzaal",
+        "Een nieuwe toren",
+        "Een stadsmuur"
+      ]
+    }
+  }
+}

@@ -1,0 +1,862 @@
+{
+ "list": "character",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "meeting",
+  "channel": "speech",
+  "title": {
+   "en": "What is he like?",
+   "nl": "Wat voor iemand is hij?"
+  },
+  "can": {
+   "en": "I can say what somebody is like and give an example.",
+   "nl": "Ik kan zeggen wat voor iemand hij is en een voorbeeld geven."
+  },
+  "grammar": "“Wat voor” and “zo’n”, and the order after “die”.",
+  "words": [
+   {
+    "concept": "bloke",
+    "pos": "noun",
+    "en": "the bloke",
+    "nl": "de kerel"
+   },
+   {
+    "concept": "chap",
+    "pos": "noun",
+    "en": "the chap",
+    "nl": "de vent"
+   },
+   {
+    "concept": "girl-noun",
+    "pos": "noun",
+    "en": "the girl",
+    "nl": "de meid"
+   },
+   {
+    "concept": "way",
+    "pos": "noun",
+    "en": "the way, the manner",
+    "nl": "de manier"
+   },
+   {
+    "concept": "respect",
+    "pos": "noun",
+    "en": "the respect",
+    "nl": "het respect"
+   },
+   {
+    "concept": "mind",
+    "pos": "noun",
+    "en": "the mind, the sense",
+    "nl": "het verstand"
+   },
+   {
+    "concept": "joke",
+    "pos": "noun",
+    "en": "the joke",
+    "nl": "de grap"
+   },
+   {
+    "concept": "polite",
+    "pos": "adjective",
+    "en": "polite",
+    "nl": "beleefd"
+   },
+   {
+    "concept": "friendly-adjective",
+    "pos": "adjective",
+    "en": "friendly",
+    "nl": "vriendelijk"
+   },
+   {
+    "concept": "funny",
+    "pos": "adjective",
+    "en": "funny",
+    "nl": "grappig"
+   },
+   {
+    "concept": "sensible",
+    "pos": "adjective",
+    "en": "sensible",
+    "nl": "verstandig"
+   },
+   {
+    "concept": "stubborn",
+    "pos": "adjective",
+    "en": "stubborn, cocky",
+    "nl": "eigenwijs"
+   },
+   {
+    "concept": "impatient",
+    "pos": "adjective",
+    "en": "impatient",
+    "nl": "ongeduldig"
+   },
+   {
+    "concept": "boring",
+    "pos": "adjective",
+    "en": "boring",
+    "nl": "saai"
+   },
+   {
+    "concept": "stupid",
+    "pos": "adjective",
+    "en": "stupid",
+    "nl": "dom"
+   },
+   {
+    "concept": "crazy",
+    "pos": "adjective",
+    "en": "crazy, mad",
+    "nl": "gek"
+   },
+   {
+    "concept": "brave",
+    "pos": "adjective",
+    "en": "brave",
+    "nl": "dapper"
+   },
+   {
+    "concept": "wise",
+    "pos": "adjective",
+    "en": "wise",
+    "nl": "wijs"
+   },
+   {
+    "concept": "what-kind-of",
+    "pos": "determiner",
+    "en": "what kind of",
+    "nl": "wat voor"
+   },
+   {
+    "concept": "rather-adverb",
+    "pos": "adverb",
+    "en": "rather",
+    "nl": "nogal"
+   },
+   {
+    "concept": "repeat",
+    "pos": "verb",
+    "en": "to repeat",
+    "nl": "herhalen"
+   },
+   {
+    "concept": "shine-verb",
+    "pos": "verb",
+    "en": "to shine, to beam",
+    "nl": "stralen"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 103203,
+   "seconds": 212,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 31317,
+   "seconds": 107,
+   "prompt": 4,
+   "with": [
+    "body",
+    "newyear"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 31160,
+   "seconds": 108,
+   "prompt": 4,
+   "with": [
+    "body",
+    "newyear"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 80288,
+   "seconds": 352,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 9643,
+   "seconds": 58,
+   "prompt": 4,
+   "with": [
+    "newyear",
+    "castle",
+    "quarrel",
+    "money",
+    "body"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 9855,
+   "seconds": 60,
+   "prompt": 4,
+   "with": [
+    "newyear",
+    "castle",
+    "quarrel",
+    "money",
+    "body"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 2811,
+   "seconds": 3,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "castle",
+    "because",
+    "dinner",
+    "love",
+    "tears",
+    "marsh",
+    "hallway",
+    "visit",
+    "yesterday",
+    "backhome",
+    "myself",
+    "jobsearch",
+    "schoolletter",
+    "newhome",
+    "faces",
+    "farm",
+    "zoo",
+    "body",
+    "trouble",
+    "caliph"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 2722,
+   "seconds": 2,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "castle",
+    "because",
+    "dinner",
+    "love",
+    "tears",
+    "marsh",
+    "hallway",
+    "visit",
+    "yesterday",
+    "backhome",
+    "myself",
+    "jobsearch",
+    "schoolletter",
+    "newhome",
+    "faces",
+    "farm",
+    "zoo",
+    "body",
+    "trouble",
+    "caliph"
+   ]
+  }
+ ],
+ "items": {
+  "w:bloke": {
+   "tries": [
+    {
+     "hash": "853c6089cfb82b53",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:chap": {
+   "tries": [
+    {
+     "hash": "fdbbb6f709d0b255",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:girl-noun": {
+   "tries": [
+    {
+     "hash": "b2858c78b84d860b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:way": {
+   "tries": [
+    {
+     "hash": "8314406649892ef7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:respect": {
+   "tries": [
+    {
+     "hash": "2c3e42950f803235",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:mind": {
+   "tries": [
+    {
+     "hash": "6777c95f2e1ab917",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:joke": {
+   "tries": [
+    {
+     "hash": "06b67dd05b328ccd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:polite": {
+   "tries": [
+    {
+     "hash": "1acd1e10b8cf69bb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:friendly-adjective": {
+   "tries": [
+    {
+     "hash": "191fcfe3f54b7dfc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:funny": {
+   "tries": [
+    {
+     "hash": "ab08145b8bfef432",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sensible": {
+   "tries": [
+    {
+     "hash": "d5dd5bc3113c88ad",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:stubborn": {
+   "tries": [
+    {
+     "hash": "8a276e2217d2f45c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:impatient": {
+   "tries": [
+    {
+     "hash": "9ef17cd26d5088f1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:boring": {
+   "tries": [
+    {
+     "hash": "c1af039e7541bd28",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:stupid": {
+   "tries": [
+    {
+     "hash": "c379209f87e5525d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:crazy": {
+   "tries": [
+    {
+     "hash": "1a397dfbc0769d00",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:brave": {
+   "tries": [
+    {
+     "hash": "642deba178f3d079",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:wise": {
+   "tries": [
+    {
+     "hash": "e013dab1c2ca27ec",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:what-kind-of": {
+   "tries": [
+    {
+     "hash": "d2ce25e0cc38dd32",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:rather-adverb": {
+   "tries": [
+    {
+     "hash": "4f7d80ebf7aa0407",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:repeat": {
+   "tries": [
+    {
+     "hash": "76cd1e4971e2061d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:shine-verb": {
+   "tries": [
+    {
+     "hash": "7ba63c3837020e96",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "e3de2c7538cd7825",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "5c067a12f2e30a71",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "English accepts “What is your new boss like?”, but the very common Dutch “Hoe is je nieuwe baas?” is missing."
+      }
+     }
+    },
+    {
+     "hash": "ae89ffee165c7421",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "a4f48da8a97facc6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "c27fc612f8732f70",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "9f13130b833c648f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "Accepted “Roy is one of those chaps who is always in a hurry” has wrong agreement; it must be “who are”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "40d723111daef0e6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "3b1f2dbb6f72c12b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "1e34468ac2c7a658",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "8457e953aa982778",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "c4d2539c4a5b95fe",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "3c1a55f25ba04804",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "e656b6b6e7969773",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "5611999e170c3749",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

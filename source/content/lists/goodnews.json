@@ -1,0 +1,329 @@
+{
+  "id": "goodnews",
+  "kind": "full",
+  "level": "A2",
+  "topic": "feelings",
+  "channel": "texting",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "I have good news",
+    "nl": "Ik heb goed nieuws"
+  },
+  "can": {
+    "en": "I can share good news and answer somebody who is happy.",
+    "nl": "Ik kan goed nieuws vertellen en iemand antwoorden die blij is."
+  },
+  "words": [
+    {
+      "concept": "surprise-noun",
+      "pos": "noun",
+      "en": "the surprise",
+      "nl": "de verrassing"
+    },
+    {
+      "concept": "joy",
+      "pos": "noun",
+      "en": "the joy",
+      "nl": "de blijdschap"
+    },
+    {
+      "concept": "delight",
+      "pos": "noun",
+      "en": "the joy, the delight",
+      "nl": "de vreugde"
+    },
+    {
+      "concept": "hope-noun",
+      "pos": "noun",
+      "en": "the hope",
+      "nl": "de hoop"
+    },
+    {
+      "concept": "effort",
+      "pos": "noun",
+      "en": "the effort, the trouble",
+      "nl": "de moeite"
+    },
+    {
+      "concept": "moment",
+      "pos": "noun",
+      "en": "the moment",
+      "nl": "het moment"
+    },
+    {
+      "concept": "succeed-verb",
+      "pos": "verb",
+      "en": "to succeed",
+      "nl": "gelukken"
+    },
+    {
+      "concept": "surprise-verb",
+      "pos": "verb",
+      "en": "to surprise",
+      "nl": "verrassen"
+    },
+    {
+      "concept": "grateful",
+      "pos": "adjective",
+      "en": "grateful",
+      "nl": "dankbaar"
+    },
+    {
+      "concept": "relieved",
+      "pos": "adjective",
+      "en": "relieved",
+      "nl": "opgelucht"
+    },
+    {
+      "concept": "great",
+      "pos": "adjective",
+      "en": "great",
+      "nl": "geweldig"
+    },
+    {
+      "concept": "fine",
+      "pos": "adjective",
+      "en": "fine, excellent",
+      "nl": "prima"
+    },
+    {
+      "concept": "what-a",
+      "pos": "determiner",
+      "en": "what a",
+      "nl": "wat een"
+    },
+    {
+      "concept": "finally",
+      "pos": "adjective",
+      "en": "finally",
+      "nl": "eindelijk"
+    },
+    {
+      "concept": "ha",
+      "pos": "interjection",
+      "en": "ha",
+      "nl": "ha"
+    },
+    {
+      "concept": "gosh",
+      "pos": "interjection",
+      "en": "gosh",
+      "nl": "jee"
+    },
+    {
+      "concept": "well",
+      "pos": "adverb",
+      "en": "well, now",
+      "nl": "nou"
+    },
+    {
+      "concept": "indeed-adverb",
+      "pos": "adverb",
+      "en": "indeed",
+      "nl": "inderdaad"
+    },
+    {
+      "concept": "without-worry",
+      "pos": "adjective",
+      "en": "feel free to, by all means, without worry",
+      "nl": "gerust"
+    },
+    {
+      "concept": "for-the-first-time",
+      "pos": "adverb",
+      "en": "for the first time",
+      "nl": "voor het eerst"
+    },
+    {
+      "concept": "come-out",
+      "pos": "verb",
+      "en": "to come out, to suit",
+      "nl": "uitkomen"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "[Gosh|Goodness|Wow|Oh my], what a surprise!"
+      ],
+      "nl": [
+        "[Jee|Jeetje|Wauw|Tjonge], wat een verrassing!"
+      ]
+    },
+    {
+      "id": "s2",
+      "en": [
+        "[I have|I've got|I have got] {some} good news: [I've got|I got|I have] the job!"
+      ],
+      "nl": [
+        "Ik heb goed nieuws: ik heb de baan {gekregen}!"
+      ]
+    },
+    {
+      "id": "s3",
+      "en": [
+        "Anna, [you're|you are] [great|amazing|fantastic|wonderful|brilliant|awesome|incredible|terrific|marvellous]!",
+        "[You're|You are] [great|amazing|fantastic|wonderful|brilliant|awesome|incredible|terrific|marvellous], Anna!"
+      ],
+      "nl": [
+        "Anna, [je|jij|u] bent [geweldig|fantastisch|super|top|te gek|tof]!",
+        "[Je|Jij|U] bent [geweldig|fantastisch|super|top|te gek|tof], Anna!"
+      ],
+      "tips": {
+        "en-nl": "“Geweldig” is much stronger than “goed”. You can say it of a person, a thing or a plan."
+      }
+    },
+    {
+      "id": "s4",
+      "en": [
+        "How [nice|lovely|sweet] that you want to surprise Sanne!",
+        "It's [nice|lovely|sweet|great] {that} you want to surprise Sanne!"
+      ],
+      "nl": [
+        "Wat [leuk|fijn|lief|aardig] dat [je|jij] Sanne [wilt|wil] verrassen!",
+        "Wat [leuk|fijn|lief|aardig] dat [je|jij] Sanne verrassen [wilt|wil]!",
+        "Wat [leuk|fijn|lief|aardig] dat jullie Sanne willen verrassen!",
+        "Wat [leuk|fijn|lief|aardig] dat u Sanne wilt verrassen!",
+        "Het is [leuk|fijn|lief|aardig] dat [je|jij] Sanne wilt verrassen!"
+      ],
+      "tips": {
+        "en-nl": "After “wat leuk dat” or “wat lief dat”, the verbs go to the end: “dat je Sanne wilt verrassen”. English keeps its normal order."
+      }
+    },
+    {
+      "id": "s5",
+      "en": [
+        "[Grandpa|Grandad|Granddad|Grandfather] [cried|wept|was crying] [with|for] joy.",
+        "[Grandpa|Grandad|Granddad|Grandfather] cried tears of joy."
+      ],
+      "nl": [
+        "Opa [huilde|moest huilen] van [blijdschap|vreugde|geluk].",
+        "Opa heeft gehuild van [blijdschap|vreugde|geluk].",
+        "Opa heeft van [blijdschap|vreugde|geluk] gehuild.",
+        "Opa was aan het huilen van [blijdschap|vreugde|geluk]."
+      ],
+      "tips": {
+        "en-nl": "Dutch says “van” for the feeling that makes you do something: “huilen van blijdschap”. English has “with” or “for” here."
+      }
+    },
+    {
+      "id": "s6",
+      "en": [
+        "What [luck|good luck|a stroke of luck], I'm [so|very|really] relieved!",
+        "How lucky, I'm [so|very|really] relieved!"
+      ],
+      "nl": [
+        "Wat een [geluk|mazzel], ik ben [zo|heel|erg] opgelucht!",
+        "Wat een [geluk|mazzel], wat ben ik opgelucht!"
+      ],
+      "tips": {
+        "en-nl": "“Wat een” can also stand before a word that you cannot count: “wat een geluk”. English leaves out the “a” there: “what luck”."
+      }
+    },
+    {
+      "id": "s7",
+      "en": [
+        "Ha, [I've|I have] finally [managed it|managed|done it|succeeded|pulled it off]!",
+        "Ha, I finally [managed it|did it|succeeded|pulled it off]!",
+        "Ha, [I've|I have] [managed it|managed|done it|succeeded|pulled it off] at last!",
+        "Ha, I [managed it|did it|succeeded|pulled it off] at last!",
+        "Ha, [at last|finally] [I've|I have] [managed it|managed|done it|succeeded|pulled it off]!",
+        "Ha, [at last|finally] I [managed it|did it|succeeded|pulled it off]!"
+      ],
+      "nl": [
+        "Ha, het is [me|mij] eindelijk gelukt!",
+        "Ha, eindelijk is het [me|mij] gelukt!",
+        "Ha, het is eindelijk gelukt!",
+        "Ha, ik heb het eindelijk [gedaan|voor elkaar|voor elkaar gekregen]!",
+        "Ha, eindelijk heb ik het [gedaan|voor elkaar|voor elkaar gekregen]!",
+        "Ha, eindelijk gelukt!"
+      ],
+      "tips": {
+        "en-nl": "With “gelukken”, the thing is the subject and the person is “me”: “het is me gelukt”. The perfect tense has “zijn”."
+      }
+    },
+    {
+      "id": "s8",
+      "en": [
+        "Well, tomorrow [suits me|works for me] [fine|just fine|perfectly|well|very well|really well|great].",
+        "Well, tomorrow [suits me|works for me].",
+        "Well, tomorrow [is|works] [fine|just fine|perfectly fine] for me.",
+        "Well, tomorrow is [good|great|perfect|ideal|excellent|okay|OK] for me.",
+        "Well, tomorrow works [well|very well|really well|perfectly|great] for me.",
+        "Well, tomorrow is [fine|just fine|perfectly fine|good|okay|OK] [by|with] me."
+      ],
+      "nl": [
+        "Nou, morgen komt [mij|me] [prima|goed|uitstekend] uit.",
+        "Nou, morgen komt het [mij|me] [prima|goed|uitstekend] uit.",
+        "Nou, het komt [mij|me] morgen [prima|goed|uitstekend] uit.",
+        "Nou, morgen past [mij|me] [prima|goed|uitstekend].",
+        "Nou, morgen is [prima|goed|perfect|uitstekend] voor [mij|me].",
+        "Nou, morgen is voor mij [prima|goed|perfect|uitstekend]."
+      ],
+      "tips": {
+        "en-nl": "“Uitkomen” splits, and “uit” goes to the end. With a day or a time, it means that the plan suits you."
+      }
+    },
+    {
+      "id": "s9",
+      "en": [
+        "Feel free to [call|ring|phone] me [tonight|this evening].",
+        "Feel free to give me a [call|ring] [tonight|this evening].",
+        "Do [call|ring|phone] me [tonight|this evening].",
+        "Don't hesitate to [call|ring|phone] me [tonight|this evening]."
+      ],
+      "nl": [
+        "Bel [me|mij] gerust vanavond.",
+        "Bel [me|mij] vanavond gerust.",
+        "Bel gerust vanavond.",
+        "[Je|Jij|U] [kunt|mag] [me|mij] vanavond gerust bellen.",
+        "[Je|Jij|U] [kunt|mag] [me|mij] gerust vanavond bellen."
+      ],
+      "tips": {
+        "en-nl": "“Gerust” tells somebody not to worry about doing something. English says “feel free to”."
+      }
+    },
+    {
+      "id": "s10",
+      "en": [
+        "[It|That] was indeed worth [the effort|the trouble|it].",
+        "Indeed, [it|that] was worth [the effort|the trouble|it]."
+      ],
+      "nl": [
+        "[Het|Dat] was inderdaad de moeite waard.",
+        "Inderdaad, [het|dat] was de moeite waard.",
+        "[Het|Dat] is inderdaad de moeite waard geweest."
+      ],
+      "tips": {
+        "en-nl": "“De moeite waard zijn” is “to be worth it”. In Dutch, “waard” comes after “de moeite”."
+      }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Hello Roos, good news! Our cat is back. She was gone for three weeks, and we had almost no hope left. This morning she was suddenly sitting at the front door. What a lovely moment! Tom danced with delight through the kitchen. Tonight she is sleeping on his bed again for the first time. We are very grateful to the neighbour, because she helped us search every day. How nice that you're coming to see her on Saturday!",
+      "nl": "Hallo Roos, goed nieuws! Onze kat is terug. Ze was drie weken weg en we hadden bijna geen hoop meer. Vanmorgen zat ze ineens voor de deur. Wat een mooi moment! Tom danste van vreugde door de keuken. Vannacht slaapt ze voor het eerst weer op zijn bed. We zijn de buurvrouw heel dankbaar, want zij heeft ons elke dag helpen zoeken. Wat leuk dat je zaterdag naar haar komt kijken!"
+    },
+    "question": {
+      "en": "How long was the cat gone?",
+      "nl": "Hoe lang was de kat weg?"
+    },
+    "options": {
+      "en": [
+        "Three weeks",
+        "Three days",
+        "One night"
+      ],
+      "nl": [
+        "Drie weken",
+        "Drie dagen",
+        "Eén nacht"
+      ]
+    }
+  }
+}

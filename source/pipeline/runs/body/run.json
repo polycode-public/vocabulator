@@ -1,0 +1,851 @@
+{
+ "list": "body",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "health",
+  "channel": "letters",
+  "title": {
+   "en": "Good for your body",
+   "nl": "Goed voor je lichaam"
+  },
+  "can": {
+   "en": "I can read a letter about health and say what is good for me.",
+   "nl": "Ik kan een brief over gezondheid lezen en zeggen wat goed voor me is."
+  },
+  "grammar": "“Zou” and “kunnen” for advice, and “te” after an adjective: “goed om te weten”.",
+  "words": [
+   {
+    "concept": "body",
+    "pos": "noun",
+    "en": "the body",
+    "nl": "het lichaam"
+   },
+   {
+    "concept": "body-noun",
+    "pos": "noun",
+    "en": "the body (everyday word)",
+    "nl": "het lijf"
+   },
+   {
+    "concept": "chest-noun",
+    "pos": "noun",
+    "en": "the chest, the breast",
+    "nl": "de borst"
+   },
+   {
+    "concept": "tongue",
+    "pos": "noun",
+    "en": "the tongue",
+    "nl": "de tong"
+   },
+   {
+    "concept": "food",
+    "pos": "noun",
+    "en": "the food",
+    "nl": "het voedsel"
+   },
+   {
+    "concept": "thirst",
+    "pos": "noun",
+    "en": "the thirst",
+    "nl": "de dorst"
+   },
+   {
+    "concept": "skin-noun",
+    "pos": "noun",
+    "en": "the skin, the sheet (of paper)",
+    "nl": "het vel"
+   },
+   {
+    "concept": "sex",
+    "pos": "noun",
+    "en": "the sex",
+    "nl": "de seks"
+   },
+   {
+    "concept": "poison",
+    "pos": "noun",
+    "en": "the poison",
+    "nl": "het vergif"
+   },
+   {
+    "concept": "trouble",
+    "pos": "noun",
+    "en": "the trouble, the load",
+    "nl": "de last"
+   },
+   {
+    "concept": "advice-noun",
+    "pos": "noun",
+    "en": "the advice",
+    "nl": "de raad"
+   },
+   {
+    "concept": "make-love",
+    "pos": "verb",
+    "en": "to make love",
+    "nl": "vrijen"
+   },
+   {
+    "concept": "develop",
+    "pos": "verb",
+    "en": "to develop",
+    "nl": "ontwikkelen"
+   },
+   {
+    "concept": "be-careful",
+    "pos": "verb",
+    "en": "to be careful, to look after",
+    "nl": "oppassen"
+   },
+   {
+    "concept": "rub",
+    "pos": "verb",
+    "en": "to rub",
+    "nl": "wrijven"
+   },
+   {
+    "concept": "pass-verb",
+    "pos": "verb",
+    "en": "to pass, to go over",
+    "nl": "overgaan"
+   },
+   {
+    "concept": "upright",
+    "pos": "adverb",
+    "en": "upright",
+    "nl": "rechtop"
+   },
+   {
+    "concept": "various",
+    "pos": "adjective",
+    "en": "various",
+    "nl": "divers"
+   },
+   {
+    "concept": "natural",
+    "pos": "adjective",
+    "en": "natural, of course",
+    "nl": "natuurlijk"
+   },
+   {
+    "concept": "off",
+    "pos": "adverb",
+    "en": "off, finished",
+    "nl": "af"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 4
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 115923,
+   "seconds": 197,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 30368,
+   "seconds": 104,
+   "prompt": 4,
+   "with": [
+    "character",
+    "newyear"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 30215,
+   "seconds": 105,
+   "prompt": 4,
+   "with": [
+    "character",
+    "newyear"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 93420,
+   "seconds": 343,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 4822,
+   "seconds": 29,
+   "prompt": 4,
+   "with": [
+    "newyear",
+    "castle",
+    "quarrel",
+    "character",
+    "money"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 4928,
+   "seconds": 30,
+   "prompt": 4,
+   "with": [
+    "newyear",
+    "castle",
+    "quarrel",
+    "character",
+    "money"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 2811,
+   "seconds": 3,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "castle",
+    "because",
+    "dinner",
+    "love",
+    "tears",
+    "marsh",
+    "hallway",
+    "visit",
+    "yesterday",
+    "backhome",
+    "myself",
+    "jobsearch",
+    "schoolletter",
+    "newhome",
+    "faces",
+    "farm",
+    "zoo",
+    "character",
+    "trouble",
+    "caliph"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 2722,
+   "seconds": 2,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "castle",
+    "because",
+    "dinner",
+    "love",
+    "tears",
+    "marsh",
+    "hallway",
+    "visit",
+    "yesterday",
+    "backhome",
+    "myself",
+    "jobsearch",
+    "schoolletter",
+    "newhome",
+    "faces",
+    "farm",
+    "zoo",
+    "character",
+    "trouble",
+    "caliph"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 9618,
+   "seconds": 4,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "schoolletter",
+    "castle",
+    "trouble",
+    "tears",
+    "theft",
+    "sadnews"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 9695,
+   "seconds": 4,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "schoolletter",
+    "castle",
+    "trouble",
+    "tears",
+    "theft",
+    "sadnews"
+   ]
+  }
+ ],
+ "items": {
+  "w:body": {
+   "tries": [
+    {
+     "hash": "20f4432d53e62073",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:body-noun": {
+   "tries": [
+    {
+     "hash": "1ccec0fb70e2b1dc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:chest-noun": {
+   "tries": [
+    {
+     "hash": "7eb237638709d3c8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:tongue": {
+   "tries": [
+    {
+     "hash": "75b18a0b6fd51cdf",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:food": {
+   "tries": [
+    {
+     "hash": "62968b2cce555998",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:thirst": {
+   "tries": [
+    {
+     "hash": "8e5ef9c7f288244a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:skin-noun": {
+   "tries": [
+    {
+     "hash": "83fe62c5981cdead",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sex": {
+   "tries": [
+    {
+     "hash": "8488cc92a6ad7018",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:poison": {
+   "tries": [
+    {
+     "hash": "2773abd792d08c29",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:trouble": {
+   "tries": [
+    {
+     "hash": "d48f81bf5b2885a5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:advice-noun": {
+   "tries": [
+    {
+     "hash": "d7cd25968e790308",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:make-love": {
+   "tries": [
+    {
+     "hash": "1409f9b0a3fde4bb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:develop": {
+   "tries": [
+    {
+     "hash": "e3510a144d429ba5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:be-careful": {
+   "tries": [
+    {
+     "hash": "56b78a9b19c08bf5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:rub": {
+   "tries": [
+    {
+     "hash": "0be4fb4ab999844a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:pass-verb": {
+   "tries": [
+    {
+     "hash": "74b71d0c731a624c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:upright": {
+   "tries": [
+    {
+     "hash": "2e27c2e3cc4751a6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:various": {
+   "tries": [
+    {
+     "hash": "5f8b805d57b78f04",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:natural": {
+   "tries": [
+    {
+     "hash": "97ca2eed8de6e221",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:off": {
+   "tries": [
+    {
+     "hash": "3fb3e4f380da9b46",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "aa4f4d88039773cd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "81d7b812b1917f76",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "5e6f9669d3c7ba64",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The very common “gif” (“Roken is gif voor je lichaam”) is missing beside “vergif”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The Dutch lacks “gif”: “Roken is gif voor je/uw lichaam” is what many natives would say first for “Smoking is poison”, and only “vergif” is accepted."
+      }
+     }
+    },
+    {
+     "hash": "65f25729de5ac29a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "e894bed6ec130ae4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "a931ff1889d9d808",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "d33ca13babd6649b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "e567c69351afe8d1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "b459597f76b5dcd8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "7b975c48267591ce",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "ec4cee291e25fab4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "b0e3fec34d22e90e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The Dutch accepts “kunt u water drinken”, but the English only has “you could drink”; “you can drink some water” is missing."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "3f39849de18a4759",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "33122a5de78501b2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

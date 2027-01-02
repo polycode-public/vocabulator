@@ -65,6 +65,11 @@ test('a choice gives a record of the right form, its name holds no word of the a
   const none = plan(more, 'none', undefined, fixes), withdraw = plan(more, 'withdraw', undefined, fixes); assert.deepEqual([none.record.answer, withdraw.record.answer, none.name, withdraw.record.kind], [undefined, undefined, 'market-s1-write-en-nl-none-1', 'withdraw']); assert.equal(plan(g, 'other', '', []).faults.length, 1);
 });
 
+test('a report of an answer that we added ourselves joins that record, which still says who found the fault', () => {
+  const own = { id: 'ours', list: 'market', step: 's1-write', course: 'en-GB-nl-NL', direction: 'write', kind: 'accept', answer: 'Wat is de prijs?', reports: [], foundBy: 'claude' }, [g] = groupsOf([made(1, 'wat is de prijs')]), { id: name, ...record } = own, next = plan(g, 'accept', 'Wat is de prijs?', [own]);
+  assert.deepEqual([next.name, next.joins, next.faults, next.record], [name, true, [], { ...record, reports: [id(1)] }]);
+});
+
 test('a listening step becomes the step of the list that it stands for', () => { const [g] = groupsOf([made(1, 'x', { item: 'en-GB-nl-NL/market-s2-listen/1' })]); assert.equal(plan(g, 'none', undefined, []).record.step, 's2-write'); });
 
 test('the queue is for the maintainer alone, and git ignores every file of it', t => {

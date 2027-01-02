@@ -6,6 +6,8 @@
     "texting": { "en": "Texting", "nl": "Appen", "es": "Mensajes", "fr": "SMS" },
     "letters": { "en": "Letters", "nl": "Brieven", "es": "Cartas", "fr": "Lettres" },
     "email": { "en": "Email", "nl": "E-mail", "es": "Correo electrónico", "fr": "E-mail" },
-    "notices": { "en": "Signs and notices", "nl": "Borden en berichten", "es": "Carteles y avisos", "fr": "Panneaux et avis" }
+    "notices": { "en": "Signs and notices", "nl": "Borden en berichten", "es": "Carteles y avisos", "fr": "Panneaux et avis" },
+    "news": { "en": "News", "nl": "Nieuws", "es": "Noticias", "fr": "Actualités" },
+    "stories": { "en": "Stories", "nl": "Verhalen", "es": "Relatos", "fr": "Récits" }
   }
 }

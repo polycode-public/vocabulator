@@ -9,7 +9,7 @@ Length: 40 seconds. Leave two seconds of still picture at each pause, because th
 | 0:09 | hebben … nodig | “Hebben” goes second. “Nodig” goes last. |  |
 | 0:18 | We hebben zes eieren nodig. | We need six eggs. |  |
 | 0:23 | We hebben vandaag nog zes grote eieren nodig. | We still need six large eggs today. |  |
-| 0:31 | Ik heb de bon verloren. | The past closes the same way: I have lost the receipt. |  |
+| 0:31 | Ik heb de bon verloren. | The perfect closes the same way: I have lost the receipt. |  |
 
 ## Pauses
 

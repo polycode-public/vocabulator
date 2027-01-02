@@ -4,7 +4,7 @@ Length: 40 seconds. Leave two seconds of still picture at each pause, because th
 
 | Time | Say in Dutch | Say or show in English | Picture |
 |---|---|---|---|
-| 0:00 |  | Your train is late, so you say this. |  |
+| 0:00 |  | You have no time to talk, so you say this. |  |
 | 0:03 | Ik app je straks. | I’ll message you later. |  |
 | 0:09 | ik app, jij appt | I message, you message. |  |
 | 0:15 | ze appte | She messaged. |  |

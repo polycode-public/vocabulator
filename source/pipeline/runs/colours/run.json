@@ -1,0 +1,853 @@
+{
+ "list": "colours",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "shopping",
+  "channel": "speech",
+  "title": {
+   "en": "The right colour",
+   "nl": "De juiste kleur"
+  },
+  "can": {
+   "en": "I can say which colour I want and ask for other clothes in a shop.",
+   "nl": "Ik kan zeggen welke kleur ik wil en in een winkel om andere kleren vragen."
+  },
+  "grammar": "The ending -e of an adjective: “een groene broek”, and none in “een groen T-shirt”.",
+  "words": [
+   {
+    "concept": "green",
+    "pos": "adjective",
+    "en": "green",
+    "nl": "groen"
+   },
+   {
+    "concept": "black",
+    "pos": "adjective",
+    "en": "black",
+    "nl": "zwart"
+   },
+   {
+    "concept": "orange-adjective",
+    "pos": "adjective",
+    "en": "orange",
+    "nl": "oranje"
+   },
+   {
+    "concept": "purple",
+    "pos": "adjective",
+    "en": "purple",
+    "nl": "paars"
+   },
+   {
+    "concept": "pink",
+    "pos": "adjective",
+    "en": "pink",
+    "nl": "roze"
+   },
+   {
+    "concept": "dark",
+    "pos": "adjective",
+    "en": "dark",
+    "nl": "donker"
+   },
+   {
+    "concept": "light",
+    "pos": "adjective",
+    "en": "light",
+    "nl": "licht"
+   },
+   {
+    "concept": "clothing",
+    "pos": "noun",
+    "en": "the clothing, the clothes",
+    "nl": "de kleding"
+   },
+   {
+    "concept": "trousers",
+    "pos": "noun",
+    "en": "the trousers",
+    "nl": "de broek"
+   },
+   {
+    "concept": "dress",
+    "pos": "noun",
+    "en": "the dress",
+    "nl": "de jurk"
+   },
+   {
+    "concept": "shoe",
+    "pos": "noun",
+    "en": "the shoe",
+    "nl": "de schoen"
+   },
+   {
+    "concept": "boot",
+    "pos": "noun",
+    "en": "the boot",
+    "nl": "de laars"
+   },
+   {
+    "concept": "hat",
+    "pos": "noun",
+    "en": "the hat",
+    "nl": "de hoed"
+   },
+   {
+    "concept": "woolly-hat",
+    "pos": "noun",
+    "en": "the woolly hat",
+    "nl": "de muts"
+   },
+   {
+    "concept": "cap",
+    "pos": "noun",
+    "en": "the cap",
+    "nl": "de pet"
+   },
+   {
+    "concept": "tie",
+    "pos": "noun",
+    "en": "the tie, the scarf",
+    "nl": "de das"
+   },
+   {
+    "concept": "glove",
+    "pos": "noun",
+    "en": "the glove",
+    "nl": "de handschoen"
+   },
+   {
+    "concept": "pocket",
+    "pos": "noun",
+    "en": "the pocket, the bag",
+    "nl": "de zak"
+   },
+   {
+    "concept": "put-on",
+    "pos": "verb",
+    "en": "to put on",
+    "nl": "aandoen"
+   },
+   {
+    "concept": "same-pronoun",
+    "pos": "pronoun",
+    "en": "the same",
+    "nl": "hetzelfde"
+   },
+   {
+    "concept": "your",
+    "pos": "determiner",
+    "en": "your",
+    "nl": "jouw"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "opus",
+  "judge": "sonnet"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "opus",
+   "tokens": 96436,
+   "seconds": 66,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28907,
+   "seconds": 20,
+   "prompt": 4,
+   "with": [
+    "bignumbers",
+    "seasons"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29200,
+   "seconds": 18,
+   "prompt": 4,
+   "with": [
+    "bignumbers",
+    "seasons"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 16110,
+   "seconds": 10,
+   "prompt": 4,
+   "with": [
+    "visit",
+    "yesterday",
+    "seasons",
+    "bignumbers",
+    "backhome"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 16297,
+   "seconds": 11,
+   "prompt": 4,
+   "with": [
+    "visit",
+    "yesterday",
+    "seasons",
+    "bignumbers",
+    "backhome"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 14993,
+   "seconds": 5,
+   "prompt": 4,
+   "with": [
+    "visit",
+    "yesterday"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 15168,
+   "seconds": 6,
+   "prompt": 4,
+   "with": [
+    "visit",
+    "yesterday"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 18817,
+   "seconds": 7,
+   "prompt": 4,
+   "with": [
+    "visit",
+    "yesterday"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 18770,
+   "seconds": 7,
+   "prompt": 4,
+   "with": [
+    "visit",
+    "yesterday"
+   ]
+  }
+ ],
+ "items": {
+  "w:green": {
+   "tries": [
+    {
+     "hash": "d48f0f79ae3dafc7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:black": {
+   "tries": [
+    {
+     "hash": "3a8a4c46a5683519",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:orange-adjective": {
+   "tries": [
+    {
+     "hash": "2af612e9534bfc39",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:purple": {
+   "tries": [
+    {
+     "hash": "68acc62b01518cae",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:pink": {
+   "tries": [
+    {
+     "hash": "6f1c756a14fd476f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:dark": {
+   "tries": [
+    {
+     "hash": "7b57b3b7b09582db",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:light": {
+   "tries": [
+    {
+     "hash": "ab7537bcaa5f57ce",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:clothing": {
+   "tries": [
+    {
+     "hash": "eb3c3b4047c8421f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:trousers": {
+   "tries": [
+    {
+     "hash": "99252fc40fb26405",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:dress": {
+   "tries": [
+    {
+     "hash": "5bbb91b46fe83f20",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:shoe": {
+   "tries": [
+    {
+     "hash": "d10e85356ab7eab4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:boot": {
+   "tries": [
+    {
+     "hash": "3a4232b640c450c4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:hat": {
+   "tries": [
+    {
+     "hash": "a185937dd1a4adb3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:woolly-hat": {
+   "tries": [
+    {
+     "hash": "2d92b1ee8b99fa51",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:cap": {
+   "tries": [
+    {
+     "hash": "583001cbe75de8d6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:tie": {
+   "tries": [
+    {
+     "hash": "e8cd730da39e20dc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:glove": {
+   "tries": [
+    {
+     "hash": "c30c7a3564efe557",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:pocket": {
+   "tries": [
+    {
+     "hash": "7b3978ab159b155d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:put-on": {
+   "tries": [
+    {
+     "hash": "bbc0ee534c12ae9b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:same-pronoun": {
+   "tries": [
+    {
+     "hash": "cf10fa42b3acff28",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:your": {
+   "tries": [
+    {
+     "hash": "b9fdd1aa085a276b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "2c50f57a03851f76",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "7323a7142e347868",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "4488b96a29a37bdd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "4986873898df8a51",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "53464dba2fdce65d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The English lacks plain “Do you have / Have you got this dress in blue?” without “too”, “as well” or “also”, which many natives would give first."
+      }
+     }
+    },
+    {
+     "hash": "95a95a5722a486af",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "195aa2209a629739",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "7df645b4ffa3019e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "9d211569fa9130fc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“I'd like the same one” is accepted, but the Dutch lacks “dezelfde” (“Ik wil graag dezelfde, maar dan in een andere kleur”), which many natives would say first about a de-word item."
+      }
+     }
+    },
+    {
+     "hash": "36dddd14d4724e87",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "28cbdd6a89773e1e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“Your orange hat …” and “… matches that coat” are missing; many would give these first for “muts” and “past bij”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "ae15dc34dba22fc6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“that jacket” is missing beside “that coat” for “die jas”, and plain “goes with” is missing beside “goes well with”."
+      }
+     }
+    },
+    {
+     "hash": "3420f492646d51d8",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "nyyyn",
+       "reason": "The accepted “Is deze oranje mutsje van jou/u?” is wrong: “mutsje” is a het-word, so it must be “Is dit oranje mutsje van jou/u?”."
+      },
+      "b": {
+       "marks": "nyyyn",
+       "reason": "The pattern accepts “Is deze oranje mutsje van jou/u?”; “mutsje” is a het-word, so it must be “dit oranje mutsje”."
+      }
+     }
+    },
+    {
+     "hash": "745148ff5c62666a",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "bd021e83b92ae183",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "12cf8ba75b6ac8ab",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "s9",
+   "life": 1,
+   "text": "A sentence pair. Level A2, channel speech.\nDutch:\n  - [Jouw|Je|Uw] oranje muts [past|staat] [goed|mooi|leuk] bij die jas.\nEnglish:\n  - Your orange [woolly hat|hat|beanie|bobble hat] [goes well with|goes nicely with|matches|looks good with|looks nice with] that coat.\nTip for the learner: “Oranje” and “roze” already end in -e, so they never change: “een oranje muts”, “een oranje T-shirt”.",
+   "reasons": [
+    "“that jacket” is missing beside “that coat” for “die jas”, and plain “goes with” is missing beside “goes well with”."
+   ]
+  }
+ ]
+}

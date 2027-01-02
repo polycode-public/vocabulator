@@ -1,0 +1,105 @@
+{
+  "id": "relatives",
+  "kind": "full",
+  "level": "A2",
+  "topic": "family",
+  "channel": "letters",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": { "en": "A letter to Pa", "nl": "Een brief aan pa" },
+  "can": {
+    "en": "I can write to somebody in the family whom I have not seen for a long time.",
+    "nl": "Ik kan schrijven aan iemand in de familie die ik lang niet heb gezien."
+  },
+  "words": [
+    { "concept": "dad", "pos": "noun", "en": "the dad", "nl": "de pa" },
+    { "concept": "granny", "pos": "noun", "en": "the granny (old-fashioned word)", "nl": "de opoe" },
+    { "concept": "stepfather", "pos": "noun", "en": "the stepfather", "nl": "de stiefvader" },
+    { "concept": "maid", "pos": "noun", "en": "the maid", "nl": "het dienstmeisje" },
+    { "concept": "spring-noun", "pos": "noun", "en": "the spring (early part of the year)", "nl": "het voorjaar" },
+    { "concept": "lap", "pos": "noun", "en": "the lap", "nl": "de schoot" },
+    { "concept": "tear-noun", "pos": "noun", "en": "the tear", "nl": "de traan" },
+    { "concept": "laugh-noun", "pos": "noun", "en": "the laugh", "nl": "de lach" },
+    { "concept": "nod", "pos": "noun", "en": "the nod", "nl": "de knik" },
+    { "concept": "stay-behind", "pos": "verb", "en": "to stay behind", "nl": "achterblijven" },
+    { "concept": "come-along-verb", "pos": "verb", "en": "to come along (with somebody)", "nl": "meekomen" },
+    { "concept": "see-again", "pos": "verb", "en": "to see again", "nl": "terugzien" },
+    { "concept": "greet", "pos": "verb", "en": "to greet", "nl": "groeten" },
+    { "concept": "look-at-verb", "pos": "verb", "en": "to look at", "nl": "aankijken" },
+    { "concept": "nod-verb", "pos": "verb", "en": "to nod", "nl": "knikken" },
+    { "concept": "shake", "pos": "verb", "en": "to shake", "nl": "schudden" },
+    { "concept": "bloom", "pos": "verb", "en": "to bloom", "nl": "bloeien" },
+    { "concept": "continue", "pos": "verb", "en": "to continue", "nl": "vervolgen" },
+    { "concept": "irish", "pos": "adjective", "en": "Irish", "nl": "Iers" },
+    { "concept": "warm-adjective", "pos": "adjective", "en": "warm, hearty", "nl": "hartelijk" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["This letter is [for|meant for|intended for] my [father|dad|pa|papa|daddy]."],
+      "nl": ["Deze brief is {bestemd} voor mijn [vader|pa|papa].", "Deze brief is bedoeld voor mijn [vader|pa|papa].", "Deze brief is voor mijn [vader|pa|papa] [bestemd|bedoeld]."]
+    },
+    {
+      "id": "s2",
+      "en": ["I miss the sound of your [laugh|laughter|laughing]."],
+      "nl": ["Ik mis het geluid van [je|jouw|uw] lach.", "Ik mis de klank van [je|jouw|uw] lach."]
+    },
+    {
+      "id": "s3",
+      "en": ["[Thank you|Thanks|Many thanks] for your [warm|kind|warm-hearted|cordial] letter."],
+      "nl": ["[Bedankt|Dank je|Dank je wel|Dankjewel] voor [je|jouw] [hartelijke|warme] brief.", "[Dank u|Dank u wel|Bedankt] voor uw [hartelijke|warme] brief."]
+    },
+    {
+      "id": "s4",
+      "en": ["I have not seen you for a {very} long time.", "I have not seen you [in a long time|for ages|in ages|for a long while].", "It has been a long time since I [saw you|last saw you|have seen you].", "It is a long time since I [saw you|last saw you]."],
+      "nl": ["Ik heb [je|jou|u] {al} [lang|heel lang|lange tijd|een hele tijd] niet gezien.", "Ik heb [je|jou|u] {al} lang niet meer gezien."],
+      "tips": { "en-nl": "The perfect has two parts: “heb” comes second, and “gezien” goes to the end. “Lang” alone means “for a long time”." }
+    },
+    {
+      "id": "s5",
+      "en": ["[Granny|Gran|Grandma|Nan] has [lived|been living] with us since {the} spring.", "Since {the} spring, [Granny|Gran|Grandma|Nan] has [lived|been living] with us."],
+      "nl": ["[Oma|Opoe] woont {al} sinds [het voorjaar|de lente] bij ons.", "{Al} sinds [het voorjaar|de lente] woont [oma|opoe] bij ons.", "[Oma|Opoe] woont bij ons sinds [het voorjaar|de lente]."],
+      "tips": { "en-nl": "With “sinds”, Dutch uses the present for what still goes on: “woont”. English says “has lived”." }
+    },
+    {
+      "id": "s6",
+      "en": ["My Irish aunt [came|has come|went|has gone] along [too|as well].", "My Irish aunt [also came|has also come|also went|has also gone] along.", "My Irish aunt [came|has come|went] {along} with [us|me] [too|as well].", "My Irish aunt [also came|has also come|also went|has also gone] {along} with [us|me].", "My Irish aunt [came|has come|went] [too|as well]."],
+      "nl": ["Mijn Ierse tante is ook [meegekomen|meegegaan].", "Mijn Ierse tante [kwam|ging] ook mee.", "Mijn Ierse tante is ook met [ons|mij|me] [meegekomen|meegegaan].", "Mijn Ierse tante [kwam|ging] ook met [ons|mij|me] mee.", "Ook mijn Ierse tante [is meegekomen|is meegegaan|kwam mee|ging mee]."],
+      "tips": { "en-nl": "“Meekomen” makes its perfect with “zijn”, and “ge” stands in the middle: “is meegekomen”." }
+    },
+    {
+      "id": "s7",
+      "en": ["The [maid|housemaid|maidservant] [stayed|remained|has stayed|has remained] behind [alone|on her own|by herself].", "The [maid|housemaid|maidservant] was left behind [alone|on her own|by herself]."],
+      "nl": ["[Het dienstmeisje|De dienstmeid] is [alleen|in haar eentje] achtergebleven.", "[Het dienstmeisje|De dienstmeid] bleef [alleen|in haar eentje] achter."]
+    },
+    {
+      "id": "s8",
+      "en": ["As a child, I often [sat|used to sit] on your [lap|knee].", "[When I was a child|When I was little], I often [sat|used to sit] on your [lap|knee].", "I often [sat|used to sit] on your [lap|knee] [as a child|when I was a child]."],
+      "nl": ["Als kind zat ik vaak [bij je op schoot|bij jou op schoot|op je schoot|op jouw schoot].", "Als kind heb ik vaak [bij je op schoot|bij jou op schoot|op je schoot|op jouw schoot] gezeten.", "Ik zat als kind vaak [bij je op schoot|bij jou op schoot|op je schoot|op jouw schoot].", "Toen ik [een kind|klein] was, zat ik vaak [bij je op schoot|bij jou op schoot|op je schoot|op jouw schoot].", "Als kind zat ik vaak [bij u op schoot|op uw schoot]."],
+      "tips": { "en-nl": "“Bij je op schoot” is literally “with you on lap”. Dutch names the person with “bij” and then leaves out “de”." }
+    },
+    {
+      "id": "s9",
+      "en": ["My stepfather looked at me and nodded.", "My stepfather [has looked at me and nodded|looked me in the eye and nodded]."],
+      "nl": ["Mijn stiefvader keek [me|mij] aan en {hij} knikte.", "Mijn stiefvader heeft [me|mij] aangekeken en {heeft} geknikt.", "Mijn stiefvader keek naar [me|mij] en {hij} knikte."],
+      "tips": { "en-nl": "“Aankijken” splits in the past too: “keek me aan”. The person stands between the two parts." }
+    },
+    {
+      "id": "s10",
+      "en": ["When we said goodbye, I had tears in my eyes.", "I had tears in my eyes when we said goodbye.", "When saying goodbye, I had tears in my eyes.", "[When|As] we [said our goodbyes|were saying goodbye], I had tears in my eyes.", "I had tears in my eyes [when|as] we [said our goodbyes|were saying goodbye].", "As we said goodbye, I had tears in my eyes.", "I had tears in my eyes as we said goodbye.", "During [the|our] [goodbyes|farewell], I had tears in my eyes.", "I had tears in my eyes during [the|our] [goodbyes|farewell].", "When we said goodbye, there were tears in my eyes.", "There were tears in my eyes when we said goodbye."],
+      "nl": ["[Bij|Tijdens] het afscheid had ik tranen in mijn ogen.", "Ik had tranen in mijn ogen [bij|tijdens] het afscheid.", "[Bij|Tijdens] het afscheid had ik tranen in de ogen.", "[Bij|Tijdens] het afscheid stonden er tranen in mijn ogen.", "Toen we afscheid namen, had ik tranen in mijn ogen.", "Toen wij afscheid namen, had ik tranen in mijn ogen.", "Ik had tranen in mijn ogen toen [we|wij] afscheid namen.", "Toen [we|wij] elkaar gedag zeiden, had ik tranen in mijn ogen."]
+    }
+  ],
+  "passage": {
+    "text": {
+      "nl": "Lieve pa, Sinds mei woon ik bij oma. De buren noemen haar nog opoe. De rozen in haar tuin bloeien al. Vorige week maakten we met een groep een wandeling door de stad. De gids was je oude vriend Mohammed! Hij groette ons met een knik, maar hij herkende me niet. Toen ik mijn naam zei, schudde hij mijn hand. “Eva! Je lijkt op je vader”, zei hij. Daarna riep hij: “Dames en heren, wij vervolgen onze wandeling!” Ik heb je lang niet gezien en ik wil je graag terugzien. Kom je in augustus bij ons logeren? Oma heeft al een kamer klaargemaakt. Een kus van Eva",
+      "en": "Dear Dad, I've been living with Granny since May. The neighbours still call her “Opoe”. The roses in her garden are already blooming. Last week we walked through the city with a group. The guide was your old friend Mohammed! He greeted us with a nod, but he didn't recognise me. When I said my name, he shook my hand. “Eva! You look like your father,” he said. Then he called out: “Ladies and gentlemen, we will continue our walk!” I haven't seen you for ages and I'd like to see you again. Will you stay with us in August? Granny has a room ready. Love from Eva"
+    },
+    "question": { "en": "What did Mohammed do when he heard Eva's name?", "nl": "Wat deed Mohammed toen hij de naam van Eva hoorde?" },
+    "options": {
+      "en": ["He shook her hand", "He started to cry", "He called her father"],
+      "nl": ["Hij schudde haar hand", "Hij begon te huilen", "Hij belde haar vader"]
+    }
+  }
+}

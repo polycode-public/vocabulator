@@ -1,0 +1,891 @@
+{
+ "list": "goodnews",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "feelings",
+  "channel": "texting",
+  "title": {
+   "en": "I have good news",
+   "nl": "Ik heb goed nieuws"
+  },
+  "can": {
+   "en": "I can share good news and answer somebody who is happy.",
+   "nl": "Ik kan goed nieuws vertellen en iemand antwoorden die blij is."
+  },
+  "grammar": "“Wat een…!” and “Wat leuk dat…” with the verb at the end.",
+  "words": [
+   {
+    "concept": "surprise-noun",
+    "pos": "noun",
+    "en": "the surprise",
+    "nl": "de verrassing"
+   },
+   {
+    "concept": "joy",
+    "pos": "noun",
+    "en": "the joy",
+    "nl": "de blijdschap"
+   },
+   {
+    "concept": "delight",
+    "pos": "noun",
+    "en": "the delight",
+    "nl": "de vreugde"
+   },
+   {
+    "concept": "hope-noun",
+    "pos": "noun",
+    "en": "the hope",
+    "nl": "de hoop"
+   },
+   {
+    "concept": "effort",
+    "pos": "noun",
+    "en": "the effort, the trouble",
+    "nl": "de moeite"
+   },
+   {
+    "concept": "moment",
+    "pos": "noun",
+    "en": "the moment",
+    "nl": "het moment"
+   },
+   {
+    "concept": "succeed-verb",
+    "pos": "verb",
+    "en": "to succeed",
+    "nl": "gelukken"
+   },
+   {
+    "concept": "surprise-verb",
+    "pos": "verb",
+    "en": "to surprise",
+    "nl": "verrassen"
+   },
+   {
+    "concept": "grateful",
+    "pos": "adjective",
+    "en": "grateful",
+    "nl": "dankbaar"
+   },
+   {
+    "concept": "relieved",
+    "pos": "adjective",
+    "en": "relieved",
+    "nl": "opgelucht"
+   },
+   {
+    "concept": "great",
+    "pos": "adjective",
+    "en": "great",
+    "nl": "geweldig"
+   },
+   {
+    "concept": "fine",
+    "pos": "adjective",
+    "en": "fine, excellent",
+    "nl": "prima"
+   },
+   {
+    "concept": "what-a",
+    "pos": "determiner",
+    "en": "what a",
+    "nl": "wat een"
+   },
+   {
+    "concept": "finally",
+    "pos": "adjective",
+    "en": "finally",
+    "nl": "eindelijk"
+   },
+   {
+    "concept": "ha",
+    "pos": "interjection",
+    "en": "ha",
+    "nl": "ha"
+   },
+   {
+    "concept": "gosh",
+    "pos": "interjection",
+    "en": "gosh",
+    "nl": "jee"
+   },
+   {
+    "concept": "well",
+    "pos": "adverb",
+    "en": "well, now",
+    "nl": "nou"
+   },
+   {
+    "concept": "indeed-adverb",
+    "pos": "adverb",
+    "en": "indeed",
+    "nl": "inderdaad"
+   },
+   {
+    "concept": "without-worry",
+    "pos": "adjective",
+    "en": "without worry, at ease",
+    "nl": "gerust"
+   },
+   {
+    "concept": "for-the-first-time",
+    "pos": "adverb",
+    "en": "for the first time",
+    "nl": "voor het eerst"
+   },
+   {
+    "concept": "come-out",
+    "pos": "verb",
+    "en": "to come out, to suit",
+    "nl": "uitkomen"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 107535,
+   "seconds": 473,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28901,
+   "seconds": 190,
+   "prompt": 4,
+   "with": [
+    "trip",
+    "repairs"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28472,
+   "seconds": 191,
+   "prompt": 4,
+   "with": [
+    "trip",
+    "repairs"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 108114,
+   "seconds": 679,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 15694,
+   "seconds": 173,
+   "prompt": 4,
+   "with": [
+    "worries",
+    "match",
+    "chat",
+    "townhall",
+    "repairs",
+    "trip",
+    "accident",
+    "pharmacy",
+    "trades",
+    "farm"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 15707,
+   "seconds": 173,
+   "prompt": 4,
+   "with": [
+    "worries",
+    "match",
+    "chat",
+    "townhall",
+    "repairs",
+    "trip",
+    "accident",
+    "pharmacy",
+    "trades",
+    "farm"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 87030,
+   "seconds": 987,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 9440,
+   "seconds": 126,
+   "prompt": 4,
+   "with": [
+    "dutchfood",
+    "news",
+    "chat",
+    "pharmacy",
+    "trip",
+    "worries"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 9915,
+   "seconds": 129,
+   "prompt": 4,
+   "with": [
+    "dutchfood",
+    "news",
+    "chat",
+    "pharmacy",
+    "trip",
+    "worries"
+   ]
+  }
+ ],
+ "items": {
+  "w:surprise-noun": {
+   "tries": [
+    {
+     "hash": "3ce43e64577c9cf9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:joy": {
+   "tries": [
+    {
+     "hash": "f52f6e14e8f7c18c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:delight": {
+   "tries": [
+    {
+     "hash": "59869d722c5b44a9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“de vreugde” is first of all “joy”; “the delight” alone lacks the meaning that nearly everybody would give first."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“De vreugde” is first of all “the joy”; “the delight” alone leaves out the meaning nearly everybody would give, so it should be “the joy, the delight”."
+      }
+     }
+    },
+    {
+     "hash": "22f2c5ec286ee39e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:hope-noun": {
+   "tries": [
+    {
+     "hash": "82727ecea886cc91",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:effort": {
+   "tries": [
+    {
+     "hash": "f3913f12c201b0c7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:moment": {
+   "tries": [
+    {
+     "hash": "d0d16a9c7b489f69",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:succeed-verb": {
+   "tries": [
+    {
+     "hash": "7fadae6c9e822767",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:surprise-verb": {
+   "tries": [
+    {
+     "hash": "70032dcbc548d9bb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:grateful": {
+   "tries": [
+    {
+     "hash": "71cc4b8d19a8e009",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:relieved": {
+   "tries": [
+    {
+     "hash": "e99577331d2a409b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:great": {
+   "tries": [
+    {
+     "hash": "9dca42c10c8b724f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:fine": {
+   "tries": [
+    {
+     "hash": "47468c61a72c8945",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:what-a": {
+   "tries": [
+    {
+     "hash": "37ddc25f7fccb0fb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:finally": {
+   "tries": [
+    {
+     "hash": "9fc4b1c2a1d1f212",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:ha": {
+   "tries": [
+    {
+     "hash": "0dd31067c9dbbeb5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:gosh": {
+   "tries": [
+    {
+     "hash": "bfb3b6507985984a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:well": {
+   "tries": [
+    {
+     "hash": "1bf89c69542f9335",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:indeed-adverb": {
+   "tries": [
+    {
+     "hash": "d92034fd0a88a119",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:without-worry": {
+   "tries": [
+    {
+     "hash": "e66eef8f4d68e472",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“gerust” here needs the everyday meaning “feel free (to), by all means” (“Kom gerust langs”); “without worry, at ease” lacks it."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“Without worry, at ease” leaves out the use of “gerust” that a learner needs first, as in “bel me gerust”: “feel free (to), by all means”."
+      }
+     }
+    },
+    {
+     "hash": "7f5c224dd979611d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:for-the-first-time": {
+   "tries": [
+    {
+     "hash": "7c5e70859452b93b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:come-out": {
+   "tries": [
+    {
+     "hash": "57133e8239a9b29c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "00132dd8c9a6710f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "140491a5900a87ff",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "5164a5bd57ff58cf",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The Dutch lacks “Wat leuk dat jullie gaan trouwen!”, which many natives would text first; the tip itself mentions “wat leuk dat”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "144ee89cbf8122e8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“How lovely that Emma’s getting married!” (also “nice”) is missing, although Dutch accepts “leuk”, “fijn” and “mooi” and many British speakers would say it first."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "35ef235cf445757c",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "fe1d03d322bc8478",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "5f57d30b32a8dcb5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "a0b52728e2ab0fc3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "6f6488d2eea22d4f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "8c1149b694419d6d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The English lacks “at last” for “eindelijk”, as in “Ha, I’ve done it at last!”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "795257412a67ea2d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "7a4ac1ed76254c1b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The English lacks the very common “tomorrow works for me” / “suits me” with no adverb, and “tomorrow is good for me” (matching “goed”)."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The English lacks “good”: “Well, tomorrow is good for me” and “tomorrow works well for me” must be accepted, as the Dutch accepts “morgen is goed voor mij”."
+      }
+     }
+    },
+    {
+     "hash": "9785c5fe13e5703e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "394cdfc45b3d084b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "a3bdb981b77a67ed",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "78d18aed471edb8a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "s3",
+   "life": 1,
+   "text": "A sentence pair. Level A2, channel texting.\nDutch:\n  - Wat [geweldig|fantastisch|leuk|fijn|mooi|super|tof|gaaf] dat Emma [gaat trouwen|trouwt]!\n  - Het is [geweldig|fantastisch|leuk|fijn|mooi|super|tof|gaaf] dat Emma [gaat trouwen|trouwt]!\n  - [Geweldig|Fantastisch|Leuk|Fijn|Mooi|Super|Tof|Gaaf] dat Emma [gaat trouwen|trouwt]!\nEnglish:\n  - How [great|wonderful|fantastic|amazing|brilliant] that [Emma is|Emma's] [getting|going to get] married!\n  - It's [great|wonderful|fantastic|amazing|brilliant] {that} [Emma is|Emma's] getting married!\n  - It's [great|wonderful|fantastic|amazing|brilliant] that Emma is going to get married!\n  - [Great|Wonderful|Fantastic|Amazing|Brilliant] that [Emma is|Emma's] getting married!\nTip for the learner: After “wat geweldig dat” or “wat leuk dat”, the verbs go to the end: “dat Emma gaat trouwen”. English keeps its normal order.",
+   "reasons": [
+    "“How lovely that Emma’s getting married!” (also “nice”) is missing, although Dutch accepts “leuk”, “fijn” and “mooi” and many British speakers would say it first."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,319 @@
+{
+  "id": "chat",
+  "kind": "full",
+  "level": "A2",
+  "topic": "meeting",
+  "channel": "texting",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "Chatting on the phone",
+    "nl": "Kletsen aan de telefoon"
+  },
+  "can": {
+    "en": "I can keep a chat going and say what is new.",
+    "nl": "Ik kan een gesprek gaande houden en vertellen wat er nieuw is."
+  },
+  "words": [
+    {
+      "concept": "talk-noun",
+      "pos": "noun",
+      "en": "the talk, the chat",
+      "nl": "de praat"
+    },
+    {
+      "concept": "fun-fact",
+      "pos": "noun",
+      "en": "the fun fact",
+      "nl": "het weetje"
+    },
+    {
+      "concept": "meeting-noun",
+      "pos": "noun",
+      "en": "the meeting",
+      "nl": "de ontmoeting"
+    },
+    {
+      "concept": "number",
+      "pos": "noun",
+      "en": "the number",
+      "nl": "het nummer"
+    },
+    {
+      "concept": "good-afternoon",
+      "pos": "interjection",
+      "en": "good afternoon",
+      "nl": "goedemiddag"
+    },
+    {
+      "concept": "good-morning",
+      "pos": "interjection",
+      "en": "good morning",
+      "nl": "goedemorgen"
+    },
+    {
+      "concept": "chat",
+      "pos": "verb",
+      "en": "to chat",
+      "nl": "kletsen"
+    },
+    {
+      "concept": "call-verb",
+      "pos": "verb",
+      "en": "to call, to shout",
+      "nl": "roepen"
+    },
+    {
+      "concept": "hear-verb",
+      "pos": "verb",
+      "en": "to hear, to understand (words)",
+      "nl": "verstaan"
+    },
+    {
+      "concept": "think-up",
+      "pos": "verb",
+      "en": "to think up, to realise",
+      "nl": "bedenken"
+    },
+    {
+      "concept": "hang",
+      "pos": "verb",
+      "en": "to hang",
+      "nl": "hangen"
+    },
+    {
+      "concept": "oh-interjection",
+      "pos": "interjection",
+      "en": "oh",
+      "nl": "ach"
+    },
+    {
+      "concept": "oh-yes",
+      "pos": "interjection",
+      "en": "oh yes, yes it is",
+      "nl": "jawel"
+    },
+    {
+      "concept": "er",
+      "pos": "interjection",
+      "en": "er, um",
+      "nl": "eh"
+    },
+    {
+      "concept": "oh-well",
+      "pos": "interjection",
+      "en": "oh well",
+      "nl": "och"
+    },
+    {
+      "concept": "nowadays",
+      "pos": "adjective",
+      "en": "nowadays",
+      "nl": "tegenwoordig"
+    },
+    {
+      "concept": "once-more",
+      "pos": "adverb",
+      "en": "once more",
+      "nl": "nog eens"
+    },
+    {
+      "concept": "in-the-meantime",
+      "pos": "adverb",
+      "en": "in the meantime",
+      "nl": "ondertussen"
+    },
+    {
+      "concept": "or-something",
+      "pos": "adverb",
+      "en": "or something",
+      "nl": "of zo"
+    },
+    {
+      "concept": "available",
+      "pos": "adjective",
+      "en": "available (to talk to)",
+      "nl": "te spreken"
+    },
+    {
+      "concept": "come-across",
+      "pos": "verb",
+      "en": "to come across",
+      "nl": "tegenkomen"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "Good morning, are you [awake|up] [yet|already]?"
+      ],
+      "nl": [
+        "Goedemorgen, ben [je|jij] al wakker?",
+        "Goedemorgen, bent u al wakker?"
+      ]
+    },
+    {
+      "id": "s2",
+      "en": [
+        "Well, [I've got|I have|I've] a new job."
+      ],
+      "nl": [
+        "Nou, ik heb een nieuwe baan.",
+        "Nou, ik heb nieuw werk."
+      ],
+      "tips": {
+        "en-nl": "“Nou” often opens an answer or some news, like “well” in English. It does not mean “now” here."
+      }
+    },
+    {
+      "id": "s3",
+      "en": [
+        "You [have|have got] my {phone} number, [right|haven't you]?",
+        "You {do} have my {phone} number, don't you?"
+      ],
+      "nl": [
+        "[Je|Jij] hebt mijn [nummer|telefoonnummer], [toch|hè]?",
+        "[Je|Jij] hebt toch mijn [nummer|telefoonnummer]?",
+        "U [hebt|heeft] mijn [nummer|telefoonnummer], [toch|hè]?",
+        "U [hebt|heeft] toch mijn [nummer|telefoonnummer]?"
+      ],
+      "tips": {
+        "en-nl": "“Toch” asks the other person to agree. It works for “right?”, “don't you?” and “isn't it?”, and it never changes."
+      }
+    },
+    {
+      "id": "s4",
+      "en": [
+        "Oh well, [it|that] doesn't matter.",
+        "Oh well, [it's|that's] [OK|all right|fine|no problem].",
+        "Oh well, [never mind|don't worry|no problem]."
+      ],
+      "nl": [
+        "[Och|Ach|Nou ja], [het|dat] geeft niet{, hoor}.",
+        "[Och|Ach|Nou ja], [het|dat] maakt niet uit{, hoor}.",
+        "[Och|Ach|Nou ja], [het|dat] is niet erg{, hoor}."
+      ],
+      "tips": {
+        "en-nl": "“Hoor” at the end makes a sentence friendly and puts the other person at ease. English has no word for it, so you can leave it out."
+      }
+    },
+    {
+      "id": "s5",
+      "en": [
+        "Good afternoon, Emma [isn't available|isn't free|is unavailable] {to talk|to speak|to chat} today.",
+        "Good afternoon, Emma can't [talk|speak|be reached] today.",
+        "Good afternoon, you can't [speak|talk] [to|with] Emma today.",
+        "Good afternoon, today Emma [isn't available|isn't free|is unavailable]."
+      ],
+      "nl": [
+        "Goedemiddag, Emma is vandaag niet [te spreken|beschikbaar|bereikbaar|vrij].",
+        "Goedemiddag, Emma is niet [te spreken|beschikbaar|bereikbaar|vrij] vandaag.",
+        "Goedemiddag, vandaag is Emma niet [te spreken|beschikbaar|bereikbaar|vrij].",
+        "Goedemiddag, Emma is vandaag [onbereikbaar|niet beschikbaar om te praten].",
+        "Goedemiddag, Emma kan vandaag niet praten.",
+        "Goedemiddag, [je|jij|u] [kunt|kan] Emma vandaag niet spreken.",
+        "Goedemiddag, [je|jij|u] [kunt|kan] vandaag niet met Emma [spreken|praten]."
+      ],
+      "tips": {
+        "en-nl": "“Te spreken” says that somebody has time to talk to you. With “niet” in front, you cannot talk to that person now."
+      }
+    },
+    {
+      "id": "s6",
+      "en": [
+        "[Wait|Just|Hang on|Hold on] [a moment|a minute|a second], Emma is [shouting for|calling for|calling] me.",
+        "[Hang on|Hold on|One moment|One minute|One second], Emma is [shouting for|calling for|calling] me."
+      ],
+      "nl": [
+        "Wacht [even|eventjes|een moment|een momentje|een minuutje], Emma roept [me|mij].",
+        "[Een moment|Een momentje|Moment|Momentje|Een ogenblik|Een ogenblikje], Emma roept [me|mij]."
+      ],
+      "tips": {
+        "en-nl": "“Even” means “for a moment”, and it makes a request sound less strict. “Roepen” is to call with your voice, and “bellen” is to call by phone."
+      }
+    },
+    {
+      "id": "s7",
+      "en": [
+        "[Oh|Oh well|Ah well], I'll [think of something|think something up|come up with something]."
+      ],
+      "nl": [
+        "[Ach|Och|O|Oh|Nou ja], ik [bedenk|verzin] wel {weer} [iets|wat].",
+        "[Ach|Och|O|Oh|Nou ja], ik zal wel [iets|wat] [bedenken|verzinnen]."
+      ],
+      "tips": {
+        "en-nl": "Dutch uses the present tense here for the future. “Wel” adds that it will turn out fine."
+      }
+    },
+    {
+      "id": "s8",
+      "en": [
+        "I can't [hear|understand] Tom [very well|well|properly|clearly] [on|over] the phone.",
+        "I don't [hear|understand] Tom [very well|well] [on|over] the phone.",
+        "Tom is [hard|difficult] to [hear|understand] [on|over] the phone."
+      ],
+      "nl": [
+        "Ik [versta|hoor] Tom [niet goed|niet zo goed|slecht] [aan|door|over|via] de telefoon.",
+        "Ik kan Tom [aan|door|over] de telefoon [niet goed|niet zo goed|slecht] [verstaan|horen].",
+        "Ik kan Tom [niet goed|niet zo goed|slecht] [verstaan|horen] [aan|door] de telefoon.",
+        "Ik [versta|hoor] Tom aan de telefoon [niet goed|niet zo goed|slecht].",
+        "Aan de telefoon [versta|hoor] ik Tom [niet goed|slecht]."
+      ],
+      "tips": {
+        "en-nl": "“Verstaan” is to hear the words that somebody says. “Begrijpen” is to understand what they mean."
+      }
+    },
+    {
+      "id": "s9",
+      "en": [
+        "[Are you working|Do you work] [from|at] home [nowadays|these days|now] or something?"
+      ],
+      "nl": [
+        "Werk [je|jij] tegenwoordig [thuis|vanuit huis] of zo?",
+        "Werk [je|jij] [thuis|vanuit huis] tegenwoordig of zo?",
+        "Werkt u tegenwoordig [thuis|vanuit huis] of zo?"
+      ]
+    },
+    {
+      "id": "s10",
+      "en": [
+        "[I've come|I came] across a fun fact. [Do you want|Would you like|Want] to hear it?",
+        "[I've found|I found] a fun fact. [Do you want|Would you like|Want] to hear it?"
+      ],
+      "nl": [
+        "Ik ben een {leuk} weetje tegengekomen. Wil [je|jij] het horen?",
+        "Ik ben een {leuk} weetje tegengekomen. [Wilt|Wil] u het horen?",
+        "Ik kwam een {leuk} weetje tegen. Wil [je|jij] het horen?",
+        "Ik kwam een {leuk} weetje tegen. [Wilt|Wil] u het horen?",
+        "Ik heb een {leuk} weetje gevonden. Wil [je|jij] het horen?",
+        "Ik heb een {leuk} weetje gevonden. [Wilt|Wil] u het horen?"
+      ]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Well Lisa, you think that I have no news, right? Oh yes, I do! Yesterday I met someone nice in the café. I got talking to, er, Tom or Bart. We chatted for an hour. But I forgot my coat, so in the meantime it is still hanging in the café. Luckily I have his number. He didn't answer just now. Shall I ring him again later?",
+      "nl": "Nou Lisa, je denkt dat ik geen nieuws heb, toch? Jawel, hoor! Gisteren had ik een leuke ontmoeting in het café. Ik raakte aan de praat met, eh, Tom of Bart. We hebben een uur gekletst. Maar ik ben mijn jas vergeten, dus die hangt ondertussen nog in het café. Gelukkig heb ik zijn nummer. Hij nam net niet op. Zal ik hem straks nog eens bellen?"
+    },
+    "question": {
+      "en": "What is still hanging in the café?",
+      "nl": "Wat hangt er nog in het café?"
+    },
+    "options": {
+      "en": [
+        "A coat",
+        "A bag",
+        "A hat"
+      ],
+      "nl": [
+        "Een jas",
+        "Een tas",
+        "Een hoed"
+      ]
+    }
+  }
+}

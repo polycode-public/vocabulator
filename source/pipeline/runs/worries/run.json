@@ -1,0 +1,902 @@
+{
+ "list": "worries",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "feelings",
+  "channel": "texting",
+  "title": {
+   "en": "Worried and nervous",
+   "nl": "Bezorgd en zenuwachtig"
+  },
+  "can": {
+   "en": "I can say what I am worried about and calm somebody down.",
+   "nl": "Ik kan zeggen waar ik me zorgen over maak en iemand geruststellen."
+  },
+  "grammar": "“Bang zijn voor”, “zich zorgen maken over”: a verb with its preposition.",
+  "words": [
+   {
+    "concept": "fear",
+    "pos": "noun",
+    "en": "the fear",
+    "nl": "de angst"
+   },
+   {
+    "concept": "worry",
+    "pos": "noun",
+    "en": "the worry, the care",
+    "nl": "de zorg"
+   },
+   {
+    "concept": "fright",
+    "pos": "noun",
+    "en": "the fright",
+    "nl": "de schrik"
+   },
+   {
+    "concept": "danger",
+    "pos": "noun",
+    "en": "the danger",
+    "nl": "het gevaar"
+   },
+   {
+    "concept": "secret",
+    "pos": "noun",
+    "en": "the secret",
+    "nl": "het geheim"
+   },
+   {
+    "concept": "courage",
+    "pos": "noun",
+    "en": "the courage",
+    "nl": "de moed"
+   },
+   {
+    "concept": "be-startled",
+    "pos": "verb",
+    "en": "to be startled",
+    "nl": "schrikken"
+   },
+   {
+    "concept": "dare",
+    "pos": "verb",
+    "en": "to dare",
+    "nl": "durven"
+   },
+   {
+    "concept": "tremble",
+    "pos": "verb",
+    "en": "to tremble",
+    "nl": "trillen"
+   },
+   {
+    "concept": "hesitate",
+    "pos": "verb",
+    "en": "to hesitate",
+    "nl": "aarzelen"
+   },
+   {
+    "concept": "get-used",
+    "pos": "verb",
+    "en": "to get used",
+    "nl": "wennen"
+   },
+   {
+    "concept": "worried",
+    "pos": "adjective",
+    "en": "worried",
+    "nl": "bezorgd"
+   },
+   {
+    "concept": "nervous-adjective",
+    "pos": "adjective",
+    "en": "nervous",
+    "nl": "zenuwachtig"
+   },
+   {
+    "concept": "anxious",
+    "pos": "adjective",
+    "en": "anxious, frightened",
+    "nl": "angstig"
+   },
+   {
+    "concept": "tense",
+    "pos": "adjective",
+    "en": "tense",
+    "nl": "gespannen"
+   },
+   {
+    "concept": "uneasy",
+    "pos": "adjective",
+    "en": "uneasy",
+    "nl": "ongerust"
+   },
+   {
+    "concept": "restless",
+    "pos": "adjective",
+    "en": "restless",
+    "nl": "onrustig"
+   },
+   {
+    "concept": "awful",
+    "pos": "adjective",
+    "en": "awful",
+    "nl": "vreselijk"
+   },
+   {
+    "concept": "so-far",
+    "pos": "adverb",
+    "en": "so far",
+    "nl": "tot nu toe"
+   },
+   {
+    "concept": "as-if",
+    "pos": "conjunction",
+    "en": "as if",
+    "nl": "alsof"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 106492,
+   "seconds": 701,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28157,
+   "seconds": 254,
+   "prompt": 4,
+   "with": [
+    "match",
+    "farm"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28167,
+   "seconds": 257,
+   "prompt": 4,
+   "with": [
+    "match",
+    "farm"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 92443,
+   "seconds": 814,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 15694,
+   "seconds": 173,
+   "prompt": 4,
+   "with": [
+    "goodnews",
+    "match",
+    "chat",
+    "townhall",
+    "repairs",
+    "trip",
+    "accident",
+    "pharmacy",
+    "trades",
+    "farm"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 15707,
+   "seconds": 173,
+   "prompt": 4,
+   "with": [
+    "goodnews",
+    "match",
+    "chat",
+    "townhall",
+    "repairs",
+    "trip",
+    "accident",
+    "pharmacy",
+    "trades",
+    "farm"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 94131,
+   "seconds": 953,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 4720,
+   "seconds": 63,
+   "prompt": 4,
+   "with": [
+    "dutchfood",
+    "news",
+    "chat",
+    "goodnews",
+    "pharmacy",
+    "trip"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 4958,
+   "seconds": 64,
+   "prompt": 4,
+   "with": [
+    "dutchfood",
+    "news",
+    "chat",
+    "goodnews",
+    "pharmacy",
+    "trip"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 81725,
+   "seconds": 1146,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 10350,
+   "seconds": 174,
+   "prompt": 4,
+   "with": [
+    "dutchfood",
+    "chat",
+    "news"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 10599,
+   "seconds": 176,
+   "prompt": 4,
+   "with": [
+    "dutchfood",
+    "chat",
+    "news"
+   ]
+  }
+ ],
+ "items": {
+  "w:fear": {
+   "tries": [
+    {
+     "hash": "4e840da2212ab4a7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:worry": {
+   "tries": [
+    {
+     "hash": "129d18dc711e1375",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:fright": {
+   "tries": [
+    {
+     "hash": "d6815764517e224f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:danger": {
+   "tries": [
+    {
+     "hash": "0089c0b45910b930",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:secret": {
+   "tries": [
+    {
+     "hash": "e7b889e595a1f608",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:courage": {
+   "tries": [
+    {
+     "hash": "0706ce6488bfbbb6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:be-startled": {
+   "tries": [
+    {
+     "hash": "3ba9c7cdfc568abb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:dare": {
+   "tries": [
+    {
+     "hash": "5738e57441eebb8f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:tremble": {
+   "tries": [
+    {
+     "hash": "953a018f7bc44731",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:hesitate": {
+   "tries": [
+    {
+     "hash": "85594265f78f8267",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:get-used": {
+   "tries": [
+    {
+     "hash": "0c4a0d9c3d939123",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“to get used” is incomplete and can read as “to be used”; it must be “to get used to”."
+      },
+      "b": {
+       "marks": "yynyn",
+       "reason": "“to get used” reads as “to be used”; it must be “to get used to”."
+      }
+     }
+    },
+    {
+     "hash": "0408528006d17245",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:worried": {
+   "tries": [
+    {
+     "hash": "36379fafdf348e3c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:nervous-adjective": {
+   "tries": [
+    {
+     "hash": "f124e9f41c8eb744",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:anxious": {
+   "tries": [
+    {
+     "hash": "f87da22abc3d5090",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:tense": {
+   "tries": [
+    {
+     "hash": "26d914fba8619596",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:uneasy": {
+   "tries": [
+    {
+     "hash": "e6ec48317238a376",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“uneasy” lacks the meaning nearly everybody gives first for “ongerust”: it must include “worried”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“uneasy” lacks the first meaning of “ongerust”, which is “worried”."
+      }
+     }
+    },
+    {
+     "hash": "6fa652ff5f505054",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:restless": {
+   "tries": [
+    {
+     "hash": "4cde981544496760",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:awful": {
+   "tries": [
+    {
+     "hash": "c842bc0c707cba97",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:so-far": {
+   "tries": [
+    {
+     "hash": "f9d829009cb1d770",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:as-if": {
+   "tries": [
+    {
+     "hash": "7e59cb5b537931a2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "c688591f1955275b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "66ff7898ba842332",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "a68f90568d60f623",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "b8016ebb77a80a0d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "e38974106c47f359",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "nyyyn",
+       "reason": "“Maak jullie geen zorgen” is not standard Dutch; it must be “Maken jullie je geen zorgen” or “Maak je geen zorgen”."
+      },
+      "b": {
+       "marks": "nyyyn",
+       "reason": "“Maak jullie geen zorgen” is wrong; it must be “Maken jullie je geen zorgen” (or “Maak je geen zorgen”)."
+      }
+     }
+    },
+    {
+     "hash": "4d43093ac03b1dd8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "389d488f7198ee20",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "98909b416e03179a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "nyyyn",
+       "reason": "“Until now / Up to now everything is going well” is wrong English; with “until now” or “up to now” it must be “has gone” or “has been going”."
+      },
+      "b": {
+       "marks": "nyyyn",
+       "reason": "“Until now everything is going well” (and “Up to now everything is going well”) is wrong English; with the present tense only “So far” fits."
+      }
+     }
+    },
+    {
+     "hash": "00b2ccae775bdb2a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The very common “So far so good, but I’m still tense” is missing from the accepted English."
+      }
+     }
+    },
+    {
+     "hash": "705aca62afa34b95",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "nyyyn",
+       "reason": "“Only my sister knows how tense I am until now / up to now” and “Until now only my sister knows” are wrong English with the present tense; use “so far”, or “Until now only my sister has known”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "aacb940b1629888e",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "f5e76a57297758b3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“alsof ik het koud had” is missing; many natives would use the past after “alsof”, and the English already accepts “I was/were cold”."
+      }
+     }
+    },
+    {
+     "hash": "f3801f1f14a1bbd2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "afdff308d8b3f3b7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "8a28e1eeaacfb53a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "42fe50bb0ae9e5d3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "s7",
+   "life": 1,
+   "text": "A sentence pair. Level A2, channel texting.\nDutch:\n  - [Tot nu toe|Tot nog toe|Tot dusver] [gaat alles|gaat het allemaal] goed, maar ik ben [nog steeds|nog|nog altijd] gespannen.\n  - Alles gaat [tot nu toe|tot nog toe|tot dusver] goed, maar ik ben [nog steeds|nog|nog altijd] gespannen.\n  - [Tot nu toe|Tot nog toe|Tot dusver] is alles goed gegaan, maar ik ben [nog steeds|nog|nog altijd] gespannen.\n  - Alles is [tot nu toe|tot nog toe|tot dusver] goed gegaan, maar ik ben [nog steeds|nog|nog altijd] gespannen.\nEnglish:\n  - So far everything is going [well|fine], but I'm still tense.\n  - Everything is going [well|fine] so far, but I'm still tense.\n  - [So far|Until now|Up to now] everything has [gone|been going] [well|fine], but I'm still tense.\n  - Everything has [gone|been going] [well|fine] [so far|until now|up to now], but I'm still tense.\n  - So far it's all going [well|fine], but I'm still tense.",
+   "reasons": [
+    "The very common “So far so good, but I’m still tense” is missing from the accepted English."
+   ]
+  }
+ ]
+}

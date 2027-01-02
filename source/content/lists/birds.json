@@ -1,0 +1,339 @@
+{
+  "id": "birds",
+  "kind": "full",
+  "level": "A2",
+  "topic": "nature",
+  "channel": "speech",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "Birds in the garden",
+    "nl": "Vogels in de tuin"
+  },
+  "can": {
+    "en": "I can name the animals in a garden and say what they do.",
+    "nl": "Ik kan de dieren in een tuin noemen en zeggen wat ze doen."
+  },
+  "words": [
+    {
+      "concept": "bird",
+      "pos": "noun",
+      "en": "the bird",
+      "nl": "de vogel"
+    },
+    {
+      "concept": "robin",
+      "pos": "noun",
+      "en": "the robin",
+      "nl": "het roodborstje"
+    },
+    {
+      "concept": "pigeon",
+      "pos": "noun",
+      "en": "the pigeon, the dove",
+      "nl": "de duif"
+    },
+    {
+      "concept": "owl",
+      "pos": "noun",
+      "en": "the owl",
+      "nl": "de uil"
+    },
+    {
+      "concept": "wing",
+      "pos": "noun",
+      "en": "the wing",
+      "nl": "de vleugel"
+    },
+    {
+      "concept": "butterfly",
+      "pos": "noun",
+      "en": "the butterfly",
+      "nl": "de vlinder"
+    },
+    {
+      "concept": "cockchafer",
+      "pos": "noun",
+      "en": "the cockchafer",
+      "nl": "de meikever"
+    },
+    {
+      "concept": "mouse",
+      "pos": "noun",
+      "en": "the mouse",
+      "nl": "de muis"
+    },
+    {
+      "concept": "rat",
+      "pos": "noun",
+      "en": "the rat",
+      "nl": "de rat"
+    },
+    {
+      "concept": "pond",
+      "pos": "noun",
+      "en": "the pond",
+      "nl": "de vijver"
+    },
+    {
+      "concept": "hutch",
+      "pos": "noun",
+      "en": "the hutch, the kennel",
+      "nl": "het hok"
+    },
+    {
+      "concept": "whistle",
+      "pos": "verb",
+      "en": "to whistle",
+      "nl": "fluiten"
+    },
+    {
+      "concept": "bite-verb",
+      "pos": "verb",
+      "en": "to bite",
+      "nl": "bijten"
+    },
+    {
+      "concept": "dive",
+      "pos": "verb",
+      "en": "to dive",
+      "nl": "duiken"
+    },
+    {
+      "concept": "feed",
+      "pos": "verb",
+      "en": "to feed",
+      "nl": "voeren"
+    },
+    {
+      "concept": "squeak",
+      "pos": "verb",
+      "en": "to squeak, to peep",
+      "nl": "piepen"
+    },
+    {
+      "concept": "sing",
+      "pos": "verb",
+      "en": "to sing",
+      "nl": "zingen"
+    },
+    {
+      "concept": "quick",
+      "pos": "adjective",
+      "en": "quick",
+      "nl": "vlug"
+    },
+    {
+      "concept": "close-by",
+      "pos": "adverb",
+      "en": "close by",
+      "nl": "vlakbij"
+    },
+    {
+      "concept": "aside",
+      "pos": "adverb",
+      "en": "aside",
+      "nl": "opzij"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "The birds are singing in the tree.",
+        "The birds are [sitting|sat] in the tree singing.",
+        "The birds are in the tree singing."
+      ],
+      "nl": [
+        "De vogels zitten in de boom te [zingen|fluiten].",
+        "De vogels zijn in de boom aan het [zingen|fluiten].",
+        "De vogels zijn aan het [zingen|fluiten] in de boom.",
+        "De vogels zitten te [zingen|fluiten] in de boom.",
+        "De vogels [zingen|fluiten] in de boom.",
+        "In de boom zitten de vogels te [zingen|fluiten].",
+        "In de boom zijn de vogels aan het [zingen|fluiten].",
+        "In de boom [zingen|fluiten] de vogels."
+      ],
+      "tips": {
+        "en-nl": "For what goes on now, Dutch often uses “zitten”, “staan” or “liggen” with “te” and a verb. “Zijn” with “aan het” and a verb does the same."
+      }
+    },
+    {
+      "id": "s2",
+      "en": [
+        "There's a butterfly on that flower.",
+        "There's a butterfly sitting on that flower.",
+        "A butterfly is [sitting|sat] on that flower."
+      ],
+      "nl": [
+        "Er [zit|is] een vlinder op die bloem.",
+        "Op die bloem zit {er} een vlinder.",
+        "Op die bloem is {er} een vlinder.",
+        "Er zit op die bloem een vlinder."
+      ],
+      "tips": {
+        "en-nl": "English says that an animal “is” somewhere. Dutch likes to say that it “sits” there: “er zit”."
+      }
+    },
+    {
+      "id": "s3",
+      "en": [
+        "My [grandma|gran|granny|nan|grandmother] is feeding the [pigeons|doves].",
+        "My [grandma|gran|granny|nan|grandmother] is standing feeding the [pigeons|doves]."
+      ],
+      "nl": [
+        "Mijn [oma|grootmoeder] staat de duiven te voeren.",
+        "Mijn [oma|grootmoeder] is de duiven aan het voeren.",
+        "Mijn [oma|grootmoeder] zit de duiven te voeren.",
+        "Mijn [oma|grootmoeder] voert de duiven.",
+        "Mijn [oma|grootmoeder] geeft de duiven [eten|voer].",
+        "Mijn [oma|grootmoeder] is de duiven eten aan het geven."
+      ]
+    },
+    {
+      "id": "s4",
+      "en": [
+        "The rabbit is [sleeping|asleep] in [its|his] [hutch|cage].",
+        "The rabbit is lying asleep in [its|his] [hutch|cage]."
+      ],
+      "nl": [
+        "Het konijn ligt in zijn hok te slapen.",
+        "Het konijn zit in zijn hok te slapen.",
+        "Het konijn [ligt|zit] te slapen in zijn hok.",
+        "Het konijn is in zijn hok aan het slapen.",
+        "Het konijn is aan het slapen in zijn hok.",
+        "Het konijn slaapt in zijn hok.",
+        "In zijn hok ligt het konijn te slapen."
+      ]
+    },
+    {
+      "id": "s5",
+      "en": [
+        "My neighbour is whistling in the garden.",
+        "My neighbour is standing in the garden whistling.",
+        "My neighbour is in the garden whistling.",
+        "The man next door is whistling in the garden."
+      ],
+      "nl": [
+        "Mijn [buurman|buurvrouw|buur] staat in de tuin te fluiten.",
+        "Mijn [buurman|buurvrouw|buur] [zit|loopt] in de tuin te fluiten.",
+        "Mijn [buurman|buurvrouw|buur] staat te fluiten in de tuin.",
+        "Mijn [buurman|buurvrouw|buur] is in de tuin aan het fluiten.",
+        "Mijn [buurman|buurvrouw|buur] is aan het fluiten in de tuin.",
+        "Mijn [buurman|buurvrouw|buur] fluit in de tuin.",
+        "In de tuin staat mijn [buurman|buurvrouw|buur] te fluiten."
+      ]
+    },
+    {
+      "id": "s6",
+      "en": [
+        "[Can|Do] you hear that mouse [squeaking|squeak|peeping]?",
+        "Are you hearing that mouse [squeaking|peeping]?"
+      ],
+      "nl": [
+        "Hoor [je|jij] die muis piepen?",
+        "Hoort u die muis piepen?",
+        "Horen jullie die muis piepen?",
+        "[Kun|Kan] [je|jij] die muis horen piepen?",
+        "[Kunt|Kan] u die muis horen piepen?",
+        "Kunnen jullie die muis horen piepen?"
+      ]
+    },
+    {
+      "id": "s7",
+      "en": [
+        "[Step|Move|Stand] aside, that rat bites.",
+        "[Step|Move|Stand] aside, [because|as|since] that rat bites.",
+        "[Step|Move|Stand] to [the|one] side, that rat bites.",
+        "[Step|Move|Stand] to [the|one] side, [because|as|since] that rat bites.",
+        "[Move|Get|Step] out of the way, that rat bites.",
+        "[Move|Get|Step] out of the way, [because|as|since] that rat bites."
+      ],
+      "nl": [
+        "Ga opzij, {want} die rat bijt.",
+        "Ga [even|eens] opzij, {want} die rat bijt.",
+        "Stap opzij, {want} die rat bijt.",
+        "Stap [even|eens] opzij, {want} die rat bijt.",
+        "Gaat u opzij, {want} die rat bijt.",
+        "Gaat u [even|eens] opzij, {want} die rat bijt.",
+        "Ga aan de kant, {want} die rat bijt.",
+        "Ga [even|eens] aan de kant, {want} die rat bijt.",
+        "Ga uit de weg, {want} die rat bijt."
+      ]
+    },
+    {
+      "id": "s8",
+      "en": [
+        "There's a [cockchafer|maybug|May bug] crawling [across|over] my hand.",
+        "A [cockchafer|maybug|May bug] is crawling [across|over] my hand.",
+        "There's a [cockchafer|maybug|May bug] walking [across|over] my hand."
+      ],
+      "nl": [
+        "Er [kruipt|loopt] een meikever over mijn hand.",
+        "Er is een meikever over mijn hand aan het [kruipen|lopen].",
+        "Er zit een meikever over mijn hand te kruipen.",
+        "Een meikever [kruipt|loopt] over mijn hand.",
+        "Over mijn hand [kruipt|loopt] {er} een meikever."
+      ]
+    },
+    {
+      "id": "s9",
+      "en": [
+        "The duck is diving into the pond.",
+        "The duck [dives|plunges] into the pond.",
+        "The duck is plunging into the pond."
+      ],
+      "nl": [
+        "De eend duikt de vijver in.",
+        "De eend duikt in de vijver."
+      ],
+      "tips": {
+        "en-nl": "“De vijver in” is “into the pond”. The little word “in” comes after the place when something moves into it."
+      }
+    },
+    {
+      "id": "s10",
+      "en": [
+        "The owl can't fly because [its|his] wing is broken.",
+        "The owl [can't|is unable to] fly, as [its|his] wing is broken.",
+        "The owl isn't able to fly because [its|his] wing is broken."
+      ],
+      "nl": [
+        "De uil kan niet vliegen, omdat zijn vleugel [gebroken|kapot] is.",
+        "De uil kan niet vliegen, omdat zijn vleugel is gebroken.",
+        "De uil kan niet vliegen, want zijn vleugel is [gebroken|kapot].",
+        "De uil kan niet vliegen, doordat zijn vleugel [gebroken|kapot] is.",
+        "Omdat zijn vleugel [gebroken|kapot] is, kan de uil niet vliegen.",
+        "Doordat zijn vleugel [gebroken|kapot] is, kan de uil niet vliegen."
+      ],
+      "tips": {
+        "en-nl": "After “omdat” the verb goes to the end: “gebroken is”. After “want” the order stays as it is in English."
+      }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Look, there's a robin close by, on the hutch! I was just feeding the birds, and then it came towards me. Now it's eating. Oh no, there's our cat! He's been watching the birds all morning. He jumps, but the robin is too quick. Luckily, now it's singing up in the tree.",
+      "nl": "Kijk, er zit een roodborstje vlakbij, op het hok! Ik stond net de vogels te voeren en toen kwam het naar me toe. Nu zit het te eten. O nee, daar is onze kat! Hij zit al de hele ochtend naar de vogels te kijken. Hij springt, maar het roodborstje is te vlug. Gelukkig zit het nu boven in de boom te zingen."
+    },
+    "question": {
+      "en": "Why doesn't the cat catch the robin?",
+      "nl": "Waarom vangt de kat het roodborstje niet?"
+    },
+    "options": {
+      "en": [
+        "The robin is too quick",
+        "The cat is asleep",
+        "The cat is afraid of the robin"
+      ],
+      "nl": [
+        "Het roodborstje is te vlug",
+        "De kat slaapt",
+        "De kat is bang voor het roodborstje"
+      ]
+    }
+  }
+}

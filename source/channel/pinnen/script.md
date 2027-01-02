@@ -1,4 +1,4 @@
-# A number that became a verb
+# A brand that became a verb
 
 Length: 38 seconds. Leave two seconds of still picture at each pause, because the page stops the video there.
 
@@ -6,8 +6,8 @@ Length: 38 seconds. Leave two seconds of still picture at each pause, because th
 |---|---|---|---|
 | 0:00 |  | You reach the front of the queue. |  |
 | 0:03 | Kan ik pinnen? | Can I pay by card? |  |
-| 0:09 | pin + en = pinnen | The PIN on your card, turned into a verb. |  |
-| 0:16 | Alleen pinnen | A sign you will see in many shops. |  |
+| 0:09 | pin + en = pinnen | The name PIN, turned into a verb. |  |
+| 0:16 | Alleen pinnen | A sign that you can see in shops. |  |
 | 0:28 | Ik wil graag pinnen. | I’d like to pay by card. |  |
 
 ## Pauses

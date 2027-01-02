@@ -19,7 +19,7 @@ test('MCP: an accepted answer is right, and a withdrawn question is not taught, 
   writeFileSync(join(root, file.contentUrl), body); writeFileSync(join(root, 'catalogue.json'), JSON.stringify(cat));
   const site = await serve(root), c = new Client({ name: 'test', version: '1' });
   t.after(async () => { await c.close(); await site.close(); rmSync(root, { recursive: true, force: true }); });
-  await c.connect(new StdioClientTransport({ command: process.execPath, args: [fileURLToPath(new URL('../mcp/server.mjs', import.meta.url))], env: { ...process.env, VOCABULATOR_URL: site.url } }));
+  await c.connect(new StdioClientTransport({ command: process.execPath, args: [fileURLToPath(new URL('../mcp/server.mjs', import.meta.url))], env: { ...process.env, VOCABULATOR_ONLINE: 'on', VOCABULATOR_URL: site.url } }));
   const call = async (name, args = {}) => { const r = await c.callTool({ name, arguments: args }), x = r.content.at(-1).text; return { err: r.isError, v: x.startsWith('{') ? JSON.parse(x) : x }; };
   assert.equal((await call('check_answer', { exercise: `${COURSE}/market-s1-write/1`, answer: 'wat is de prijs' })).v.result, 'right');
   const ids = (await call('get_lesson', { list: 'market' })).v.exercises.map(e => e.id);

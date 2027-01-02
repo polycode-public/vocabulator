@@ -1,0 +1,306 @@
+{
+  "id": "forest",
+  "kind": "full",
+  "level": "A2",
+  "topic": "nature",
+  "channel": "speech",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "A walk in the woods",
+    "nl": "Een wandeling in het bos"
+  },
+  "can": {
+    "en": "I can talk about a walk and say what I see on the way.",
+    "nl": "Ik kan over een wandeling vertellen en zeggen wat ik onderweg zie."
+  },
+  "words": [
+    {
+      "concept": "wood",
+      "pos": "noun",
+      "en": "the wood, the forest",
+      "nl": "het bos"
+    },
+    {
+      "concept": "tree",
+      "pos": "noun",
+      "en": "the tree",
+      "nl": "de boom"
+    },
+    {
+      "concept": "branch",
+      "pos": "noun",
+      "en": "the branch",
+      "nl": "de tak"
+    },
+    {
+      "concept": "leaf",
+      "pos": "noun",
+      "en": "the leaf",
+      "nl": "het blad"
+    },
+    {
+      "concept": "bush",
+      "pos": "noun",
+      "en": "the bush",
+      "nl": "de struik"
+    },
+    {
+      "concept": "grass",
+      "pos": "noun",
+      "en": "the grass",
+      "nl": "het gras"
+    },
+    {
+      "concept": "moss",
+      "pos": "noun",
+      "en": "the moss",
+      "nl": "het mos"
+    },
+    {
+      "concept": "flower",
+      "pos": "noun",
+      "en": "the flower",
+      "nl": "de bloem"
+    },
+    {
+      "concept": "plant",
+      "pos": "noun",
+      "en": "the plant",
+      "nl": "de plant"
+    },
+    {
+      "concept": "ground",
+      "pos": "noun",
+      "en": "the ground",
+      "nl": "de grond"
+    },
+    {
+      "concept": "walk-noun",
+      "pos": "noun",
+      "en": "the walk",
+      "nl": "de wandeling"
+    },
+    {
+      "concept": "path",
+      "pos": "noun",
+      "en": "the path",
+      "nl": "het pad"
+    },
+    {
+      "concept": "nature",
+      "pos": "noun",
+      "en": "nature",
+      "nl": "de natuur"
+    },
+    {
+      "concept": "fox",
+      "pos": "noun",
+      "en": "the fox",
+      "nl": "de vos"
+    },
+    {
+      "concept": "point",
+      "pos": "verb",
+      "en": "to point",
+      "nl": "wijzen"
+    },
+    {
+      "concept": "grow",
+      "pos": "verb",
+      "en": "to grow",
+      "nl": "groeien"
+    },
+    {
+      "concept": "beautiful-adjective",
+      "pos": "adjective",
+      "en": "beautiful, magnificent",
+      "nl": "prachtig"
+    },
+    {
+      "concept": "up",
+      "pos": "adverb",
+      "en": "up, upwards",
+      "nl": "omhoog"
+    },
+    {
+      "concept": "further",
+      "pos": "adverb",
+      "en": "further",
+      "nl": "verder"
+    },
+    {
+      "concept": "hey",
+      "pos": "interjection",
+      "en": "hey",
+      "nl": "hé"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "We're [going for|taking|having] a walk in the [woods|wood|forest].",
+        "We're going to [go for|take|have] a walk in the [woods|wood|forest].",
+        "We're [walking|going walking|going to walk|going to go walking] in the [woods|wood|forest].",
+        "We [walk|go walking|go for a walk|take a walk] in the [woods|wood|forest]."
+      ],
+      "nl": [
+        "[We|Wij] maken een wandeling in het bos.",
+        "[We|Wij] maken in het bos een wandeling.",
+        "[We|Wij] gaan een wandeling maken in het bos.",
+        "[We|Wij] gaan een wandeling in het bos maken.",
+        "[We|Wij] gaan {een stukje} [wandelen|lopen] in het bos.",
+        "[We|Wij] gaan in het bos [wandelen|lopen|een wandeling maken].",
+        "[We|Wij] [wandelen|lopen] in het bos.",
+        "[We|Wij] zijn in het bos aan het [wandelen|lopen].",
+        "[We|Wij] zijn aan het [wandelen|lopen] in het bos."
+      ],
+      "tips": {
+        "en-nl": "In Dutch you “make” a walk: “een wandeling maken”."
+      }
+    },
+    {
+      "id": "s2",
+      "en": [
+        "Hey, [what|which] [kind|sort|type] of plant is that?",
+        "Hey, [what|which] plant is that?"
+      ],
+      "nl": [
+        "Hé, wat voor {een} plant is dat?",
+        "Hé, [wat voor|welk|welke] soort plant is dat?",
+        "Hé, [wat voor|welk] type plant is dat?",
+        "Hé, welke plant is dat?",
+        "Hé, wat is dat voor {een} plant?",
+        "Hé, wat is dat voor [soort|type] plant?"
+      ]
+    },
+    {
+      "id": "s3",
+      "en": [
+        "The flowers on that [bush|shrub] are [beautiful|magnificent|gorgeous|lovely|wonderful|splendid|stunning]."
+      ],
+      "nl": [
+        "De [bloemen|bloemetjes] aan die struik zijn [prachtig|mooi|heel mooi|schitterend].",
+        "De bloemen op die struik zijn [prachtig|mooi|heel mooi|schitterend]."
+      ]
+    },
+    {
+      "id": "s4",
+      "en": [
+        "This path [goes|leads|runs] into the [woods|wood|forest]."
+      ],
+      "nl": [
+        "Dit [pad|paadje] [gaat|loopt|leidt] het bos in."
+      ],
+      "tips": {
+        "en-nl": "“In het bos” is where something is. “Het bos in” is where it goes: “in” moves to the end and means “into”."
+      }
+    },
+    {
+      "id": "s5",
+      "en": [
+        "There is moss growing on the wet ground.",
+        "[Moss is growing|Moss grows] on the [wet|damp] ground.",
+        "There is moss growing on the damp ground."
+      ],
+      "nl": [
+        "Er groeit mos op de [natte|vochtige] grond.",
+        "Op de [natte|vochtige] grond groeit {er} mos."
+      ]
+    },
+    {
+      "id": "s6",
+      "en": [
+        "My daughter is pointing [up|upwards] [at|to|towards] a branch.",
+        "My daughter points [up|upwards] [at|to|towards] a branch."
+      ],
+      "nl": [
+        "Mijn dochter wijst [omhoog|naar boven] naar een [tak|boomtak]."
+      ]
+    },
+    {
+      "id": "s7",
+      "en": [
+        "Look, a yellow leaf is falling [off|from|out of] the tree.",
+        "Look, there is a yellow leaf falling [off|from|out of] the tree."
+      ],
+      "nl": [
+        "Kijk, er valt een geel [blad|blaadje] [van|uit] de boom.",
+        "Kijk, een geel [blad|blaadje] valt [van|uit] de boom.",
+        "Kijk, er valt een geel [blad|blaadje] van de boom af."
+      ],
+      "tips": {
+        "en-nl": "Dutch likes to start with “er” when something new comes: “er valt een blad”. English just starts with “a leaf”."
+      }
+    },
+    {
+      "id": "s8",
+      "en": [
+        "Roos, do you want to [walk|go] [further|on|farther]?",
+        "Roos, do you want to [keep|keep on|carry on|continue|go on] walking?",
+        "Roos, do you want to [carry on|continue|keep going]?"
+      ],
+      "nl": [
+        "Roos, wil [je|jij] {nog} verder [lopen|wandelen|gaan|]?",
+        "Roos, wil [je|jij] {nog} [doorlopen|doorwandelen|doorgaan|verdergaan]?",
+        "Roos, wil [je|jij] blijven [lopen|wandelen]?"
+      ]
+    },
+    {
+      "id": "s9",
+      "en": [
+        "[On|Along] the way, we saw a fox in the [woods|wood|forest].",
+        "On our way, we saw a fox in the [woods|wood|forest]."
+      ],
+      "nl": [
+        "Onderweg [hebben we|hebben wij] in het bos een vos gezien.",
+        "Onderweg [hebben we|hebben wij] een vos gezien in het bos.",
+        "Onderweg [hebben we|hebben wij] een vos in het bos gezien.",
+        "[We|Wij] hebben onderweg een vos gezien in het bos.",
+        "[We|Wij] hebben onderweg [in het bos een vos|een vos in het bos] gezien.",
+        "Onderweg zagen [we|wij] [in het bos een vos|een vos in het bos].",
+        "[We|Wij] zagen onderweg [in het bos een vos|een vos in het bos]."
+      ]
+    },
+    {
+      "id": "s10",
+      "en": [
+        "I often go into the [woods|wood|forest] [because|as|since] I [love|like] nature."
+      ],
+      "nl": [
+        "Ik ga vaak het bos in, omdat ik van de natuur [hou|houd].",
+        "Ik ga vaak het bos in, want ik [hou|houd] van de natuur.",
+        "Vaak ga ik het bos in, omdat ik van de natuur [hou|houd]."
+      ],
+      "tips": {
+        "en-nl": "“Natuur” needs “de” here: “de natuur”. English says “nature” with no article."
+      }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Yesterday I went for a walk with my son. We walked into the woods. It was beautiful in the woods, but then he couldn't find his hat. We looked on the path and in the grass. The hat wasn't there. Then my son pointed up. His hat was above us, on a branch!",
+      "nl": "Gisteren heb ik met mijn zoon een wandeling gemaakt. We zijn het bos in gelopen. Het was prachtig in het bos, maar toen was hij zijn muts kwijt. We hebben op het pad en in het gras gekeken. Daar was de muts niet. Toen heeft mijn zoon omhoog gewezen. Zijn muts was boven ons, aan een tak!"
+    },
+    "question": {
+      "en": "Where was the hat?",
+      "nl": "Waar was de muts?"
+    },
+    "options": {
+      "en": [
+        "On a branch",
+        "On the path",
+        "In the grass"
+      ],
+      "nl": [
+        "Aan een tak",
+        "Op het pad",
+        "In het gras"
+      ]
+    }
+  }
+}

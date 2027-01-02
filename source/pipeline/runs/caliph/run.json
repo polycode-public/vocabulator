@@ -1,0 +1,861 @@
+{
+ "list": "caliph",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "tales",
+  "channel": "stories",
+  "title": {
+   "en": "Stories of the caliph",
+   "nl": "Verhalen van de kalief"
+  },
+  "can": {
+   "en": "I can read a tale from far away and say what the people in it wanted.",
+   "nl": "Ik kan een verhaal van ver weg lezen en zeggen wat de mensen erin wilden."
+  },
+  "grammar": "“Had” and “was” with a participle, for what came before.",
+  "words": [
+   {
+    "concept": "caliph",
+    "pos": "noun",
+    "en": "the caliph",
+    "nl": "de kalief"
+   },
+   {
+    "concept": "emir",
+    "pos": "noun",
+    "en": "the emir",
+    "nl": "de emir"
+   },
+   {
+    "concept": "merchant",
+    "pos": "noun",
+    "en": "the merchant",
+    "nl": "de koopman"
+   },
+   {
+    "concept": "chess-player",
+    "pos": "noun",
+    "en": "the chess player",
+    "nl": "de schaker"
+   },
+   {
+    "concept": "rowing-boat",
+    "pos": "noun",
+    "en": "the rowing boat",
+    "nl": "de sloep"
+   },
+   {
+    "concept": "deck",
+    "pos": "noun",
+    "en": "the deck",
+    "nl": "het dek"
+   },
+   {
+    "concept": "pipe",
+    "pos": "noun",
+    "en": "the pipe",
+    "nl": "de pijp"
+   },
+   {
+    "concept": "cord",
+    "pos": "noun",
+    "en": "the cord",
+    "nl": "het koord"
+   },
+   {
+    "concept": "sip",
+    "pos": "noun",
+    "en": "the sip, the gulp",
+    "nl": "de slok"
+   },
+   {
+    "concept": "shame",
+    "pos": "noun",
+    "en": "the shame, the disgrace",
+    "nl": "de schande"
+   },
+   {
+    "concept": "right-hand",
+    "pos": "noun",
+    "en": "the right hand",
+    "nl": "de rechterhand"
+   },
+   {
+    "concept": "fist",
+    "pos": "noun",
+    "en": "the fist",
+    "nl": "de vuist"
+   },
+   {
+    "concept": "maiden",
+    "pos": "noun",
+    "en": "the maiden, the virgin",
+    "nl": "de maagd"
+   },
+   {
+    "concept": "tie-up",
+    "pos": "verb",
+    "en": "to tie up",
+    "nl": "vastbinden"
+   },
+   {
+    "concept": "raise",
+    "pos": "verb",
+    "en": "to raise, to lift",
+    "nl": "heffen"
+   },
+   {
+    "concept": "threaten",
+    "pos": "verb",
+    "en": "to threaten",
+    "nl": "dreigen"
+   },
+   {
+    "concept": "beg",
+    "pos": "verb",
+    "en": "to beg",
+    "nl": "smeken"
+   },
+   {
+    "concept": "hurl",
+    "pos": "verb",
+    "en": "to hurl",
+    "nl": "smijten"
+   },
+   {
+    "concept": "pinch",
+    "pos": "verb",
+    "en": "to pinch, to squeeze",
+    "nl": "knijpen"
+   },
+   {
+    "concept": "forever",
+    "pos": "adjective",
+    "en": "forever, eternal",
+    "nl": "eeuwig"
+   },
+   {
+    "concept": "all-sorts-of-things",
+    "pos": "pronoun",
+    "en": "all sorts of things",
+    "nl": "van alles"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 100645,
+   "seconds": 877,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28426,
+   "seconds": 321,
+   "prompt": 4,
+   "with": [
+    "marsh",
+    "vampire"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29122,
+   "seconds": 321,
+   "prompt": 4,
+   "with": [
+    "marsh",
+    "vampire"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 80921,
+   "seconds": 996,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 16699,
+   "seconds": 273,
+   "prompt": 4,
+   "with": [
+    "sadnews",
+    "relatives",
+    "carriage",
+    "tears",
+    "dream",
+    "war",
+    "marsh",
+    "vampire"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 17171,
+   "seconds": 276,
+   "prompt": 4,
+   "with": [
+    "sadnews",
+    "relatives",
+    "carriage",
+    "tears",
+    "dream",
+    "war",
+    "marsh",
+    "vampire"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 2811,
+   "seconds": 3,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "castle",
+    "because",
+    "dinner",
+    "love",
+    "tears",
+    "marsh",
+    "hallway",
+    "visit",
+    "yesterday",
+    "backhome",
+    "myself",
+    "jobsearch",
+    "schoolletter",
+    "newhome",
+    "faces",
+    "farm",
+    "zoo",
+    "body",
+    "character",
+    "trouble"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 2722,
+   "seconds": 2,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "castle",
+    "because",
+    "dinner",
+    "love",
+    "tears",
+    "marsh",
+    "hallway",
+    "visit",
+    "yesterday",
+    "backhome",
+    "myself",
+    "jobsearch",
+    "schoolletter",
+    "newhome",
+    "faces",
+    "farm",
+    "zoo",
+    "body",
+    "character",
+    "trouble"
+   ]
+  }
+ ],
+ "items": {
+  "w:caliph": {
+   "tries": [
+    {
+     "hash": "996b149e53a04091",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:emir": {
+   "tries": [
+    {
+     "hash": "c66438818b763eb2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:merchant": {
+   "tries": [
+    {
+     "hash": "00f2b0590d252b5a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:chess-player": {
+   "tries": [
+    {
+     "hash": "00130f0fdca69f55",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:rowing-boat": {
+   "tries": [
+    {
+     "hash": "abacb46edc57ade1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:deck": {
+   "tries": [
+    {
+     "hash": "fc83008521a74267",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:pipe": {
+   "tries": [
+    {
+     "hash": "98f84f4731b9932b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:cord": {
+   "tries": [
+    {
+     "hash": "85611ce4b46a4edf",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sip": {
+   "tries": [
+    {
+     "hash": "26637387d08a19f7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:shame": {
+   "tries": [
+    {
+     "hash": "49fe945793dd4193",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:right-hand": {
+   "tries": [
+    {
+     "hash": "54dc8184aa2d82d1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:fist": {
+   "tries": [
+    {
+     "hash": "44636dcb338bffaa",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:maiden": {
+   "tries": [
+    {
+     "hash": "9d66e77eb4c394e5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:tie-up": {
+   "tries": [
+    {
+     "hash": "e14a177f63895bd5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:raise": {
+   "tries": [
+    {
+     "hash": "c1a068588a06c056",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:threaten": {
+   "tries": [
+    {
+     "hash": "001d8dcc1c200c7d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:beg": {
+   "tries": [
+    {
+     "hash": "df61bfb03c33f7cc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:hurl": {
+   "tries": [
+    {
+     "hash": "08e0d8662e933e39",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:pinch": {
+   "tries": [
+    {
+     "hash": "f0c4d6cdba863725",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:forever": {
+   "tries": [
+    {
+     "hash": "92802324553ca95a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:all-sorts-of-things": {
+   "tries": [
+    {
+     "hash": "17e81299e16d8d49",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "b5d9eb101b89268f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The accepted “De kalief was een pijp te roken” is wrong Dutch; it must be “zat een pijp te roken” or “was een pijp aan het roken”."
+      },
+      "b": {
+       "marks": "nyyyn",
+       "reason": "“De kalief was een pijp te roken” is not Dutch; “te roken” needs “zat”, so “was” must be removed from that pattern."
+      }
+     }
+    },
+    {
+     "hash": "5882e59039cf2157",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "11bdbabaa5805f85",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "f0bf5932bba174ff",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "bb70d6cf34dbcf5c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“De koopman wilde altijd leven” (without “blijven”) reads as “the merchant always wanted to live”, not “wanted to live forever”; “altijd” needs “blijven”."
+      }
+     }
+    },
+    {
+     "hash": "0019f97f359e8126",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "369adaf0157cf4e5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The very common “De koningin kneep in mijn rechterhand” is missing; only “kneep me/mij in mijn rechterhand” is accepted."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“De koningin kneep in mijn rechterhand”, the answer many natives would give first for “The queen squeezed my right hand”, is missing."
+      }
+     }
+    },
+    {
+     "hash": "1fe087650804ca38",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "978ab6b6f530f4de",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "9d8061d607a7f551",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "f1f7ad738a43f536",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "afb22e2936a60554",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "85436a96d2e909e5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "1c9344ea55766f43",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "49d11742089f6881",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

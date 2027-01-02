@@ -1,0 +1,288 @@
+{
+  "id": "schoolletter",
+  "kind": "full",
+  "level": "A2",
+  "topic": "education",
+  "channel": "letters",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "A letter from school",
+    "nl": "Een brief van school"
+  },
+  "can": {
+    "en": "I can read a letter from my child’s school and answer it.",
+    "nl": "Ik kan een brief van de school van mijn kind lezen en beantwoorden."
+  },
+  "words": [
+    {
+      "concept": "primary-school",
+      "pos": "noun",
+      "en": "the primary school",
+      "nl": "de basisschool"
+    },
+    {
+      "concept": "teacher",
+      "pos": "noun",
+      "en": "the teacher (a man)",
+      "nl": "de meester"
+    },
+    {
+      "concept": "teacher-noun",
+      "pos": "noun",
+      "en": "the teacher (a woman), Miss",
+      "nl": "de juffrouw"
+    },
+    {
+      "concept": "group",
+      "pos": "noun",
+      "en": "the group",
+      "nl": "de groep"
+    },
+    {
+      "concept": "timetable",
+      "pos": "noun",
+      "en": "the timetable",
+      "nl": "het rooster"
+    },
+    {
+      "concept": "education",
+      "pos": "noun",
+      "en": "the education",
+      "nl": "het onderwijs"
+    },
+    {
+      "concept": "exercise-book",
+      "pos": "noun",
+      "en": "the exercise book",
+      "nl": "het schrift"
+    },
+    {
+      "concept": "pen",
+      "pos": "noun",
+      "en": "the pen",
+      "nl": "de pen"
+    },
+    {
+      "concept": "figure",
+      "pos": "noun",
+      "en": "the figure, the mark",
+      "nl": "het cijfer"
+    },
+    {
+      "concept": "drawing",
+      "pos": "noun",
+      "en": "the drawing",
+      "nl": "de tekening"
+    },
+    {
+      "concept": "circle",
+      "pos": "noun",
+      "en": "the circle",
+      "nl": "de kring"
+    },
+    {
+      "concept": "practise",
+      "pos": "verb",
+      "en": "to practise",
+      "nl": "oefenen"
+    },
+    {
+      "concept": "answer-verb",
+      "pos": "verb",
+      "en": "to answer",
+      "nl": "beantwoorden"
+    },
+    {
+      "concept": "give-up",
+      "pos": "verb",
+      "en": "to give up, to register",
+      "nl": "opgeven"
+    },
+    {
+      "concept": "give-verb",
+      "pos": "verb",
+      "en": "to give (to take along)",
+      "nl": "meegeven"
+    },
+    {
+      "concept": "forbid",
+      "pos": "verb",
+      "en": "to forbid",
+      "nl": "verbieden"
+    },
+    {
+      "concept": "attentive",
+      "pos": "adjective",
+      "en": "attentive",
+      "nl": "aandachtig"
+    },
+    {
+      "concept": "curious",
+      "pos": "adjective",
+      "en": "curious",
+      "nl": "nieuwsgierig"
+    },
+    {
+      "concept": "strict",
+      "pos": "adjective",
+      "en": "strict",
+      "nl": "streng"
+    },
+    {
+      "concept": "especially",
+      "pos": "adverb",
+      "en": "especially",
+      "nl": "vooral"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "This [group|class] [has|has got] a new [timetable|schedule]."
+      ],
+      "nl": [
+        "Deze [groep|klas] heeft een nieuw [rooster|lesrooster]."
+      ]
+    },
+    {
+      "id": "s2",
+      "en": [
+        "[Would|Will|Could|Can] you [answer|reply to|respond to] this letter, please?"
+      ],
+      "nl": [
+        "[Wilt|Kunt] u deze brief {alstublieft} beantwoorden?",
+        "[Wilt|Kunt] u {alstublieft} op deze brief [antwoorden|reageren]?",
+        "Zou u deze brief {alstublieft} [willen|kunnen] beantwoorden?",
+        "Zou u {alstublieft} op deze brief [willen|kunnen] [antwoorden|reageren]?"
+      ]
+    },
+    {
+      "id": "s3",
+      "en": [
+        "My son [especially|particularly|mainly|mostly] [likes|loves|enjoys] music.",
+        "My son [likes|loves|enjoys] music [most of all|above all|in particular]."
+      ],
+      "nl": [
+        "Mijn zoon houdt [vooral|met name] van muziek.",
+        "Mijn zoon vindt [vooral|met name] muziek [leuk|mooi|fijn]."
+      ]
+    },
+    {
+      "id": "s4",
+      "en": [
+        "Our son finds Miss Yara strict, but also [kind|nice|friendly].",
+        "Our son thinks {that} Miss Yara is strict, but also [kind|nice|friendly]."
+      ],
+      "nl": [
+        "Onze zoon vindt [juffrouw|juf] Yara streng, maar ook [aardig|lief|vriendelijk].",
+        "Onze zoon vindt dat [juffrouw|juf] Yara streng is, maar ook [aardig|lief|vriendelijk]."
+      ],
+      "tips": {
+        "en-nl": "Young children say “juffrouw”, or “juf” for short, with a first name. A man is “meester”."
+      }
+    },
+    {
+      "id": "s5",
+      "en": [
+        "Give your child a pen and [an exercise book|a notebook] to [take|bring] to school.",
+        "Send your child to school with a pen and [an exercise book|a notebook]."
+      ],
+      "nl": [
+        "Geef uw kind [een pen en een schrift|een schrift en een pen] mee naar school."
+      ],
+      "tips": {
+        "en-nl": "“Meegeven” splits here. “Mee” says that the child takes the things along."
+      }
+    },
+    {
+      "id": "s6",
+      "en": [
+        "I [would like|want] to [register|enrol|sign up] my daughter for {the} summer school."
+      ],
+      "nl": [
+        "Ik wil mijn dochter {graag} [opgeven|inschrijven|aanmelden] voor de zomerschool.",
+        "Ik wil mijn dochter {graag} voor de zomerschool [opgeven|inschrijven|aanmelden].",
+        "Ik zou mijn dochter graag [opgeven|inschrijven|aanmelden] voor de zomerschool.",
+        "Ik zou mijn dochter graag [willen opgeven|willen inschrijven|willen aanmelden] voor de zomerschool.",
+        "Graag wil ik mijn dochter [opgeven|inschrijven|aanmelden] voor de zomerschool.",
+        "Ik [wil|zou] graag mijn dochter [opgeven|inschrijven|aanmelden] voor de zomerschool."
+      ],
+      "tips": {
+        "en-nl": "“Opgeven” has two meanings. With a person and “voor” it is “to register”, and alone it is often “to give up”."
+      }
+    },
+    {
+      "id": "s7",
+      "en": [
+        "Our daughter asks [a lot of|lots of|many] questions [because|as|since] she is [curious|inquisitive]."
+      ],
+      "nl": [
+        "Onze dochter stelt [veel|een heleboel|een hoop] vragen, omdat [ze|zij] nieuwsgierig is.",
+        "Onze dochter stelt [veel|een heleboel|een hoop] vragen, want [ze|zij] is nieuwsgierig.",
+        "Omdat onze dochter nieuwsgierig is, stelt [ze|zij] [veel|een heleboel|een hoop] vragen.",
+        "Onze dochter vraagt veel, omdat [ze|zij] nieuwsgierig is."
+      ]
+    },
+    {
+      "id": "s8",
+      "en": [
+        "[If|When] your son practises more, he [will get|gets|is going to get] better [marks|grades]."
+      ],
+      "nl": [
+        "[Als|Wanneer] uw zoon meer oefent, {dan} [krijgt|haalt] hij betere cijfers.",
+        "[Als|Wanneer] uw zoon meer oefent, [zal|gaat] hij betere cijfers [krijgen|halen].",
+        "Uw zoon [krijgt|haalt] betere cijfers [als|wanneer] hij meer oefent.",
+        "Uw zoon zal betere cijfers [krijgen|halen] [als|wanneer] hij meer oefent."
+      ],
+      "tips": {
+        "en-nl": "After “als” and “omdat” the verb goes to the end. When the “als” part comes first, the next part starts with its verb: “krijgt hij”."
+      }
+    },
+    {
+      "id": "s9",
+      "en": [
+        "The school [forbids|bans|prohibits|does not allow|is banning] [phones|mobile phones|mobiles|telephones]."
+      ],
+      "nl": [
+        "De school verbiedt [telefoons|mobiele telefoons|mobieltjes]."
+      ]
+    },
+    {
+      "id": "s10",
+      "en": [
+        "[When|If|Whenever] the teacher [tells|is telling] a story, all the children listen [attentively|carefully|closely]."
+      ],
+      "nl": [
+        "[Als|Wanneer] de [meester|juffrouw|juf|leraar|lerares] een verhaal vertelt, luisteren alle kinderen [aandachtig|met aandacht].",
+        "Alle kinderen luisteren aandachtig [als|wanneer] de [meester|juffrouw|juf|leraar|lerares] een verhaal vertelt."
+      ]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Dear parents, Your child starts at our primary school on Monday. We think good education is important, especially in a calm classroom. Every morning we begin in the circle, because the children like to tell us something. If your child has made a drawing, it can come along too. Please also give your child an apple to bring, because we eat together at ten o’clock. If you have a question, you can ring me after four o’clock. Kind regards, Miss Samira",
+      "nl": "Beste ouders, Uw kind begint maandag op onze basisschool. Wij vinden goed onderwijs belangrijk, vooral in een rustige klas. Elke ochtend beginnen we in de kring, omdat de kinderen graag iets vertellen. Als uw kind een tekening heeft gemaakt, mag die ook mee. Geef uw kind ook een appel mee, omdat we om tien uur samen eten. Als u een vraag heeft, kunt u mij na vier uur bellen. Met vriendelijke groet, Juf Samira"
+    },
+    "question": {
+      "en": "When can parents ring Miss Samira?",
+      "nl": "Wanneer kunnen ouders juf Samira bellen?"
+    },
+    "options": {
+      "en": [
+        "After four o’clock",
+        "At ten o’clock",
+        "Before nine o’clock"
+      ],
+      "nl": [
+        "Na vier uur",
+        "Om tien uur",
+        "Voor negen uur"
+      ]
+    }
+  }
+}

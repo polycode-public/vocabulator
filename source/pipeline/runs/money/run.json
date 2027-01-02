@@ -1,0 +1,930 @@
+{
+ "list": "money",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "shopping",
+  "channel": "speech",
+  "title": {
+   "en": "Saving up",
+   "nl": "Sparen voor later"
+  },
+  "can": {
+   "en": "I can talk about saving, and say what I need and what I can do without.",
+   "nl": "Ik kan over sparen praten en zeggen wat ik nodig heb en wat niet."
+  },
+  "grammar": "“Hoeven” with “niet” and “te”, and “nodig hebben”.",
+  "words": [
+   {
+    "concept": "rest-noun",
+    "pos": "noun",
+    "en": "the rest",
+    "nl": "de rest"
+   },
+   {
+    "concept": "top",
+    "pos": "noun",
+    "en": "the top",
+    "nl": "de top"
+   },
+   {
+    "concept": "lock",
+    "pos": "noun",
+    "en": "the lock, the end",
+    "nl": "het slot"
+   },
+   {
+    "concept": "businessman",
+    "pos": "noun",
+    "en": "the businessman",
+    "nl": "de zakenman"
+   },
+   {
+    "concept": "dismissal",
+    "pos": "noun",
+    "en": "the dismissal, the resignation",
+    "nl": "het ontslag"
+   },
+   {
+    "concept": "bet",
+    "pos": "noun",
+    "en": "the bet",
+    "nl": "de weddenschap"
+   },
+   {
+    "concept": "part",
+    "pos": "noun",
+    "en": "the part",
+    "nl": "het deel"
+   },
+   {
+    "concept": "save",
+    "pos": "verb",
+    "en": "to save (money)",
+    "nl": "sparen"
+   },
+   {
+    "concept": "count-verb",
+    "pos": "verb",
+    "en": "to count, to do sums",
+    "nl": "rekenen"
+   },
+   {
+    "concept": "need-verb",
+    "pos": "verb",
+    "en": "to need (with “not”)",
+    "nl": "hoeven"
+   },
+   {
+    "concept": "differ-verb",
+    "pos": "verb",
+    "en": "to differ, to matter",
+    "nl": "schelen"
+   },
+   {
+    "concept": "deal",
+    "pos": "verb",
+    "en": "to deal (with)",
+    "nl": "omgaan"
+   },
+   {
+    "concept": "bet-verb",
+    "pos": "verb",
+    "en": "to bet",
+    "nl": "wedden"
+   },
+   {
+    "concept": "double",
+    "pos": "adjective",
+    "en": "double",
+    "nl": "dubbel"
+   },
+   {
+    "concept": "easy-adjective",
+    "pos": "adjective",
+    "en": "easy, comfortable",
+    "nl": "gemakkelijk"
+   },
+   {
+    "concept": "practical",
+    "pos": "adjective",
+    "en": "practical",
+    "nl": "praktisch"
+   },
+   {
+    "concept": "all-sorts-of",
+    "pos": "adjective",
+    "en": "all sorts of",
+    "nl": "allerlei"
+   },
+   {
+    "concept": "for-a-long-time-already",
+    "pos": "adverb",
+    "en": "for a long time already",
+    "nl": "allang"
+   },
+   {
+    "concept": "minus",
+    "pos": "adverb",
+    "en": "minus",
+    "nl": "min"
+   },
+   {
+    "concept": "under",
+    "pos": "preposition",
+    "en": "under",
+    "nl": "onder"
+   },
+   {
+    "concept": "pity",
+    "pos": "adjective",
+    "en": "a pity",
+    "nl": "jammer"
+   },
+   {
+    "concept": "end-verb",
+    "pos": "verb",
+    "en": "to end",
+    "nl": "eindigen"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 109625,
+   "seconds": 168,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28724,
+   "seconds": 49,
+   "prompt": 4,
+   "with": [
+    "quarrel",
+    "zoo"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29320,
+   "seconds": 49,
+   "prompt": 4,
+   "with": [
+    "quarrel",
+    "zoo"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 97030,
+   "seconds": 217,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 16649,
+   "seconds": 69,
+   "prompt": 4,
+   "with": [
+    "quarrel",
+    "music",
+    "castle",
+    "palace",
+    "neighbourhood",
+    "zoo",
+    "laundry"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 16682,
+   "seconds": 69,
+   "prompt": 4,
+   "with": [
+    "quarrel",
+    "music",
+    "castle",
+    "palace",
+    "neighbourhood",
+    "zoo",
+    "laundry"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 80424,
+   "seconds": 398,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 4822,
+   "seconds": 29,
+   "prompt": 4,
+   "with": [
+    "newyear",
+    "castle",
+    "quarrel",
+    "character",
+    "body"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 4928,
+   "seconds": 30,
+   "prompt": 4,
+   "with": [
+    "newyear",
+    "castle",
+    "quarrel",
+    "character",
+    "body"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 89502,
+   "seconds": 518,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 3982,
+   "seconds": 32,
+   "prompt": 4,
+   "with": [
+    "trouble",
+    "religion",
+    "pool",
+    "love",
+    "castle",
+    "newyear",
+    "birds"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 4000,
+   "seconds": 32,
+   "prompt": 4,
+   "with": [
+    "trouble",
+    "religion",
+    "pool",
+    "love",
+    "castle",
+    "newyear",
+    "birds"
+   ]
+  }
+ ],
+ "items": {
+  "w:rest-noun": {
+   "tries": [
+    {
+     "hash": "07247c6924495b1e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:top": {
+   "tries": [
+    {
+     "hash": "a03344c33e854ccd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:lock": {
+   "tries": [
+    {
+     "hash": "58cafbf4fff8a606",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:businessman": {
+   "tries": [
+    {
+     "hash": "a7c80dc4458455c4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:dismissal": {
+   "tries": [
+    {
+     "hash": "2b705ce911c843dd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:bet": {
+   "tries": [
+    {
+     "hash": "ac4aed5890a062f1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:part": {
+   "tries": [
+    {
+     "hash": "b0868bcd3f025f03",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:save": {
+   "tries": [
+    {
+     "hash": "95819fe1d5de185d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:count-verb": {
+   "tries": [
+    {
+     "hash": "2a3b07496c820fe1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“to count” is misleading (that is “tellen”); the meaning should be “to calculate, to do sums”."
+      }
+     }
+    },
+    {
+     "hash": "5d9c7306dde7ccfd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:need-verb": {
+   "tries": [
+    {
+     "hash": "5b30d7b933808687",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:differ-verb": {
+   "tries": [
+    {
+     "hash": "9c42781d7885a31f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:deal": {
+   "tries": [
+    {
+     "hash": "2c95ec7fbdf9c316",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:bet-verb": {
+   "tries": [
+    {
+     "hash": "482dad83c2d1f631",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:double": {
+   "tries": [
+    {
+     "hash": "d42e614b48a5d9e5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:easy-adjective": {
+   "tries": [
+    {
+     "hash": "0951493bc53547b4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:practical": {
+   "tries": [
+    {
+     "hash": "2ddae2e31b418e83",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:all-sorts-of": {
+   "tries": [
+    {
+     "hash": "06578450f91bb03f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:for-a-long-time-already": {
+   "tries": [
+    {
+     "hash": "205a5f1ddf9bac4b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:minus": {
+   "tries": [
+    {
+     "hash": "4b232b8b6cadcdf0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:under": {
+   "tries": [
+    {
+     "hash": "fc7fcdb9d7b70a49",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:pity": {
+   "tries": [
+    {
+     "hash": "0f934df2d93ca5a9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:end-verb": {
+   "tries": [
+    {
+     "hash": "6c5372c6cba6f219",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "adfe982d0d3ae365",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "5a8a89f1bcf923c4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "9b5b19ea255b2ac6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "9130100389d66ece",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "6dd9be297f43aca9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The very common “Een fiets is handig, dus hebben we geen auto nodig” is missing."
+      }
+     }
+    },
+    {
+     "hash": "1d7eefec8dc7a62f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "bd82b619197316f5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "ca45dfe214fe7c0f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“dat ik een maand zonder koffie kan doen” is wrong: “kan doen” needs “het” (“het … zonder koffie doen”), so remove it from the first line. The very common “dat ik het een maand zonder koffie uithoud / kan uithouden” is also missing."
+      },
+      "b": {
+       "marks": "nyyyn",
+       "reason": "“dat ik een maand zonder koffie kan doen” is wrong; it must be “dat ik het een maand zonder koffie kan doen”."
+      }
+     }
+    },
+    {
+     "hash": "bf506b4a2dd9b341",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "7d956b166ff8911f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“I put/am putting some of my money aside” is missing: “some of” is accepted only with “save”, and “am putting aside” not at all."
+      }
+     }
+    },
+    {
+     "hash": "1c6357a43d11d1bd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "In the contrast “voor jou … voor mij” the unstressed forms are wrong: “de rest is voor me” and “is voor je” must be “voor mij” and “voor jou”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "30b9124e00772bad",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“Ik besteed de rest” / “de rest besteed ik” is wrong without “aan …”; it must be “geef … uit” (or “maak … op”)."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "8c68d889977f1756",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "8d4a3ec652ce40ea",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "1bde7398e19d3467",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "cb5e6ac9c10e8d84",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "s8",
+   "life": 1,
+   "text": "A sentence pair. Level A2, channel speech.\nDutch:\n  - Een [deel|gedeelte] van het geld is voor [jou|je|u|jullie], {en} de rest {is} voor [mij|me].\nEnglish:\n  - [Part|A part|A portion|Some] of the money is for you, {and} the [rest|remainder] {is} for me.",
+   "reasons": [
+    "In the contrast “voor jou … voor mij” the unstressed forms are wrong: “de rest is voor me” and “is voor je” must be “voor mij” and “voor jou”."
+   ]
+  }
+ ]
+}

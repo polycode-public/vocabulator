@@ -1,0 +1,782 @@
+{
+ "list": "studies",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "education",
+  "channel": "email",
+  "title": {
+   "en": "After secondary school",
+   "nl": "Na de middelbare school"
+  },
+  "can": {
+   "en": "I can write about my studies and my plans for later.",
+   "nl": "Ik kan schrijven over mijn studie en mijn plannen voor later."
+  },
+  "grammar": "“Willen” and “gaan” with a second verb at the end.",
+  "words": [
+   {
+    "concept": "havo",
+    "pos": "noun",
+    "en": "the havo (secondary school, five years)",
+    "nl": "de havo"
+   },
+   {
+    "concept": "vwo",
+    "pos": "noun",
+    "en": "the vwo (secondary school, six years)",
+    "nl": "het vwo"
+   },
+   {
+    "concept": "university-of-applied-sciences",
+    "pos": "noun",
+    "en": "the university of applied sciences",
+    "nl": "de hogeschool"
+   },
+   {
+    "concept": "university",
+    "pos": "noun",
+    "en": "the university",
+    "nl": "de universiteit"
+   },
+   {
+    "concept": "student",
+    "pos": "noun",
+    "en": "the student",
+    "nl": "de student"
+   },
+   {
+    "concept": "student-house",
+    "pos": "noun",
+    "en": "the student house",
+    "nl": "het studentenhuis"
+   },
+   {
+    "concept": "study-noun",
+    "pos": "noun",
+    "en": "the study",
+    "nl": "de studie"
+   },
+   {
+    "concept": "professor",
+    "pos": "noun",
+    "en": "the professor",
+    "nl": "de professor"
+   },
+   {
+    "concept": "energy",
+    "pos": "noun",
+    "en": "the energy",
+    "nl": "de energie"
+   },
+   {
+    "concept": "research",
+    "pos": "noun",
+    "en": "the research, the investigation",
+    "nl": "het onderzoek"
+   },
+   {
+    "concept": "atlas",
+    "pos": "noun",
+    "en": "the atlas",
+    "nl": "de atlas"
+   },
+   {
+    "concept": "point-noun",
+    "pos": "noun",
+    "en": "the point",
+    "nl": "het punt"
+   },
+   {
+    "concept": "remember-verb",
+    "pos": "verb",
+    "en": "to remember, to keep in mind",
+    "nl": "onthouden"
+   },
+   {
+    "concept": "think-verb",
+    "pos": "verb",
+    "en": "to think, to consider",
+    "nl": "nadenken"
+   },
+   {
+    "concept": "notice",
+    "pos": "verb",
+    "en": "to notice",
+    "nl": "merken"
+   },
+   {
+    "concept": "succeed",
+    "pos": "verb",
+    "en": "to succeed, to work out",
+    "nl": "lukken"
+   },
+   {
+    "concept": "clever",
+    "pos": "adjective",
+    "en": "clever",
+    "nl": "slim"
+   },
+   {
+    "concept": "logical",
+    "pos": "adjective",
+    "en": "logical",
+    "nl": "logisch"
+   },
+   {
+    "concept": "busy-adjective",
+    "pos": "adjective",
+    "en": "busy (with something)",
+    "nl": "bezig"
+   },
+   {
+    "concept": "average",
+    "pos": "adjective",
+    "en": "average",
+    "nl": "gemiddeld"
+   },
+   {
+    "concept": "something-like-that",
+    "pos": "pronoun",
+    "en": "something like that",
+    "nl": "zoiets"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 125033,
+   "seconds": 367,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29698,
+   "seconds": 160,
+   "prompt": 4,
+   "with": [
+    "chat",
+    "townhall"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29796,
+   "seconds": 164,
+   "prompt": 4,
+   "with": [
+    "chat",
+    "townhall"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 86230,
+   "seconds": 538,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 11367,
+   "seconds": 96,
+   "prompt": 4,
+   "with": [
+    "chat",
+    "forest",
+    "townhall",
+    "pharmacy",
+    "parcel"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 11388,
+   "seconds": 97,
+   "prompt": 4,
+   "with": [
+    "chat",
+    "forest",
+    "townhall",
+    "pharmacy",
+    "parcel"
+   ]
+  }
+ ],
+ "items": {
+  "w:havo": {
+   "tries": [
+    {
+     "hash": "7f219aa834f12eeb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:vwo": {
+   "tries": [
+    {
+     "hash": "1b75f3082b59f471",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:university-of-applied-sciences": {
+   "tries": [
+    {
+     "hash": "3b567964e11c87d0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:university": {
+   "tries": [
+    {
+     "hash": "8ce9cdae6a1f0ac3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:student": {
+   "tries": [
+    {
+     "hash": "ae9f3a02c4d379d6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:student-house": {
+   "tries": [
+    {
+     "hash": "54ccf3c9837eda97",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:study-noun": {
+   "tries": [
+    {
+     "hash": "f3b56bf7b078a243",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“the study” is misleading (a room or a piece of research); “de studie” is first “the studies, the degree course”."
+      },
+      "b": {
+       "marks": "yynyn",
+       "reason": "“the study” is misleading for “de studie”; it must be “the studies, the degree course”."
+      }
+     }
+    },
+    {
+     "hash": "e4399f7baf188fb8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:professor": {
+   "tries": [
+    {
+     "hash": "03ac550a241b1f79",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:energy": {
+   "tries": [
+    {
+     "hash": "a461a08fccc85fda",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:research": {
+   "tries": [
+    {
+     "hash": "7098b3fa8c3192e8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:atlas": {
+   "tries": [
+    {
+     "hash": "e1bf284aa2ca780f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:point-noun": {
+   "tries": [
+    {
+     "hash": "85ba8bc87439e057",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:remember-verb": {
+   "tries": [
+    {
+     "hash": "b05badf0be986b88",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:think-verb": {
+   "tries": [
+    {
+     "hash": "d343c646768bae56",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:notice": {
+   "tries": [
+    {
+     "hash": "3555a01bf33bacf5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:succeed": {
+   "tries": [
+    {
+     "hash": "5ab42a99259d4f73",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:clever": {
+   "tries": [
+    {
+     "hash": "fe719a16df90a8fa",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:logical": {
+   "tries": [
+    {
+     "hash": "5f27864719601c6d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:busy-adjective": {
+   "tries": [
+    {
+     "hash": "d62c827c6836519e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:average": {
+   "tries": [
+    {
+     "hash": "6e6e7e91dbec57dd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:something-like-that": {
+   "tries": [
+    {
+     "hash": "f61168e5c7d4bbbf",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "5a896f4c14137a48",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“Bent u nog {steeds} druk met uw studie?” is missing; “druk met” is accepted only with je/jij."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "fe1af63386040b0a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "e6cb104869bc46e3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "0aaa5fcdc84e368b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "b9c7a0262d1533f4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "9c10f4ddeb025b71",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "0bf4ed8ee54fbf94",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "7cd9fb5668444265",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "93a29ea91728354e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "91e85fb0e0813d5e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "4d86100a522b9abc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "596eb9d01c1bb06e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "ynyyy",
+       "reason": "“of zoiets” (English “or something like that”) is casual talk and does not suit a polite mail to a stranger; use “of iets in die richting” or leave it out."
+      }
+     }
+    },
+    {
+     "hash": "6da5e1f6da576f8a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

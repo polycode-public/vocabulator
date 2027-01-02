@@ -1,0 +1,282 @@
+{
+  "id": "caliph",
+  "kind": "full",
+  "level": "A2",
+  "topic": "tales",
+  "channel": "stories",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "Stories of the caliph",
+    "nl": "Verhalen van de kalief"
+  },
+  "can": {
+    "en": "I can read a tale from far away and say what the people in it wanted.",
+    "nl": "Ik kan een verhaal van ver weg lezen en zeggen wat de mensen erin wilden."
+  },
+  "words": [
+    {
+      "concept": "caliph",
+      "pos": "noun",
+      "en": "the caliph",
+      "nl": "de kalief"
+    },
+    {
+      "concept": "emir",
+      "pos": "noun",
+      "en": "the emir",
+      "nl": "de emir"
+    },
+    {
+      "concept": "merchant",
+      "pos": "noun",
+      "en": "the merchant",
+      "nl": "de koopman"
+    },
+    {
+      "concept": "chess-player",
+      "pos": "noun",
+      "en": "the chess player",
+      "nl": "de schaker"
+    },
+    {
+      "concept": "rowing-boat",
+      "pos": "noun",
+      "en": "the rowing boat",
+      "nl": "de sloep"
+    },
+    {
+      "concept": "deck",
+      "pos": "noun",
+      "en": "the deck",
+      "nl": "het dek"
+    },
+    {
+      "concept": "pipe",
+      "pos": "noun",
+      "en": "the pipe",
+      "nl": "de pijp"
+    },
+    {
+      "concept": "cord",
+      "pos": "noun",
+      "en": "the cord",
+      "nl": "het koord"
+    },
+    {
+      "concept": "sip",
+      "pos": "noun",
+      "en": "the sip, the gulp",
+      "nl": "de slok"
+    },
+    {
+      "concept": "shame",
+      "pos": "noun",
+      "en": "the shame, the disgrace",
+      "nl": "de schande"
+    },
+    {
+      "concept": "right-hand",
+      "pos": "noun",
+      "en": "the right hand",
+      "nl": "de rechterhand"
+    },
+    {
+      "concept": "fist",
+      "pos": "noun",
+      "en": "the fist",
+      "nl": "de vuist"
+    },
+    {
+      "concept": "maiden",
+      "pos": "noun",
+      "en": "the maiden, the virgin",
+      "nl": "de maagd"
+    },
+    {
+      "concept": "tie-up",
+      "pos": "verb",
+      "en": "to tie up",
+      "nl": "vastbinden"
+    },
+    {
+      "concept": "raise",
+      "pos": "verb",
+      "en": "to raise, to lift",
+      "nl": "heffen"
+    },
+    {
+      "concept": "threaten",
+      "pos": "verb",
+      "en": "to threaten",
+      "nl": "dreigen"
+    },
+    {
+      "concept": "beg",
+      "pos": "verb",
+      "en": "to beg",
+      "nl": "smeken"
+    },
+    {
+      "concept": "hurl",
+      "pos": "verb",
+      "en": "to hurl",
+      "nl": "smijten"
+    },
+    {
+      "concept": "pinch",
+      "pos": "verb",
+      "en": "to pinch, to squeeze",
+      "nl": "knijpen"
+    },
+    {
+      "concept": "forever",
+      "pos": "adjective",
+      "en": "forever, eternal",
+      "nl": "eeuwig"
+    },
+    {
+      "concept": "all-sorts-of-things",
+      "pos": "pronoun",
+      "en": "all sorts of things",
+      "nl": "van alles"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "The caliph [smoked|was smoking] a pipe."
+      ],
+      "nl": [
+        "De kalief rookte {een} pijp.",
+        "De kalief zat {een} pijp te roken.",
+        "De kalief was een pijp aan het roken."
+      ]
+    },
+    {
+      "id": "s2",
+      "en": [
+        "The emir [took|had|drank] a [sip|gulp|mouthful] of water."
+      ],
+      "nl": [
+        "De emir [nam|dronk] een [slok|slokje] water."
+      ]
+    },
+    {
+      "id": "s3",
+      "en": [
+        "The [maiden|virgin] [begged|pleaded|was begging|was pleading] for help."
+      ],
+      "nl": [
+        "De [maagd|jonkvrouw|jonge vrouw] smeekte om hulp."
+      ]
+    },
+    {
+      "id": "s4",
+      "en": [
+        "The [merchant|trader] wanted to live [forever|for ever|eternally]."
+      ],
+      "nl": [
+        "De [koopman|handelaar] wilde [eeuwig|voor altijd|voor eeuwig] {blijven} leven.",
+        "De [koopman|handelaar] wilde altijd blijven leven."
+      ],
+      "tips": {
+        "en-nl": "After “wilde”, the second verb goes to the end: “wilde eeuwig leven”. Dutch puts no “te” before it."
+      }
+    },
+    {
+      "id": "s5",
+      "en": [
+        "The queen [squeezed|pinched] my right hand."
+      ],
+      "nl": [
+        "De koningin kneep in mijn rechterhand.",
+        "De koningin kneep [me|mij] in [mijn|de] rechterhand."
+      ],
+      "tips": {
+        "en-nl": "In Dutch you squeeze “in” a hand: “knijpen in”. “Rechterhand” is one word."
+      }
+    },
+    {
+      "id": "s6",
+      "en": [
+        "The chess player had [beaten|defeated|won against] the caliph."
+      ],
+      "nl": [
+        "De schaker had [de kalief verslagen|van de kalief gewonnen|gewonnen van de kalief]."
+      ]
+    },
+    {
+      "id": "s7",
+      "en": [
+        "The emir had brought [shame|disgrace] [on|upon|to] his family.",
+        "The emir had [shamed|disgraced] his family."
+      ],
+      "nl": [
+        "De emir had schande over zijn [familie|gezin] gebracht.",
+        "De emir had zijn [familie|gezin] te schande gemaakt."
+      ]
+    },
+    {
+      "id": "s8",
+      "en": [
+        "The [merchant|trader] had [hurled|thrown|flung] the [cord|rope] [onto|on] the deck."
+      ],
+      "nl": [
+        "De [koopman|handelaar] had het [koord|touw] op het dek [gesmeten|gegooid|geslingerd]."
+      ],
+      "tips": {
+        "en-nl": "“Had” with a participle tells what came before, as in English. But the participle, “gesmeten”, waits until the end."
+      }
+    },
+    {
+      "id": "s9",
+      "en": [
+        "The [robber|bandit] [raised|lifted] his fist and threatened to [hit|beat|strike|punch] us."
+      ],
+      "nl": [
+        "De [rover|overvaller] [hief zijn vuist|hief zijn vuist op|stak zijn vuist op|stak zijn vuist omhoog] en dreigde {om} ons te slaan."
+      ]
+    },
+    {
+      "id": "s10",
+      "en": [
+        "After the sailor [had tied|tied] up the [rowing boat|rowboat], he [fell asleep|went to sleep].",
+        "After the sailor [had moored|moored] the [rowing boat|rowboat], he [fell asleep|went to sleep]."
+      ],
+      "nl": [
+        "Nadat de [matroos|zeeman] de [sloep|roeiboot] [had vastgebonden|vastgebonden had|vast had gebonden|had vastgemaakt|vastgemaakt had|had vastgelegd], viel hij in slaap.",
+        "De [matroos|zeeman] viel in slaap nadat hij de [sloep|roeiboot] [had vastgebonden|vastgebonden had|vast had gebonden|had vastgemaakt|vastgemaakt had|had vastgelegd]."
+      ],
+      "tips": {
+        "en-nl": "After “nadat”, both verbs go to the end. The next part then starts with its verb: “viel hij”, not “hij viel”."
+      }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "A merchant had sold all sorts of things to the caliph: gold, pearls and an old lamp. But the lamp belonged to the emir, and the merchant had stolen it. When the caliph heard that, he sent for the merchant. The merchant knelt and begged: “Don't send me to prison! I only wanted money for my sick daughter.” The caliph was silent for a long time. Then the merchant took the lamp back to the emir, and the caliph paid for a doctor.",
+      "nl": "Een koopman had van alles aan de kalief verkocht: goud, parels en een oude lamp. Maar de lamp was van de emir, en de koopman had hem gestolen. Toen de kalief dat hoorde, liet hij de koopman komen. De koopman knielde en smeekte: “Stuur mij niet naar de gevangenis! Ik wilde alleen geld voor mijn zieke dochter.” De kalief zweeg lang. Daarna bracht de koopman de lamp terug naar de emir, en de kalief betaalde een dokter."
+    },
+    "question": {
+      "en": "Why had the merchant stolen the lamp?",
+      "nl": "Waarom had de koopman de lamp gestolen?"
+    },
+    "options": {
+      "en": [
+        "He wanted to help his daughter",
+        "He wanted to buy a ship",
+        "He wanted to punish the emir"
+      ],
+      "nl": [
+        "Hij wilde zijn dochter helpen",
+        "Hij wilde een schip kopen",
+        "Hij wilde de emir straffen"
+      ]
+    }
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "id": "money",
+  "kind": "full",
+  "level": "A2",
+  "topic": "shopping",
+  "channel": "speech",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": { "en": "Saving up", "nl": "Sparen voor later" },
+  "can": {
+    "en": "I can talk about saving, and say what I need and what I can do without.",
+    "nl": "Ik kan over sparen praten en zeggen wat ik nodig heb en wat niet."
+  },
+  "words": [
+    { "concept": "rest-noun", "pos": "noun", "en": "the rest", "nl": "de rest" },
+    { "concept": "top", "pos": "noun", "en": "the top", "nl": "de top" },
+    { "concept": "lock", "pos": "noun", "en": "the lock, the end", "nl": "het slot" },
+    { "concept": "businessman", "pos": "noun", "en": "the businessman", "nl": "de zakenman" },
+    { "concept": "dismissal", "pos": "noun", "en": "the dismissal, the resignation", "nl": "het ontslag" },
+    { "concept": "bet", "pos": "noun", "en": "the bet", "nl": "de weddenschap" },
+    { "concept": "part", "pos": "noun", "en": "the part", "nl": "het deel" },
+    { "concept": "save", "pos": "verb", "en": "to save (money)", "nl": "sparen" },
+    { "concept": "count-verb", "pos": "verb", "en": "to calculate, to do sums", "nl": "rekenen" },
+    { "concept": "need-verb", "pos": "verb", "en": "to need (with “not”)", "nl": "hoeven" },
+    { "concept": "differ-verb", "pos": "verb", "en": "to differ, to matter", "nl": "schelen" },
+    { "concept": "deal", "pos": "verb", "en": "to deal (with)", "nl": "omgaan" },
+    { "concept": "bet-verb", "pos": "verb", "en": "to bet", "nl": "wedden" },
+    { "concept": "double", "pos": "adjective", "en": "double", "nl": "dubbel" },
+    { "concept": "easy-adjective", "pos": "adjective", "en": "easy, comfortable", "nl": "gemakkelijk" },
+    { "concept": "practical", "pos": "adjective", "en": "practical", "nl": "praktisch" },
+    { "concept": "all-sorts-of", "pos": "adjective", "en": "all sorts of, all kinds of", "nl": "allerlei" },
+    { "concept": "for-a-long-time-already", "pos": "adverb", "en": "for a long time already", "nl": "allang" },
+    { "concept": "minus", "pos": "adverb", "en": "minus", "nl": "min" },
+    { "concept": "under", "pos": "preposition", "en": "under", "nl": "onder" },
+    { "concept": "pity", "pos": "adjective", "en": "a pity, a shame", "nl": "jammer" },
+    { "concept": "end-verb", "pos": "verb", "en": "to end", "nl": "eindigen" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["[I’m saving|I save|I’ve been saving] {up} for a new computer.", "[I’m saving|I save] money for a new computer."],
+      "nl": [
+        "Ik spaar {geld} voor een nieuwe computer.",
+        "Ik ben {geld} aan het sparen voor een nieuwe computer.",
+        "Ik ben voor een nieuwe computer aan het sparen."
+      ]
+    },
+    {
+      "id": "s2",
+      "en": ["What do you [really|actually|truly] need?"],
+      "nl": ["Wat [heb je|heb jij|hebben jullie|hebt u|heeft u] [echt|werkelijk] nodig?"],
+      "tips": { "en-nl": "“To need” is two words in Dutch: “nodig hebben”. “Heb” comes early, and “nodig” goes to the end." }
+    },
+    {
+      "id": "s3",
+      "en": ["We [don’t have to|don’t need to|needn’t|haven’t got to] pay [double|twice|double the price|twice the price]."],
+      "nl": ["[We|Wij] hoeven niet [dubbel|twee keer|tweemaal|het dubbele|de dubbele prijs|twee keer de prijs] te betalen."],
+      "tips": { "en-nl": "“Niet hoeven te” means “not have to”. “Niet moeten” is stronger: it says that something is a bad idea." }
+    },
+    {
+      "id": "s4",
+      "en": ["My son [is learning|learns] {how} to [deal with|handle|manage] money."],
+      "nl": [
+        "Mijn zoon leert [met geld omgaan|omgaan met geld].",
+        "Mijn zoon leert {om} [met geld om te gaan|om te gaan met geld].",
+        "Mijn zoon is aan het leren {om} [met geld om te gaan|om te gaan met geld]."
+      ]
+    },
+    {
+      "id": "s5",
+      "en": ["A [bike|bicycle] is [practical|handy|convenient], so we [don’t need a|have no need for a] car."],
+      "nl": [
+        "Een fiets is [praktisch|handig], dus [we|wij] hebben geen auto nodig.",
+        "Een fiets is [praktisch|handig], [dus|daarom] hebben [we|wij] geen auto nodig.",
+        "Een fiets is [praktisch|handig], dus een auto hebben [we|wij] niet nodig."
+      ]
+    },
+    {
+      "id": "s6",
+      "en": [
+        "I [don’t care|don’t mind] [what it costs|how much it costs|how much it is|what the price is].",
+        "It [doesn’t matter to me|makes no difference to me|doesn’t bother me] [what it costs|how much it costs|how much it is|what the price is]."
+      ],
+      "nl": [
+        "Het kan [me|mij] [niet|niks|niets] schelen [wat het kost|hoeveel het kost|wat de prijs is].",
+        "Het maakt [me|mij] [niet|niks|niets] uit [wat het kost|hoeveel het kost|wat de prijs is].",
+        "[Wat het kost|Hoeveel het kost], kan [me|mij] niet schelen."
+      ],
+      "tips": { "en-nl": "“Het kan me niet schelen” is a fixed phrase for “I don’t care”. It can sound blunt, as in English." }
+    },
+    {
+      "id": "s7",
+      "en": [
+        "[I bet|I’ll bet] {that} I can [do|go|manage|live|survive|last|cope] without coffee for a month.",
+        "[I bet|I’ll bet] {that} I can [do|go|manage|last|survive] a month without coffee.",
+        "[I bet|I’ll bet] {that} I can [go|manage|live|survive] for a month without coffee."
+      ],
+      "nl": [
+        "[Ik wed|Ik durf te wedden] dat ik [een maand|een maand lang] zonder koffie [kan|kan leven].",
+        "[Ik wed|Ik durf te wedden] dat ik het [een maand|een maand lang] zonder koffie [kan doen|kan volhouden|volhoud|kan uithouden|uithoud|kan redden|red]."
+      ],
+      "tips": { "en-nl": "Dutch needs no “do” here: “ik kan zonder koffie”. English can drop “that”, but Dutch keeps “dat”." }
+    },
+    {
+      "id": "s8",
+      "en": [
+        "I save [part|a part|one part|a portion|some] of the money and {I} spend the [rest|remainder].",
+        "I save [part|a part|one part|a portion|some] of the money, and the [rest|remainder] I spend.",
+        "I’m saving [part|a part|one part|a portion|some] of the money and {I’m} spending the [rest|remainder]."
+      ],
+      "nl": [
+        "Ik spaar een [deel|gedeelte] van het geld en {ik} [geef de rest uit|maak de rest op].",
+        "Ik spaar een [deel|gedeelte] van het geld en de rest [geef ik uit|maak ik op].",
+        "Een [deel|gedeelte] van het geld spaar ik en de rest [geef ik uit|maak ik op]."
+      ]
+    },
+    {
+      "id": "s9",
+      "en": [
+        "[I’m not|I’m not going to be] [resigning|quitting|quitting my job|handing in my notice], [because|as|since] I need the money.",
+        "[I won’t|I’m not going to] [resign|quit|quit my job|hand in my notice], [because|as|since] I need the money."
+      ],
+      "nl": [
+        "Ik [neem geen ontslag|ga geen ontslag nemen|dien mijn ontslag niet in|zeg mijn baan niet op|ga mijn baan niet opzeggen], want ik heb het geld nodig.",
+        "Ik [neem geen ontslag|ga geen ontslag nemen|dien mijn ontslag niet in|zeg mijn baan niet op|ga mijn baan niet opzeggen], [omdat|aangezien] ik het geld nodig heb.",
+        "[Omdat|Aangezien] ik het geld nodig heb, [neem ik geen ontslag|ga ik geen ontslag nemen]."
+      ],
+      "tips": { "en-nl": "You “take” your resignation in Dutch: “ontslag nemen”. If the boss decides, you “get” it: “ontslag krijgen”." }
+    },
+    {
+      "id": "s10",
+      "en": ["A businessman at the top [doesn’t have to|doesn’t need to|needn’t] [save|save up|save money]."],
+      "nl": ["Een zakenman aan de top hoeft [niet|geen geld] te sparen."]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "My sister and I have a bet: who can save the most? The bet ends today. My money is in a box under my bed, and there’s a lock on it. Saving isn’t easy, because I see all sorts of nice things in the shop. But I don’t have to buy them, because I’ve had everything I need for a long time already. I had a hundred euros, but I needed twenty euros for a present. Let me do the sum: a hundred minus twenty is eighty. What a pity! My sister has ninety euros.",
+      "nl": "Mijn zus en ik hebben een weddenschap: wie kan het meest sparen? De weddenschap eindigt vandaag. Mijn geld ligt in een kist onder mijn bed, en er zit een slot op. Sparen is niet gemakkelijk, want ik zie allerlei leuke dingen in de winkel. Maar ik hoef ze niet te kopen, want ik heb allang alles wat ik nodig heb. Ik had honderd euro, maar ik had twintig euro nodig voor een cadeau. Even rekenen: honderd min twintig is tachtig. Jammer! Mijn zus heeft negentig euro."
+    },
+    "question": { "en": "Who wins the bet?", "nl": "Wie wint de weddenschap?" },
+    "options": {
+      "en": ["The sister", "The person with the box", "Nobody"],
+      "nl": ["De zus", "De persoon met de kist", "Niemand"]
+    }
+  }
+}

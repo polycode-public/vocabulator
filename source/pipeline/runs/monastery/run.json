@@ -1,0 +1,731 @@
+{
+ "list": "monastery",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "tales",
+  "channel": "stories",
+  "title": {
+   "en": "Life in the monastery",
+   "nl": "Het leven in het klooster"
+  },
+  "can": {
+   "en": "I can read about monks and nuns long ago and say what they did.",
+   "nl": "Ik kan lezen over monniken en nonnen van vroeger en zeggen wat ze deden."
+  },
+  "grammar": "The past of regular verbs: “-te” and “-de”, and “elke dag” for a habit.",
+  "words": [
+   {
+    "concept": "monastery",
+    "pos": "noun",
+    "en": "the monastery, the convent",
+    "nl": "het klooster"
+   },
+   {
+    "concept": "monk",
+    "pos": "noun",
+    "en": "the monk",
+    "nl": "de monnik"
+   },
+   {
+    "concept": "nun",
+    "pos": "noun",
+    "en": "the nun",
+    "nl": "de non"
+   },
+   {
+    "concept": "middle-ages",
+    "pos": "noun",
+    "en": "the Middle Ages",
+    "nl": "de middeleeuwen"
+   },
+   {
+    "concept": "century",
+    "pos": "noun",
+    "en": "the century",
+    "nl": "de eeuw"
+   },
+   {
+    "concept": "inn",
+    "pos": "noun",
+    "en": "the inn",
+    "nl": "de herberg"
+   },
+   {
+    "concept": "beggar",
+    "pos": "noun",
+    "en": "the beggar",
+    "nl": "de bedelaar"
+   },
+   {
+    "concept": "possession",
+    "pos": "noun",
+    "en": "the possession",
+    "nl": "de bezitting"
+   },
+   {
+    "concept": "misery",
+    "pos": "noun",
+    "en": "the misery",
+    "nl": "de ellende"
+   },
+   {
+    "concept": "whisper",
+    "pos": "verb",
+    "en": "to whisper",
+    "nl": "fluisteren"
+   },
+   {
+    "concept": "make-up-verb",
+    "pos": "verb",
+    "en": "to make up",
+    "nl": "verzinnen"
+   },
+   {
+    "concept": "poor",
+    "pos": "adjective",
+    "en": "poor, shabby",
+    "nl": "armoedig"
+   },
+   {
+    "concept": "mysterious",
+    "pos": "adjective",
+    "en": "mysterious",
+    "nl": "geheimzinnig"
+   },
+   {
+    "concept": "because-of-that",
+    "pos": "adverb",
+    "en": "because of that",
+    "nl": "daardoor"
+   },
+   {
+    "concept": "that-adverb",
+    "pos": "adverb",
+    "en": "to that, about that",
+    "nl": "daaraan"
+   },
+   {
+    "concept": "after-conjunction",
+    "pos": "conjunction",
+    "en": "after",
+    "nl": "nadat"
+   },
+   {
+    "concept": "people-noun",
+    "pos": "noun",
+    "en": "the people",
+    "nl": "het volk"
+   },
+   {
+    "concept": "stone",
+    "pos": "adjective",
+    "en": "stone",
+    "nl": "stenen"
+   },
+   {
+    "concept": "servant-noun",
+    "pos": "noun",
+    "en": "the servant",
+    "nl": "de bediende"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 101401,
+   "seconds": 653,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 27789,
+   "seconds": 252,
+   "prompt": 4,
+   "with": [
+    "carriage",
+    "sadnews"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28667,
+   "seconds": 257,
+   "prompt": 4,
+   "with": [
+    "carriage",
+    "sadnews"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 91427,
+   "seconds": 821,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 7067,
+   "seconds": 90,
+   "prompt": 4,
+   "with": [
+    "sadnews",
+    "dream",
+    "carriage",
+    "war",
+    "relatives",
+    "hallway",
+    "trouble",
+    "tears"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 7146,
+   "seconds": 91,
+   "prompt": 4,
+   "with": [
+    "sadnews",
+    "dream",
+    "carriage",
+    "war",
+    "relatives",
+    "hallway",
+    "trouble",
+    "tears"
+   ]
+  }
+ ],
+ "items": {
+  "w:monastery": {
+   "tries": [
+    {
+     "hash": "2ed2e3c5014447ca",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:monk": {
+   "tries": [
+    {
+     "hash": "45b006339452aa20",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:nun": {
+   "tries": [
+    {
+     "hash": "274ec6d6914a60a2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:middle-ages": {
+   "tries": [
+    {
+     "hash": "91c2f5b9dc5dbcf6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:century": {
+   "tries": [
+    {
+     "hash": "4d026e3531bea7eb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:inn": {
+   "tries": [
+    {
+     "hash": "90788438d9b2afef",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:beggar": {
+   "tries": [
+    {
+     "hash": "8d0787b9149e178c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:possession": {
+   "tries": [
+    {
+     "hash": "8febb5acc6c95cee",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:misery": {
+   "tries": [
+    {
+     "hash": "1a35c3826aae5d9b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:whisper": {
+   "tries": [
+    {
+     "hash": "74ac7575056d511c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:make-up-verb": {
+   "tries": [
+    {
+     "hash": "f9dd54d26a861ddb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:poor": {
+   "tries": [
+    {
+     "hash": "3cc373a0d0f195fc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:mysterious": {
+   "tries": [
+    {
+     "hash": "3b2ff36c266db5d2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:because-of-that": {
+   "tries": [
+    {
+     "hash": "46da872ce19b19e1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:that-adverb": {
+   "tries": [
+    {
+     "hash": "56cae3aaae03dc87",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:after-conjunction": {
+   "tries": [
+    {
+     "hash": "4b851c0607521e94",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:people-noun": {
+   "tries": [
+    {
+     "hash": "8cb440b2f7bf1427",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:stone": {
+   "tries": [
+    {
+     "hash": "81d25fdd87e0fb2a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:servant-noun": {
+   "tries": [
+    {
+     "hash": "794074e10e7833ef",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "5091a9bff65ed266",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "49eb51e3930d7222",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "6d0cd759bb4ef521",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "6c7d32e9ea845a73",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "4688ebaff2f3ee7b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "475062267476706b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "32a8a873b9439712",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The English accepts “so”, but the Dutch lacks “dus” (“De herberg was vol, dus de bedelaar sliep buiten”), which many natives would give first."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "For “so the beggar slept outside” many natives would first say “dus”: “De herberg was vol, dus de bedelaar sliep buiten” is missing."
+      }
+     }
+    },
+    {
+     "hash": "576582db69ebef08",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "e0c7c66f49be8770",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The English answers lack “think of” (“had to think of a name quickly”), which many would give first for “verzinnen/bedenken”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "e429dacd3253949d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "7a1f09f4df6a6acc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "fa8982797feeffc1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "74863a5a0021948f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

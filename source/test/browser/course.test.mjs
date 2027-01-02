@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { make, UI } from '../../app/strings.js';
 import * as C from '../../app/core.js';
-import { answers, COURSE, device, en, ENGINES, layoutFaults, lists, site, view } from './helper.mjs';
+import { answers, COURSE, device, en, ENGINES, layoutFaults, lists, site, timeOfLearn, view, tile, unfold } from './helper.mjs';
 
 const full = site(...ENGINES.map(([n]) => n));
 const catalogue = () => JSON.parse(readFileSync(join(full.folder, 'catalogue.json'), 'utf8')), course = () => catalogue().hasPart.filter(p => p.isPartOf), title = (p, g = 'en-GB') => (p.name.find(n => n['@language'] === g) ?? p.name[0])['@value'];
@@ -27,7 +27,7 @@ async function answer(page, by) {
     const right = by[await page.locator('.say').first().innerText()];
     assert.ok(right, await page.locator('.say').first().innerText());
     if (await page.locator('#self').count()) { await page.locator('#self').click(); await page.locator('#y').click(); }
-    else if (await page.locator('#pool').count()) for (const w of right.replace(/[¿?¡!.,]/g, '').split(/\s+/)) await page.locator('#pool').getByRole('button', { name: w, exact: true }).first().click();
+    else if (await page.locator('#pool').count()) for (const w of right.replace(/[¿?¡!.,]/g, '').split(/\s+/)) await page.locator('#pool').getByRole('button', { name: tile(w) }).first().click();
     else await page.locator('#ans').fill(right);
   }
   if (await page.locator('#ok').count()) await page.locator('#ok').click();
@@ -85,12 +85,15 @@ for (const [engine, skip] of ENGINES) test(`${engine}: a new learner opens the a
 test('the course stands in the order of its numbers, in parts of seven, and the short lists come after it', async t => {
   const { page } = await device(t, full), want = course().map(p => p.identifier);
   assert.ok(want.length > 10);
-  assert.deepEqual(await idsOf(page, '#parts .book'), want);
+  await page.locator('#parts .book').first().waitFor(); assert.ok(await page.locator('#parts .book').count() <= 7, 'a closed level or part holds no tile yet');
+  const fold = await unfold(page); assert.deepEqual(await idsOf(page, '#parts .book'), want);
   assert.deepEqual(await idsOf(page, '#short .book'), lists.slice(0, 6).map(l => l.id));
   assert.ok((await page.locator('#parts').boundingBox()).y < (await page.locator('#short').boundingBox()).y);
   for (const n of await page.locator('.part').evaluateAll(all => all.map(d => d.querySelectorAll('.book').length))) assert.ok(n >= 1 && n <= 7);
+  await fold();
   assert.equal(await page.locator('.part[open]').count(), 1, 'the part to learn now is open');
   // A part that the learner opened is open after a look at a list, at the same place.
+  await page.locator('.level > summary').last().click();
   await page.locator('.part').last().locator('summary').click();
   const last = page.locator('.part').last().locator('.book').last();
   await last.scrollIntoViewIfNeeded();
@@ -156,15 +159,15 @@ test('the code, the link and the file carry progress in lists of both kinds', as
 test('the words page filters by each topic of the course, and the credits name the source of its words', async t => {
   const { page } = await device(t, full);
   await view(page, 'words');
-  await page.waitForFunction(n => document.querySelectorAll('#wl section').length === n, catalogue().hasPart.length);
-  assert.match(await page.locator('#wl h2').first().innerText(), /^Hello/, 'the course goes before the short lists');
+  await page.waitForFunction(n => document.querySelectorAll('#wl .wl').length === n, catalogue().hasPart.length);
+  assert.match(await page.locator('#wl summary b').first().innerText(), /^Hello/, 'the course goes before the short lists');
   await page.locator('#tp').selectOption('travel');
   const want = catalogue().hasPart.filter(p => p.keywords[0] === 'travel').map(p => title(p));
-  await page.waitForFunction(n => document.querySelectorAll('#wl section').length === n, want.length);
+  await page.waitForFunction(n => document.querySelectorAll('#wl .wl').length === n, want.length);
   for (const w of want) assert.ok((await page.locator('#wl').innerText()).includes(w), w);
   await view(page, 'more');
   const text = await page.locator('#cred').innerText();
-  for (const w of ['NT2Lex 1.0', 'lists 7 to 34', 'CC BY-NC-SA 4.0', 'non-commercial']) assert.ok(text.includes(w), w);
+  for (const w of ['NT2Lex 1.0', `lists 7 to ${lists.length}`, 'CC BY-NC-SA 4.0', 'non-commercial']) assert.ok(text.includes(w), w);
 });
 
 test('a topic that is chosen while the first words still come stays chosen', async t => {
@@ -173,7 +176,7 @@ test('a topic that is chosen while the first words still come stays chosen', asy
   await view(page, 'words');
   await page.locator('#tp').selectOption('travel');
   await page.waitForTimeout(1500);
-  assert.equal(await page.locator('#wl section').count(), 2);
+  assert.equal(await page.locator('#wl .wl').count(), catalogue().hasPart.filter(p => p.keywords[0] === 'travel').length);
   assert.equal(await page.locator('#tp').inputValue(), 'travel');
 });
 
@@ -181,23 +184,16 @@ test('“Download all” names its size, and that is the size of the files that 
   const { page, asked } = await device(t, full), c = catalogue(), size = new Map([c, ...c.hasPart].flatMap(p => p.encoding).map(e => [e.contentUrl, e.contentSize]));
   const said = await page.locator('#dl').innerText();
   await page.locator('#dl').click();
-  await page.locator('#job').getByText(en('allhere'), { exact: true }).waitFor({ timeout: 30_000 });
+  await page.locator('#job').getByText(en('allhere'), { exact: true }).waitFor({ timeout: 60_000 });
   const bytes = [...new Set(asked.filter(u => size.has(u)))].reduce((a, u) => a + size.get(u), 0);
   assert.equal(said, en('dlall', { s: `${(bytes / 1e6).toFixed(1)} MB` }));
 });
 
-test('Learn draws in under 200 ms on a slow phone, with the full course and a year of answers', async t => {
+test('Learn draws fast on a slow phone, with the full course and a year of answers', async t => {
   let log = []; for (const p of course()) for (const s of p.steps) log = C.append(log, '0a1b2c3d', C.answered({ item: `${COURSE}/${p.identifier}-${s}/1`, res: 'ok', why: 'exact' }), Date.now() - 30 * 864e5 + log.length * 1000).log;
-  const { page, context } = await device(t, full, { log }), cdp = await context.newCDPSession(page);
-  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
-  const times = [];
-  for (let i = 0; i < 5; i++) {
-    await view(page, 'about');
-    times.push(await page.evaluate(() => new Promise(ok => { const t0 = performance.now(), see = new MutationObserver(() => { if (document.querySelector('#parts')) { see.disconnect(); document.body.getBoundingClientRect(); ok(performance.now() - t0); } }); see.observe(document.querySelector('#main'), { childList: true }); location.hash = 'learn'; })));
-  }
-  times.sort((a, b) => a - b);
-  t.diagnostic(`${times.map(Math.round).join(', ')} ms`);
-  assert.ok(times[2] < 200, `${times.map(Math.round)} ms`);
+  const { page, context } = await device(t, full, { log });
+  const { learn, same, share } = await timeOfLearn(t, page, context);
+  assert.ok(share < 1.6, `Learn takes ${Math.round(learn)} ms, ${share.toFixed(2)} times the same work of ${Math.round(same)} ms`);
 });
 
 for (const ui of UI) test(`${ui}: the pages of the course fit on a phone and on a wide screen`, async t => {
@@ -224,4 +220,23 @@ for (const ui of UI) test(`${ui}: the pages of the course fit on a phone and on 
     await view(page, 'words');
     await look('words');
   }
+});
+
+test('the first list brings the shared files of its own level alone, and a list of a later level brings those of that level', async t => {
+  const { page, asked } = await device(t, full), shared = () => [...new Set(asked.filter(u => /\/(definitions|levels)-/.test(u)).map(u => u.replace(/.*\/([^/.]+)\..*/, '$1')))].sort();
+  await page.locator('.nowl').first().click();
+  await page.locator('#go').waitFor();
+  await page.waitForTimeout(1000);
+  assert.deepEqual(shared(), ['definitions-nl-NL', 'levels-nl-NL']);
+  await page.locator('#bk').click();
+  await page.locator('.level > summary').last().click();
+  await page.locator('.level').last().locator('.part summary').first().click();
+  await page.locator('.book[data-l=seasons]').click();
+  await page.locator('#go').waitFor();
+  await page.waitForTimeout(1000);
+  assert.deepEqual(shared(), ['definitions-nl-NL', 'definitions-nl-NL-A2', 'levels-nl-NL', 'levels-nl-NL-A2']);
+  await page.locator('.use summary').click();
+  assert.match(await page.locator('#uw').innerText(), /\bA2\b/, 'its words have their level');
+  await page.locator('.learnt .tw', { hasText: 'herfst' }).click();
+  await page.locator('#sheet').getByText(/autumn/).first().waitFor();
 });

@@ -1,0 +1,320 @@
+{
+  "id": "trouble",
+  "kind": "full",
+  "level": "A2",
+  "topic": "meeting",
+  "channel": "texting",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "What is going on?",
+    "nl": "Wat is er aan de hand?"
+  },
+  "can": {
+    "en": "I can ask what is wrong, and write about something that happened to me.",
+    "nl": "Ik kan vragen wat er is en schrijven over iets wat mij is overkomen."
+  },
+  "words": [
+    {
+      "concept": "while-noun",
+      "pos": "noun",
+      "en": "the while, the time",
+      "nl": "de poos"
+    },
+    {
+      "concept": "step-noun",
+      "pos": "noun",
+      "en": "the step",
+      "nl": "de stap"
+    },
+    {
+      "concept": "blow-noun",
+      "pos": "noun",
+      "en": "the blow, the stroke",
+      "nl": "de slag"
+    },
+    {
+      "concept": "location",
+      "pos": "noun",
+      "en": "the location",
+      "nl": "de locatie"
+    },
+    {
+      "concept": "line",
+      "pos": "noun",
+      "en": "the line",
+      "nl": "de lijn"
+    },
+    {
+      "concept": "look-noun",
+      "pos": "noun",
+      "en": "the look, the glance",
+      "nl": "de blik"
+    },
+    {
+      "concept": "plate",
+      "pos": "noun",
+      "en": "the plate (of metal), the record",
+      "nl": "de plaat"
+    },
+    {
+      "concept": "mean-menen",
+      "pos": "verb",
+      "en": "to mean, to be serious",
+      "nl": "menen"
+    },
+    {
+      "concept": "happen-verb",
+      "pos": "verb",
+      "en": "to happen (to somebody)",
+      "nl": "overkomen"
+    },
+    {
+      "concept": "go-through",
+      "pos": "verb",
+      "en": "to go through, to experience",
+      "nl": "meemaken"
+    },
+    {
+      "concept": "stay-away",
+      "pos": "verb",
+      "en": "to stay away",
+      "nl": "wegblijven"
+    },
+    {
+      "concept": "walk-away",
+      "pos": "verb",
+      "en": "to walk away",
+      "nl": "weglopen"
+    },
+    {
+      "concept": "go-out",
+      "pos": "verb",
+      "en": "to go out",
+      "nl": "uitgaan"
+    },
+    {
+      "concept": "press",
+      "pos": "verb",
+      "en": "to press, to push",
+      "nl": "drukken"
+    },
+    {
+      "concept": "curious-adjective",
+      "pos": "adjective",
+      "en": "curious (to know)",
+      "nl": "benieuwd"
+    },
+    {
+      "concept": "silly",
+      "pos": "adjective",
+      "en": "silly, bland",
+      "nl": "flauw"
+    },
+    {
+      "concept": "stupid-adjective",
+      "pos": "adjective",
+      "en": "stupid, silly",
+      "nl": "stom"
+    },
+    {
+      "concept": "sad-adjective",
+      "pos": "adjective",
+      "en": "sad, pitiful",
+      "nl": "zielig"
+    },
+    {
+      "concept": "going-on",
+      "pos": "adverb",
+      "en": "going on, the matter",
+      "nl": "aan de hand"
+    },
+    {
+      "concept": "impressed",
+      "pos": "adverb",
+      "en": "impressed",
+      "nl": "onder de indruk"
+    },
+    {
+      "concept": "noticed",
+      "pos": "adverb",
+      "en": "(keeping) an eye on, noticed",
+      "nl": "in de gaten"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "What is [going on|the matter|wrong|happening|up|the problem]?"
+      ],
+      "nl": [
+        "Wat is er {aan de hand}?",
+        "Wat is er [gaande|mis]?",
+        "Wat gebeurt er?",
+        "Wat is het probleem?"
+      ]
+    },
+    {
+      "id": "s2",
+      "en": [
+        "[Something is|There is something] [wrong|the matter|not right|up|going on] with the line.",
+        "There is a problem with the line."
+      ],
+      "nl": [
+        "Er is iets {mis} met de lijn.",
+        "Er is iets [aan de hand|niet goed|niet in orde] met de lijn.",
+        "Er is met de lijn iets [mis|aan de hand].",
+        "Met de lijn is {er} iets [mis|aan de hand].",
+        "Er is een probleem met de lijn."
+      ],
+      "tips": {
+        "en-nl": "Dutch opens with “er” when the subject is something new and vague: “Er is iets”. English can simply start with “something”."
+      }
+    },
+    {
+      "id": "s3",
+      "en": [
+        "I [have forgotten|forgot] the [location|place|venue].",
+        "I [do not|cannot] remember the [location|place|venue]."
+      ],
+      "nl": [
+        "Ik [ben|heb] de [locatie|plek|plaats] vergeten.",
+        "Ik vergat de [locatie|plek|plaats].",
+        "Ik weet de [locatie|plek|plaats] niet meer."
+      ],
+      "tips": {
+        "en-nl": "Verbs that start with be-, ver- or over- as a fixed part take no “ge-” in the perfect: “vergeten”, “verkocht”, “overkomen”."
+      }
+    },
+    {
+      "id": "s4",
+      "en": [
+        "What [happened|has happened] to you?"
+      ],
+      "nl": [
+        "Wat is [je|jou|u|jullie] overkomen?",
+        "Wat is er met [je|jou|u|jullie] gebeurd?",
+        "Wat is er gebeurd met [je|jou|u|jullie]?",
+        "Wat overkwam [je|jou|u|jullie]?",
+        "Wat gebeurde er met [je|jou|u|jullie]?"
+      ],
+      "tips": {
+        "en-nl": "“Overkomen” makes its perfect with “zijn”, and the person has no word for “to”: “Wat is je overkomen?”. With “gebeuren” you say “met”: “Wat is er met je gebeurd?”."
+      }
+    },
+    {
+      "id": "s5",
+      "en": [
+        "My [stupid|silly|dumb] brother [has sold|sold] all {of} his [records|vinyl records|vinyl|LPs|albums]."
+      ],
+      "nl": [
+        "Mijn [stomme|domme] broer heeft al [zijn|z'n] [platen|lp's|elpees|grammofoonplaten] verkocht.",
+        "Mijn [stomme|domme] broer verkocht al [zijn|z'n] [platen|lp's|elpees|grammofoonplaten]."
+      ]
+    },
+    {
+      "id": "s6",
+      "en": [
+        "I [mean it|am serious|mean that], that joke was [silly|lame|feeble|corny|stupid].",
+        "I [mean it|am serious|mean that], that was a [silly|lame|feeble|corny|stupid] joke."
+      ],
+      "nl": [
+        "Ik meen het {echt|serieus}, die [grap|mop] was [flauw|stom|dom].",
+        "Ik meen het {echt|serieus}, dat was een [flauwe|stomme|domme] [grap|mop].",
+        "Ik ben serieus, die [grap|mop] was [flauw|stom|dom].",
+        "Ik ben serieus, dat was een [flauwe|stomme|domme] [grap|mop]."
+      ]
+    },
+    {
+      "id": "s7",
+      "en": [
+        "You [stayed|have stayed] away {for} [quite a while|a long while|a good while|a long time|quite some time].",
+        "You [kept|have kept] away for [quite a while|a long time].",
+        "You [have been|were] [away|gone] {for} [quite a while|a long while|a good while|a long time|quite some time]."
+      ],
+      "nl": [
+        "[Je|Jij|U] bent een hele [poos|tijd] weggebleven.",
+        "Jullie zijn een hele [poos|tijd] weggebleven.",
+        "[Je|Jij|U] bent [best|heel|behoorlijk] lang weggebleven.",
+        "Jullie zijn [best|heel|behoorlijk] lang weggebleven.",
+        "[Je|Jij|U] bleef een hele [poos|tijd] weg.",
+        "Jullie bleven een hele [poos|tijd] weg.",
+        "[Je|Jij|U] bent een hele [poos|tijd] weg geweest.",
+        "Jullie zijn een hele [poos|tijd] weg geweest.",
+        "[Je|Jij|U] was een hele [poos|tijd] weg.",
+        "Jullie waren een hele [poos|tijd] weg."
+      ]
+    },
+    {
+      "id": "s8",
+      "en": [
+        "I am curious {to know|about} what you [have been through|went through|have gone through|experienced|have experienced].",
+        "I [wonder|would like to know] what you [have been through|went through|have gone through|experienced|have experienced]."
+      ],
+      "nl": [
+        "Ik ben [benieuwd|nieuwsgierig|benieuwd naar|nieuwsgierig naar] wat [je|jij] [hebt meegemaakt|meegemaakt hebt].",
+        "Ik ben [benieuwd|nieuwsgierig|benieuwd naar|nieuwsgierig naar] wat jullie [hebben meegemaakt|meegemaakt hebben].",
+        "Ik ben [benieuwd|nieuwsgierig] wat u [hebt meegemaakt|heeft meegemaakt|meegemaakt hebt|meegemaakt heeft].",
+        "Ik ben benieuwd wat je [hebt doorgemaakt|doorgemaakt hebt].",
+        "Ik wil graag weten wat [je|jij] [hebt meegemaakt|meegemaakt hebt]."
+      ],
+      "tips": {
+        "en-nl": "“Meemaken” splits, so “ge” goes in the middle: “meegemaakt”. “Overkomen” never splits, so it has no “ge”."
+      }
+    },
+    {
+      "id": "s9",
+      "en": [
+        "Did you [notice|realise] {that} Roos [walked away|was walking away|had walked away|walked off|ran away]?",
+        "Had you [noticed|realised] {that} Roos [walked away|was walking away|had walked away|walked off|ran away]?",
+        "Were you aware {that} Roos [walked away|was walking away|had walked away|walked off|ran away]?",
+        "[Did you notice|Had you noticed] Roos walking [away|off]?"
+      ],
+      "nl": [
+        "Had [je|jij|u] [in de gaten|gemerkt|door] dat Roos [wegliep|weggelopen was|was weggelopen]?",
+        "Hadden jullie [in de gaten|gemerkt|door] dat Roos wegliep?",
+        "Hadden jullie in de gaten dat Roos [weggelopen was|was weggelopen]?",
+        "[Heb je|Heb jij|Hebt u|Heeft u|Hebben jullie] gemerkt dat Roos [wegliep|is weggelopen|weggelopen is]?",
+        "[Merkte je|Merkte jij|Merkte u|Merkten jullie] dat Roos wegliep?",
+        "Is het [je|jou|u|jullie] opgevallen dat Roos [wegliep|is weggelopen|weggelopen is]?"
+      ]
+    },
+    {
+      "id": "s10",
+      "en": [
+        "I [pressed|pushed|have pressed|have pushed|hit] the [bell|doorbell], but nothing [happened|has happened]."
+      ],
+      "nl": [
+        "Ik heb op de [bel|deurbel] gedrukt, maar er [is niets gebeurd|is niks gebeurd|gebeurde niets|gebeurde niks].",
+        "Ik drukte op de [bel|deurbel], maar er [gebeurde niets|gebeurde niks|is niets gebeurd|is niks gebeurd].",
+        "Ik heb de [bel|deurbel] ingedrukt, maar er [is niets gebeurd|is niks gebeurd|gebeurde niets|gebeurde niks]."
+      ]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Hi Luca! Do you know what happened to me on Saturday? Femke and I went out in Utrecht, to a big party. A man next to me was dancing wildly. I took a step back, but his arm still hit my face. He looked at me with a frightened look and said sorry. I must have looked very pitiful, because after that he paid for all my beers. Today it is even in the newspaper: “The visitors stood close together and a man received a blow to the face.” That man is me! Femke is really impressed.",
+      "nl": "Hoi Luca! Weet je wat mij zaterdag is overkomen? Femke en ik zijn uitgegaan in Utrecht, naar een groot feest. Een man naast me danste heel wild. Ik deed een stap terug, maar zijn arm raakte toch mijn gezicht. Hij keek me aan met een bange blik en zei sorry. Ik zag er vast heel zielig uit, want daarna heeft hij al mijn biertjes betaald. Vandaag staat het zelfs in de krant: “De bezoekers stonden dicht op elkaar en een man kreeg een slag in het gezicht.” Die man ben ik! Femke is echt onder de indruk."
+    },
+    "question": {
+      "en": "What did the man who was dancing do afterwards?",
+      "nl": "Wat heeft de man die danste daarna gedaan?"
+    },
+    "options": {
+      "en": [
+        "Paid for the beers",
+        "Called a taxi",
+        "Wrote to the newspaper"
+      ],
+      "nl": [
+        "De biertjes betaald",
+        "Een taxi gebeld",
+        "Naar de krant geschreven"
+      ]
+    }
+  }
+}

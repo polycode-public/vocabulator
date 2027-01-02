@@ -1,0 +1,807 @@
+{
+ "list": "music",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "leisure",
+  "channel": "speech",
+  "title": {
+   "en": "A song and a story",
+   "nl": "Een lied en een verhaal"
+  },
+  "can": {
+   "en": "I can talk about music, a play or a poem that I know.",
+   "nl": "Ik kan praten over muziek, een toneelstuk of een gedicht dat ik ken."
+  },
+  "grammar": "“Die” and “dat” for what you know already: “het lied dat ik mooi vind”.",
+  "words": [
+   {
+    "concept": "song",
+    "pos": "noun",
+    "en": "the song",
+    "nl": "het lied"
+   },
+   {
+    "concept": "violin",
+    "pos": "noun",
+    "en": "the violin",
+    "nl": "de viool"
+   },
+   {
+    "concept": "sound",
+    "pos": "noun",
+    "en": "the sound",
+    "nl": "het geluid"
+   },
+   {
+    "concept": "play-noun",
+    "pos": "noun",
+    "en": "the play",
+    "nl": "het toneelstuk"
+   },
+   {
+    "concept": "hall",
+    "pos": "noun",
+    "en": "the hall",
+    "nl": "de zaal"
+   },
+   {
+    "concept": "role",
+    "pos": "noun",
+    "en": "the role",
+    "nl": "de rol"
+   },
+   {
+    "concept": "art",
+    "pos": "noun",
+    "en": "the art",
+    "nl": "de kunst"
+   },
+   {
+    "concept": "painting",
+    "pos": "noun",
+    "en": "the painting",
+    "nl": "het schilderij"
+   },
+   {
+    "concept": "mask",
+    "pos": "noun",
+    "en": "the mask",
+    "nl": "het masker"
+   },
+   {
+    "concept": "guest",
+    "pos": "noun",
+    "en": "the guest",
+    "nl": "de gast"
+   },
+   {
+    "concept": "band",
+    "pos": "noun",
+    "en": "the band, the tyre",
+    "nl": "de band"
+   },
+   {
+    "concept": "word",
+    "pos": "noun",
+    "en": "the word",
+    "nl": "het woord"
+   },
+   {
+    "concept": "sound-verb",
+    "pos": "verb",
+    "en": "to sound",
+    "nl": "klinken"
+   },
+   {
+    "concept": "clap",
+    "pos": "verb",
+    "en": "to clap",
+    "nl": "klappen"
+   },
+   {
+    "concept": "perform",
+    "pos": "verb",
+    "en": "to perform",
+    "nl": "opvoeren"
+   },
+   {
+    "concept": "introduce",
+    "pos": "verb",
+    "en": "to introduce, to suggest",
+    "nl": "voorstellen"
+   },
+   {
+    "concept": "play-chess",
+    "pos": "verb",
+    "en": "to play chess",
+    "nl": "schaken"
+   },
+   {
+    "concept": "dress-up",
+    "pos": "verb",
+    "en": "to dress up, to change (clothes)",
+    "nl": "verkleden"
+   },
+   {
+    "concept": "splendid",
+    "pos": "adjective",
+    "en": "splendid",
+    "nl": "schitterend"
+   },
+   {
+    "concept": "exciting",
+    "pos": "adjective",
+    "en": "exciting",
+    "nl": "spannend"
+   },
+   {
+    "concept": "on-top-of-each-other",
+    "pos": "adverb",
+    "en": "on top of each other",
+    "nl": "op elkaar"
+   },
+   {
+    "concept": "earlier",
+    "pos": "adverb",
+    "en": "earlier, before",
+    "nl": "eerder"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 99732,
+   "seconds": 557,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 30678,
+   "seconds": 69,
+   "prompt": 4,
+   "with": [
+    "neighbourhood",
+    "castle"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 31494,
+   "seconds": 72,
+   "prompt": 4,
+   "with": [
+    "neighbourhood",
+    "castle"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 81179,
+   "seconds": 115,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 12487,
+   "seconds": 52,
+   "prompt": 4,
+   "with": [
+    "quarrel",
+    "money",
+    "castle",
+    "palace",
+    "neighbourhood",
+    "zoo",
+    "laundry"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 12511,
+   "seconds": 52,
+   "prompt": 4,
+   "with": [
+    "quarrel",
+    "money",
+    "castle",
+    "palace",
+    "neighbourhood",
+    "zoo",
+    "laundry"
+   ]
+  }
+ ],
+ "items": {
+  "w:song": {
+   "tries": [
+    {
+     "hash": "b7f97a60e2741811",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:violin": {
+   "tries": [
+    {
+     "hash": "2c457c12e3b8e996",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sound": {
+   "tries": [
+    {
+     "hash": "e50e610478d95ab4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:play-noun": {
+   "tries": [
+    {
+     "hash": "01de17f7ab20a5e5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:hall": {
+   "tries": [
+    {
+     "hash": "d8d29829b92224b0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:role": {
+   "tries": [
+    {
+     "hash": "0406917f926691e1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:art": {
+   "tries": [
+    {
+     "hash": "d91d9aa061d56918",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:painting": {
+   "tries": [
+    {
+     "hash": "761649f2477adff1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:mask": {
+   "tries": [
+    {
+     "hash": "a302fcb6b8946005",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:guest": {
+   "tries": [
+    {
+     "hash": "152f5f589f3d9127",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:band": {
+   "tries": [
+    {
+     "hash": "840b66b2510c367a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:word": {
+   "tries": [
+    {
+     "hash": "a3903a0760bb732d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sound-verb": {
+   "tries": [
+    {
+     "hash": "c7dee80820b345bf",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:clap": {
+   "tries": [
+    {
+     "hash": "921617ca2d7deecb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:perform": {
+   "tries": [
+    {
+     "hash": "e9254f8c2c0265eb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:introduce": {
+   "tries": [
+    {
+     "hash": "5559d1cb7a0076d9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:play-chess": {
+   "tries": [
+    {
+     "hash": "a6bf799c29018d47",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:dress-up": {
+   "tries": [
+    {
+     "hash": "af29a9a0325ae75b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:splendid": {
+   "tries": [
+    {
+     "hash": "b393e6932498cf90",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:exciting": {
+   "tries": [
+    {
+     "hash": "579716da84d63814",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:on-top-of-each-other": {
+   "tries": [
+    {
+     "hash": "485f282a92ad50ed",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:earlier": {
+   "tries": [
+    {
+     "hash": "80605ba2a88dea30",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "0c8720b25eb05fa1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "d7de0076e5e36035",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "6cc3a8af3c520b23",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "4bc07187398962a4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "05abef4e5e94754f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "e3c838becf73d536",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The pattern accepts wrong English such as “who is wearing a mask on” and “who wears a mask on”; “{on}” must go only with “has”, where it is required (“who has a mask on”)."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "d45ef053596790ca",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "9972e0a98c5ec124",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "3b5ec11dde2b337a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "6ed925cb05a80df8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "English accepts “really”, but Dutch accepts only “heel|erg|zeer”; the very common “echt spannend” is missing."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "2661767f629a063e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "c71f670ad46b406c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "Missing the usual order “die zo goed in schaken is”; only “die zo goed is in schaken” is accepted."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "d1486171a1785d8c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "a4f380b03eacbeeb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

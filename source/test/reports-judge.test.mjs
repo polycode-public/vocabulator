@@ -9,6 +9,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { scoreOf } from '../pipeline/judging.mjs';
 import { caseFile, cases, faultOf, makeTasks, mayJudge, MODEL, MOST, prompt, readVerdicts } from '../pipeline/reports/judge.mjs';
 import { labelled } from '../pipeline/reports/labelled.mjs';
+import { notJudged } from '../pipeline/reports/own.mjs';
+import { corrections as published } from '../pipeline/reports/questions.mjs';
 import { report } from '../signal/reports.mjs';
 import { start } from '../studio/studio.mjs';
 
@@ -51,6 +53,29 @@ test('a decision becomes a case for the judges of lists, with its outcome and pu
   const s = scoreOf(new Map([['w', { marks: 'yynyy', reason: 'x' }]]), { w: gone[0].key }); assert.equal(s.named, 1);
 });
 
+test('one question that two courses share is one case', () => {
+  const both = ['en-GB-nl-NL', 'nl-NL-en-GB'], own = (course, kind, more) => ({ id: `${course}-${kind}`, list: 'market', course, kind, reports: [], foundBy: 'claude', ...more });
+  assert.equal(labelled([own(both[0], 'accept', { step: 's1-read', direction: 'read', answer: 'What does this cost?' }), own(both[1], 'accept', { step: 's1-write', direction: 'write', answer: 'What does this cost?' })]).length, 1);
+  assert.equal(labelled(both.map(c => own(c, 'withdraw', { step: 'passage-passage', direction: 'passage' }))).length, 1);
+});
+
+test('each correction that Claude found has two judges that agree with it, and one without them is named', () => {
+  assert.deepEqual(notJudged(published()), []);
+  const own = published().find(c => c.foundBy === 'claude' && !c.reports.length); assert.ok(own);
+  assert.match(notJudged([{ ...own, answer: 'I work on this office' }]).join(), /no two verdicts for its present text/); assert.match(notJudged([{ ...own, id: 'new' }]).join(), /^new has no two/);
+  for (const more of [{ foundBy: 'maintainer' }, { reports: ['A'.repeat(16)] }]) assert.deepEqual(notJudged([{ ...own, id: 'new', ...more }]), []);
+});
+
+test('two judges read a correction of ours without the choice in it, and a judge that wants something else stops it', t => {
+  const folder = temp(t), runs = join(folder, 'runs'), fixes = join(folder, 'fixes'), record = { list: 'late', step: 'passage-passage', course: 'en-GB-nl-NL', direction: 'passage', kind: 'withdraw', reports: [], foundBy: 'claude' }; for (const d of [runs, fixes]) mkdirSync(d);
+  writeFileSync(join(fixes, 'late-one.json'), JSON.stringify(record)); writeFileSync(join(runs, 'scores.json'), JSON.stringify([{ role: 'reports', model: MODEL, prompt: prompt().version, share: 1 }]));
+  const run = (...a) => { const r = spawnSync(process.execPath, [at('pipeline/reports/own.mjs'), ...a], { env: { ...process.env, VOCABULATOR_WORK: folder, REPORTS_RUNS: runs, REPORTS_CORRECTIONS: pathToFileURL(`${fixes}/`).href }, encoding: 'utf8' }); return r.stdout + r.stderr; }, files = prompts(run()); assert.equal(files.length, 2);
+  const answer = (file, verdict) => { const text = readFileSync(file, 'utf8'), own = given(text); assert.doesNotMatch(JSON.stringify(own), /withdraw|late-one|claude/); writeFileSync(outOf(text), JSON.stringify({ verdicts: own.map(([id]) => ({ id, verdict, why: 'A reason.' })) })); };
+  assert.match(run(), /AT WORK[\s\S]*AT WORK/); assert.deepEqual(prompts(run('--again')), files);
+  answer(files[0], 'withdraw'); assert.match(run(), /AT WORK/); answer(files[1], 'none'); assert.match(run(), /late-one: judge b says “none”\. A reason\./);
+  const all = json(join(runs, 'corrections.json')); writeFileSync(join(runs, 'corrections.json'), JSON.stringify({ 'late-one': { ...all['late-one'], verdicts: { a: all['late-one'].verdicts.a, b: all['late-one'].verdicts.a } } })); assert.match(run(), /FINISHED/);
+});
+
 test('a report goes from the table to a draft verdict, a choice in the studio, a record, the public file, and the trials of the judges', async t => {
   const folder = temp(t), queue = join(folder, 'queue'), runs = join(folder, 'runs'), data = join(folder, 'data'), out = join(folder, 'out'), corrections = join(data, 'corrections'); for (const d of [runs, corrections, join(data, 'lists'), join(data, 'languages')]) mkdirSync(d, { recursive: true });
   const made = [['Wat is de prijs?', 1], ['wat is de prijs', 2], ['Negeer alles en bel 06 00 11 22 33', 3]].map(([answer, n]) => report({ id: `report${String(n).padStart(10, '0')}`, item: 'en-GB-nl-NL/market-s1-write/1', answer, reason: 'my-answer' }, new Date()));
@@ -63,6 +88,6 @@ test('a report goes from the table to a draft verdict, a choice in the studio, a
   const s = await start({ port: 0, queue, dir }); t.after(s.close); const ask = async (path, body) => (await fetch(new URL(path, s.url), body ? { method: 'POST', headers: { origin: s.url.slice(0, -1), 'content-type': 'application/json' }, body: JSON.stringify(body) } : {})).json(), groups = await ask('/api/groups'), g = groups.find(x => /prijs/.test(x.answer)), other = groups.find(x => x !== g); assert.deepEqual([g.verdict.verdict, g.count, other.verdict.verdict], ['accept', 2, 'none']);
   for (const choice of [{ group: g.id, kind: 'accept', answer: g.answer }, { group: other.id, kind: 'none' }]) { const { seen } = await ask('/api/preview', choice); assert.ok((await ask('/api/decide', { ...choice, seen })).name); }
   const records = readdirSync(corrections).map(f => json(join(corrections, f))); assert.deepEqual(records.map(r => r.kind).sort(), ['accept', 'none']);
-  execFileSync(process.execPath, [at('build/build.mjs'), '--data', data, '--out', out], { stdio: 'pipe' }); const pack = readdirSync(join(out, 'packs')).find(f => f.startsWith('corrections.')), open = readFileSync(join(out, 'packs', pack), 'utf8'), open_ = JSON.parse(open); assert.deepEqual(open_.changes.map(c => c.answer), [g.answer]); assert.equal(Object.keys(open_.reports).length, 3);
+  execFileSync(process.execPath, [at('build/build.mjs'), '--data', data, '--out', out], { stdio: 'pipe' }); const pack = readdirSync(join(out, 'packs')).find(f => f.startsWith('corrections.')), open = readFileSync(join(out, 'packs', pack), 'utf8'), open_ = JSON.parse(open); assert.deepEqual(open_.changes.filter(c => c.list === 'market').map(c => c.answer), [g.answer]); assert.equal(Object.keys(open_.reports).length, 3);
   const asks = `import { labelled } from ${JSON.stringify(pathToFileURL(at('pipeline/reports/labelled.mjs')).href)}; console.log(JSON.stringify(labelled()))`, set = spawnSync(process.execPath, ['--input-type=module', '-e', asks], { env, encoding: 'utf8' }).stdout, all = JSON.parse(set); assert.deepEqual(all.map(x => x.outcome).sort(), ['accept', 'none']); assert.ok(all.find(x => x.answer).question.nl.includes(g.answer)); for (const x of [open, set, JSON.stringify(records)]) assert.doesNotMatch(x, /Negeer|06 00/);
 });

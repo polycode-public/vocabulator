@@ -1,0 +1,92 @@
+{
+ "firstday-s2-read-en-es-accept-1": {
+  "hash": "7d4ad81a7b1876bd",
+  "prompt": 1,
+  "model": "sonnet",
+  "verdicts": {
+   "a": {
+    "verdict": "accept",
+    "why": "'At this office' is natural English and means the same here as 'in this office'. No teacher would correct it."
+   },
+   "b": {
+    "verdict": "accept",
+    "why": "\"At this office\" is ordinary British English and keeps the meaning of the Spanish sentence."
+   }
+  }
+ },
+ "firstday-s2-read-en-fr-accept-1": {
+  "hash": "7b082e4836e81aeb",
+  "prompt": 1,
+  "model": "sonnet",
+  "verdicts": {
+   "a": {
+    "verdict": "accept",
+    "why": "'At this office' is natural English and means the same here as 'in this office'. No teacher would correct it."
+   },
+   "b": {
+    "verdict": "accept",
+    "why": "\"At this office\" is ordinary British English and keeps the meaning of the French sentence."
+   }
+  }
+ },
+ "firstday-s2-read-en-nl-accept-1": {
+  "hash": "f2eaa3dcfb57b331",
+  "prompt": 1,
+  "model": "sonnet",
+  "verdicts": {
+   "a": {
+    "verdict": "accept",
+    "why": "'At this office' is natural English and means the same here as 'in this office'. No teacher would correct it."
+   },
+   "b": {
+    "verdict": "accept",
+    "why": "\"At this office\" is ordinary British English and keeps the meaning of the Dutch sentence."
+   }
+  }
+ },
+ "firstday-s2-write-es-en-accept-1": {
+  "hash": "918ae1c81bf8e96b",
+  "prompt": 1,
+  "model": "sonnet",
+  "verdicts": {
+   "a": {
+    "verdict": "accept",
+    "why": "'At this office' is natural English and means the same here as 'in this office'. No teacher would correct it."
+   },
+   "b": {
+    "verdict": "accept",
+    "why": "\"At this office\" is ordinary British English and keeps the meaning of the Spanish sentence."
+   }
+  }
+ },
+ "firstday-s2-write-fr-en-accept-1": {
+  "hash": "c6ac7aef8f06c1e1",
+  "prompt": 1,
+  "model": "sonnet",
+  "verdicts": {
+   "a": {
+    "verdict": "accept",
+    "why": "'At this office' is natural English and means the same here as 'in this office'. No teacher would correct it."
+   },
+   "b": {
+    "verdict": "accept",
+    "why": "\"At this office\" is ordinary British English and keeps the meaning of the French sentence."
+   }
+  }
+ },
+ "firstday-s2-write-nl-en-accept-1": {
+  "hash": "ff1d3475d0732c60",
+  "prompt": 1,
+  "model": "sonnet",
+  "verdicts": {
+   "a": {
+    "verdict": "accept",
+    "why": "'At this office' is natural English and means the same here as 'in this office'. No teacher would correct it."
+   },
+   "b": {
+    "verdict": "accept",
+    "why": "\"At this office\" is ordinary British English and keeps the meaning of the Dutch sentence."
+   }
+  }
+ }
+}

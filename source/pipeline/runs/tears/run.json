@@ -1,0 +1,1133 @@
+{
+ "list": "tears",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "tales",
+  "channel": "stories",
+  "title": {
+   "en": "Laughter and tears",
+   "nl": "Lachen en huilen"
+  },
+  "can": {
+   "en": "I can read how people in a story feel and say why.",
+   "nl": "Ik kan lezen hoe mensen in een verhaal zich voelen en zeggen waarom."
+  },
+  "grammar": "The past of sounds, and “van” for a cause: “zij huilde van geluk”.",
+  "words": [
+   {
+    "concept": "choir",
+    "pos": "noun",
+    "en": "the choir",
+    "nl": "het koor"
+   },
+   {
+    "concept": "ball-gown",
+    "pos": "noun",
+    "en": "the ball gown",
+    "nl": "de baljurk"
+   },
+   {
+    "concept": "grin",
+    "pos": "noun",
+    "en": "the grin",
+    "nl": "de grijns"
+   },
+   {
+    "concept": "sigh",
+    "pos": "noun",
+    "en": "the sigh",
+    "nl": "de zucht"
+   },
+   {
+    "concept": "surprise-verbazing",
+    "pos": "noun",
+    "en": "the surprise, the amazement",
+    "nl": "de verbazing"
+   },
+   {
+    "concept": "grin-verb",
+    "pos": "verb",
+    "en": "to grin",
+    "nl": "grijnzen"
+   },
+   {
+    "concept": "chuckle",
+    "pos": "verb",
+    "en": "to chuckle",
+    "nl": "grinniken"
+   },
+   {
+    "concept": "scream",
+    "pos": "verb",
+    "en": "to scream",
+    "nl": "gillen"
+   },
+   {
+    "concept": "shiver",
+    "pos": "verb",
+    "en": "to shiver (with cold)",
+    "nl": "bibberen"
+   },
+   {
+    "concept": "shiver-verb",
+    "pos": "verb",
+    "en": "to shiver, to shudder",
+    "nl": "rillen"
+   },
+   {
+    "concept": "sigh-verb",
+    "pos": "verb",
+    "en": "to sigh",
+    "nl": "zuchten"
+   },
+   {
+    "concept": "sob",
+    "pos": "verb",
+    "en": "to sob",
+    "nl": "snikken"
+   },
+   {
+    "concept": "wail",
+    "pos": "verb",
+    "en": "to wail, to moan",
+    "nl": "jammeren"
+   },
+   {
+    "concept": "groan",
+    "pos": "verb",
+    "en": "to groan",
+    "nl": "kreunen"
+   },
+   {
+    "concept": "mumble",
+    "pos": "verb",
+    "en": "to mumble",
+    "nl": "mompelen"
+   },
+   {
+    "concept": "stammer",
+    "pos": "verb",
+    "en": "to stammer",
+    "nl": "stotteren"
+   },
+   {
+    "concept": "ponder",
+    "pos": "verb",
+    "en": "to ponder",
+    "nl": "peinzen"
+   },
+   {
+    "concept": "out-loud",
+    "pos": "adverb",
+    "en": "out loud",
+    "nl": "hardop"
+   },
+   {
+    "concept": "loud",
+    "pos": "adjective",
+    "en": "loud",
+    "nl": "luid"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 4
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 103124,
+   "seconds": 772,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29179,
+   "seconds": 293,
+   "prompt": 4,
+   "with": [
+    "war",
+    "dream"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29791,
+   "seconds": 296,
+   "prompt": 4,
+   "with": [
+    "war",
+    "dream"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 77123,
+   "seconds": 930,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 3533,
+   "seconds": 45,
+   "prompt": 4,
+   "with": [
+    "sadnews",
+    "dream",
+    "carriage",
+    "war",
+    "relatives",
+    "monastery",
+    "hallway",
+    "trouble"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 3573,
+   "seconds": 45,
+   "prompt": 4,
+   "with": [
+    "sadnews",
+    "dream",
+    "carriage",
+    "war",
+    "relatives",
+    "monastery",
+    "hallway",
+    "trouble"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 92846,
+   "seconds": 1110,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 5566,
+   "seconds": 91,
+   "prompt": 4,
+   "with": [
+    "caliph",
+    "sadnews",
+    "relatives",
+    "carriage",
+    "dream",
+    "war",
+    "marsh",
+    "vampire"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 5724,
+   "seconds": 92,
+   "prompt": 4,
+   "with": [
+    "caliph",
+    "sadnews",
+    "relatives",
+    "carriage",
+    "dream",
+    "war",
+    "marsh",
+    "vampire"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 82309,
+   "seconds": 1234,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 34232,
+   "seconds": 640,
+   "prompt": 4,
+   "with": [
+    "relatives"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 34270,
+   "seconds": 641,
+   "prompt": 4,
+   "with": [
+    "relatives"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 5623,
+   "seconds": 5,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "castle",
+    "because",
+    "dinner",
+    "love",
+    "marsh",
+    "hallway",
+    "visit",
+    "yesterday",
+    "backhome",
+    "myself",
+    "jobsearch",
+    "schoolletter",
+    "newhome",
+    "faces",
+    "farm",
+    "zoo",
+    "body",
+    "character",
+    "trouble",
+    "caliph"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 5444,
+   "seconds": 4,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "castle",
+    "because",
+    "dinner",
+    "love",
+    "marsh",
+    "hallway",
+    "visit",
+    "yesterday",
+    "backhome",
+    "myself",
+    "jobsearch",
+    "schoolletter",
+    "newhome",
+    "faces",
+    "farm",
+    "zoo",
+    "body",
+    "character",
+    "trouble",
+    "caliph"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 9618,
+   "seconds": 4,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "schoolletter",
+    "castle",
+    "body",
+    "trouble",
+    "theft",
+    "sadnews"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 9695,
+   "seconds": 4,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "schoolletter",
+    "castle",
+    "body",
+    "trouble",
+    "theft",
+    "sadnews"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 24645,
+   "seconds": 7,
+   "prompt": 4,
+   "with": [
+    "castle",
+    "theft"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 24564,
+   "seconds": 6,
+   "prompt": 4,
+   "with": [
+    "castle",
+    "theft"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 49534,
+   "seconds": 15,
+   "prompt": 4,
+   "with": [
+    "theft"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 48825,
+   "seconds": 10,
+   "prompt": 4,
+   "with": [
+    "theft"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 55344,
+   "seconds": 13,
+   "prompt": 4,
+   "with": [
+    "theft"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 54931,
+   "seconds": 12,
+   "prompt": 4,
+   "with": [
+    "theft"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 71402,
+   "seconds": 7,
+   "prompt": 4
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 71880,
+   "seconds": 13,
+   "prompt": 4
+  }
+ ],
+ "items": {
+  "w:choir": {
+   "tries": [
+    {
+     "hash": "834dcedaef9dbad5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:ball-gown": {
+   "tries": [
+    {
+     "hash": "d4c57e116747d89a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:grin": {
+   "tries": [
+    {
+     "hash": "00ad8e0498650026",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sigh": {
+   "tries": [
+    {
+     "hash": "ed839c01f2be0b77",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:surprise-verbazing": {
+   "tries": [
+    {
+     "hash": "cd463f09932bab5e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:grin-verb": {
+   "tries": [
+    {
+     "hash": "1af983a63a25468c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:chuckle": {
+   "tries": [
+    {
+     "hash": "8c3cd47ecd811d61",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:scream": {
+   "tries": [
+    {
+     "hash": "417ffa4cc36df56a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:shiver": {
+   "tries": [
+    {
+     "hash": "a8ffa643cd131e46",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:shiver-verb": {
+   "tries": [
+    {
+     "hash": "50003bc6c7ee352a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sigh-verb": {
+   "tries": [
+    {
+     "hash": "0752e4425f9638be",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sob": {
+   "tries": [
+    {
+     "hash": "8ad768f4e9eeeaa5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:wail": {
+   "tries": [
+    {
+     "hash": "f749d6fee76e0366",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:groan": {
+   "tries": [
+    {
+     "hash": "6f0875302b0ee688",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:mumble": {
+   "tries": [
+    {
+     "hash": "059d3c4ed0b7fa5c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:stammer": {
+   "tries": [
+    {
+     "hash": "2fe04b929b374c28",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:ponder": {
+   "tries": [
+    {
+     "hash": "56db761079657acf",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:out-loud": {
+   "tries": [
+    {
+     "hash": "066d54fcbed52716",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:loud": {
+   "tries": [
+    {
+     "hash": "43b33006441a4cb5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "4d67401661a4a4d1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The pattern accepts “Sanne gilde het uit uit angst”, with a clumsy double “uit”; “gilde het uit” must go with “van angst” only."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "f52b9a60741864c7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“Sanne gilde/schreeuwde/krijste uit angst” is wrong: the cause of a scream takes “van” (“van angst”), while “uit angst” names a motive."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "1ab0f73d7cbd18db",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The English lacks “shouted” (and “was shouting”). Dutch accepts “schreeuwde” and English accepts “yelled”, but “shouted” is the usual British word for it."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "cec14308fc676fe2",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "01080aecd08665a3",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "49b64751b283354f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "ae51f709998b8047",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "b496c2c17a1482c7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "d8694a11257cc12c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The plain verb is missing on both sides: “Sara sighed, and her dog sighed too” and “Sara zuchtte, en haar hond zuchtte ook” must be accepted, as many natives would give these first."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "1f59beee0790ade6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "7357fcf689ccc625",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "426d8b004a6b54e4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "aeb965f40f4d02cb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "52a627a6bf541742",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "4b180070b302d67b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "55cc31aa27240c5c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "3877286aad4548cf",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "88d86f5e9b4f2dd9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "5baf8af6865a0813",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "c8da39eecbd64f23",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyny",
+       "reason": "“de waterlanders” is a rare informal idiom at A2; it should be “de tranen”."
+      },
+      "b": {
+       "marks": "yyyny",
+       "reason": "“Toen kwamen de waterlanders” uses a playful idiom that an A2 learner will not know or guess; it should be the plain “Toen kwamen de tranen”."
+      }
+     }
+    },
+    {
+     "hash": "35e3fae0ba7d03e3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyny",
+       "reason": "Too many hard words for A2: “mompelde”, “zucht”, “grijns”, “snikte” and “troostte”. Plain wording such as “zei ze zacht” and “huilde zo hard” would do."
+      }
+     }
+    },
+    {
+     "hash": "cf76dc39ab1991e8",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyny",
+       "reason": "Too many words above A2 for one passage: “mompelde”, “snikken”, “grijns” and “een diepe zucht”. Plain words such as “zei zacht” and “huilen” would say the same."
+      },
+      "b": {
+       "marks": "yyyny",
+       "reason": "Too many words above A2 in one passage (“mompelde”, “grijns”, “snikken”, “zucht”, “baljurk”); plain words such as “zei”, “lach” and “huilen” would do for the first three."
+      }
+     }
+    },
+    {
+     "hash": "31e197171cda48c2",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyny",
+       "reason": "“mompelde”, “zucht” and “grijns” are all above A2, which is more than the one harder word allowed; use plain words, such as “zei ze” for “mompelde ze met een zucht” and “en hij lachte” for “met een grijns”, with the English to match."
+      },
+      "b": {
+       "marks": "yyyny",
+       "reason": "“mompelde” and “met een grijns” (with “met een zucht”) are well above A2, more than the one harder word allowed. Plain wording such as “zei ze zacht” and “en lachte” says nearly the same."
+      }
+     }
+    },
+    {
+     "hash": "657f1ceb7d33cdc3",
+     "life": 3,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "s1",
+   "life": 1,
+   "text": "A sentence pair. Level A2, channel stories.\nDutch:\n  - Sanne [gilde|schreeuwde|krijste] [van|uit] angst.\n  - Sanne [gilde|schreeuwde|krijste] het uit van angst.\nEnglish:\n  - Sanne [screamed|shrieked|was screaming] [with|in|from|out of] [fear|terror].\nTip for the learner: “Van” names the cause of a sound or a movement: “van angst”. English often says “with”.",
+   "reasons": [
+    "“Sanne gilde/schreeuwde/krijste uit angst” is wrong: the cause of a scream takes “van” (“van angst”), while “uit angst” names a motive."
+   ]
+  },
+  {
+   "item": "passage",
+   "life": 1,
+   "text": "A passage. Level A2, channel stories.\nDutch text:\n  > Giulia paste de oude baljurk van haar oma. “Hij is veel te groot”, mompelde ze met een zucht. “Je lijkt wel een gordijn!” zei haar broer Luca met een grijns. Toen kwamen de tranen. Giulia snikte zo hard dat oma naar boven kwam. Oma troostte haar en maakte de jurk kleiner. Op het feest huilde Giulia weer, maar deze keer van geluk.\nDutch question: Waarom huilde Giulia op het feest?\nDutch answers: right: “Ze was gelukkig”; wrong: “Haar jurk was te groot”; wrong: “Haar broer was boos”\nEnglish text:\n  > Giulia tried on her grandma's old ball gown. “It's far too big,” she mumbled with a sigh. “You look like a curtain!” said her brother Luca with a grin. Then the tears came. Giulia sobbed so loudly that Grandma came upstairs. Grandma comforted her and made the dress smaller. At the party Giulia cried again, but this time with happiness.\nEnglish question: Why did Giulia cry at the party?\nEnglish answers: right: “She was happy”; wrong: “Her dress was too big”; wrong: “Her brother was angry”",
+   "reasons": [
+    "Too many hard words for A2: “mompelde”, “zucht”, “grijns”, “snikte” and “troostte”. Plain wording such as “zei ze zacht” and “huilde zo hard” would do."
+   ]
+  },
+  {
+   "item": "passage",
+   "life": 2,
+   "text": "A passage. Level A2, channel stories.\nDutch text:\n  > Giulia paste de oude baljurk van haar oma. “Hij is veel te groot”, mompelde ze met een zucht. “Je lijkt wel een gordijn!” zei haar broer Luca met een grijns. Giulia begon te huilen. Toen kwam oma naar boven. Ze maakte de jurk kleiner. Op het feest huilde Giulia weer, maar deze keer van geluk.\nDutch question: Waarom huilde Giulia op het feest?\nDutch answers: right: “Ze was gelukkig”; wrong: “Haar jurk was te groot”; wrong: “Haar broer was boos”\nEnglish text:\n  > Giulia tried on her grandma's old ball gown. “It's much too big,” she mumbled with a sigh. “You look just like a curtain!” said her brother Luca with a grin. Giulia started to cry. Then Grandma came upstairs. She made the dress smaller. At the party Giulia cried again, but this time from happiness.\nEnglish question: Why did Giulia cry at the party?\nEnglish answers: right: “She was happy”; wrong: “Her dress was too big”; wrong: “Her brother was angry”",
+   "reasons": [
+    "“mompelde”, “zucht” and “grijns” are all above A2, which is more than the one harder word allowed; use plain words, such as “zei ze” for “mompelde ze met een zucht” and “en hij lachte” for “met een grijns”, with the English to match.",
+    "“mompelde” and “met een grijns” (with “met een zucht”) are well above A2, more than the one harder word allowed. Plain wording such as “zei ze zacht” and “en lachte” says nearly the same."
+   ]
+  }
+ ]
+}

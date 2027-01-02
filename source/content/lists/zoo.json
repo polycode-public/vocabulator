@@ -1,0 +1,298 @@
+{
+  "id": "zoo",
+  "kind": "full",
+  "level": "A2",
+  "topic": "nature",
+  "channel": "speech",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "Lions and elephants",
+    "nl": "Leeuwen en olifanten"
+  },
+  "can": {
+    "en": "I can talk about wild animals and say what they can do.",
+    "nl": "Ik kan over wilde dieren praten en zeggen wat ze kunnen."
+  },
+  "words": [
+    {
+      "concept": "lion",
+      "pos": "noun",
+      "en": "the lion",
+      "nl": "de leeuw"
+    },
+    {
+      "concept": "tiger",
+      "pos": "noun",
+      "en": "the tiger",
+      "nl": "de tijger"
+    },
+    {
+      "concept": "elephant",
+      "pos": "noun",
+      "en": "the elephant",
+      "nl": "de olifant"
+    },
+    {
+      "concept": "bear",
+      "pos": "noun",
+      "en": "the bear",
+      "nl": "de beer"
+    },
+    {
+      "concept": "wolf",
+      "pos": "noun",
+      "en": "the wolf",
+      "nl": "de wolf"
+    },
+    {
+      "concept": "snake",
+      "pos": "noun",
+      "en": "the snake",
+      "nl": "de slang"
+    },
+    {
+      "concept": "hare",
+      "pos": "noun",
+      "en": "the hare",
+      "nl": "de haas"
+    },
+    {
+      "concept": "rabbit",
+      "pos": "noun",
+      "en": "the rabbit",
+      "nl": "het konijn"
+    },
+    {
+      "concept": "vulture",
+      "pos": "noun",
+      "en": "the vulture",
+      "nl": "de gier"
+    },
+    {
+      "concept": "beast",
+      "pos": "noun",
+      "en": "the beast, the animal",
+      "nl": "het beest"
+    },
+    {
+      "concept": "guide",
+      "pos": "noun",
+      "en": "the guide",
+      "nl": "de gids"
+    },
+    {
+      "concept": "jump-verb",
+      "pos": "verb",
+      "en": "to jump",
+      "nl": "springen"
+    },
+    {
+      "concept": "grab-verb",
+      "pos": "verb",
+      "en": "to grab",
+      "nl": "grijpen"
+    },
+    {
+      "concept": "catch-verb",
+      "pos": "verb",
+      "en": "to catch",
+      "nl": "vangen"
+    },
+    {
+      "concept": "hunt",
+      "pos": "verb",
+      "en": "to hunt",
+      "nl": "jagen"
+    },
+    {
+      "concept": "crawl",
+      "pos": "verb",
+      "en": "to crawl, to creep",
+      "nl": "kruipen"
+    },
+    {
+      "concept": "climb",
+      "pos": "verb",
+      "en": "to climb",
+      "nl": "klimmen"
+    },
+    {
+      "concept": "roar",
+      "pos": "verb",
+      "en": "to roar",
+      "nl": "brullen"
+    },
+    {
+      "concept": "huge",
+      "pos": "adjective",
+      "en": "huge, enormous",
+      "nl": "enorm"
+    },
+    {
+      "concept": "scary",
+      "pos": "adjective",
+      "en": "scary, creepy",
+      "nl": "eng"
+    },
+    {
+      "concept": "in-the-middle",
+      "pos": "adverb",
+      "en": "in the middle",
+      "nl": "midden"
+    },
+    {
+      "concept": "and-fro",
+      "pos": "adverb",
+      "en": "to and fro, back and forth",
+      "nl": "heen en weer"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "The lion [can|is able to] roar [loudly|loud]."
+      ],
+      "nl": [
+        "De leeuw kan [hard|luid] brullen."
+      ],
+      "tips": {
+        "en-nl": "After “kan” or “kunnen”, the second verb goes to the end of the sentence: “kan hard brullen”. English keeps the two verbs together."
+      }
+    },
+    {
+      "id": "s2",
+      "en": [
+        "Can bears climb {up} {into} trees?",
+        "Are bears able to climb {up} {into} trees?"
+      ],
+      "nl": [
+        "Kunnen beren in {de} bomen klimmen?",
+        "Kunnen beren {de} bomen in klimmen?"
+      ]
+    },
+    {
+      "id": "s3",
+      "en": [
+        "Elephants [can't|cannot|are not able to|are unable to] jump."
+      ],
+      "nl": [
+        "Olifanten kunnen niet springen."
+      ]
+    },
+    {
+      "id": "s4",
+      "en": [
+        "The tiger [is walking|walks|is pacing|paces] [to and fro|back and forth|up and down|backwards and forwards]."
+      ],
+      "nl": [
+        "De tijger [loopt|wandelt] [heen en weer|op en neer].",
+        "De tijger is [heen en weer|op en neer] aan het [lopen|wandelen]."
+      ]
+    },
+    {
+      "id": "s5",
+      "en": [
+        "The guide doesn't [think snakes are|find snakes] [scary|creepy|frightening].",
+        "The guide thinks snakes aren't [scary|creepy|frightening]."
+      ],
+      "nl": [
+        "De gids vindt slangen niet [eng|griezelig].",
+        "De gids vindt [niet dat slangen|dat slangen niet] [eng|griezelig] zijn."
+      ],
+      "tips": {
+        "en-nl": "Dutch uses “vinden” for an opinion: “Ik vind slangen eng” is “I think snakes are scary”."
+      }
+    },
+    {
+      "id": "s6",
+      "en": [
+        "The hare is the [fastest|quickest] animal here."
+      ],
+      "nl": [
+        "De haas is hier het snelste dier.",
+        "De haas is het snelste dier hier.",
+        "Hier is de haas het snelste dier."
+      ],
+      "tips": {
+        "en-nl": "Add “-ste” for the most: “snel” becomes “snelste”. It is “het snelste dier”, because “dier” is a “het” word."
+      }
+    },
+    {
+      "id": "s7",
+      "en": [
+        "The wolf hunts {for} rabbits [at night|by night|during the night|in the night]."
+      ],
+      "nl": [
+        "De wolf jaagt [’s nachts|in de nacht] op konijnen.",
+        "[’s Nachts|In de nacht] jaagt de wolf op konijnen."
+      ],
+      "tips": {
+        "en-nl": "Dutch says “jagen op” for the animal that is hunted. English needs no such word after “hunt”."
+      }
+    },
+    {
+      "id": "s8",
+      "en": [
+        "That vulture is [a huge|an enormous|a gigantic|a massive] [beast|animal]."
+      ],
+      "nl": [
+        "Die gier is een [enorm|gigantisch|reusachtig] [beest|dier]."
+      ]
+    },
+    {
+      "id": "s9",
+      "en": [
+        "A snake [is crawling|is creeping|is slithering|crawls|creeps|slithers] in the middle of the path.",
+        "There is a snake [crawling|creeping|slithering] in the middle of the path."
+      ],
+      "nl": [
+        "[Midden op|In het midden van] het pad kruipt een slang.",
+        "Er kruipt een slang [midden op|in het midden van] het pad.",
+        "Er kruipt midden op het pad een slang.",
+        "Een slang kruipt [midden op|in het midden van] het pad."
+      ],
+      "tips": {
+        "en-nl": "When a place comes first, the verb still stands second. So “een slang” comes after “kruipt”."
+      }
+    },
+    {
+      "id": "s10",
+      "en": [
+        "The bear [can|is able to] [grab|grasp|seize] a fish with [its|his] paw."
+      ],
+      "nl": [
+        "De beer kan met zijn poot een vis [grijpen|pakken].",
+        "De beer kan een vis met zijn poot [grijpen|pakken].",
+        "De beer kan een vis [grijpen|pakken] met zijn poot.",
+        "Met zijn poot kan de beer een vis [grijpen|pakken]."
+      ]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Welcome! I'm Kenji, your guide. This is our elephant. He is the strongest animal in the park, but he can't jump. The lion is lying there, in the middle of the grass. He can roar very loudly, but today he is tired. The tiger can climb well and catch a rabbit. Soon we're going to the snakes. Who thinks snakes are scary?",
+      "nl": "Welkom! Ik ben Kenji, jullie gids. Dit is onze olifant. Hij is het sterkste dier van het park, maar hij kan niet springen. Daar ligt de leeuw, midden in het gras. Hij kan heel hard brullen, maar vandaag is hij moe. De tijger kan goed klimmen en een konijn vangen. Straks gaan we naar de slangen. Wie vindt slangen eng?"
+    },
+    "question": {
+      "en": "Which animal is tired today?",
+      "nl": "Welk dier is vandaag moe?"
+    },
+    "options": {
+      "en": [
+        "The lion",
+        "The tiger",
+        "The elephant"
+      ],
+      "nl": [
+        "De leeuw",
+        "De tijger",
+        "De olifant"
+      ]
+    }
+  }
+}

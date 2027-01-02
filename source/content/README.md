@@ -70,7 +70,7 @@ The records that the lessons are built from. People and agents write them, and a
 
 ## The words of the next lists
 
-`../levels/allotment/a1.json` says which list teaches which word, for the whole of A1 in Dutch. It has the number, the title, the can-do line, the topic, the channel and the words of each of the lists 7 to 34. A writer starts from it.
+`../levels/allotment/a1.json` and `a2.json` say which list teaches which word, for the whole of A1 and A2 in Dutch. They have the number, the title, the can-do line, the topic, the channel and the words of each of the lists 7 to 106. A list of A2 also has `grammar`: what its sentences show. A writer starts from it.
 
 - **Where the words came from.** They are the 569 words that `../levels/nl-NL.json` puts at A1. Those levels are our adaptation of NT2Lex 1.0. The English, the titles, the can-do lines, the order and the 12 words under `added` are ours.
 - **The licence.** The choice of words comes from NT2Lex. So the file is under CC BY-NC-SA 4.0, for non-commercial use only, and it is not in this folder.
@@ -79,7 +79,7 @@ The records that the lessons are built from. People and agents write them, and a
 - **Phrases.** A phrase that means the sum of its words is in `parts`: “drie uur” is “drie” and “uur”. Any other phrase is a word of a list: “half vijf”.
 - **`from`** is the form in the level data, when the list teaches another form: “tot ziens” from “ziens”.
 
-`node build/allotment.mjs` checks the file, and compares each list that is written with its allotment. With `table` after it, the command prints the lists as a table.
+`node build/allotment.mjs` checks the files, and compares each list that is written with its allotment. With `table` after it, the command prints the lists as a table.
 
 ### The licence of a list
 
@@ -122,9 +122,27 @@ A published lesson file never changes, so a correction is a record of its own. T
 | `direction` | `read` for a read step, `passage` for the passage, and `write` for every other step. It says which question changes. The steps build, write, speak and listen of a sentence share one question |
 | `kind` | `accept`: one more answer is right, for the question. `withdraw`: the question no longer counts. `none`: we read the report, and nothing changes |
 | `answer` | For `accept` alone: the answer, in plain words with no pattern |
-| `reports` | The ids of the reports. The device makes the `id` of a report: 16 characters of URL-safe base64. `isReportId` in `../signal/reports.mjs` is the one place of its form. Each report has one outcome |
+| `foundBy` | Who found the fault, when no learner reported it: `maintainer`, or `claude`. It is needed when `reports` is empty, and it stays when a report of a learner joins later |
+| `reports` | The ids of the reports, or `[]` for a fault that we found ourselves. A `none` needs a report, because it is the outcome of one. The device makes the `id` of a report: 16 characters of URL-safe base64. `isReportId` in `../signal/reports.mjs` is the one place of its form. Each report has one outcome |
 
 There is no field for anything else that a learner wrote.
+
+A fault that we found ourselves looks the same, with an empty list:
+
+```json
+{
+  "list": "firstday",
+  "step": "s2-read",
+  "course": "en-GB-nl-NL",
+  "direction": "read",
+  "kind": "accept",
+  "answer": "I work at this office",
+  "reports": [],
+  "foundBy": "claude"
+}
+```
+
+A record that `claude` found needs two judges that agree with it. [The way of such a record](../pipeline/reports/README.md#a-fault-that-we-found-ourselves) says how, and `npm test` fails without them. A course is a record of its own, so a fault in six courses is six records.
 
 ### The public file
 
@@ -145,5 +163,6 @@ The build writes one file, `packs/corrections.<hash>.json`. The catalogue names 
 ```
 
 - `changes` has each `accept` and each `withdraw`, in the order of the ids. A `withdraw` has no `answer`.
+- A change for a fault that we found ourselves stands in `changes`, and no report names it. The public file does not say who found it.
 - `reports` has each report by its id, so a device finds the outcome of a report that it sent. `outcome` is `accept`, `withdraw` or `none`. `none` has no `change`.
 - `format` is 1. A reader that meets another number leaves the file alone.

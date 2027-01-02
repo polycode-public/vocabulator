@@ -1,0 +1,318 @@
+{
+  "id": "newyear",
+  "kind": "full",
+  "level": "A2",
+  "topic": "leisure",
+  "channel": "texting",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "New Year’s Eve",
+    "nl": "Oud en nieuw"
+  },
+  "can": {
+    "en": "I can write about the last night of the year and what people do.",
+    "nl": "Ik kan schrijven over de laatste avond van het jaar en wat mensen doen."
+  },
+  "words": [
+    {
+      "concept": "christmas-day",
+      "pos": "noun",
+      "en": "Christmas Day",
+      "nl": "de kerstdag"
+    },
+    {
+      "concept": "christmas-party",
+      "pos": "noun",
+      "en": "the Christmas celebration, the Christmas party",
+      "nl": "het kerstfeest"
+    },
+    {
+      "concept": "christmas-season",
+      "pos": "noun",
+      "en": "the Christmas season",
+      "nl": "de kersttijd"
+    },
+    {
+      "concept": "christmas",
+      "pos": "noun",
+      "en": "Christmas",
+      "nl": "de kerst"
+    },
+    {
+      "concept": "christmas-propernoun",
+      "pos": "properNoun",
+      "en": "Christmas (the feast)",
+      "nl": "Kerstmis"
+    },
+    {
+      "concept": "candle",
+      "pos": "noun",
+      "en": "the candle",
+      "nl": "de kaars"
+    },
+    {
+      "concept": "candlelight",
+      "pos": "noun",
+      "en": "the candlelight",
+      "nl": "het kaarslicht"
+    },
+    {
+      "concept": "star",
+      "pos": "noun",
+      "en": "the star",
+      "nl": "de ster"
+    },
+    {
+      "concept": "wish",
+      "pos": "noun",
+      "en": "the wish",
+      "nl": "de wens"
+    },
+    {
+      "concept": "flower-basket",
+      "pos": "noun",
+      "en": "the flower basket",
+      "nl": "de bloemenmand"
+    },
+    {
+      "concept": "moon",
+      "pos": "noun",
+      "en": "the moon",
+      "nl": "de maan"
+    },
+    {
+      "concept": "pour",
+      "pos": "verb",
+      "en": "to pour, to give",
+      "nl": "schenken"
+    },
+    {
+      "concept": "look-forward",
+      "pos": "verb",
+      "en": "to look, to look forward to",
+      "nl": "uitzien"
+    },
+    {
+      "concept": "of-it",
+      "pos": "adverb",
+      "en": "of it",
+      "nl": "ervan"
+    },
+    {
+      "concept": "golden",
+      "pos": "adjective",
+      "en": "golden",
+      "nl": "gouden"
+    },
+    {
+      "concept": "guilder",
+      "pos": "noun",
+      "en": "the guilder",
+      "nl": "de gulden"
+    },
+    {
+      "concept": "at-the-top",
+      "pos": "adverb",
+      "en": "at the top",
+      "nl": "bovenin"
+    },
+    {
+      "concept": "before-it",
+      "pos": "adverb",
+      "en": "before it, for it",
+      "nl": "ervoor"
+    },
+    {
+      "concept": "tuck-in",
+      "pos": "verb",
+      "en": "to tuck in, to feast",
+      "nl": "smullen"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "I [have|have got] a wish for the new year."
+      ],
+      "nl": [
+        "Ik heb een wens voor het nieuwe jaar.",
+        "Voor het nieuwe jaar heb ik een wens."
+      ]
+    },
+    {
+      "id": "s2",
+      "en": [
+        "I'm looking forward to the Christmas [party|celebration|celebrations|festivities|do].",
+        "I look forward to the Christmas [party|celebration|celebrations|festivities|do].",
+        "I can't wait for the Christmas [party|celebration|celebrations|festivities|do].",
+        "[I'm looking forward to|I look forward to|I can't wait for] Christmas."
+      ],
+      "nl": [
+        "Ik [kijk|zie] uit naar het [kerstfeest|kerstfeestje].",
+        "Ik verheug me op het [kerstfeest|kerstfeestje].",
+        "Ik heb zin in het [kerstfeest|kerstfeestje]."
+      ],
+      "tips": {
+        "en-nl": "“Uitkijken” splits: “ik kijk uit”. English looks forward “to” something, and Dutch uses “naar”. “Ik zie uit naar” means the same, but it is formal."
+      }
+    },
+    {
+      "id": "s3",
+      "en": [
+        "We [saw|have seen|could see] the moon and [lots of|a lot of|many|very many|loads of|so many] stars."
+      ],
+      "nl": [
+        "[We|Wij] zagen de maan en [heel veel|veel|een heleboel] sterren.",
+        "[We|Wij] hebben de maan en [heel veel|veel|een heleboel] sterren gezien.",
+        "[We|Wij] konden de maan en [heel veel|veel|een heleboel] sterren zien."
+      ]
+    },
+    {
+      "id": "s4",
+      "en": [
+        "We [danced|were dancing] from nine [to|until|till] twelve {o'clock}.",
+        "We [danced|were dancing] from nine o'clock [to|until|till] twelve o'clock."
+      ],
+      "nl": [
+        "[We|Wij] hebben van negen tot twaalf {uur} gedanst.",
+        "[We|Wij] hebben gedanst van negen tot twaalf {uur}.",
+        "[We|Wij] dansten van negen tot twaalf {uur}.",
+        "Van negen tot twaalf {uur} hebben [we|wij] gedanst.",
+        "Van negen tot twaalf {uur} dansten [we|wij].",
+        "[We|Wij] hebben van negen uur tot twaalf uur gedanst."
+      ],
+      "tips": {
+        "en-nl": "“Van” gives the start and “tot” gives the end: “van negen tot twaalf”. The time comes before “gedanst”, which stands at the end."
+      }
+    },
+    {
+      "id": "s5",
+      "en": [
+        "On New Year's Eve we [ate|had dinner|dined] by [candlelight|candle light].",
+        "At New Year we [ate|had dinner|dined] by [candlelight|candle light]."
+      ],
+      "nl": [
+        "[Met oud en nieuw|Op oudejaarsavond|Met oudjaar] hebben [we|wij] bij kaarslicht gegeten.",
+        "[Met oud en nieuw|Op oudejaarsavond|Met oudjaar] aten [we|wij] bij kaarslicht.",
+        "[We|Wij] hebben [met oud en nieuw|op oudejaarsavond|met oudjaar] bij kaarslicht gegeten.",
+        "[We|Wij] aten [met oud en nieuw|op oudejaarsavond|met oudjaar] bij kaarslicht."
+      ],
+      "tips": {
+        "en-nl": "“Oud en nieuw” is “old and new”: the night when the old year becomes the new one. Dutch says “met oud en nieuw”, where English has “on”."
+      }
+    },
+    {
+      "id": "s6",
+      "en": [
+        "At midnight Hans [poured|served] {some} wine for [everyone|everybody].",
+        "At midnight Hans [poured|served|gave] [everyone|everybody] {some} wine.",
+        "Hans [poured|served] {some} wine for [everyone|everybody] at midnight.",
+        "Hans [poured|served|gave] [everyone|everybody] {some} wine at midnight."
+      ],
+      "nl": [
+        "Om middernacht schonk Hans wijn voor iedereen {in}.",
+        "Om middernacht schonk Hans voor iedereen wijn {in}.",
+        "Hans schonk om middernacht wijn voor iedereen {in}.",
+        "Hans schonk om middernacht voor iedereen wijn {in}.",
+        "Hans schonk voor iedereen wijn in om middernacht.",
+        "Om middernacht heeft Hans voor iedereen wijn [geschonken|ingeschonken].",
+        "Om middernacht heeft Hans wijn voor iedereen [geschonken|ingeschonken].",
+        "Hans heeft om middernacht voor iedereen wijn [geschonken|ingeschonken].",
+        "Hans heeft om middernacht wijn voor iedereen [geschonken|ingeschonken].",
+        "Om middernacht schonk Hans iedereen wijn {in}.",
+        "Hans schonk om middernacht iedereen wijn {in}.",
+        "Hans schonk iedereen om middernacht wijn {in}.",
+        "Hans schonk iedereen wijn in om middernacht.",
+        "Om middernacht schonk Hans wijn in voor iedereen.",
+        "Hans schonk om middernacht wijn in voor iedereen.",
+        "Om middernacht heeft Hans iedereen wijn [geschonken|ingeschonken].",
+        "Hans heeft om middernacht iedereen wijn [geschonken|ingeschonken].",
+        "Hans heeft iedereen om middernacht wijn [geschonken|ingeschonken].",
+        "Om middernacht heeft Hans wijn [geschonken|ingeschonken] voor iedereen.",
+        "Hans heeft om middernacht wijn [geschonken|ingeschonken] voor iedereen."
+      ]
+    },
+    {
+      "id": "s7",
+      "en": [
+        "The [golden|gold] star [hangs|is hanging] [right at the top|at the very top|all the way at the top]."
+      ],
+      "nl": [
+        "De gouden ster hangt helemaal [bovenin|bovenaan].",
+        "De gouden ster hangt [bovenin|bovenaan]."
+      ]
+    },
+    {
+      "id": "s8",
+      "en": [
+        "Grandma [got|received|was given] a [flower basket|basket of flowers] on Christmas Day.",
+        "[Granny|Gran|Nan|Grandmother] [got|received|was given] a [flower basket|basket of flowers] on Christmas Day."
+      ],
+      "nl": [
+        "Oma kreeg op [eerste kerstdag|kerstdag|de eerste kerstdag] een [bloemenmand|mand met bloemen].",
+        "Op [eerste kerstdag|kerstdag|de eerste kerstdag] kreeg oma een [bloemenmand|mand met bloemen].",
+        "Oma heeft op [eerste kerstdag|kerstdag|de eerste kerstdag] een [bloemenmand|mand met bloemen] gekregen.",
+        "Op [eerste kerstdag|kerstdag|de eerste kerstdag] heeft oma een [bloemenmand|mand met bloemen] gekregen."
+      ],
+      "tips": {
+        "en-nl": "The Dutch have two Christmas days. “Eerste kerstdag” is 25 December, and “tweede kerstdag” is Boxing Day."
+      }
+    },
+    {
+      "id": "s9",
+      "en": [
+        "There was a [big|large] cake and we [feasted|tucked in] [until|till] half {of it} [was gone|had gone|was eaten|was finished]."
+      ],
+      "nl": [
+        "Er was een grote taart en [we|wij] smulden [tot|totdat] de helft {ervan} [op|weg] was.",
+        "Er was een grote taart en [we|wij] hebben gesmuld [tot|totdat] de helft {ervan} [op|weg] was.",
+        "Er was een grote taart en [we|wij] smulden ervan [tot|totdat] de helft [op|weg] was.",
+        "Er was een grote taart en [we|wij] hebben ervan gesmuld [tot|totdat] de helft [op|weg] was."
+      ],
+      "tips": {
+        "en-nl": "“Smullen” is “to eat with great pleasure”. “Of it” is one word in Dutch: “ervan”. After “tot” the verb goes to the end: “op was”. Food that is “op” is all eaten."
+      }
+    },
+    {
+      "id": "s10",
+      "en": [
+        "[New Year's Day|New Year] is fun, but the [evening|night] before is even [more fun|better].",
+        "[New Year's Day|New Year] is [nice|great], but the [evening|night] before is even [nicer|better]."
+      ],
+      "nl": [
+        "[Nieuwjaar|Nieuwjaarsdag] is leuk, maar de avond [ervoor|daarvoor] is [nog|zelfs nog] leuker.",
+        "[Nieuwjaar|Nieuwjaarsdag] is gezellig, maar de avond [ervoor|daarvoor] is [nog|zelfs nog] gezelliger."
+      ],
+      "tips": {
+        "en-nl": "“Ervoor” is “before it”. Dutch says “the evening before it”, where English stops at “before”."
+      }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Hi Ana! Grandpa was ill at Christmas, but yesterday he was cheerful again. We celebrated New Year’s Eve at his house, from eight to one o’clock. The Christmas season is almost over, but there were still candles everywhere. Grandpa told us about Christmas in the past. Every year he got a guilder from his grandma! He was very happy with it. At midnight we all went outside to look at the stars. How was your evening? Paul",
+      "nl": "Hallo Ana! Met kerst was opa ziek, maar gisteren was hij weer vrolijk. We hebben oud en nieuw bij hem gevierd, van acht tot één uur. De kersttijd is bijna voorbij, maar er stonden nog overal kaarsen. Opa vertelde over Kerstmis van vroeger. Hij kreeg elk jaar een gulden van zijn oma! Daar was hij heel blij mee. Om middernacht zijn we allemaal naar buiten gegaan om naar de sterren te kijken. Hoe was jouw avond? Paul"
+    },
+    "question": {
+      "en": "What did Grandpa use to get from his grandma?",
+      "nl": "Wat kreeg opa vroeger van zijn oma?"
+    },
+    "options": {
+      "en": [
+        "A guilder",
+        "A candle",
+        "A book"
+      ],
+      "nl": [
+        "Een gulden",
+        "Een kaars",
+        "Een boek"
+      ]
+    }
+  }
+}

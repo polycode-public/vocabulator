@@ -1,0 +1,705 @@
+{
+ "list": "beach",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "travel",
+  "channel": "texting",
+  "title": {
+   "en": "Dunes and waves",
+   "nl": "Duinen en golven"
+  },
+  "can": {
+   "en": "I can write about a day at the coast and what we did there.",
+   "nl": "Ik kan schrijven over een dag aan de kust en wat we daar deden."
+  },
+  "grammar": "“Aan zee”, “naar het strand”, and the perfect tense of moving verbs.",
+  "words": [
+   {
+    "concept": "coast",
+    "pos": "noun",
+    "en": "the coast",
+    "nl": "de kust"
+   },
+   {
+    "concept": "dune",
+    "pos": "noun",
+    "en": "the dune",
+    "nl": "het duin"
+   },
+   {
+    "concept": "sand",
+    "pos": "noun",
+    "en": "the sand",
+    "nl": "het zand"
+   },
+   {
+    "concept": "wave",
+    "pos": "noun",
+    "en": "the wave",
+    "nl": "de golf"
+   },
+   {
+    "concept": "edge",
+    "pos": "noun",
+    "en": "the edge",
+    "nl": "de rand"
+   },
+   {
+    "concept": "ball-noun",
+    "pos": "noun",
+    "en": "the ball",
+    "nl": "de bal"
+   },
+   {
+    "concept": "tent",
+    "pos": "noun",
+    "en": "the tent",
+    "nl": "de tent"
+   },
+   {
+    "concept": "hut",
+    "pos": "noun",
+    "en": "the hut",
+    "nl": "de hut"
+   },
+   {
+    "concept": "push",
+    "pos": "verb",
+    "en": "to push",
+    "nl": "duwen"
+   },
+   {
+    "concept": "roll",
+    "pos": "verb",
+    "en": "to roll",
+    "nl": "rollen"
+   },
+   {
+    "concept": "walk-around",
+    "pos": "verb",
+    "en": "to walk around",
+    "nl": "rondlopen"
+   },
+   {
+    "concept": "wave-verb",
+    "pos": "verb",
+    "en": "to wave",
+    "nl": "zwaaien"
+   },
+   {
+    "concept": "blow",
+    "pos": "verb",
+    "en": "to blow",
+    "nl": "blazen"
+   },
+   {
+    "concept": "bare",
+    "pos": "adjective",
+    "en": "bare, naked",
+    "nl": "bloot"
+   },
+   {
+    "concept": "fantastic",
+    "pos": "adjective",
+    "en": "fantastic",
+    "nl": "fantastisch"
+   },
+   {
+    "concept": "cheerful",
+    "pos": "adjective",
+    "en": "cheerful",
+    "nl": "vrolijk"
+   },
+   {
+    "concept": "there-adverb",
+    "pos": "adverb",
+    "en": "there (going)",
+    "nl": "heen"
+   },
+   {
+    "concept": "from-adverb",
+    "pos": "adverb",
+    "en": "from (a place)",
+    "nl": "vandaan"
+   },
+   {
+    "concept": "far-away",
+    "pos": "adjective",
+    "en": "far away",
+    "nl": "ver weg"
+   },
+   {
+    "concept": "just-like-that",
+    "pos": "adverb",
+    "en": "just like that",
+    "nl": "zomaar"
+   },
+   {
+    "concept": "tip",
+    "pos": "noun",
+    "en": "the tip",
+    "nl": "de tip"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 103073,
+   "seconds": 108,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 27792,
+   "seconds": 64,
+   "prompt": 4,
+   "with": [
+    "laundry",
+    "palace"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28606,
+   "seconds": 67,
+   "prompt": 4,
+   "with": [
+    "laundry",
+    "palace"
+   ]
+  }
+ ],
+ "items": {
+  "w:coast": {
+   "tries": [
+    {
+     "hash": "7fce2c22c401ad43",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:dune": {
+   "tries": [
+    {
+     "hash": "30e99beccecafe1d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sand": {
+   "tries": [
+    {
+     "hash": "443df9c6e7a6288e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:wave": {
+   "tries": [
+    {
+     "hash": "54366e071925a36a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:edge": {
+   "tries": [
+    {
+     "hash": "b89205c9d05c7e8d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:ball-noun": {
+   "tries": [
+    {
+     "hash": "87e5129099faca14",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:tent": {
+   "tries": [
+    {
+     "hash": "0a4f3bb6606a1466",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:hut": {
+   "tries": [
+    {
+     "hash": "a7ed4a755d78927a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:push": {
+   "tries": [
+    {
+     "hash": "5cb63bf2c403d6b9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:roll": {
+   "tries": [
+    {
+     "hash": "83431563fbfb9e04",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:walk-around": {
+   "tries": [
+    {
+     "hash": "fbf7388d4df4e4be",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:wave-verb": {
+   "tries": [
+    {
+     "hash": "9f848a5db6979e31",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:blow": {
+   "tries": [
+    {
+     "hash": "f7c74b6622441cad",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:bare": {
+   "tries": [
+    {
+     "hash": "d8efcff0e78a0145",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:fantastic": {
+   "tries": [
+    {
+     "hash": "df4df870f046cc4a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:cheerful": {
+   "tries": [
+    {
+     "hash": "a4192a214219829f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:there-adverb": {
+   "tries": [
+    {
+     "hash": "cea4f85d6f79f2d8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:from-adverb": {
+   "tries": [
+    {
+     "hash": "2a8415bf308de099",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:far-away": {
+   "tries": [
+    {
+     "hash": "72e08e94456c0c4c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:just-like-that": {
+   "tries": [
+    {
+     "hash": "f79ca21cec22591b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:tip": {
+   "tries": [
+    {
+     "hash": "af155d036898320c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "c41e960b7cd0b439",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "ea4228c59c837027",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "dee848020169c317",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "0bba26d67db56ca2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "1c9d81abdadbec8d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "5fcd6e04ff18ecc5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "d6b536bf7cde5738",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "d8958ff621a54b10",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "e9eaefc9cd1420a4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "fbf6b8a87b9ef78e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "0b880016afb5541e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

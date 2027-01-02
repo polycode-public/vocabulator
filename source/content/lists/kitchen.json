@@ -1,0 +1,287 @@
+{
+  "id": "kitchen",
+  "kind": "full",
+  "level": "A2",
+  "topic": "food",
+  "channel": "speech",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "In the kitchen",
+    "nl": "In de keuken"
+  },
+  "can": {
+    "en": "I can follow a recipe and say how I make a dish.",
+    "nl": "Ik kan een recept volgen en zeggen hoe ik een gerecht maak."
+  },
+  "words": [
+    {
+      "concept": "recipe",
+      "pos": "noun",
+      "en": "the recipe, the prescription",
+      "nl": "het recept"
+    },
+    {
+      "concept": "pan",
+      "pos": "noun",
+      "en": "the pan",
+      "nl": "de pan"
+    },
+    {
+      "concept": "knife",
+      "pos": "noun",
+      "en": "the knife",
+      "nl": "het mes"
+    },
+    {
+      "concept": "fridge",
+      "pos": "noun",
+      "en": "the fridge",
+      "nl": "de koelkast"
+    },
+    {
+      "concept": "glass",
+      "pos": "noun",
+      "en": "the glass",
+      "nl": "het glas"
+    },
+    {
+      "concept": "lid",
+      "pos": "noun",
+      "en": "the lid",
+      "nl": "het deksel"
+    },
+    {
+      "concept": "oil",
+      "pos": "noun",
+      "en": "the oil",
+      "nl": "de olie"
+    },
+    {
+      "concept": "butter",
+      "pos": "noun",
+      "en": "the butter",
+      "nl": "de boter"
+    },
+    {
+      "concept": "onion",
+      "pos": "noun",
+      "en": "the onion",
+      "nl": "de ui"
+    },
+    {
+      "concept": "garlic",
+      "pos": "noun",
+      "en": "the garlic",
+      "nl": "de knoflook"
+    },
+    {
+      "concept": "cabbage",
+      "pos": "noun",
+      "en": "the cabbage",
+      "nl": "de kool"
+    },
+    {
+      "concept": "herb",
+      "pos": "noun",
+      "en": "the herb",
+      "nl": "het kruid"
+    },
+    {
+      "concept": "salt",
+      "pos": "noun",
+      "en": "the salt",
+      "nl": "het zout"
+    },
+    {
+      "concept": "chicken",
+      "pos": "noun",
+      "en": "the chicken",
+      "nl": "de kip"
+    },
+    {
+      "concept": "cut",
+      "pos": "verb",
+      "en": "to cut",
+      "nl": "snijden"
+    },
+    {
+      "concept": "stir",
+      "pos": "verb",
+      "en": "to stir",
+      "nl": "roeren"
+    },
+    {
+      "concept": "bake",
+      "pos": "verb",
+      "en": "to bake, to fry",
+      "nl": "bakken"
+    },
+    {
+      "concept": "hot",
+      "pos": "adjective",
+      "en": "hot",
+      "nl": "heet"
+    },
+    {
+      "concept": "fresh",
+      "pos": "adjective",
+      "en": "fresh",
+      "nl": "vers"
+    },
+    {
+      "concept": "until-conjunction",
+      "pos": "conjunction",
+      "en": "until",
+      "nl": "totdat"
+    },
+    {
+      "concept": "over-it",
+      "pos": "adverb",
+      "en": "over it, about it",
+      "nl": "erover"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "[Cut|Chop|Slice|Cut up|Chop up] the onion [with|using] this knife.",
+        "Use this knife to [cut|chop|slice] the onion."
+      ],
+      "nl": [
+        "[Snijd|Snij] de ui met dit mes.",
+        "[Snijd|Snij] met dit mes de ui.",
+        "Gebruik dit mes om de ui te snijden."
+      ],
+      "tips": {
+        "en-nl": "An instruction has no subject: “Snijd de ui.” In speech you often hear it without the -d: “Snij de ui.”"
+      }
+    },
+    {
+      "id": "s2",
+      "en": [
+        "Put the butter [in|into] the [pan|frying pan|saucepan|pot].",
+        "Add the butter to the [pan|pot]."
+      ],
+      "nl": [
+        "[Doe|Leg] de boter in de pan."
+      ]
+    },
+    {
+      "id": "s3",
+      "en": [
+        "Is the chicken still fresh?"
+      ],
+      "nl": [
+        "Is de kip nog {steeds} vers?"
+      ]
+    },
+    {
+      "id": "s4",
+      "en": [
+        "[Be careful|Careful|Watch out|Look out|Mind out|Take care], the lid is hot."
+      ],
+      "nl": [
+        "[Pas op|Kijk uit|Let op|Voorzichtig|Wees voorzichtig], het deksel is heet."
+      ]
+    },
+    {
+      "id": "s5",
+      "en": [
+        "[Add|Put in] the garlic and the salt."
+      ],
+      "nl": [
+        "Voeg {de} knoflook en {het} zout toe.",
+        "Doe {de} knoflook en {het} zout erbij.",
+        "Doe er {de} knoflook en {het} zout bij."
+      ],
+      "tips": {
+        "en-nl": "“Toevoegen” splits in an instruction. “Voeg” comes first, and “toe” goes to the end."
+      }
+    },
+    {
+      "id": "s6",
+      "en": [
+        "[Fry|Cook|Sauté|Pan-fry] the cabbage in oil for five minutes."
+      ],
+      "nl": [
+        "Bak de kool vijf minuten {lang} in olie.",
+        "Bak de kool gedurende vijf minuten in olie."
+      ]
+    },
+    {
+      "id": "s7",
+      "en": [
+        "Stir [until|till] [everything is|it is all|all of it is] [soft|tender]."
+      ],
+      "nl": [
+        "Roer [totdat|tot] alles zacht is."
+      ],
+      "tips": {
+        "en-nl": "“Totdat” sends the verb to the end, as “omdat” does."
+      }
+    },
+    {
+      "id": "s8",
+      "en": [
+        "[Take|Get|Grab] the milk [out of|from] the [fridge|refrigerator] and fill {up} the glass."
+      ],
+      "nl": [
+        "[Pak|Haal|Neem] de melk uit de [koelkast|ijskast] en [vul het glas|schenk het glas vol]."
+      ]
+    },
+    {
+      "id": "s9",
+      "en": [
+        "For this recipe, [I need|I will need] fresh herbs."
+      ],
+      "nl": [
+        "Voor dit recept heb ik verse kruiden nodig.",
+        "Ik heb voor dit recept verse kruiden nodig.",
+        "Ik heb verse kruiden nodig voor dit recept."
+      ]
+    },
+    {
+      "id": "s10",
+      "en": [
+        "First I [fry|bake|cook] the chicken, {and} then I put the herbs [over it|on it|on top].",
+        "First I [fry|bake|cook] the chicken, {and} then I sprinkle the herbs over it.",
+        "First I [fry|bake|cook] the chicken, after that I put the herbs over it."
+      ],
+      "nl": [
+        "[Eerst bak ik|Ik bak eerst] de kip, [daarna|dan|en daarna|en dan] doe ik de kruiden [erover|eroverheen|erop].",
+        "Eerst bak ik de kip, [daarna|dan] strooi ik de kruiden erover.",
+        "Eerst bak ik de kip, [daarna|dan] doe ik er de kruiden over."
+      ],
+      "tips": {
+        "en-nl": "For a thing, Dutch does not say “over het”. It makes one word: “erover”."
+      }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "This recipe is very easy. First cut the onion and the cabbage. Put oil in the pan and fry the onion until it is soft. My grandma uses butter, but I prefer oil. Then add the cabbage and stir well. Put the lid on the pan and wait ten minutes. Is everything ready? Then take the fresh herbs out of the fridge and put them over it.",
+      "nl": "Dit recept is heel makkelijk. Snijd eerst de ui en de kool. Doe olie in de pan en bak de ui totdat hij zacht is. Mijn oma gebruikt boter, maar ik neem liever olie. Voeg dan de kool toe en roer goed. Doe het deksel op de pan en wacht tien minuten. Is alles klaar? Pak dan de verse kruiden uit de koelkast en doe ze erover."
+    },
+    "question": {
+      "en": "What do you add last?",
+      "nl": "Wat voeg je als laatste toe?"
+    },
+    "options": {
+      "en": [
+        "The fresh herbs",
+        "The cabbage",
+        "The onion"
+      ],
+      "nl": [
+        "De verse kruiden",
+        "De kool",
+        "De ui"
+      ]
+    }
+  }
+}

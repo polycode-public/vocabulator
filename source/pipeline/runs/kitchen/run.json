@@ -1,0 +1,764 @@
+{
+ "list": "kitchen",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "food",
+  "channel": "speech",
+  "title": {
+   "en": "In the kitchen",
+   "nl": "In de keuken"
+  },
+  "can": {
+   "en": "I can follow a recipe and say how I make a dish.",
+   "nl": "Ik kan een recept volgen en zeggen hoe ik een gerecht maak."
+  },
+  "grammar": "An instruction with no subject: “Snijd de ui.” “Voeg toe” splits.",
+  "words": [
+   {
+    "concept": "recipe",
+    "pos": "noun",
+    "en": "the recipe, the prescription",
+    "nl": "het recept"
+   },
+   {
+    "concept": "pan",
+    "pos": "noun",
+    "en": "the pan",
+    "nl": "de pan"
+   },
+   {
+    "concept": "knife",
+    "pos": "noun",
+    "en": "the knife",
+    "nl": "het mes"
+   },
+   {
+    "concept": "fridge",
+    "pos": "noun",
+    "en": "the fridge",
+    "nl": "de koelkast"
+   },
+   {
+    "concept": "glass",
+    "pos": "noun",
+    "en": "the glass",
+    "nl": "het glas"
+   },
+   {
+    "concept": "lid",
+    "pos": "noun",
+    "en": "the lid",
+    "nl": "het deksel"
+   },
+   {
+    "concept": "oil",
+    "pos": "noun",
+    "en": "the oil",
+    "nl": "de olie"
+   },
+   {
+    "concept": "butter",
+    "pos": "noun",
+    "en": "the butter",
+    "nl": "de boter"
+   },
+   {
+    "concept": "onion",
+    "pos": "noun",
+    "en": "the onion",
+    "nl": "de ui"
+   },
+   {
+    "concept": "garlic",
+    "pos": "noun",
+    "en": "the garlic",
+    "nl": "de knoflook"
+   },
+   {
+    "concept": "cabbage",
+    "pos": "noun",
+    "en": "the cabbage",
+    "nl": "de kool"
+   },
+   {
+    "concept": "herb",
+    "pos": "noun",
+    "en": "the herb",
+    "nl": "het kruid"
+   },
+   {
+    "concept": "salt",
+    "pos": "noun",
+    "en": "the salt",
+    "nl": "het zout"
+   },
+   {
+    "concept": "chicken",
+    "pos": "noun",
+    "en": "the chicken",
+    "nl": "de kip"
+   },
+   {
+    "concept": "cut",
+    "pos": "verb",
+    "en": "to cut",
+    "nl": "snijden"
+   },
+   {
+    "concept": "stir",
+    "pos": "verb",
+    "en": "to stir",
+    "nl": "roeren"
+   },
+   {
+    "concept": "bake",
+    "pos": "verb",
+    "en": "to bake, to fry",
+    "nl": "bakken"
+   },
+   {
+    "concept": "hot",
+    "pos": "adjective",
+    "en": "hot",
+    "nl": "heet"
+   },
+   {
+    "concept": "fresh",
+    "pos": "adjective",
+    "en": "fresh",
+    "nl": "vers"
+   },
+   {
+    "concept": "until-conjunction",
+    "pos": "conjunction",
+    "en": "until",
+    "nl": "totdat"
+   },
+   {
+    "concept": "over-it",
+    "pos": "adverb",
+    "en": "over it, about it",
+    "nl": "erover"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "opus",
+  "judge": "sonnet"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "opus",
+   "tokens": 94937,
+   "seconds": 77,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28460,
+   "seconds": 24,
+   "prompt": 4,
+   "with": [
+    "doctor",
+    "worktask",
+    "myself",
+    "mornings",
+    "because"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 27943,
+   "seconds": 18,
+   "prompt": 4,
+   "with": [
+    "doctor",
+    "worktask",
+    "myself",
+    "mornings",
+    "because"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 1954,
+   "seconds": 1,
+   "prompt": 4,
+   "with": [
+    "theft",
+    "weather",
+    "dinner",
+    "doctor"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 1989,
+   "seconds": 2,
+   "prompt": 4,
+   "with": [
+    "theft",
+    "weather",
+    "dinner",
+    "doctor"
+   ]
+  }
+ ],
+ "items": {
+  "w:recipe": {
+   "tries": [
+    {
+     "hash": "db53e197e6506264",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:pan": {
+   "tries": [
+    {
+     "hash": "ed236fab5767c53e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:knife": {
+   "tries": [
+    {
+     "hash": "ef717edc6060c81b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:fridge": {
+   "tries": [
+    {
+     "hash": "f167a4a696c1ca58",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:glass": {
+   "tries": [
+    {
+     "hash": "3f4f185d174a6f10",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:lid": {
+   "tries": [
+    {
+     "hash": "0cd4dbdfb0ca8af3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:oil": {
+   "tries": [
+    {
+     "hash": "2054ad6206427d23",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:butter": {
+   "tries": [
+    {
+     "hash": "00d67aa9072b87f4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:onion": {
+   "tries": [
+    {
+     "hash": "301def100182e373",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:garlic": {
+   "tries": [
+    {
+     "hash": "32669e10c2d96f86",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:cabbage": {
+   "tries": [
+    {
+     "hash": "562a9c1e2e98d00d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:herb": {
+   "tries": [
+    {
+     "hash": "f4b180c9fd0da9e7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:salt": {
+   "tries": [
+    {
+     "hash": "7ce38a992e55a568",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:chicken": {
+   "tries": [
+    {
+     "hash": "197659d45fb8e950",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:cut": {
+   "tries": [
+    {
+     "hash": "10e36bb7a6a2a942",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:stir": {
+   "tries": [
+    {
+     "hash": "fb25e1aaa9723e48",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:bake": {
+   "tries": [
+    {
+     "hash": "7a46fa4eb331c153",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:hot": {
+   "tries": [
+    {
+     "hash": "95b3efa8a35847a5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:fresh": {
+   "tries": [
+    {
+     "hash": "1a64d1adf2003c64",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:until-conjunction": {
+   "tries": [
+    {
+     "hash": "0b06b1a6d23e9e0a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:over-it": {
+   "tries": [
+    {
+     "hash": "a6e3349f1c6a2f55",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "91cf09b6e5e9dbcd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“Gebruik dit mes om de ui te snijden” is missing, although English accepts “Use this knife to cut the onion”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "bd56f244b31571d3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "970a89c836552e1c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "406fa4d21a185e86",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "d64483075014096a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "nyyyn",
+       "reason": "The accepted “de deksel” has the wrong article for Netherlands Dutch (it is regional); it must be “het deksel” only."
+      }
+     }
+    },
+    {
+     "hash": "b693006eb4f83847",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "fa0cafad0ea85e44",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "1e77690324a1adfc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "e67134d6a6a600c9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "2619d916b1063dca",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "72ccae7f1c3e5941",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "76ff774a5b8716b9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "a120bc431f5bca9e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

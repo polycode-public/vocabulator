@@ -1,0 +1,294 @@
+{
+  "id": "dinner",
+  "kind": "full",
+  "level": "A2",
+  "topic": "food",
+  "channel": "texting",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "Dinner with friends",
+    "nl": "Eten met vrienden"
+  },
+  "can": {
+    "en": "I can invite friends, order in a café and say who pays.",
+    "nl": "Ik kan vrienden uitnodigen, in een café bestellen en zeggen wie er betaalt."
+  },
+  "words": [
+    {
+      "concept": "wine",
+      "pos": "noun",
+      "en": "the wine",
+      "nl": "de wijn"
+    },
+    {
+      "concept": "drink-noun",
+      "pos": "noun",
+      "en": "the drink",
+      "nl": "de drank"
+    },
+    {
+      "concept": "mug",
+      "pos": "noun",
+      "en": "the mug, the cup",
+      "nl": "de beker"
+    },
+    {
+      "concept": "ice",
+      "pos": "noun",
+      "en": "the ice, the ice cream",
+      "nl": "het ijs"
+    },
+    {
+      "concept": "soup",
+      "pos": "noun",
+      "en": "the soup",
+      "nl": "de soep"
+    },
+    {
+      "concept": "fish",
+      "pos": "noun",
+      "en": "the fish",
+      "nl": "de vis"
+    },
+    {
+      "concept": "meal",
+      "pos": "noun",
+      "en": "the meal",
+      "nl": "de maaltijd"
+    },
+    {
+      "concept": "dish",
+      "pos": "noun",
+      "en": "the dish",
+      "nl": "het gerecht"
+    },
+    {
+      "concept": "terrace",
+      "pos": "noun",
+      "en": "the terrace",
+      "nl": "het terras"
+    },
+    {
+      "concept": "pub",
+      "pos": "noun",
+      "en": "the pub",
+      "nl": "de kroeg"
+    },
+    {
+      "concept": "order",
+      "pos": "verb",
+      "en": "to order",
+      "nl": "bestellen"
+    },
+    {
+      "concept": "arrange-to-meet",
+      "pos": "verb",
+      "en": "to arrange to meet",
+      "nl": "afspreken"
+    },
+    {
+      "concept": "come-along",
+      "pos": "verb",
+      "en": "to come along",
+      "nl": "meegaan"
+    },
+    {
+      "concept": "share",
+      "pos": "verb",
+      "en": "to share, to divide",
+      "nl": "delen"
+    },
+    {
+      "concept": "enjoy",
+      "pos": "verb",
+      "en": "to enjoy",
+      "nl": "genieten"
+    },
+    {
+      "concept": "cheers",
+      "pos": "interjection",
+      "en": "cheers",
+      "nl": "proost"
+    },
+    {
+      "concept": "if-need-be",
+      "pos": "adjective",
+      "en": "if need be, possibly",
+      "nl": "eventueel"
+    },
+    {
+      "concept": "planning-to",
+      "pos": "adverb",
+      "en": "planning to",
+      "nl": "van plan"
+    },
+    {
+      "concept": "somebody",
+      "pos": "pronoun",
+      "en": "somebody, someone",
+      "nl": "iemand"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "The soup and the fish for me, please.",
+        "For me the soup and the fish, please.",
+        "[I'll have|I'll take|I'd like|I would like] the soup and the fish, please.",
+        "[Can|Could|May] I have the soup and the fish, please?"
+      ],
+      "nl": [
+        "Voor mij de soep en de vis, [alsjeblieft|alstublieft|graag].",
+        "De soep en de vis voor mij, [alsjeblieft|alstublieft|graag].",
+        "Ik [wil graag|neem] de soep en de vis, [alsjeblieft|alstublieft].",
+        "Ik [wil|neem] graag de soep en de vis.",
+        "Mag ik de soep en de vis?",
+        "Mag ik de soep en de vis, [alsjeblieft|alstublieft]?"
+      ]
+    },
+    {
+      "id": "s2",
+      "en": [
+        "Are you coming {along} to the [pub|bar]?",
+        "Are you coming with [us|me] to the [pub|bar]?",
+        "Will you come {along} to the [pub|bar]?",
+        "Are you going along to the [pub|bar]?",
+        "Will you come with [us|me] to the [pub|bar]?"
+      ],
+      "nl": [
+        "[Ga|Kom] [je|jij] mee naar [de kroeg|het café]?",
+        "[Gaan|Komen] jullie mee naar [de kroeg|het café]?"
+      ],
+      "tips": {
+        "en-nl": "“Meegaan” splits: “ga” comes first and “mee” comes later. Dutch says “go along” where English says “come along”."
+      }
+    },
+    {
+      "id": "s3",
+      "en": [
+        "[Shall|Should] we arrange to meet {up} {on} Saturday?",
+        "[Shall|Should] we [meet|meet up|get together] {on} Saturday?",
+        "[Shall|Should] we arrange something [for|on] Saturday?"
+      ],
+      "nl": [
+        "Zullen [we|wij] {op} zaterdag {iets} afspreken?",
+        "Zullen [we|wij] {iets} afspreken [op|voor] zaterdag?",
+        "Zullen [we|wij] voor zaterdag {iets} afspreken?",
+        "Zullen [we|wij] een afspraak maken voor zaterdag?"
+      ],
+      "tips": {
+        "en-nl": "“Zullen we…?” proposes something, like “Shall we…?”. The second verb goes to the end of the sentence."
+      }
+    },
+    {
+      "id": "s4",
+      "en": [
+        "Let's [sit|sit down|go and sit|go sit] on the [terrace|patio]."
+      ],
+      "nl": [
+        "Laten [we|wij] {lekker} op het terras {gaan} zitten."
+      ],
+      "tips": {
+        "en-nl": "“Laten we” is “let's”. The second verb waits until the end: “zitten” comes after the place."
+      }
+    },
+    {
+      "id": "s5",
+      "en": [
+        "[Shall|Should] we [share|split] a bottle of wine?"
+      ],
+      "nl": [
+        "Zullen [we|wij] {samen} een [fles|flesje] wijn delen?"
+      ],
+      "tips": {
+        "en-nl": "Dutch has no word for “of” here: “een fles wijn”."
+      }
+    },
+    {
+      "id": "s6",
+      "en": [
+        "[I'm paying|I'll pay|I'm going to pay|I pay] for the [drinks|drink|alcohol] [tonight|this evening].",
+        "The drinks are on me [tonight|this evening]."
+      ],
+      "nl": [
+        "Vanavond betaal ik [de drank|de drankjes|het drinken].",
+        "Ik betaal vanavond [de drank|de drankjes|het drinken].",
+        "Ik betaal [de drank|de drankjes|het drinken] vanavond."
+      ]
+    },
+    {
+      "id": "s7",
+      "en": [
+        "Cheers, let's enjoy the [evening|night]."
+      ],
+      "nl": [
+        "Proost, laten [we|wij] van de avond genieten.",
+        "Proost, laten [we|wij] genieten van de avond."
+      ]
+    },
+    {
+      "id": "s8",
+      "en": [
+        "[I'm planning|I plan|I intend|I'm intending] to [bring|take] [somebody|someone] {along}.",
+        "[I'm planning|I plan|I intend|I'm intending] to [bring|take] [somebody|someone] with me."
+      ],
+      "nl": [
+        "Ik ben van plan {om} iemand mee te [nemen|brengen]."
+      ]
+    },
+    {
+      "id": "s9",
+      "en": [
+        "[If need be|If necessary|If needed|If I have to|Possibly], I [can|could] come later.",
+        "I [can|could] {also} come later [if need be|if necessary|if needed|if I have to].",
+        "I could possibly come later.",
+        "I might be able to come later."
+      ],
+      "nl": [
+        "Ik kan [eventueel|desnoods|zo nodig|als het nodig is|als het moet] {ook} later komen.",
+        "[Eventueel|Desnoods|Zo nodig|Als het nodig is|Als het moet] kan ik {ook} later komen.",
+        "Ik zou eventueel {ook} later kunnen komen.",
+        "Ik kan {ook} later komen [als het nodig is|als het moet|zo nodig]."
+      ],
+      "tips": {
+        "en-nl": "“Eventueel” looks like “eventually”, but it means “if need be” or “possibly”."
+      }
+    },
+    {
+      "id": "s10",
+      "en": [
+        "Let's order three dishes and [share|divide|split] [everything|it all]."
+      ],
+      "nl": [
+        "Laten [we|wij] drie gerechten bestellen en alles {samen} delen."
+      ]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Hello everyone! Shall we eat together on Friday? Let's arrange to meet at seven o'clock on the terrace by the harbour. Priya is coming a bit later, because she has to work until half past seven. Everyone pays for their own food and drink. Let's buy a cup of ice cream in the park after the meal. I'll pay for the ice cream! Are you coming along? See you Friday, Amir",
+      "nl": "Hallo allemaal! Zullen we vrijdag samen eten? Laten we om zeven uur afspreken op het terras bij de haven. Priya komt iets later, want zij moet tot half acht werken. Iedereen betaalt zijn eigen eten en drinken. Laten we na de maaltijd in het park een beker ijs kopen. Het ijs betaal ik! Gaan jullie mee? Tot vrijdag, Amir"
+    },
+    "question": {
+      "en": "What is Amir buying for everyone?",
+      "nl": "Wat koopt Amir voor iedereen?"
+    },
+    "options": {
+      "en": [
+        "The ice cream",
+        "The food",
+        "The drinks"
+      ],
+      "nl": [
+        "Het ijs",
+        "Het eten",
+        "Het drinken"
+      ]
+    }
+  }
+}

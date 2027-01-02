@@ -1,0 +1,147 @@
+{
+  "id": "dream",
+  "kind": "full",
+  "level": "A2",
+  "topic": "tales",
+  "channel": "stories",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": { "en": "A strange dream", "nl": "Een vreemde droom" },
+  "can": {
+    "en": "I can tell a dream and say what was strange in it.",
+    "nl": "Ik kan een droom vertellen en zeggen wat er vreemd aan was."
+  },
+  "words": [
+    { "concept": "flame", "pos": "noun", "en": "the flame", "nl": "de vlam" },
+    { "concept": "thought", "pos": "noun", "en": "the thought", "nl": "de gedachte" },
+    { "concept": "beam", "pos": "noun", "en": "the beam, the ray", "nl": "de straal" },
+    { "concept": "figure-noun", "pos": "noun", "en": "the figure", "nl": "de figuur" },
+    { "concept": "shape-noun", "pos": "noun", "en": "the shape, the figure", "nl": "de gestalte" },
+    { "concept": "fruit-noun", "pos": "noun", "en": "the fruit", "nl": "de vrucht" },
+    { "concept": "distance", "pos": "noun", "en": "the distance", "nl": "de verte" },
+    { "concept": "image", "pos": "noun", "en": "the image, the statue", "nl": "het beeld" },
+    { "concept": "sparkle", "pos": "verb", "en": "to sparkle", "nl": "schitteren" },
+    { "concept": "light-up", "pos": "verb", "en": "to light up", "nl": "verlichten" },
+    { "concept": "stare", "pos": "verb", "en": "to stare", "nl": "staren" },
+    { "concept": "take-out", "pos": "verb", "en": "to take out, to be up to", "nl": "uithalen" },
+    { "concept": "grown-up", "pos": "adjective", "en": "grown-up", "nl": "volwassen" },
+    { "concept": "vague", "pos": "adjective", "en": "vague", "nl": "vaag" },
+    { "concept": "gloomy", "pos": "adjective", "en": "gloomy", "nl": "somber" },
+    { "concept": "in-the-air", "pos": "adverb", "en": "in the air", "nl": "in de lucht" },
+    { "concept": "stand-still", "pos": "verb", "en": "to stand still", "nl": "stilstaan" },
+    { "concept": "step-verb", "pos": "verb", "en": "to step", "nl": "treden" },
+    { "concept": "desperate", "pos": "adjective", "en": "desperate", "nl": "wanhopig" },
+    { "concept": "excite", "pos": "verb", "en": "to excite", "nl": "opwinden" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "It was a [gloomy|sombre|dark|bleak|dreary|dismal] house [without|with no|without any] windows.",
+        "It was a [gloomy|sombre|dark|bleak|dreary|dismal], windowless house.",
+        "It was a windowless, [gloomy|sombre|dark|bleak|dreary|dismal] house."
+      ],
+      "nl": ["Het was een [somber|donker|duister|naargeestig|triest] huis zonder ramen."]
+    },
+    {
+      "id": "s2",
+      "en": [
+        "The [strange|weird|odd] thing was {that} time [stood still|was standing still|stopped|had stopped].",
+        "What was [strange|weird|odd] was that time [stood still|stopped]."
+      ],
+      "nl": [
+        "Het [vreemde|rare|gekke] was dat de tijd [stilstond|stil bleef staan].",
+        "Wat [vreemd|raar|gek] was, was dat de tijd stilstond."
+      ],
+      "tips": { "en-nl": "Dutch needs no word for “thing” here: “het vreemde” is “the strange thing”. The adjective gets -e." }
+    },
+    {
+      "id": "s3",
+      "en": [
+        "A [vague|faint|hazy] [shape|figure|form] [stood|was standing] in the distance.",
+        "There [was|stood] a [vague|faint|hazy] [shape|figure|form] in the distance."
+      ],
+      "nl": [
+        "In de verte stond {er} een vage [gestalte|gedaante|vorm].",
+        "Er stond een vage [gestalte|gedaante|vorm] in de verte.",
+        "Er stond in de verte een vage [gestalte|gedaante|vorm].",
+        "Een vage [gestalte|gedaante|vorm] stond in de verte."
+      ]
+    },
+    {
+      "id": "s4",
+      "en": ["A [golden|gold] [beam|ray|shaft] {of light} [lit up|lit|illuminated] the dark room."],
+      "nl": ["Een gouden [straal|lichtstraal|lichtbundel] verlichtte de [donkere|duistere] kamer."]
+    },
+    {
+      "id": "s5",
+      "en": [
+        "It [seemed|looked] [as if|as though|like] I [was floating|were floating|floated|was hovering] in the air.",
+        "I seemed to [be floating|float] in the air."
+      ],
+      "nl": [
+        "Het leek {wel} [alsof|of] ik in de lucht [zweefde|aan het zweven was].",
+        "Het leek net [alsof|of] ik in de lucht zweefde.",
+        "Het leek [alsof|of] ik zweefde in de lucht.",
+        "Ik leek in de lucht te zweven."
+      ],
+      "tips": { "en-nl": "“Het leek alsof” is “it seemed as if”. After “alsof” the verb goes to the end, and the past tense shows that it was not real." }
+    },
+    {
+      "id": "s6",
+      "en": ["What were those [strange|weird|odd] [figures|characters] [up to|getting up to|doing]?"],
+      "nl": [
+        "Wat [haalden|voerden] die [vreemde|rare] [figuren|gestalten|gedaantes] uit?",
+        "Wat waren die [vreemde|rare] [figuren|gestalten|gedaantes] aan het [uithalen|doen]?",
+        "Waar waren die [vreemde|rare] [figuren|gestalten|gedaantes] mee bezig?"
+      ],
+      "tips": { "en-nl": "“Uithalen” splits: “haalden … uit”. With “wat” it asks what somebody is up to, often something naughty." }
+    },
+    {
+      "id": "s7",
+      "en": ["The man [stared|was staring|gazed] at me [as if|as though|like] he knew me."],
+      "nl": ["De man staarde [naar me|naar mij|me aan|mij aan] alsof hij [me|mij] kende."]
+    },
+    {
+      "id": "s8",
+      "en": ["Even the [thought|idea] of {a} treasure [could not|was not able to] [excite him|thrill him|make him excited|get him excited]."],
+      "nl": ["Zelfs de gedachte aan een schat kon hem niet [opwinden|enthousiast maken]."],
+      "tips": { "en-nl": "English has the thought “of” something. Dutch has “de gedachte aan” something." }
+    },
+    {
+      "id": "s9",
+      "en": [
+        "The fruits [sparkled|glittered|shone] [as if|as though|like] they were {made of} gold.",
+        "The fruit [sparkled|glittered|shone] [as if|as though|like] it was {made of} gold.",
+        "The fruit [sparkled|glittered|shone] [as if|as though] it were {made of} gold.",
+        "The [fruits|fruit] [sparkled|glittered|shone] [as if|as though] made of gold."
+      ],
+      "nl": [
+        "De vruchten [schitterden|glinsterden|fonkelden] alsof ze van goud [waren|waren gemaakt|gemaakt waren].",
+        "De vruchten [schitterden|glinsterden|fonkelden] alsof ze [waren gemaakt|gemaakt waren] van goud.",
+        "Het fruit [schitterde|glinsterde|fonkelde] alsof het van goud [was|was gemaakt|gemaakt was].",
+        "Het fruit [schitterde|glinsterde|fonkelde] alsof het [was gemaakt|gemaakt was] van goud."
+      ]
+    },
+    {
+      "id": "s10",
+      "en": ["The statue [stepped|moved] aside [as if|as though|like] it [was alive|were alive|lived|was living]."],
+      "nl": [
+        "Het [beeld|standbeeld] [trad|stapte|ging] opzij alsof het [leefde|levend was].",
+        "Het [beeld|standbeeld] deed een stap opzij alsof het [leefde|levend was]."
+      ]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Last night I dreamt that I was a child again. I was walking alone through a dark forest. In the distance I saw a small flame. I walked and walked, but the flame stayed just as far away. It seemed as if I was standing still. Then I heard a voice. A grown man was sitting beside a tree, crying. He looked desperate. “I have lost my shadow,” he said. I looked at the ground. I had two! Then I woke up.",
+      "nl": "Vannacht droomde ik dat ik weer een kind was. Ik liep alleen door een donker bos. In de verte zag ik een kleine vlam. Ik liep en liep, maar de vlam bleef even ver weg. Het leek alsof ik stilstond. Toen hoorde ik een stem. Naast een boom zat een volwassen man te huilen. Hij keek wanhopig. “Ik ben mijn schaduw kwijt”, zei hij. Ik keek naar de grond. Ik had er twee! Toen werd ik wakker."
+    },
+    "question": { "en": "Why was the man desperate?", "nl": "Waarom was de man wanhopig?" },
+    "options": {
+      "en": ["He had lost his shadow", "He could not find his house", "He was afraid of the flame"],
+      "nl": ["Hij was zijn schaduw kwijt", "Hij kon zijn huis niet vinden", "Hij was bang voor de vlam"]
+    }
+  }
+}

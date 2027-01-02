@@ -18,6 +18,9 @@ import { typeOf } from '../../publish/types.mjs';
 import { memory } from '../../signal/counts.mjs';
 import { make as counter } from '../../signal/handler.mjs';
 
+/** A word among the tiles. The first word of a sentence stands there with no capital. */
+const tile = w => new RegExp(`^${RegExp.escape(w)}$`, 'i');
+
 const dist = fileURLToPath(new URL('../../dist', import.meta.url)), en = make('en'), A = 'a'.repeat(40), B = 'b'.repeat(40);
 const market = lists.find(l => l.id === 'market'), said = (s, g) => canonical(market.sents.find(x => x.id === s).t[g]);
 const empty = Symbol('an empty folder'), made = [], folder = () => { const f = mkdtempSync(join(tmpdir(), 'offline-')); made.push(f); return f; };
@@ -39,7 +42,7 @@ async function serve(root, change = () => null, count = null) {
   return { root, asked, home: `http://localhost:${port}/`, start: () => start(port), stop: () => new Promise(ok => { server.close(ok); server.closeAllConnections(); }) };
 }
 
-// Gives each file of a release a mark, and makes its service worker name the marked files.
+// Gives each file of a release a mark, leaves out the sound, which the deploy takes from another address, and makes its service worker name the marked files.
 function release(mark) {
   const root = folder();
   cpSync(dist, root, { recursive: true });
@@ -47,7 +50,7 @@ function release(mark) {
   edit('index.html', s => s.replace('<html ', `<html data-page="${mark}" `));
   edit('app.js', s => `${s}\ndocument.documentElement.dataset.script = '${mark}';\n`);
   edit('style.css', s => `${s}\n:root{--release:${mark}}\n`);
-  edit('catalogue.json', s => { const c = JSON.parse(s); c.hasPart[0].name[0]['@value'] = `Market ${mark}`; return JSON.stringify(c); });
+  edit('catalogue.json', s => { const c = JSON.parse(s); c.hasPart[0].name[0]['@value'] = `Market ${mark}`; for (const l of c.hasPart) l.encoding = l.encoding.filter(e => !e.contentUrl.startsWith('large/')); return JSON.stringify(c); });
   edit('sw.js', s => { const [, list] = s.match(/FILES = (\{.*?\n\});/s), files = Object.fromEntries(Object.keys(JSON.parse(list)).map(n => [n, hash(n)])); return s.replace(/VERSION = '\w+'/, `VERSION = '${mark}'`).replace(list, JSON.stringify(files, null, 1)); });
   return root;
 }
@@ -64,7 +67,7 @@ async function steps(page) {
     if (await page.getByText(en('donehead')).count()) break;
     const title = await page.locator('.lesson h2').first().innerText(), prompt = await page.locator('.say').count() ? await page.locator('.say').first().innerText() : '', s = market.sents.find(x => canonical(x.t.en) === prompt || canonical(x.t.nl) === prompt);
     if (title === en('q_passage')) await page.locator('.opts button').getByText(market.read.o.en[0], { exact: true }).click();
-    else if (title === en('q_build', { t: 'Dutch' })) for (const w of canonical(s.t.nl).replace(/[.,!?]/g, '').split(' ')) await page.locator('#pool button').getByText(w, { exact: true }).first().click();
+    else if (title === en('q_build', { t: 'Dutch' })) for (const w of canonical(s.t.nl).replace(/[.,!?]/g, '').split(' ')) await page.locator('#pool button').getByText(tile(w)).first().click();
     else if (title === en('q_speak')) { await page.locator('#self').click(); await page.locator('#y').click(); }
     else await page.locator('#ans').fill(title === en('q_listen') ? said('s2', 'nl') : canonical(canonical(s.t.en) === prompt ? s.t.nl : s.t.en));
     if (await page.locator('#ok').count()) await page.locator('#ok').click();
@@ -198,7 +201,7 @@ for (const engine of ['chromium', 'firefox', 'webkit']) {
     // The device holds the files of the release before, under other names.
     assert.equal(await swap('0123456789'), 3); await net.stop(); await cut(context, page, true);
     await page.reload(); await page.locator('#ans').waitFor(); assert.equal(await page.locator('#ans').inputValue(), 'half an answer');
-    await page.locator('#nav a[href="#learn"]').click(); await ready(page); await page.locator('.book[data-l=market]').getByText(en('here')).waitFor(); await page.locator('#nav a[href="#words"]').click(); await page.getByRole('heading', { name: `${market.title.en}, A1`, exact: true }).waitFor(); await page.locator('#nav a[href="#learn"]').click();
+    await page.locator('#nav a[href="#learn"]').click(); await ready(page); await page.locator('.book[data-l=market]').getByText(en('here')).waitFor(); await page.locator('#nav a[href="#words"]').click(); await page.locator('[data-w=market] summary b').getByText(`${market.title.en}, A1`, { exact: true }).waitFor(); await page.locator('#nav a[href="#learn"]').click();
     await openMarket(page); await page.locator('.learnt .tw').first().waitFor(); assert.equal(await lesson(page), 8);
     await net.start(); await cut(context, page, false); await page.reload(); await page.locator('#nav a').first().waitFor(); await page.waitForFunction(async () => !(await (await caches.open('vocabulator-packs')).keys()).some(r => r.url.includes('.0123456789.')));
     await page.locator('#nav a[href="#learn"]').click(); await openMarket(page); await page.locator('.learnt .tw').first().waitFor();

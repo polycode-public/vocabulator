@@ -1,0 +1,283 @@
+{
+  "id": "faces",
+  "kind": "full",
+  "level": "A2",
+  "topic": "meeting",
+  "channel": "speech",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "A face in the crowd",
+    "nl": "Een gezicht in de menigte"
+  },
+  "can": {
+    "en": "I can describe a face and say whom it looks like.",
+    "nl": "Ik kan een gezicht beschrijven en zeggen op wie iemand lijkt."
+  },
+  "words": [
+    {
+      "concept": "face",
+      "pos": "noun",
+      "en": "the face",
+      "nl": "het gezicht"
+    },
+    {
+      "concept": "nose",
+      "pos": "noun",
+      "en": "the nose",
+      "nl": "de neus"
+    },
+    {
+      "concept": "ear",
+      "pos": "noun",
+      "en": "the ear",
+      "nl": "het oor"
+    },
+    {
+      "concept": "mouth",
+      "pos": "noun",
+      "en": "the mouth",
+      "nl": "de mond"
+    },
+    {
+      "concept": "lip",
+      "pos": "noun",
+      "en": "the lip",
+      "nl": "de lip"
+    },
+    {
+      "concept": "chin",
+      "pos": "noun",
+      "en": "the chin",
+      "nl": "de kin"
+    },
+    {
+      "concept": "cheek",
+      "pos": "noun",
+      "en": "the cheek",
+      "nl": "de wang"
+    },
+    {
+      "concept": "forehead",
+      "pos": "noun",
+      "en": "the forehead",
+      "nl": "het voorhoofd"
+    },
+    {
+      "concept": "beard",
+      "pos": "noun",
+      "en": "the beard",
+      "nl": "de baard"
+    },
+    {
+      "concept": "neck",
+      "pos": "noun",
+      "en": "the neck",
+      "nl": "de hals"
+    },
+    {
+      "concept": "plait",
+      "pos": "noun",
+      "en": "the plait",
+      "nl": "de vlecht"
+    },
+    {
+      "concept": "scar",
+      "pos": "noun",
+      "en": "the scar",
+      "nl": "het litteken"
+    },
+    {
+      "concept": "gentleman",
+      "pos": "noun",
+      "en": "the gentleman",
+      "nl": "de heer"
+    },
+    {
+      "concept": "lady",
+      "pos": "noun",
+      "en": "the lady",
+      "nl": "de dame"
+    },
+    {
+      "concept": "recognise",
+      "pos": "verb",
+      "en": "to recognise",
+      "nl": "herkennen"
+    },
+    {
+      "concept": "bald",
+      "pos": "adjective",
+      "en": "bald",
+      "nl": "kaal"
+    },
+    {
+      "concept": "pale",
+      "pos": "adjective",
+      "en": "pale",
+      "nl": "bleek"
+    },
+    {
+      "concept": "thin",
+      "pos": "adjective",
+      "en": "thin",
+      "nl": "dun"
+    },
+    {
+      "concept": "round",
+      "pos": "adjective",
+      "en": "round",
+      "nl": "rond"
+    },
+    {
+      "concept": "strange-adjective",
+      "pos": "adjective",
+      "en": "strange, odd",
+      "nl": "raar"
+    },
+    {
+      "concept": "nowhere",
+      "pos": "adverb",
+      "en": "nowhere",
+      "nl": "nergens"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "He [has|has got] a round face and a [small|little] mouth."
+      ],
+      "nl": [
+        "Hij heeft een rond gezicht en een [kleine mond|klein mondje]."
+      ]
+    },
+    {
+      "id": "s2",
+      "en": [
+        "My sister [has|has got] two long [plaits|braids]."
+      ],
+      "nl": [
+        "Mijn [zus|zusje] heeft twee lange vlechten."
+      ]
+    },
+    {
+      "id": "s3",
+      "en": [
+        "[Do|Can] you see that man with the [grey|gray] beard?"
+      ],
+      "nl": [
+        "Zie [je|jij] die man met de grijze baard?",
+        "Ziet u die man met de grijze baard?",
+        "Zien jullie die man met de grijze baard?",
+        "[Kun je|Kun jij|Kan je|Kan jij|Kunt u|Kunnen jullie] die man met de grijze baard zien?"
+      ],
+      "tips": {
+        "en-nl": "“Met” works like “with”: “een man met een baard” is a man with a beard. Put what you describe straight after the person."
+      }
+    },
+    {
+      "id": "s4",
+      "en": [
+        "The bald [gentleman|man] [has|has got] a [big|large] red nose."
+      ],
+      "nl": [
+        "De kale [heer|meneer|man] heeft een grote rode neus."
+      ],
+      "tips": {
+        "en-nl": "Before a “de” word, both adjectives take -e: “een grote rode neus”. “Kaal” loses an “a” in “kale”, but the sound stays long."
+      }
+    },
+    {
+      "id": "s5",
+      "en": [
+        "The man with the thin lips never smiles."
+      ],
+      "nl": [
+        "De man met de dunne lippen [glimlacht|lacht] nooit."
+      ]
+    },
+    {
+      "id": "s6",
+      "en": [
+        "She [has|has got] a [small|little] round scar on her forehead."
+      ],
+      "nl": [
+        "[Ze|Zij] heeft een klein rond litteken op haar voorhoofd."
+      ],
+      "tips": {
+        "en-nl": "“Litteken” is a “het” word. After “een”, neither adjective takes -e: “een klein rond litteken”."
+      }
+    },
+    {
+      "id": "s7",
+      "en": [
+        "Why are your cheeks so pale today?"
+      ],
+      "nl": [
+        "Waarom zijn [je|jouw|uw|jullie] wangen [vandaag zo bleek|zo bleek vandaag]?"
+      ]
+    },
+    {
+      "id": "s8",
+      "en": [
+        "I [look like|take after|resemble] my [mother|mum], but I [have|have got] my [father's|dad's] ears."
+      ],
+      "nl": [
+        "Ik lijk op mijn [moeder|mama], maar ik heb de oren van mijn [vader|papa]."
+      ],
+      "tips": {
+        "en-nl": "“To look like” somebody is “lijken op”. To ask about it, put “op” first: “Op wie lijk je?”"
+      }
+    },
+    {
+      "id": "s9",
+      "en": [
+        "I didn't recognise you [with|in] that [strange|odd|weird|funny] hat.",
+        "I didn't recognise you with that [strange|odd|weird|funny] hat on."
+      ],
+      "nl": [
+        "Ik herkende [je|jou|u] niet met die [rare|vreemde|gekke] hoed {op}.",
+        "Ik heb [je|jou|u] niet herkend met die [rare|vreemde|gekke] hoed {op}.",
+        "Met die [rare|vreemde|gekke] hoed {op} herkende ik [je|u] niet."
+      ]
+    },
+    {
+      "id": "s10",
+      "en": [
+        "I can't find the [lady|woman] with the long neck anywhere."
+      ],
+      "nl": [
+        "Ik kan de [dame|mevrouw|vrouw] met de lange [hals|nek] nergens vinden."
+      ],
+      "tips": {
+        "en-nl": "“Nergens” already holds the “not”, so “kan” has no “niet”. It stands near the end, just before the second verb."
+      }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Look, my uncle Peter is standing over there. He's that bald man with the long grey beard. He has a round chin, but you never see it. Everyone says that I look like him. I find that strange, because I have a lot of hair! Only our noses are the same.",
+      "nl": "Kijk, daar staat mijn oom Peter. Hij is die kale man met de lange grijze baard. Hij heeft een ronde kin, maar die zie je nooit. Iedereen zegt dat ik op hem lijk. Dat vind ik raar, want ik heb veel haar! Alleen onze neus is hetzelfde."
+    },
+    "question": {
+      "en": "What is the same about the two faces?",
+      "nl": "Wat is hetzelfde aan de twee gezichten?"
+    },
+    "options": {
+      "en": [
+        "The nose",
+        "The chin",
+        "The beard"
+      ],
+      "nl": [
+        "De neus",
+        "De kin",
+        "De baard"
+      ]
+    }
+  }
+}

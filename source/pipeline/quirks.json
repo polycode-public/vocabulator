@@ -1,0 +1,699 @@
+{
+ "verdicts": {
+  "nodig/title": {
+   "c4db5902afd7fb92": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "nodig/text-1": {
+   "7b56f04550aa28e7": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "nodig/text-2": {
+   "cfa213319489ccbe": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "nodig/text-3": {
+   "4d862001f59f223a": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "nodig/examples": {
+   "7b6a291fe6e71f8a": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "nodig/episode": {
+   "707874730795bc28": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "nodig/question-1": {
+   "b8686db4cda20273": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "nodig/question-2": {
+   "6626f0d63504ceaf": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "nodig/source-1": {
+   "6df3185c7d1e7989": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "nodig/source-2": {
+   "2dc3f5a289e94890": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "pinnen/title": {
+   "30752e4127bad632": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "pinnen/text-1": {
+   "af7d963b9e3be002": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "pinnen/text-2": {
+   "887ec4b670a6b6df": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "pinnen/text-3": {
+   "6aae07429b73f22b": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "pinnen/examples": {
+   "72b9ecaad2f91edc": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "pinnen/episode": {
+   "1c9ac72b63aafd39": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "pinnen/question-1": {
+   "cbc38261647ba1f1": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "pinnen/question-2": {
+   "c0684fddf4377104": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "pinnen/source-1": {
+   "d2000c5942225e9e": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "pinnen/source-2": {
+   "4212d057136f6f1e": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "pinnen/source-3": {
+   "18630c3146013a77": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "pinnen/source-4": {
+   "9be681f053ef10c0": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "u-of-je/title": {
+   "e503bac1ce951952": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "u-of-je/text-1": {
+   "aa22a6ab54515898": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "u-of-je/text-2": {
+   "04aca6a50bfb9b31": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "u-of-je/text-3": {
+   "74faa10a78964eca": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "u-of-je/examples": {
+   "40cfd11d5b9424e2": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "u-of-je/episode": {
+   "35880fd348e72e07": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "u-of-je/question-1": {
+   "a38fbfe06c8404cf": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "u-of-je/question-2": {
+   "457d8e70094535de": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "u-of-je/source-1": {
+   "8d4c4d692a455947": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "u-of-je/source-2": {
+   "550a2cf1a2deba52": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "u-of-je/source-3": {
+   "c7e7297a263c0b94": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "appen/title": {
+   "9dc4a47d82f69a5e": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "appen/text-1": {
+   "5f5f0499aaf226c0": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "appen/text-2": {
+   "1a8d0e2fdded0759": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "appen/text-3": {
+   "aa0c13e8284f1eae": {
+    "a": {
+     "marks": "nyy",
+     "reason": "The tie to source 2 for 'It is an everyday word in the Netherlands' fails: Wiktionary only labels 'appen' as '(Netherlands)' and says nothing about it being an everyday word. The text must say only that it is a word of the Netherlands, or drop the tie."
+    },
+    "b": {
+     "marks": "nyy",
+     "reason": "'It is an everyday word in the Netherlands' rests on source 2, but that source only labels 'appen' as a word of the Netherlands and does not say that it is an everyday word."
+    }
+   },
+   "e2d61c6c89e62cff": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "appen/examples": {
+   "6adf33e7727fefbf": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "appen/episode": {
+   "db9cc1ca4efe6571": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "appen/question-1": {
+   "119fef9438d86431": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "appen/question-2": {
+   "2cc482818406e066": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "appen/source-1": {
+   "51861afadd1833f6": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "appen/source-2": {
+   "ef7d11e2740a02c8": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "tje/title": {
+   "92164cdb1ec7c035": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "tje/text-1": {
+   "952b83aa6f241694": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "tje/text-2": {
+   "3727f07ffb1de593": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "tje/text-3": {
+   "f7292c64d67e296c": {
+    "a": {
+     "marks": "yyn",
+     "reason": "'every word with this ending takes “het”' claims too much, as words such as 'de franje' end in -je and take 'de'. It must be 'every small form with this ending', which is what source 1 says."
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   },
+   "08a19ec99eff4468": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "tje/examples": {
+   "0ba8db92ba57f4d7": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "tje/episode": {
+   "effa3faf91ae3468": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "tje/question-1": {
+   "0badd493746d7366": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "tje/question-2": {
+   "0aeb746602a2426c": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "tje/source-1": {
+   "ed91a616bd9a7230": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "tje/source-2": {
+   "cc8f618a325068cd": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "tje/source-3": {
+   "6a0d49070dc53373": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "half-tien/title": {
+   "64680751600e2276": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "half-tien/text-1": {
+   "a12d5f8993f22d23": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "half-tien/text-2": {
+   "3e835a482f4d8e25": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "half-tien/text-3": {
+   "de6425ef02fdf688": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "half-tien/examples": {
+   "a9c18073f41e610a": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "half-tien/episode": {
+   "41ff1a038b62f64b": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "half-tien/question-1": {
+   "7b69685f1f2da8c9": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "half-tien/question-2": {
+   "6cf977610e0f01a5": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "half-tien/question-3": {
+   "deb15f41283c26b4": {
+    "a": {
+     "marks": "nyy",
+     "reason": "The task asks for the time 'in Dutch words', but the accepted answer 'half 10' writes the hour as a digit. Only 'half tien' must be accepted there."
+    },
+    "b": {
+     "marks": "nyy",
+     "reason": "The task says 'Write 9:30 in Dutch words', but the accepted answer '{Het is|Om} half [tien|10]' also takes 'half 10', which is not in words; only 'half tien' should be accepted there."
+    }
+   },
+   "e2f529512c5c7c18": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "half-tien/source-1": {
+   "11f35dcc268a6d82": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  },
+  "half-tien/source-2": {
+   "dbf51935ee6e4326": {
+    "a": {
+     "marks": "yyy"
+    },
+    "b": {
+     "marks": "yyy"
+    }
+   }
+  }
+ },
+ "trial": {
+  "version": 1,
+  "model": "sonnet",
+  "planted": 12,
+  "parts": 65,
+  "a": {
+   "named": 12,
+   "refused": 2
+  },
+  "b": {
+   "named": 12,
+   "refused": 2
+  }
+ },
+ "prompt": 1,
+ "model": "sonnet"
+}

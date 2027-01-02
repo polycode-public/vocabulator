@@ -1,0 +1,782 @@
+{
+ "list": "laundry",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "housing",
+  "channel": "speech",
+  "title": {
+   "en": "The washing and ironing",
+   "nl": "De was en de strijk"
+  },
+  "can": {
+   "en": "I can talk about jobs in the house and share them.",
+   "nl": "Ik kan over klusjes in huis praten en ze verdelen."
+  },
+  "grammar": "“Wie doet…?” and “Het is jouw beurt om te…”.",
+  "words": [
+   {
+    "concept": "washing",
+    "pos": "noun",
+    "en": "the washing",
+    "nl": "de was"
+   },
+   {
+    "concept": "tumble-dryer",
+    "pos": "noun",
+    "en": "the tumble dryer",
+    "nl": "de wasdroger"
+   },
+   {
+    "concept": "cupboard",
+    "pos": "noun",
+    "en": "the cupboard",
+    "nl": "de kast"
+   },
+   {
+    "concept": "sheet",
+    "pos": "noun",
+    "en": "the sheet",
+    "nl": "het laken"
+   },
+   {
+    "concept": "blanket",
+    "pos": "noun",
+    "en": "the blanket",
+    "nl": "de deken"
+   },
+   {
+    "concept": "pillow",
+    "pos": "noun",
+    "en": "the pillow, the cushion",
+    "nl": "het kussen"
+   },
+   {
+    "concept": "stain",
+    "pos": "noun",
+    "en": "the stain",
+    "nl": "de vlek"
+   },
+   {
+    "concept": "handkerchief",
+    "pos": "noun",
+    "en": "the handkerchief",
+    "nl": "de zakdoek"
+   },
+   {
+    "concept": "trouser-pocket",
+    "pos": "noun",
+    "en": "the trouser pocket",
+    "nl": "de broekzak"
+   },
+   {
+    "concept": "stove",
+    "pos": "noun",
+    "en": "the stove, the heater",
+    "nl": "de kachel"
+   },
+   {
+    "concept": "piece-of-furniture",
+    "pos": "noun",
+    "en": "the piece of furniture",
+    "nl": "het meubel"
+   },
+   {
+    "concept": "windowsill",
+    "pos": "noun",
+    "en": "the windowsill",
+    "nl": "de vensterbank"
+   },
+   {
+    "concept": "dry-verb",
+    "pos": "verb",
+    "en": "to dry",
+    "nl": "drogen"
+   },
+   {
+    "concept": "iron",
+    "pos": "verb",
+    "en": "to iron",
+    "nl": "strijken"
+   },
+   {
+    "concept": "sweep",
+    "pos": "verb",
+    "en": "to sweep",
+    "nl": "vegen"
+   },
+   {
+    "concept": "push-verb",
+    "pos": "verb",
+    "en": "to push, to slide",
+    "nl": "schuiven"
+   },
+   {
+    "concept": "put-on-verb",
+    "pos": "verb",
+    "en": "to put on, to set up",
+    "nl": "opzetten"
+   },
+   {
+    "concept": "regular",
+    "pos": "adjective",
+    "en": "regular",
+    "nl": "regelmatig"
+   },
+   {
+    "concept": "by-itself",
+    "pos": "adverb",
+    "en": "by itself",
+    "nl": "vanzelf"
+   },
+   {
+    "concept": "about-it",
+    "pos": "adverb",
+    "en": "about it, for it",
+    "nl": "erom"
+   },
+   {
+    "concept": "go-down",
+    "pos": "verb",
+    "en": "to go down, to drop",
+    "nl": "zakken"
+   },
+   {
+    "concept": "lift",
+    "pos": "verb",
+    "en": "to lift",
+    "nl": "tillen"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 100237,
+   "seconds": 102,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28660,
+   "seconds": 66,
+   "prompt": 4,
+   "with": [
+    "beach",
+    "palace"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29500,
+   "seconds": 69,
+   "prompt": 4,
+   "with": [
+    "beach",
+    "palace"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 82565,
+   "seconds": 240,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 4162,
+   "seconds": 17,
+   "prompt": 4,
+   "with": [
+    "quarrel",
+    "money",
+    "music",
+    "castle",
+    "palace",
+    "neighbourhood",
+    "zoo"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 4170,
+   "seconds": 17,
+   "prompt": 4,
+   "with": [
+    "quarrel",
+    "money",
+    "music",
+    "castle",
+    "palace",
+    "neighbourhood",
+    "zoo"
+   ]
+  }
+ ],
+ "items": {
+  "w:washing": {
+   "tries": [
+    {
+     "hash": "274769c1e04b8b8b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:tumble-dryer": {
+   "tries": [
+    {
+     "hash": "0cd30fa62b6bb05c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:cupboard": {
+   "tries": [
+    {
+     "hash": "25c438743ff3c5be",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sheet": {
+   "tries": [
+    {
+     "hash": "050779a722c002f6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:blanket": {
+   "tries": [
+    {
+     "hash": "45be886afdebe689",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:pillow": {
+   "tries": [
+    {
+     "hash": "a5455b9554713d75",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:stain": {
+   "tries": [
+    {
+     "hash": "ce98fa28012408b4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:handkerchief": {
+   "tries": [
+    {
+     "hash": "4e1504dd97cce06d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:trouser-pocket": {
+   "tries": [
+    {
+     "hash": "6037687a83b705c0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:stove": {
+   "tries": [
+    {
+     "hash": "46137a88d5c66e9d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:piece-of-furniture": {
+   "tries": [
+    {
+     "hash": "e1ab3387747597a7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:windowsill": {
+   "tries": [
+    {
+     "hash": "1ffc88274f94219e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:dry-verb": {
+   "tries": [
+    {
+     "hash": "6ce13e2cff8ee46e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:iron": {
+   "tries": [
+    {
+     "hash": "7457698afea16df7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sweep": {
+   "tries": [
+    {
+     "hash": "b178d19828189ba6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:push-verb": {
+   "tries": [
+    {
+     "hash": "afa54ddacba04476",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:put-on-verb": {
+   "tries": [
+    {
+     "hash": "5e1c833551b8be43",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:regular": {
+   "tries": [
+    {
+     "hash": "15abd999cb91fc75",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:by-itself": {
+   "tries": [
+    {
+     "hash": "d254c97be7677d31",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:about-it": {
+   "tries": [
+    {
+     "hash": "ed348c2959f92057",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:go-down": {
+   "tries": [
+    {
+     "hash": "4a1a531dd689b49c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:lift": {
+   "tries": [
+    {
+     "hash": "9d7dfb76864bd30e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "b2fcfdfb4c4ce027",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "ce7c71844ba9923a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "bccd1688c14ab257",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "ca4920d88f994f53",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "1e6211e05bf9ef27",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "8dcc5fb0b897ed21",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "f4cb68692ebb2428",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“U heeft een zakdoek in uw broekzak” is missing: only “U hebt” is accepted, and many natives would say “u heeft” first."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“U heeft een zakdoek in uw broekzak” is missing; only “U hebt” is accepted, and “u heeft” is at least as common."
+      }
+     }
+    },
+    {
+     "hash": "5cce9cc1dcf400a5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "7ed44509aac232e5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "1d6f0190a3eda6ac",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "c08734f0f3aa3c4c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "b400148bc5e3d859",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

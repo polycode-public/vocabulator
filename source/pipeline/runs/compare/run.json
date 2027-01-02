@@ -1,0 +1,762 @@
+{
+ "list": "compare",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "shopping",
+  "channel": "speech",
+  "title": {
+   "en": "Which one is better?",
+   "nl": "Welke is beter?"
+  },
+  "can": {
+   "en": "I can compare two things and say which one I want.",
+   "nl": "Ik kan twee dingen vergelijken en zeggen welk ding ik wil."
+  },
+  "grammar": "Comparison: “groter dan”, “het grootst”, “even groot als”, and “beter, best”.",
+  "words": [
+   {
+    "concept": "best",
+    "pos": "adjective",
+    "en": "best",
+    "nl": "best"
+   },
+   {
+    "concept": "high",
+    "pos": "adjective",
+    "en": "high",
+    "nl": "hoog"
+   },
+   {
+    "concept": "low",
+    "pos": "adjective",
+    "en": "low",
+    "nl": "laag"
+   },
+   {
+    "concept": "wide",
+    "pos": "adjective",
+    "en": "wide, broad",
+    "nl": "breed"
+   },
+   {
+    "concept": "narrow",
+    "pos": "adjective",
+    "en": "narrow",
+    "nl": "smal"
+   },
+   {
+    "concept": "strong",
+    "pos": "adjective",
+    "en": "strong",
+    "nl": "sterk"
+   },
+   {
+    "concept": "heavy",
+    "pos": "adjective",
+    "en": "heavy",
+    "nl": "zwaar"
+   },
+   {
+    "concept": "slow",
+    "pos": "adjective",
+    "en": "slow",
+    "nl": "langzaam"
+   },
+   {
+    "concept": "easy",
+    "pos": "adjective",
+    "en": "easy",
+    "nl": "makkelijk"
+   },
+   {
+    "concept": "handy",
+    "pos": "adjective",
+    "en": "handy",
+    "nl": "handig"
+   },
+   {
+    "concept": "modern",
+    "pos": "adjective",
+    "en": "modern",
+    "nl": "modern"
+   },
+   {
+    "concept": "less",
+    "pos": "adverb",
+    "en": "less",
+    "nl": "minder"
+   },
+   {
+    "concept": "different",
+    "pos": "adjective",
+    "en": "different",
+    "nl": "verschillend"
+   },
+   {
+    "concept": "equal",
+    "pos": "adjective",
+    "en": "equal, the same",
+    "nl": "gelijk"
+   },
+   {
+    "concept": "difference",
+    "pos": "noun",
+    "en": "the difference",
+    "nl": "het verschil"
+   },
+   {
+    "concept": "computer",
+    "pos": "noun",
+    "en": "the computer",
+    "nl": "de computer"
+   },
+   {
+    "concept": "device",
+    "pos": "noun",
+    "en": "the device",
+    "nl": "het apparaat"
+   },
+   {
+    "concept": "differ",
+    "pos": "verb",
+    "en": "to differ",
+    "nl": "verschillen"
+   },
+   {
+    "concept": "choose",
+    "pos": "verb",
+    "en": "to choose",
+    "nl": "kiezen"
+   },
+   {
+    "concept": "like",
+    "pos": "conjunction",
+    "en": "like, such as",
+    "nl": "zoals"
+   },
+   {
+    "concept": "not-only",
+    "pos": "adverb",
+    "en": "not only",
+    "nl": "niet alleen"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "opus",
+  "judge": "sonnet"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "opus",
+   "tokens": 94179,
+   "seconds": 82,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 27852,
+   "seconds": 18,
+   "prompt": 4,
+   "with": [
+    "childhood",
+    "jobsearch"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29425,
+   "seconds": 24,
+   "prompt": 4,
+   "with": [
+    "childhood",
+    "jobsearch"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 1845,
+   "seconds": 2,
+   "prompt": 4,
+   "with": [
+    "lost",
+    "newhome",
+    "schoolletter",
+    "childhood",
+    "myself",
+    "jobsearch"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 1883,
+   "seconds": 2,
+   "prompt": 4,
+   "with": [
+    "lost",
+    "newhome",
+    "schoolletter",
+    "childhood",
+    "myself",
+    "jobsearch"
+   ]
+  }
+ ],
+ "items": {
+  "w:best": {
+   "tries": [
+    {
+     "hash": "baa53c70c2192a54",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:high": {
+   "tries": [
+    {
+     "hash": "949f10c9439da239",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:low": {
+   "tries": [
+    {
+     "hash": "5ffa26b373f4c94e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:wide": {
+   "tries": [
+    {
+     "hash": "12eaedb28f6ffc4b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:narrow": {
+   "tries": [
+    {
+     "hash": "b646ee567417000f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:strong": {
+   "tries": [
+    {
+     "hash": "6b694b8e821b3a4e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:heavy": {
+   "tries": [
+    {
+     "hash": "818b32f3a0c0017b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:slow": {
+   "tries": [
+    {
+     "hash": "083001c126849f44",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:easy": {
+   "tries": [
+    {
+     "hash": "e8fd6d500595f6d0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:handy": {
+   "tries": [
+    {
+     "hash": "b6023ce9898ec30e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:modern": {
+   "tries": [
+    {
+     "hash": "e6b518a50448e178",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:less": {
+   "tries": [
+    {
+     "hash": "e9a591b9b408dc9b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:different": {
+   "tries": [
+    {
+     "hash": "b4999abfe11fabaa",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:equal": {
+   "tries": [
+    {
+     "hash": "1deb5f4175c1bd5c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:difference": {
+   "tries": [
+    {
+     "hash": "fe26681e259d9e05",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:computer": {
+   "tries": [
+    {
+     "hash": "de0f491f028146bb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:device": {
+   "tries": [
+    {
+     "hash": "4305e63bf45d0eea",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:differ": {
+   "tries": [
+    {
+     "hash": "beb2603e0ce59f68",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:choose": {
+   "tries": [
+    {
+     "hash": "70fd34d8c8eb0cc2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:like": {
+   "tries": [
+    {
+     "hash": "dabb69666b5e0e2c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:not-only": {
+   "tries": [
+    {
+     "hash": "f5f588c06f83b5aa",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "59fd1ca5161850c1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "4035e800de546478",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "nyyyy",
+       "reason": "The tip says “langzaam” has two a's and “langzamer” one, but they have three and two. It must say that the double “aa” in “langzaam” becomes a single “a” in “langzamer”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "c74a62935d7d5d80",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "fb55b3678f139cfc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "a9cf845b61986d4e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "15bb79619eeb9e99",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "8a177141f8192ff1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "f8b30ce557e0599d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "024f91529caf92e6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "3e47032e67067497",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "85c9477b6b66de3a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The second Dutch pattern accepts only “Een spel”; “Een spelletje zoals dit is het makkelijkst voor kinderen” is missing, although the first pattern allows “spelletje”."
+      }
+     }
+    },
+    {
+     "hash": "3c61034c15e4f99f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "3336dc0aef64ac0d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

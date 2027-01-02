@@ -1,0 +1,802 @@
+{
+ "list": "treasure",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "tales",
+  "channel": "stories",
+  "title": {
+   "en": "The lost treasure",
+   "nl": "De verloren schat"
+  },
+  "can": {
+   "en": "I can read a story about a treasure and guess how it ends.",
+   "nl": "Ik kan een verhaal over een schat lezen en raden hoe het afloopt."
+  },
+  "grammar": "Short sentences in the past, with “toen”, “daarna” and “opeens” in front.",
+  "words": [
+   {
+    "concept": "treasure",
+    "pos": "noun",
+    "en": "the treasure",
+    "nl": "de schat"
+   },
+   {
+    "concept": "gold",
+    "pos": "noun",
+    "en": "the gold",
+    "nl": "het goud"
+   },
+   {
+    "concept": "silver",
+    "pos": "noun",
+    "en": "the silver",
+    "nl": "het zilver"
+   },
+   {
+    "concept": "gold-coin",
+    "pos": "noun",
+    "en": "the gold coin",
+    "nl": "het goudstuk"
+   },
+   {
+    "concept": "coin",
+    "pos": "noun",
+    "en": "the coin",
+    "nl": "de munt"
+   },
+   {
+    "concept": "gem",
+    "pos": "noun",
+    "en": "the gem",
+    "nl": "de edelsteen"
+   },
+   {
+    "concept": "pearl",
+    "pos": "noun",
+    "en": "the pearl",
+    "nl": "de parel"
+   },
+   {
+    "concept": "ring",
+    "pos": "noun",
+    "en": "the ring",
+    "nl": "de ring"
+   },
+   {
+    "concept": "reward",
+    "pos": "noun",
+    "en": "the reward",
+    "nl": "de beloning"
+   },
+   {
+    "concept": "villain",
+    "pos": "noun",
+    "en": "the villain",
+    "nl": "de schurk"
+   },
+   {
+    "concept": "arrow",
+    "pos": "noun",
+    "en": "the arrow",
+    "nl": "de pijl"
+   },
+   {
+    "concept": "sign",
+    "pos": "noun",
+    "en": "the sign",
+    "nl": "het teken"
+   },
+   {
+    "concept": "hole",
+    "pos": "noun",
+    "en": "the hole",
+    "nl": "het gat"
+   },
+   {
+    "concept": "hatch",
+    "pos": "noun",
+    "en": "the hatch, the shutter",
+    "nl": "het luik"
+   },
+   {
+    "concept": "hide",
+    "pos": "verb",
+    "en": "to hide (something)",
+    "nl": "verbergen"
+   },
+   {
+    "concept": "discover",
+    "pos": "verb",
+    "en": "to discover",
+    "nl": "ontdekken"
+   },
+   {
+    "concept": "guess",
+    "pos": "verb",
+    "en": "to guess",
+    "nl": "raden"
+   },
+   {
+    "concept": "rob-verb",
+    "pos": "verb",
+    "en": "to rob, to plunder",
+    "nl": "roven"
+   },
+   {
+    "concept": "loot",
+    "pos": "verb",
+    "en": "to loot",
+    "nl": "plunderen"
+   },
+   {
+    "concept": "reward-verb",
+    "pos": "verb",
+    "en": "to reward",
+    "nl": "belonen"
+   },
+   {
+    "concept": "missing",
+    "pos": "adjective",
+    "en": "missing, lost",
+    "nl": "zoek"
+   },
+   {
+    "concept": "hide-verb",
+    "pos": "verb",
+    "en": "to hide",
+    "nl": "verstoppen"
+   },
+   {
+    "concept": "because-of-which",
+    "pos": "adverb",
+    "en": "because of which",
+    "nl": "waardoor"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 101906,
+   "seconds": 470,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29984,
+   "seconds": 199,
+   "prompt": 4,
+   "with": [
+    "sewing",
+    "crime"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 30317,
+   "seconds": 201,
+   "prompt": 4,
+   "with": [
+    "sewing",
+    "crime"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 87711,
+   "seconds": 633,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 3997,
+   "seconds": 43,
+   "prompt": 4,
+   "with": [
+    "relatives",
+    "sewing",
+    "hallway",
+    "pool",
+    "trouble",
+    "ship"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 4004,
+   "seconds": 43,
+   "prompt": 4,
+   "with": [
+    "relatives",
+    "sewing",
+    "hallway",
+    "pool",
+    "trouble",
+    "ship"
+   ]
+  }
+ ],
+ "items": {
+  "w:treasure": {
+   "tries": [
+    {
+     "hash": "0e1833502c11df6a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:gold": {
+   "tries": [
+    {
+     "hash": "40c3c12d8335d4f1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:silver": {
+   "tries": [
+    {
+     "hash": "708ed5e4c5825533",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:gold-coin": {
+   "tries": [
+    {
+     "hash": "a80641cebf9ec047",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:coin": {
+   "tries": [
+    {
+     "hash": "f32c5ca559b910b6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:gem": {
+   "tries": [
+    {
+     "hash": "16cd5fbcbd406569",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:pearl": {
+   "tries": [
+    {
+     "hash": "da330e35cdfc5656",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:ring": {
+   "tries": [
+    {
+     "hash": "0967ac6e21ea0a30",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:reward": {
+   "tries": [
+    {
+     "hash": "85e77cde3f44cd4a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:villain": {
+   "tries": [
+    {
+     "hash": "db27aa9620f7350f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:arrow": {
+   "tries": [
+    {
+     "hash": "757e1dbad637cdfe",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sign": {
+   "tries": [
+    {
+     "hash": "3cf30a7d881f19ec",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:hole": {
+   "tries": [
+    {
+     "hash": "8b0ac1a5c8a753b8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:hatch": {
+   "tries": [
+    {
+     "hash": "d438c2e33b7f5c69",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:hide": {
+   "tries": [
+    {
+     "hash": "f34fac660a269542",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:discover": {
+   "tries": [
+    {
+     "hash": "fd6fa45a9266875f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:guess": {
+   "tries": [
+    {
+     "hash": "678fb8ba89002841",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:rob-verb": {
+   "tries": [
+    {
+     "hash": "98f6f730eabd7016",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:loot": {
+   "tries": [
+    {
+     "hash": "c22444ff2cfe05a3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:reward-verb": {
+   "tries": [
+    {
+     "hash": "0a759e872264b7b1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:missing": {
+   "tries": [
+    {
+     "hash": "da14e660a2718e18",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:hide-verb": {
+   "tries": [
+    {
+     "hash": "447ffebf607eae93",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:because-of-which": {
+   "tries": [
+    {
+     "hash": "36b52ebcaf1811da",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "c7c6a3fb5aaac9b4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "c3097299f61c3fd4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "45115e5cc6ce6271",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The English answer “shutter” is wrong here: gold and silver lie under a “hatch” or “trapdoor”, not a shutter. The subject-first pattern also lacks “ontdekten” (“We ontdekten toen …”)."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The accepted answer “under the shutter” is wrong here: a “luik” that gold and silver lie under is a hatch or trapdoor, not a shutter."
+      }
+     }
+    },
+    {
+     "hash": "b604cda24d1b51e1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "8b032ce38da88ebf",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "757343d3957c2733",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "330f5a194c2cfee2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "491f8d394dc7f7a3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "32491602c88c65f9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "1aa1605347dfd1c4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "8fd0456cf224a5f7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "3eedb042a0cf4621",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

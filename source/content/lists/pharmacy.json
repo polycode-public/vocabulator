@@ -1,0 +1,293 @@
+{
+  "id": "pharmacy",
+  "kind": "full",
+  "level": "A2",
+  "topic": "health",
+  "channel": "notices",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "At the pharmacy",
+    "nl": "Bij de apotheek"
+  },
+  "can": {
+    "en": "I can read how often to take a medicine and ask for advice.",
+    "nl": "Ik kan lezen hoe vaak ik een medicijn moet innemen en advies vragen."
+  },
+  "words": [
+    {
+      "concept": "pharmacy",
+      "pos": "noun",
+      "en": "the pharmacy, the chemist's",
+      "nl": "de apotheek"
+    },
+    {
+      "concept": "pharmacist",
+      "pos": "noun",
+      "en": "the pharmacist, the chemist",
+      "nl": "de apotheker"
+    },
+    {
+      "concept": "medicine",
+      "pos": "noun",
+      "en": "the medicine",
+      "nl": "het medicijn"
+    },
+    {
+      "concept": "leaflet",
+      "pos": "noun",
+      "en": "the leaflet (with a medicine)",
+      "nl": "de bijsluiter"
+    },
+    {
+      "concept": "advice",
+      "pos": "noun",
+      "en": "the advice",
+      "nl": "het advies"
+    },
+    {
+      "concept": "remedy",
+      "pos": "noun",
+      "en": "the remedy",
+      "nl": "het middel"
+    },
+    {
+      "concept": "use-noun",
+      "pos": "noun",
+      "en": "the use",
+      "nl": "het gebruik"
+    },
+    {
+      "concept": "health",
+      "pos": "noun",
+      "en": "the health",
+      "nl": "de gezondheid"
+    },
+    {
+      "concept": "illness",
+      "pos": "noun",
+      "en": "the illness, the disease",
+      "nl": "de ziekte"
+    },
+    {
+      "concept": "skin",
+      "pos": "noun",
+      "en": "the skin",
+      "nl": "de huid"
+    },
+    {
+      "concept": "take-verb",
+      "pos": "verb",
+      "en": "to take (a medicine)",
+      "nl": "innemen"
+    },
+    {
+      "concept": "swallow",
+      "pos": "verb",
+      "en": "to swallow",
+      "nl": "slikken"
+    },
+    {
+      "concept": "prevent",
+      "pos": "verb",
+      "en": "to prevent",
+      "nl": "voorkomen"
+    },
+    {
+      "concept": "keep",
+      "pos": "verb",
+      "en": "to keep, to store",
+      "nl": "bewaren"
+    },
+    {
+      "concept": "cure",
+      "pos": "verb",
+      "en": "to cure, to heal",
+      "nl": "genezen"
+    },
+    {
+      "concept": "daily",
+      "pos": "adjective",
+      "en": "daily",
+      "nl": "dagelijks"
+    },
+    {
+      "concept": "at-most",
+      "pos": "adjective",
+      "en": "at most",
+      "nl": "maximaal"
+    },
+    {
+      "concept": "at-least",
+      "pos": "adjective",
+      "en": "at least (figures)",
+      "nl": "minimaal"
+    },
+    {
+      "concept": "at-least-adverb",
+      "pos": "adverb",
+      "en": "at least",
+      "nl": "minstens"
+    },
+    {
+      "concept": "cool",
+      "pos": "adjective",
+      "en": "cool",
+      "nl": "koel"
+    },
+    {
+      "concept": "dry",
+      "pos": "adjective",
+      "en": "dry",
+      "nl": "droog"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "Read the [leaflet|package leaflet|information leaflet] before [use|using it|you use it]."
+      ],
+      "nl": [
+        "Lees voor {het} gebruik de bijsluiter.",
+        "Lees de bijsluiter voor {het} gebruik."
+      ],
+      "tips": {
+        "en-nl": "Dutch often puts “voor gebruik” before the thing that you read. English keeps “before use” for the end."
+      }
+    },
+    {
+      "id": "s2",
+      "en": [
+        "Ask the [pharmacist|chemist] for {some} advice."
+      ],
+      "nl": [
+        "Vraag de apotheker om [advies|raad].",
+        "Vraag [advies|raad] aan de apotheker.",
+        "Vraag de apotheker advies."
+      ]
+    },
+    {
+      "id": "s3",
+      "en": [
+        "[Keep|Store] this [medicine|medication] [cool and dry|in a cool, dry place|in a cool and dry place|somewhere cool and dry]."
+      ],
+      "nl": [
+        "[Bewaar|Houd|Hou] dit [medicijn|geneesmiddel] koel en droog.",
+        "Dit [medicijn|geneesmiddel] koel en droog bewaren.",
+        "Bewaar dit [medicijn|geneesmiddel] op een koele[,| en] droge [plaats|plek]."
+      ]
+    },
+    {
+      "id": "s4",
+      "en": [
+        "Clean hands prevent [illness|illnesses|disease|diseases|sickness]."
+      ],
+      "nl": [
+        "Schone handen voorkomen [ziektes|ziekten|ziekte]."
+      ]
+    },
+    {
+      "id": "s5",
+      "en": [
+        "You [must not|may not|cannot|are not allowed to] swallow this [remedy|medicine|medication|product]."
+      ],
+      "nl": [
+        "[U|Je|Jij] mag dit [middel|geneesmiddel|medicijn] niet [slikken|doorslikken|inslikken].",
+        "Dit [middel|geneesmiddel|medicijn] mag [u|je|jij] niet [slikken|doorslikken|inslikken]."
+      ],
+      "tips": {
+        "en-nl": "“Mag niet” means that something is forbidden: “must not”. To say “must”, use “moet”: “u moet wachten”."
+      }
+    },
+    {
+      "id": "s6",
+      "en": [
+        "How [often|many times] [must I|should I|do I have to|do I need to] take this [medicine|medication]?"
+      ],
+      "nl": [
+        "Hoe vaak moet ik dit [medicijn|geneesmiddel] [innemen|nemen|slikken|gebruiken]?",
+        "Hoeveel keer moet ik dit [medicijn|geneesmiddel] [innemen|nemen]?"
+      ]
+    },
+    {
+      "id": "s7",
+      "en": [
+        "Drink at least [one|a] glass of water with this [medicine|medication]."
+      ],
+      "nl": [
+        "Drink [minimaal|minstens|ten minste] [één|een] glas water bij dit [medicijn|geneesmiddel].",
+        "Drink bij dit [medicijn|geneesmiddel] [minimaal|minstens|ten minste] [één|een] glas water."
+      ],
+      "tips": {
+        "en-nl": "The accents in “één” show that it is the number one. Without them, “een” is usually “a”."
+      }
+    },
+    {
+      "id": "s8",
+      "en": [
+        "[At most|Up to|A maximum of|No more than|Maximum] four [pills|tablets] [daily|a day|per day|every day|each day].",
+        "Daily [at most|up to|a maximum of|no more than|maximum] four [pills|tablets]."
+      ],
+      "nl": [
+        "[Dagelijks|Per dag|Elke dag|Iedere dag] [maximaal|hoogstens|ten hoogste|niet meer dan] vier [pillen|tabletten].",
+        "[Maximaal|Hoogstens|Ten hoogste|Niet meer dan] vier [pillen|tabletten] [per dag|dagelijks|elke dag|iedere dag]."
+      ],
+      "tips": {
+        "en-nl": "A short text on a packet often has no verb. “Maximaal” goes directly before the number."
+      }
+    },
+    {
+      "id": "s9",
+      "en": [
+        "This [medicine|medication] [cannot|is not able to] [cure|heal] the [illness|disease|sickness]."
+      ],
+      "nl": [
+        "Dit [medicijn|geneesmiddel] kan de ziekte niet genezen."
+      ]
+    },
+    {
+      "id": "s10",
+      "en": [
+        "Do not drink {any} milk with this [medicine|medication].",
+        "Drink no milk with this [medicine|medication].",
+        "With this [medicine|medication] do not drink {any} milk.",
+        "With this [medicine|medication] drink no milk."
+      ],
+      "nl": [
+        "Drink geen melk bij dit [medicijn|geneesmiddel].",
+        "Drink bij dit [medicijn|geneesmiddel] geen melk.",
+        "Bij dit [medicijn|geneesmiddel] geen melk drinken.",
+        "Geen melk drinken bij dit [medicijn|geneesmiddel]."
+      ],
+      "tips": {
+        "en-nl": "Dutch says “geen melk”, so “no milk”. For a drink that goes with something, Dutch uses “bij”, not “met”."
+      }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "This is how you prevent dry skin. You must use this remedy twice a day, for at least three weeks. You must not swallow it. Do not use hot water, because it makes your skin dry. Is your skin still no better after three weeks? Then ask for advice at the pharmacy. That costs nothing and is good for your health.",
+      "nl": "Zo voorkomt u een droge huid. U moet dit middel twee keer per dag gebruiken, minstens drie weken lang. U mag het niet slikken. Gebruik geen heet water, want dat maakt uw huid droog. Is uw huid na drie weken nog niet beter? Vraag dan advies in de apotheek. Dat kost niets en is goed voor uw gezondheid."
+    },
+    "question": {
+      "en": "How often must you use this remedy?",
+      "nl": "Hoe vaak moet u dit middel gebruiken?"
+    },
+    "options": {
+      "en": [
+        "Twice a day",
+        "Three times a day",
+        "Once a week"
+      ],
+      "nl": [
+        "Twee keer per dag",
+        "Drie keer per dag",
+        "Eén keer per week"
+      ]
+    }
+  }
+}

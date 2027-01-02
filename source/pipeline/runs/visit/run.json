@@ -1,0 +1,1033 @@
+{
+ "list": "visit",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "family",
+  "channel": "texting",
+  "title": {
+   "en": "Our grandparents visit",
+   "nl": "Onze grootouders op bezoek"
+  },
+  "can": {
+   "en": "I can write about my relatives and say who is coming to visit.",
+   "nl": "Ik kan schrijven over mijn familie en zeggen wie er op bezoek komt."
+  },
+  "grammar": "“Ons” and “onze”, and the other words that say whose something is.",
+  "words": [
+   {
+    "concept": "grandpa",
+    "pos": "noun",
+    "en": "the grandpa",
+    "nl": "de opa"
+   },
+   {
+    "concept": "grandparent",
+    "pos": "noun",
+    "en": "the grandparent",
+    "nl": "de grootouder"
+   },
+   {
+    "concept": "uncle",
+    "pos": "noun",
+    "en": "the uncle",
+    "nl": "de oom"
+   },
+   {
+    "concept": "aunt",
+    "pos": "noun",
+    "en": "the aunt",
+    "nl": "de tante"
+   },
+   {
+    "concept": "cousin",
+    "pos": "noun",
+    "en": "the cousin, the nephew",
+    "nl": "de neef"
+   },
+   {
+    "concept": "cousin-noun",
+    "pos": "noun",
+    "en": "the cousin, the niece",
+    "nl": "de nicht"
+   },
+   {
+    "concept": "relative",
+    "pos": "noun",
+    "en": "the relative",
+    "nl": "het familielid"
+   },
+   {
+    "concept": "family-noun",
+    "pos": "noun",
+    "en": "the family (parents and children)",
+    "nl": "het gezin"
+   },
+   {
+    "concept": "baby",
+    "pos": "noun",
+    "en": "the baby",
+    "nl": "de baby"
+   },
+   {
+    "concept": "birthday",
+    "pos": "noun",
+    "en": "the birthday",
+    "nl": "de verjaardag"
+   },
+   {
+    "concept": "visit",
+    "pos": "noun",
+    "en": "the visit",
+    "nl": "het bezoek"
+   },
+   {
+    "concept": "visitors",
+    "pos": "noun",
+    "en": "the visitors",
+    "nl": "de visite"
+   },
+   {
+    "concept": "age",
+    "pos": "noun",
+    "en": "the age",
+    "nl": "de leeftijd"
+   },
+   {
+    "concept": "pet",
+    "pos": "noun",
+    "en": "the pet",
+    "nl": "het huisdier"
+   },
+   {
+    "concept": "our-determiner",
+    "pos": "determiner",
+    "en": "our",
+    "nl": "onze"
+   },
+   {
+    "concept": "born",
+    "pos": "adjective",
+    "en": "born",
+    "nl": "geboren"
+   },
+   {
+    "concept": "cosy",
+    "pos": "adjective",
+    "en": "cosy, fun",
+    "nl": "gezellig"
+   },
+   {
+    "concept": "visit-verb",
+    "pos": "verb",
+    "en": "to visit",
+    "nl": "bezoeken"
+   },
+   {
+    "concept": "stay-verb",
+    "pos": "verb",
+    "en": "to stay (the night)",
+    "nl": "logeren"
+   },
+   {
+    "concept": "both-determiner",
+    "pos": "determiner",
+    "en": "both",
+    "nl": "beide"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "opus",
+  "judge": "sonnet"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "opus",
+   "tokens": 105512,
+   "seconds": 86,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 31304,
+   "seconds": 21,
+   "prompt": 4,
+   "with": [
+    "yesterday",
+    "backhome"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 30622,
+   "seconds": 23,
+   "prompt": 4,
+   "with": [
+    "yesterday",
+    "backhome"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 26849,
+   "seconds": 17,
+   "prompt": 4,
+   "with": [
+    "colours",
+    "yesterday",
+    "seasons",
+    "bignumbers",
+    "backhome"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 27161,
+   "seconds": 18,
+   "prompt": 4,
+   "with": [
+    "colours",
+    "yesterday",
+    "seasons",
+    "bignumbers",
+    "backhome"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 44978,
+   "seconds": 14,
+   "prompt": 4,
+   "with": [
+    "colours",
+    "yesterday"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 45505,
+   "seconds": 17,
+   "prompt": 4,
+   "with": [
+    "colours",
+    "yesterday"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 37635,
+   "seconds": 14,
+   "prompt": 4,
+   "with": [
+    "colours",
+    "yesterday"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 37539,
+   "seconds": 13,
+   "prompt": 4,
+   "with": [
+    "colours",
+    "yesterday"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 36023,
+   "seconds": 6,
+   "prompt": 4,
+   "with": [
+    "yesterday"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 36128,
+   "seconds": 7,
+   "prompt": 4,
+   "with": [
+    "yesterday"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 2811,
+   "seconds": 3,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "castle",
+    "because",
+    "dinner",
+    "love",
+    "tears",
+    "marsh",
+    "hallway",
+    "yesterday",
+    "backhome",
+    "myself",
+    "jobsearch",
+    "schoolletter",
+    "newhome",
+    "faces",
+    "farm",
+    "zoo",
+    "body",
+    "character",
+    "trouble",
+    "caliph"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 2722,
+   "seconds": 2,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "castle",
+    "because",
+    "dinner",
+    "love",
+    "tears",
+    "marsh",
+    "hallway",
+    "yesterday",
+    "backhome",
+    "myself",
+    "jobsearch",
+    "schoolletter",
+    "newhome",
+    "faces",
+    "farm",
+    "zoo",
+    "body",
+    "character",
+    "trouble",
+    "caliph"
+   ]
+  }
+ ],
+ "items": {
+  "w:grandpa": {
+   "tries": [
+    {
+     "hash": "a035238dd2c7f8e8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:grandparent": {
+   "tries": [
+    {
+     "hash": "d1d1c6b74c255907",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:uncle": {
+   "tries": [
+    {
+     "hash": "ced6a7c6a1b8d4b9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:aunt": {
+   "tries": [
+    {
+     "hash": "4aa7bd65df847fff",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:cousin": {
+   "tries": [
+    {
+     "hash": "098d24c6f8238e24",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:cousin-noun": {
+   "tries": [
+    {
+     "hash": "c5e747411d7d79d9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:relative": {
+   "tries": [
+    {
+     "hash": "3caf820f15207a91",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:family-noun": {
+   "tries": [
+    {
+     "hash": "0f9df793fbedf4e6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:baby": {
+   "tries": [
+    {
+     "hash": "956d572f59d91c5d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:birthday": {
+   "tries": [
+    {
+     "hash": "8f348f6691df2fdd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:visit": {
+   "tries": [
+    {
+     "hash": "6117042f9736c6c7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:visitors": {
+   "tries": [
+    {
+     "hash": "f41325e802445f5b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:age": {
+   "tries": [
+    {
+     "hash": "18d838dc2f10c424",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:pet": {
+   "tries": [
+    {
+     "hash": "9f368b6fb04a6484",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:our-determiner": {
+   "tries": [
+    {
+     "hash": "5b2adeea8fdfe408",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:born": {
+   "tries": [
+    {
+     "hash": "905c8264942a52e9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:cosy": {
+   "tries": [
+    {
+     "hash": "6301136eef2f7597",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:visit-verb": {
+   "tries": [
+    {
+     "hash": "29c5c353cd8abea8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:stay-verb": {
+   "tries": [
+    {
+     "hash": "6fd1c5e94444dd3e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:both-determiner": {
+   "tries": [
+    {
+     "hash": "9b06aa458244c879",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "a5becd447ff02c86",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "2ad454550ec8b3c7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "faa86740aac6a207",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "2d3093444357cae4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "English accepts “cannot come”, but Dutch does not accept the just as common “dus we kunnen niet komen”."
+      }
+     }
+    },
+    {
+     "hash": "e219e6194576b25d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The second Dutch pattern has only “dus we”, so “…, dus wij komen niet” is refused; it must be “dus [we|wij]”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "8e1d294b6bd35b3c",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The common “We are having people round/over today” is missing, and so is “Vandaag krijgen we visite/bezoek/gasten”."
+      }
+     }
+    },
+    {
+     "hash": "a2f22b5fa7bd4fe9",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "972874803dd94b43",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“uw opa” is missing: the Dutch accepts “je”, “jouw” and “jullie” but not polite “uw”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "6f93574c4c1eb369",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "184f130d22c3eb2a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "Polite “u” is missing: “Is Sem familie van u?” must be accepted."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "English accepts “Are you related to Sem?”, but Dutch does not accept the very common matching “Ben je familie van Sem?”."
+      }
+     }
+    },
+    {
+     "hash": "a9f2aa8d80347d7a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "992d6a3f5bec2240",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "88f8ce1ed76a6647",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“uw tante” is missing: the Dutch accepts “je”, “jouw” and “jullie” but not polite “uw”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "db16ba5f64dc0630",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“Is your aunt coming to stay {with us}?”, the usual British answer for “Komt je tante bij ons logeren?”, is missing; also “Is your aunt sleeping with us?” is unnatural and suggestive and should not be accepted."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“Is your aunt coming to stay (with us)?” is missing; it is what many British speakers would say first, especially for “Komt je tante bij ons logeren?”."
+      }
+     }
+    },
+    {
+     "hash": "d92de738c61fc852",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "efb4447012d9261e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The inverted forms with “gaan” are missing, e.g. “Zondag gaan beide kinderen naar hun opa” / “... bij hun opa op bezoek”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "cf496b80649948dd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The very common “De kinderen gaan {op} zondag allebei …” (“De kinderen bezoeken {op} zondag allebei hun opa”) is missing from the Dutch answers."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "Common answers are missing: “De kinderen gaan zondag allebei naar hun opa”, “Beide kinderen gaan zondag hun opa bezoeken”, and in English “are going to visit” and “are going to their grandad’s”."
+      }
+     }
+    },
+    {
+     "hash": "4859302f169cea55",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The very common “We gaan vandaag bij beide/allebei de oma’s langs” is missing; many natives would give it first for “We are seeing both grandmas today”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“allebei de” is missing from the “op bezoek” forms: “We gaan vandaag bij allebei de oma’s op bezoek” and “We gaan vandaag op bezoek bij allebei de oma’s” must be accepted, as the “beide” forms are."
+      }
+     }
+    },
+    {
+     "hash": "c430166e44b1a62e",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "Common answers are missing: Dutch “allebei onze oma’s” (e.g. “We gaan vandaag bij allebei onze oma’s langs”) and English “We are going to see both our grandmas today”, although the “both (of) our” row allows other verb forms."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“We are going to see both (of) our grandmas today” is missing: “are going to see” is accepted only without “our”, and the “both our” pattern also lacks “grannies”."
+      }
+     }
+    },
+    {
+     "hash": "67f8317fd13b852c",
+     "life": 3,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "023bca06098ab6b3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "2d047db1bd907267",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "541c4782131a934c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "s4",
+   "life": 1,
+   "text": "A sentence pair. Level A2, channel texting.\nDutch:\n  - [We|Wij] hebben vandaag [visite|bezoek|gasten], dus [we|wij] [komen niet|kunnen niet komen].\n  - [We|Wij] hebben [visite|bezoek|gasten] vandaag, dus we [komen niet|kunnen niet komen].\n  - Vandaag hebben [we|wij] [visite|bezoek|gasten], dus [we|wij] [komen niet|kunnen niet komen].\nEnglish:\n  - We have {got} [visitors|guests|company] today, so we [are not coming|will not come|will not be coming|cannot come].\nTip for the learner: “Visite” is singular and has no “een” here. It can be one visitor or ten.",
+   "reasons": [
+    "The second Dutch pattern has only “dus we”, so “…, dus wij komen niet” is refused; it must be “dus [we|wij]”."
+   ]
+  },
+  {
+   "item": "s8",
+   "life": 1,
+   "text": "A sentence pair. Level A2, channel texting.\nDutch:\n  - [Logeert|Slaapt|Overnacht] [je|jouw|jullie|uw] tante bij ons?\n  - [Komt|Blijft] [je|jouw|jullie|uw] tante bij ons [logeren|slapen]?\nEnglish:\n  - Is your [aunt|auntie] [staying the night|staying over|staying|sleeping] [with us|at ours|at our place|at our house]?\n  - Will your aunt stay {the night} [with us|at ours]?\nTip for the learner: “With us”, in the sense of “in our home”, is “bij ons”, not “met ons”.",
+   "reasons": [
+    "“Is your aunt coming to stay {with us}?”, the usual British answer for “Komt je tante bij ons logeren?”, is missing; also “Is your aunt sleeping with us?” is unnatural and suggestive and should not be accepted.",
+    "“Is your aunt coming to stay (with us)?” is missing; it is what many British speakers would say first, especially for “Komt je tante bij ons logeren?”."
+   ]
+  },
+  {
+   "item": "s9",
+   "life": 1,
+   "text": "A sentence pair. Level A2, channel texting.\nDutch:\n  - [Beide|De beide|Allebei de] kinderen bezoeken {op} zondag hun [opa|grootvader].\n  - {Op} zondag bezoeken [beide|de beide|allebei de] kinderen hun [opa|grootvader].\n  - [Beide|Allebei de] kinderen gaan {op} zondag [bij hun opa op bezoek|op bezoek bij hun opa|naar hun opa].\n  - {Op} zondag gaan [beide|allebei de] kinderen [bij hun opa op bezoek|op bezoek bij hun opa|naar hun opa].\nEnglish:\n  - Both [children|kids] [are visiting|visit|will visit] their [grandpa|grandad|grandfather] {on} Sunday.",
+   "reasons": [
+    "The very common “De kinderen gaan {op} zondag allebei …” (“De kinderen bezoeken {op} zondag allebei hun opa”) is missing from the Dutch answers.",
+    "Common answers are missing: “De kinderen gaan zondag allebei naar hun opa”, “Beide kinderen gaan zondag hun opa bezoeken”, and in English “are going to visit” and “are going to their grandad’s”."
+   ]
+  },
+  {
+   "item": "s9",
+   "life": 2,
+   "text": "A sentence pair. Level A2, channel texting.\nDutch:\n  - [We|Wij] bezoeken vandaag [beide|allebei de|onze beide] [oma’s|grootmoeders].\n  - Vandaag bezoeken [we|wij] [beide|allebei de|onze beide] [oma’s|grootmoeders].\n  - [We|Wij] gaan vandaag [beide|allebei de] [oma’s|grootmoeders] bezoeken.\n  - [We|Wij] gaan vandaag naar [beide|allebei de] oma’s.\n  - [We|Wij] gaan vandaag bij [beide|allebei de] oma’s [langs|op bezoek].\n  - [We|Wij] gaan vandaag op bezoek bij [beide|allebei de] oma’s.\n  - Vandaag gaan [we|wij] bij [beide|allebei de] oma’s [langs|op bezoek].\n  - Vandaag gaan [we|wij] naar [beide|allebei de] oma’s.\nEnglish:\n  - We [are visiting|visit|will visit|are going to visit|are seeing|are going to see] both [grandmas|grandmothers|grannies|grans] today.\n  - We [are visiting|are going to visit|are seeing] both {of} our [grandmas|grandmothers|grans] today.",
+   "reasons": [
+    "Common answers are missing: Dutch “allebei onze oma’s” (e.g. “We gaan vandaag bij allebei onze oma’s langs”) and English “We are going to see both our grandmas today”, although the “both (of) our” row allows other verb forms.",
+    "“We are going to see both (of) our grandmas today” is missing: “are going to see” is accepted only without “our”, and the “both our” pattern also lacks “grannies”."
+   ]
+  }
+ ],
+ "code": 1
+}

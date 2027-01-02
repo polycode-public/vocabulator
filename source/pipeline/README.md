@@ -21,7 +21,7 @@ Behind a proxy, put `NODE_USE_ENV_PROXY=1` before it. It needs `bzip2`. The down
 
 `sources.json` has the addresses and the hashes. A file with another hash is refused.
 
-**Wiktionary.** The whole dump has 1.7 GB, and Wikimedia deletes it after some months. A page at a revision stays. So we read the pages of the course's words alone: the 569 words at A1, the words of the allotment, and each Dutch word of the lists and the posts. `wiktionary.mjs` reads the wikitext by itself. It names each template that it does not know, and leaves that meaning out. A word with no Dutch page stands under `missing`. A plural that OpenTaal does not have is left out.
+**Wiktionary.** The whole dump has 1.7 GB, and Wikimedia deletes it after some months. A page at a revision stays. So we read the pages of the course's words alone: the 569 words at A1, the words of the allotments, and each Dutch word of the lists and the posts. `wiktionary.mjs` reads the wikitext by itself. It names each template that it does not know, and leaves that meaning out. A word with no Dutch page stands under `missing`. A plural that OpenTaal does not have is left out.
 
 **Tatoeba.** It makes new files each week and keeps no dated copy, so the pin is the sentence. When Tatoeba has changed or dropped one, the command names it and keeps ours.
 
@@ -65,9 +65,9 @@ Each message names the file and the place, and says what to correct.
 
 ## The way of a list
 
-A writer on Opus writes the list. The checks by code read it. Two judges on Sonnet, each with a clean context, read each question by itself. Two yeses pass a question. A fault goes back to a corrector once. After a second no the question is dropped, and a new one takes its place by the same way. When a place has lost three questions, a person looks at it.
+A writer on Opus writes the list. The checks by code read it. Two judges on Sonnet, each with a clean context, read each question by itself. Two yeses pass a question. A fault goes back to a corrector once. After a second no the question is dropped, and a new one takes its place by the same way. When a place has lost three questions, a person looks at it, writes a new one there, and goes on with `node pipeline/write.mjs decided <id> <question>`.
 
-Most tokens of an agent are its fixed start. So one pair of judges reads the questions of up to three lists, at most 105 questions, in one file. Corrected questions go together from any number of lists, up to 30 questions.
+Most tokens of an agent are its fixed start. So one pair of judges reads the questions of up to three lists, at most 105 questions, in one file. Corrected questions go with the next full lists, from any number of lists, or together alone, up to 60 questions. So name the lists with corrections and the new ones in one `next`.
 
 The steps, from the folder `source/`:
 
@@ -121,7 +121,7 @@ Two workers do not see each other's lists. After the join, pin the pages of the 
 
 ### The allotment
 
-`../build/allotment.mjs` reads it, and it alone knows the form. The file is `../levels/allotment/a1.json`, and its name is the level. [The README of the content](../content/README.md) describes it. `drafts` takes `n` as the number of the list when that number is free, and else the next free one.
+`../build/allotment.mjs` reads it, and it alone knows the form. The files are `../levels/allotment/a1.json` and `a2.json`, and a name is the level. [The README of the content](../content/README.md) describes it. `drafts` takes `n` as the number of the list when that number is free, and else the next free one.
 
 A plan takes the courses, the licence and the credit from the allotment, and the check compares the list with them. So a run file has that licence too: its plan holds the same words.
 
@@ -141,6 +141,8 @@ One list of 31 questions was written and judged as a trial. An agent took 70,000
 
 **Measured.** The 28 lists took 8.3 million tokens, so 0.3 million a list, and about 80 minutes of agent time. The first six took 0.36 million a list. That is more than the table says, because small last looks cost as much as large ones: a pair of judges for two questions takes 142,000. Keep three lists in step, and send their corrected questions at one time.
 
+**A2.** The 72 lists took 22.7 million tokens, so 0.32 million a list, and the trial of the judges took 0.38 million more. 59 questions were dropped. Two things cost the most: a last look at one or two questions, and a sentence with many natural translations, which the judges send back again and again. A sentence with one plain translation passes at once.
+
 With judges for one list at a time it would be 12.3 million. A question that is dropped costs one more corrector and one more look.
 
 ### What the files hold
@@ -151,6 +153,7 @@ With judges for one list at a time it would be 12.3 million. A question that is 
 | `runs/<id>/run.json` | The plan, each verdict of each judge, the questions that were dropped, the models, the versions of the prompts, the tokens and the seconds. Judges that read for several lists count for each one by its share of the questions, and `with` names the others |
 | `runs/<trial>/trial.json` | A trial of the judges: the questions and the key |
 | `runs/<trial>/reports.json` | A trial of the judge of the reports, by kind |
+| `runs/corrections.json` | The verdicts on the corrections that Claude found |
 | `runs/scores.json` | What each judge scored in each trial |
 
 The files that an agent reads are made in a folder outside the repository, `vocabulator-pipeline` in the folder for temporary files. `VOCABULATOR_WORK` names another one. A judge's file holds the prompt and the questions. Each question has a number that means nothing, its level and its channel. The questions of the lists are mixed, in an order that differs for each judge, and no list is named. `next` takes the verdicts back to the record of each list.
@@ -180,3 +183,13 @@ A planted fault counts as named only when the judge puts its `n` at the right ki
 ### What the tests hold to
 
 `npm test` fails when a list of the content holds a planted question, and when a list is published with no two yeses for each question, or with judges that no trial has shown to be good enough. The six lists of the preview are the exception: they are older than the judges. `exceptions.json` names them.
+
+## The quirks
+
+Two judges check each quirk of `../build/posts.mjs` too, with the prompt `prompts/quirks.md`. They read the text beside the pages that it names as its sources, and give three marks: is it true, is the language right, and does it claim no more than is so.
+
+1. Save the text of each source in a folder outside the repository, as `<id>-<number>.txt`. We keep no copy of these pages, because they have owners.
+2. `node pipeline/quirks.mjs ask <folder>` writes a prompt for each judge, for the parts with no two yeses. Start both, as for a list.
+3. `node pipeline/quirks.mjs take <folder>` puts the verdicts in `quirks.json` and names each fault. Correct it in the record, and go back to step 2.
+
+With `--planted`, `ask` puts 12 known faults in the text, and `take` says how many each judge named. Do that for each new version of the prompt. `npm test` fails when a part has no two yeses for its present text.

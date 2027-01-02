@@ -61,7 +61,7 @@ test('a new device shows words on Words, and asks for no more than one list', as
   const words = l => catalogue().hasPart.find(p => p.identifier === l).numberOfWords;
   assert.equal(await page.locator('#wl .w').count(), words('hello'));
   assert.deepEqual([...new Set(asked.filter(u => u.startsWith('packs/items-')).map(u => u.split('.')[0]))], [`packs/items-${COURSE}-hello`]);
-  await page.locator('[data-g=family]').click();
+  await page.locator('[data-w=family] summary').click();
   await page.locator('#wl .w').nth(words('hello') + words('family') - 1).waitFor();
 });
 
@@ -144,4 +144,16 @@ test('after a link, Progress shows no percentage until this device has an answer
   await view(page, 'progress');
   assert.match(await page.locator('.nums').innerText(), /%/);
   await page.locator('.day').waitFor();
+});
+
+test('a first visit asks for no file of levels, in the full course and in a short one, and each list stands under its level', async t => {
+  const { page, asked } = await device(t, s), levels = () => asked.filter(u => u.startsWith('packs/levels'));
+  await page.waitForTimeout(500);
+  assert.deepEqual(levels(), []);
+  await page.evaluate(() => new Promise((ok, no) => { const r = indexedDB.open('vocabulator'); r.onerror = no; r.onsuccess = () => { const x = r.result.transaction('kv', 'readwrite'), kv = x.objectStore('kv'), q = kv.get('settings'); q.onsuccess = () => kv.put({ ...q.result, home: 'es', target: 'nl' }, 'settings'); x.oncomplete = () => { r.result.close(); ok(); }; }; }));
+  await page.reload();
+  await page.locator('.book[data-l=late]').waitFor();
+  assert.deepEqual(await page.locator('section:has(> .lv):has([data-l=late]) h2').allInnerTexts(), ['A2']);
+  await page.waitForTimeout(500);
+  assert.deepEqual(levels(), []);
 });

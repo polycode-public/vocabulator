@@ -1,0 +1,744 @@
+{
+ "list": "trades",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "work",
+  "channel": "speech",
+  "title": {
+   "en": "What do you want to be?",
+   "nl": "Wat wil je worden?"
+  },
+  "can": {
+   "en": "I can say what work people do and what I would like to be.",
+   "nl": "Ik kan zeggen welk werk mensen doen en wat ik wil worden."
+  },
+  "grammar": "“Worden” for a job with no article: “Zij wordt kok.”",
+  "words": [
+   {
+    "concept": "baker",
+    "pos": "noun",
+    "en": "the baker",
+    "nl": "de bakker"
+   },
+   {
+    "concept": "cook-noun",
+    "pos": "noun",
+    "en": "the cook",
+    "nl": "de kok"
+   },
+   {
+    "concept": "painter",
+    "pos": "noun",
+    "en": "the painter",
+    "nl": "de schilder"
+   },
+   {
+    "concept": "carpenter",
+    "pos": "noun",
+    "en": "the carpenter",
+    "nl": "de timmerman"
+   },
+   {
+    "concept": "gardener",
+    "pos": "noun",
+    "en": "the gardener",
+    "nl": "de tuinman"
+   },
+   {
+    "concept": "police-officer",
+    "pos": "noun",
+    "en": "the police officer",
+    "nl": "de agent"
+   },
+   {
+    "concept": "writer",
+    "pos": "noun",
+    "en": "the writer",
+    "nl": "de schrijver"
+   },
+   {
+    "concept": "conductor",
+    "pos": "noun",
+    "en": "the conductor",
+    "nl": "de conducteur"
+   },
+   {
+    "concept": "soldier",
+    "pos": "noun",
+    "en": "the soldier",
+    "nl": "de soldaat"
+   },
+   {
+    "concept": "farmer",
+    "pos": "noun",
+    "en": "the farmer",
+    "nl": "de boer"
+   },
+   {
+    "concept": "leader",
+    "pos": "noun",
+    "en": "the leader",
+    "nl": "de leider"
+   },
+   {
+    "concept": "dream",
+    "pos": "noun",
+    "en": "the dream",
+    "nl": "de droom"
+   },
+   {
+    "concept": "dream-verb",
+    "pos": "verb",
+    "en": "to dream",
+    "nl": "dromen"
+   },
+   {
+    "concept": "build",
+    "pos": "verb",
+    "en": "to build",
+    "nl": "bouwen"
+   },
+   {
+    "concept": "serve",
+    "pos": "verb",
+    "en": "to serve",
+    "nl": "bedienen"
+   },
+   {
+    "concept": "decide-verb",
+    "pos": "verb",
+    "en": "to decide (firmly)",
+    "nl": "besluiten"
+   },
+   {
+    "concept": "call-noemen",
+    "pos": "verb",
+    "en": "to call, to name",
+    "nl": "noemen"
+   },
+   {
+    "concept": "even",
+    "pos": "adverb",
+    "en": "even",
+    "nl": "zelfs"
+   },
+   {
+    "concept": "not-yet-a",
+    "pos": "determiner",
+    "en": "not yet a",
+    "nl": "nog geen"
+   },
+   {
+    "concept": "famous",
+    "pos": "adjective",
+    "en": "famous",
+    "nl": "beroemd"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 98061,
+   "seconds": 544,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28382,
+   "seconds": 221,
+   "prompt": 4,
+   "with": [
+    "accident",
+    "witch"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28916,
+   "seconds": 225,
+   "prompt": 4,
+   "with": [
+    "accident",
+    "witch"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 92578,
+   "seconds": 689,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 3139,
+   "seconds": 35,
+   "prompt": 4,
+   "with": [
+    "goodnews",
+    "worries",
+    "match",
+    "chat",
+    "townhall",
+    "repairs",
+    "trip",
+    "accident",
+    "pharmacy",
+    "farm"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 3141,
+   "seconds": 35,
+   "prompt": 4,
+   "with": [
+    "goodnews",
+    "worries",
+    "match",
+    "chat",
+    "townhall",
+    "repairs",
+    "trip",
+    "accident",
+    "pharmacy",
+    "farm"
+   ]
+  }
+ ],
+ "items": {
+  "w:baker": {
+   "tries": [
+    {
+     "hash": "e28031397a384316",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:cook-noun": {
+   "tries": [
+    {
+     "hash": "f4b4125c5386cee5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:painter": {
+   "tries": [
+    {
+     "hash": "9563bbce9229cc35",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:carpenter": {
+   "tries": [
+    {
+     "hash": "e4de4486c286de3f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:gardener": {
+   "tries": [
+    {
+     "hash": "dcbdffca782e10b3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:police-officer": {
+   "tries": [
+    {
+     "hash": "87f34c3fbf28a2d7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:writer": {
+   "tries": [
+    {
+     "hash": "589bf68a901bff38",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:conductor": {
+   "tries": [
+    {
+     "hash": "a836ad73a649f92a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:soldier": {
+   "tries": [
+    {
+     "hash": "bec61ac0ec38f337",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:farmer": {
+   "tries": [
+    {
+     "hash": "770edb9107e2f929",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:leader": {
+   "tries": [
+    {
+     "hash": "02c8a8e44351c833",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:dream": {
+   "tries": [
+    {
+     "hash": "e700c305b56c5ef5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:dream-verb": {
+   "tries": [
+    {
+     "hash": "6a0f8244b05fe13c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:build": {
+   "tries": [
+    {
+     "hash": "839fa2aac2a663c3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:serve": {
+   "tries": [
+    {
+     "hash": "48191da1b6d5e06a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:decide-verb": {
+   "tries": [
+    {
+     "hash": "b4cadd2a28ffc0d9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yynyn",
+       "reason": "“to decide (firmly)” is misleading: “besluiten” simply means “to decide”, with no sense of firmness, so “(firmly)” must go."
+      },
+      "b": {
+       "marks": "yynyn",
+       "reason": "“To decide (firmly)” adds a nuance that “besluiten” does not have; the English must be just “to decide”."
+      }
+     }
+    },
+    {
+     "hash": "1ea74e7c8e6fd85d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:call-noemen": {
+   "tries": [
+    {
+     "hash": "4531a334bc98a957",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:even": {
+   "tries": [
+    {
+     "hash": "9fc1bba7d5560c72",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:not-yet-a": {
+   "tries": [
+    {
+     "hash": "a9fe44dc50352355",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:famous": {
+   "tries": [
+    {
+     "hash": "571120c7fdf13bd2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "4dc66a38f73ab67b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "2d4454f0e7be8c2a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "b4593c150975e26a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "f413b86d17c8bc41",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "82d135f553972919",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "e5c8758edf14ccd9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "0c9820a27c388a33",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "592bdbd5ce663387",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "2ec68c229c31edbc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "93c85f91b15d9e9d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "ed11b8c0dafe0ca4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

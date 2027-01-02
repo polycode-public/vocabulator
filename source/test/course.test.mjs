@@ -16,7 +16,7 @@ import { loadRuns } from '../pipeline/state.mjs';
 
 const at = p => fileURLToPath(new URL(`../${p}`, import.meta.url)), json = p => JSON.parse(readFileSync(at(p), 'utf8')), a = readAllotment(), records = new Map(a.lists.map(l => [l.id, recordOf(l.id)])), runs = new Map(loadRuns().map(r => [r.list, r]));
 
-test('the course is complete', () => assert.deepEqual(courseFaults(), []));
+for (const level of ['A1', 'A2']) test(`the course of ${level} is complete`, () => assert.deepEqual(courseFaults({}, level), []));
 
 test('a word with no place, a list that is not written, a changed sentence and a judge with no trial are faults', () => {
   const near = around(), fault = (more, text) => { const f = courseFaults({ check: () => [], ...more }); assert.ok(f.some(x => text.test(x)), `${text}\n  got: ${f.slice(0, 5).join('\n  ')}`); };
@@ -38,12 +38,12 @@ test('two lists of the course never have a sentence, a passage or a pair of name
 });
 
 test('a tap on each word of a lesson opens something, or the word is named as one with no definition', () => {
-  const d = json('content/definitions/nl-NL.json'), own = json('content/definitions/own.json').words, missing = new Set(d.missing), words = [...contentWords(lists, posts)];
-  assert.deepEqual(words.filter(w => !d.words[w] && !own[w] && !missing.has(w)), []); for (const w of Object.keys(own)) { assert.ok(!d.words[w], `${w} has a page`); assert.ok(words.includes(w), w); }
+  const d = json('content/definitions/nl-NL.json'), { words: own, instead } = json('content/definitions/own.json'), missing = new Set(d.missing), words = [...contentWords(lists, posts)];
+  assert.deepEqual(words.filter(w => !d.words[w] && !own[w] && !missing.has(w)), []); for (const w of Object.keys(own)) { assert.ok(!d.words[w] || instead[w], `${w} has a page`); assert.ok(words.includes(w), w); }
   for (const l of a.lists) for (const w of l.words) for (const part of w.nl.toLowerCase().replaceAll('’', "'").match(/\p{L}[\p{L}'-]*/gu)) assert.ok(d.words[part] || own[part] || missing.has(part), `${l.id}: ${part}`);
 });
 
-test('the README of the allotment has the table that the command prints', () => { const table = execFileSync(process.execPath, [at('build/allotment.mjs'), 'table'], { encoding: 'utf8' }).trim(); assert.ok(readFileSync(at('levels/allotment/README.md'), 'utf8').includes(table)); });
+test('the README of the allotment has the tables that the command prints', () => { for (const level of ['A1', 'A2']) { const table = execFileSync(process.execPath, [at('build/allotment.mjs'), 'table', level], { encoding: 'utf8' }).trim(); assert.ok(readFileSync(at('levels/allotment/README.md'), 'utf8').includes(table), level); } });
 
 test('answers that many English speakers give first are right in the course', () => {
   for (const tag of ['en-GB', 'nl-NL']) learnLanguage(json(`app/languages/${tag}.json`)); const ok = (id, sid, side, text) => mark(text, records.get(id).pairs.find(p => p.id === sid)[side === 'h' ? 'en' : 'nl'], { side, lang: side === 'h' ? 'en' : 'nl' }).res;

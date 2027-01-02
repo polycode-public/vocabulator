@@ -1,0 +1,283 @@
+{
+  "id": "mornings",
+  "kind": "full",
+  "level": "A2",
+  "topic": "housing",
+  "channel": "speech",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "A busy morning",
+    "nl": "Een drukke ochtend"
+  },
+  "can": {
+    "en": "I can say what I do before I leave the house, step by step.",
+    "nl": "Ik kan stap voor stap zeggen wat ik doe voordat ik de deur uit ga."
+  },
+  "words": [
+    {
+      "concept": "breakfast",
+      "pos": "noun",
+      "en": "the breakfast",
+      "nl": "het ontbijt"
+    },
+    {
+      "concept": "have-breakfast",
+      "pos": "verb",
+      "en": "to have breakfast",
+      "nl": "ontbijten"
+    },
+    {
+      "concept": "tooth",
+      "pos": "noun",
+      "en": "the tooth",
+      "nl": "de tand"
+    },
+    {
+      "concept": "key",
+      "pos": "noun",
+      "en": "the key",
+      "nl": "de sleutel"
+    },
+    {
+      "concept": "clock",
+      "pos": "noun",
+      "en": "the clock",
+      "nl": "de klok"
+    },
+    {
+      "concept": "quarter-of-an-hour",
+      "pos": "noun",
+      "en": "the quarter of an hour",
+      "nl": "het kwartier"
+    },
+    {
+      "concept": "half-hour",
+      "pos": "noun",
+      "en": "the half hour",
+      "nl": "het halfuur"
+    },
+    {
+      "concept": "working-day",
+      "pos": "noun",
+      "en": "the working day",
+      "nl": "de werkdag"
+    },
+    {
+      "concept": "dress-verb",
+      "pos": "verb",
+      "en": "to dress, to get dressed",
+      "nl": "aankleden"
+    },
+    {
+      "concept": "get-ready",
+      "pos": "verb",
+      "en": "to get ready, to prepare",
+      "nl": "klaarmaken"
+    },
+    {
+      "concept": "eat-up",
+      "pos": "verb",
+      "en": "to eat up",
+      "nl": "opeten"
+    },
+    {
+      "concept": "take-with-you",
+      "pos": "verb",
+      "en": "to take with you",
+      "nl": "meenemen"
+    },
+    {
+      "concept": "hurry-up",
+      "pos": "verb",
+      "en": "to hurry up",
+      "nl": "opschieten"
+    },
+    {
+      "concept": "open-verb",
+      "pos": "verb",
+      "en": "to open",
+      "nl": "opendoen"
+    },
+    {
+      "concept": "in-the-morning-adverb",
+      "pos": "adverb",
+      "en": "in the morning",
+      "nl": "’s ochtends"
+    },
+    {
+      "concept": "tomorrow-morning",
+      "pos": "adverb",
+      "en": "tomorrow morning",
+      "nl": "morgenochtend"
+    },
+    {
+      "concept": "again-adverb",
+      "pos": "adverb",
+      "en": "again, already",
+      "nl": "alweer"
+    },
+    {
+      "concept": "before",
+      "pos": "conjunction",
+      "en": "before",
+      "nl": "voordat"
+    },
+    {
+      "concept": "before-that",
+      "pos": "adverb",
+      "en": "before that",
+      "nl": "daarvoor"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "[Hurry up|Hurry|Get a move on], [we're late|we're running late]."
+      ],
+      "nl": [
+        "[Schiet op|Schiet eens op|Opschieten|Haast je], [we|wij] zijn [te laat|laat]."
+      ]
+    },
+    {
+      "id": "s2",
+      "en": [
+        "[In the morning|In the mornings] I get up at six [o'clock|]."
+      ],
+      "nl": [
+        "[’s Ochtends|’s Morgens|In de ochtend] sta ik om zes uur op.",
+        "Ik sta [’s ochtends|’s morgens|in de ochtend] om zes uur op.",
+        "Ik sta om zes uur [’s ochtends|’s morgens] op."
+      ],
+      "tips": {
+        "en-nl": "“Opstaan” splits in a plain sentence. “Sta” takes the verb's usual place, and “op” goes to the very end."
+      }
+    },
+    {
+      "id": "s3",
+      "en": [
+        "[First|First of all] [I open|I'm opening|I'll open|I'm going to open] the window."
+      ],
+      "nl": [
+        "Eerst [doe|maak] ik het raam open.",
+        "Ik [doe|maak] eerst het raam open.",
+        "Eerst open ik het raam.",
+        "Ik open eerst het raam.",
+        "Ik ga eerst het raam [opendoen|openmaken|openen].",
+        "Eerst ga ik het raam [opendoen|openmaken|openen]."
+      ]
+    },
+    {
+      "id": "s4",
+      "en": [
+        "[I'm taking|I take|I'll take|I'm bringing|I bring|I'll bring|I'm going to take|I'm going to bring] my keys and a [coat|jacket] {with me}."
+      ],
+      "nl": [
+        "Ik neem mijn sleutels en een [jas|jasje] mee.",
+        "Ik ga mijn sleutels en een [jas|jasje] meenemen."
+      ]
+    },
+    {
+      "id": "s5",
+      "en": [
+        "[I'm getting|I get|I'll get] breakfast ready for the [children|kids].",
+        "[I'm making|I make|I'll make|I'm preparing|I prepare|I'll prepare] breakfast for the [children|kids]."
+      ],
+      "nl": [
+        "Ik maak [het ontbijt|ontbijt] klaar voor de kinderen.",
+        "Ik maak voor de kinderen [het ontbijt|ontbijt] klaar.",
+        "Ik maak [het ontbijt|ontbijt] voor de kinderen {klaar}.",
+        "Ik ben [het ontbijt|ontbijt] aan het [klaarmaken|maken] voor de kinderen.",
+        "Ik ben [het ontbijt|ontbijt] voor de kinderen aan het [klaarmaken|maken]."
+      ]
+    },
+    {
+      "id": "s6",
+      "en": [
+        "I [brush|clean] my teeth before [I get dressed|getting dressed|I dress|I put my clothes on|I put on my clothes]."
+      ],
+      "nl": [
+        "Ik poets mijn tanden [voordat|voor] ik [me|mij] aankleed.",
+        "[Voordat|Voor] ik [me|mij] aankleed, poets ik mijn tanden.",
+        "Ik poets mijn tanden [voordat|voor] ik mijn kleren [aandoe|aantrek]."
+      ],
+      "tips": {
+        "en-nl": "After “voordat” the verb goes to the end, and its two parts stay together: “ik kleed me aan”, but “voordat ik me aankleed”."
+      }
+    },
+    {
+      "id": "s7",
+      "en": [
+        "I [have to|must|need to|have got to] [leave|go] in [a quarter of an hour|fifteen minutes]."
+      ],
+      "nl": [
+        "Ik moet over [een kwartier|vijftien minuten] [weg|weggaan|vertrekken|gaan].",
+        "Over [een kwartier|vijftien minuten] moet ik [weg|weggaan|vertrekken|gaan]."
+      ],
+      "tips": {
+        "en-nl": "“Ik moet weg” is complete. Dutch often leaves out the verb “gaan” after “moeten”."
+      }
+    },
+    {
+      "id": "s8",
+      "en": [
+        "I [got up|got out of bed] [half an hour|a half hour|thirty minutes] ago."
+      ],
+      "nl": [
+        "Ik ben [een halfuur|een half uur|dertig minuten] geleden [opgestaan|uit bed gekomen].",
+        "[Een halfuur|Een half uur|Dertig minuten] geleden ben ik [opgestaan|uit bed gekomen].",
+        "Ik stond [een halfuur|een half uur|dertig minuten] geleden op."
+      ],
+      "tips": {
+        "en-nl": "In the perfect tense, “ge” goes between the two parts of the verb: “op-ge-staan”."
+      }
+    },
+    {
+      "id": "s9",
+      "en": [
+        "Tomorrow morning I [have to|must|need to|have got to] [get up|get out of bed] early [again|yet again|once again]."
+      ],
+      "nl": [
+        "Morgenochtend moet ik [alweer|weer|opnieuw] vroeg [opstaan|op|uit bed].",
+        "Ik moet morgenochtend [alweer|weer|opnieuw] vroeg [opstaan|op|uit bed]."
+      ]
+    },
+    {
+      "id": "s10",
+      "en": [
+        "I [take|am taking|will take] the [children|kids] to school, but [before that|before then] we [have|eat] breakfast together.",
+        "I [am taking|will take] the [children|kids] to school, but before that we [are having|will have] breakfast together."
+      ],
+      "nl": [
+        "Ik breng de kinderen naar school, maar daarvoor ontbijten [we|wij] samen.",
+        "Ik breng de kinderen naar school, maar [we|wij] ontbijten daarvoor samen."
+      ]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "On a working day I get up at half past six. First I get dressed, and then I get breakfast ready. The clock in the kitchen now says quarter to eight. My son Sem hasn't eaten up his sandwich yet. We have to leave in a quarter of an hour, and before that he still has to brush his teeth. “Hurry up!” I say again. He laughs and asks: “Can I have another sandwich?”",
+      "nl": "Op een werkdag sta ik om half zeven op. Eerst kleed ik me aan, en dan maak ik het ontbijt klaar. Op de klok in de keuken is het nu kwart voor acht. Mijn zoon Sem heeft zijn boterham nog niet opgegeten. Over een kwartier moeten we weg, en daarvoor moet hij zijn tanden nog poetsen. “Schiet op!” zeg ik alweer. Hij lacht en vraagt: “Mag ik nog een boterham?”"
+    },
+    "question": {
+      "en": "What time do they have to leave?",
+      "nl": "Hoe laat moeten ze weg?"
+    },
+    "options": {
+      "en": [
+        "At eight o'clock",
+        "At half past six",
+        "At quarter past eight"
+      ],
+      "nl": [
+        "Om acht uur",
+        "Om half zeven",
+        "Om kwart over acht"
+      ]
+    }
+  }
+}

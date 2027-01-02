@@ -1,0 +1,292 @@
+{
+  "id": "because",
+  "kind": "full",
+  "level": "A2",
+  "topic": "meeting",
+  "channel": "texting",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "I think that it is true",
+    "nl": "Ik denk dat het klopt"
+  },
+  "can": {
+    "en": "I can give my opinion and my reasons.",
+    "nl": "Ik kan zeggen wat ik vind en waarom."
+  },
+  "words": [
+    {
+      "concept": "believe",
+      "pos": "verb",
+      "en": "to believe",
+      "nl": "geloven"
+    },
+    {
+      "concept": "hope",
+      "pos": "verb",
+      "en": "to hope",
+      "nl": "hopen"
+    },
+    {
+      "concept": "mean",
+      "pos": "verb",
+      "en": "to mean",
+      "nl": "bedoelen"
+    },
+    {
+      "concept": "mean-verb",
+      "pos": "verb",
+      "en": "to mean (of a word)",
+      "nl": "betekenen"
+    },
+    {
+      "concept": "get-verb",
+      "pos": "verb",
+      "en": "to get, to understand",
+      "nl": "snappen"
+    },
+    {
+      "concept": "doubt",
+      "pos": "verb",
+      "en": "to doubt",
+      "nl": "twijfelen"
+    },
+    {
+      "concept": "explain",
+      "pos": "verb",
+      "en": "to explain",
+      "nl": "uitleggen"
+    },
+    {
+      "concept": "explanation",
+      "pos": "noun",
+      "en": "the explanation",
+      "nl": "de uitleg"
+    },
+    {
+      "concept": "idea",
+      "pos": "noun",
+      "en": "the idea",
+      "nl": "het idee"
+    },
+    {
+      "concept": "conversation",
+      "pos": "noun",
+      "en": "the conversation",
+      "nl": "het gesprek"
+    },
+    {
+      "concept": "truth",
+      "pos": "noun",
+      "en": "the truth",
+      "nl": "de waarheid"
+    },
+    {
+      "concept": "because-of-the-fact-that",
+      "pos": "conjunction",
+      "en": "because (of the fact that)",
+      "nl": "doordat"
+    },
+    {
+      "concept": "so-that",
+      "pos": "conjunction",
+      "en": "so that",
+      "nl": "zodat"
+    },
+    {
+      "concept": "although",
+      "pos": "conjunction",
+      "en": "although, even though",
+      "nl": "hoewel"
+    },
+    {
+      "concept": "possible",
+      "pos": "adjective",
+      "en": "possible",
+      "nl": "mogelijk"
+    },
+    {
+      "concept": "impossible",
+      "pos": "adjective",
+      "en": "impossible",
+      "nl": "onmogelijk"
+    },
+    {
+      "concept": "probably",
+      "pos": "adverb",
+      "en": "probably",
+      "nl": "waarschijnlijk"
+    },
+    {
+      "concept": "clear",
+      "pos": "adjective",
+      "en": "clear",
+      "nl": "duidelijk"
+    },
+    {
+      "concept": "unfortunately",
+      "pos": "adverb",
+      "en": "unfortunately",
+      "nl": "helaas"
+    },
+    {
+      "concept": "actually",
+      "pos": "adverb",
+      "en": "actually",
+      "nl": "eigenlijk"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "What does this word mean?",
+        "What is the meaning of this word?"
+      ],
+      "nl": [
+        "Wat betekent dit woord?",
+        "Wat is de betekenis van dit woord?"
+      ],
+      "tips": {
+        "en-nl": "English has one verb “to mean”, and Dutch has two. A word “betekent” something, and a person “bedoelt” something."
+      }
+    },
+    {
+      "id": "s2",
+      "en": [
+        "I don't [get|understand|follow] the explanation."
+      ],
+      "nl": [
+        "Ik [snap|begrijp] de [uitleg|verklaring] niet."
+      ]
+    },
+    {
+      "id": "s3",
+      "en": [
+        "Unfortunately, that's [impossible|not possible].",
+        "[Sadly|I'm afraid] that's [impossible|not possible]."
+      ],
+      "nl": [
+        "Dat is [helaas|jammer genoeg] [onmogelijk|niet mogelijk].",
+        "[Helaas|Jammer genoeg] is dat [onmogelijk|niet mogelijk].",
+        "Helaas, dat is [onmogelijk|niet mogelijk].",
+        "Dat kan helaas niet.",
+        "Helaas kan dat niet."
+      ]
+    },
+    {
+      "id": "s4",
+      "en": [
+        "I think {that} it's [true|right|correct]."
+      ],
+      "nl": [
+        "Ik denk dat het [klopt|waar is|juist is].",
+        "Volgens mij [klopt het|is het waar|is het juist]."
+      ],
+      "tips": {
+        "en-nl": "After “dat” the verb goes to the end: “dat het klopt”. English can leave out “that”, but Dutch always keeps “dat”."
+      }
+    },
+    {
+      "id": "s5",
+      "en": [
+        "I believe {that} Amara [is telling|tells|is speaking|speaks] the truth."
+      ],
+      "nl": [
+        "Ik geloof dat Amara de waarheid [vertelt|spreekt|zegt]."
+      ]
+    },
+    {
+      "id": "s6",
+      "en": [
+        "I hope {that} Tom [understands|gets] what I mean.",
+        "Hopefully Tom [understands|gets] what I mean."
+      ],
+      "nl": [
+        "Ik hoop dat Tom [begrijpt|snapt] wat ik bedoel.",
+        "Hopelijk [begrijpt|snapt] Tom wat ik bedoel."
+      ]
+    },
+    {
+      "id": "s7",
+      "en": [
+        "I'm tired [because|as|since|because of the fact that] [I'm sleeping|I sleep] [badly|poorly].",
+        "I'm tired [because|as|since|because of the fact that] [I'm not sleeping|I don't sleep] well."
+      ],
+      "nl": [
+        "Ik ben moe [doordat|omdat] ik [slecht|niet goed] slaap.",
+        "[Doordat|Omdat] ik [slecht|niet goed] slaap, ben ik moe.",
+        "Ik ben moe, want ik slaap [slecht|niet goed]."
+      ],
+      "tips": {
+        "en-nl": "“Doordat” gives a cause that nobody chooses. “Omdat” is right here too, and it also gives a person's reason."
+      }
+    },
+    {
+      "id": "s8",
+      "en": [
+        "[Although|Even though|Though] it's raining, [I'm going|I'll go|I go|I'm going to go] [outside|out]."
+      ],
+      "nl": [
+        "[Hoewel|Alhoewel] het regent, ga ik naar buiten.",
+        "Ik ga naar buiten, [hoewel|alhoewel] het regent.",
+        "Ik ga naar buiten, ook al regent het."
+      ],
+      "tips": {
+        "en-nl": "When the part with “hoewel” comes first, the next verb follows at once: “regent, ga ik”. The two verbs meet at the comma."
+      }
+    },
+    {
+      "id": "s9",
+      "en": [
+        "I think {that} it's a good idea [because|as|since] it's [cheap|inexpensive]."
+      ],
+      "nl": [
+        "Ik vind het een goed idee, [omdat|aangezien] het goedkoop is.",
+        "Ik vind het een goed idee, want het is goedkoop.",
+        "Ik [denk|vind] dat het een goed idee is, [omdat|aangezien] het goedkoop is.",
+        "Ik [denk|vind] dat het een goed idee is, want het is goedkoop.",
+        "Volgens mij is het een goed idee, [omdat|aangezien] het goedkoop is.",
+        "Volgens mij is het een goed idee, want het is goedkoop."
+      ]
+    },
+    {
+      "id": "s10",
+      "en": [
+        "[I'll explain|I'm explaining|I explain|I'm going to explain] it [again|once more|one more time] [so that|so] everything is clear."
+      ],
+      "nl": [
+        "Ik leg het [nog een keer|nog eens|opnieuw] uit, zodat alles [duidelijk|helder] is.",
+        "Ik [zal|ga] het [nog een keer|nog eens|opnieuw] uitleggen, zodat alles [duidelijk|helder] is."
+      ],
+      "tips": {
+        "en-nl": "“Uitleggen” splits in the main part: “ik leg het uit”. After “zodat” the verb stands at the end."
+      }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Hi Nadia, I'm having doubts about our trip to London, although I actually really like the city. Yesterday I had a conversation with my boss. It's possible that I have to work that week, because two colleagues are ill. I'll probably hear on Friday. I hope that you understand. Pedro",
+      "nl": "Hoi Nadia, ik ben aan het twijfelen over onze reis naar Londen, hoewel ik de stad eigenlijk heel leuk vind. Gisteren heb ik een gesprek gehad met mijn baas. Het is mogelijk dat ik die week moet werken, omdat twee collega's ziek zijn. Waarschijnlijk hoor ik het vrijdag. Ik hoop dat je het begrijpt. Pedro"
+    },
+    "question": {
+      "en": "Why does Pedro have doubts about the trip?",
+      "nl": "Waarom twijfelt Pedro over de reis?"
+    },
+    "options": {
+      "en": [
+        "Perhaps he has to work",
+        "He doesn't like London",
+        "He is ill"
+      ],
+      "nl": [
+        "Misschien moet hij werken",
+        "Hij vindt Londen niet leuk",
+        "Hij is ziek"
+      ]
+    }
+  }
+}

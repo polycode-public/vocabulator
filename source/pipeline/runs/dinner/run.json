@@ -1,0 +1,942 @@
+{
+ "list": "dinner",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "food",
+  "channel": "texting",
+  "title": {
+   "en": "Dinner with friends",
+   "nl": "Eten met vrienden"
+  },
+  "can": {
+   "en": "I can invite friends, order in a café and say who pays.",
+   "nl": "Ik kan vrienden uitnodigen, in een café bestellen en zeggen wie er betaalt."
+  },
+  "grammar": "“Zullen we…?” and “Laten we…” to propose something.",
+  "words": [
+   {
+    "concept": "wine",
+    "pos": "noun",
+    "en": "the wine",
+    "nl": "de wijn"
+   },
+   {
+    "concept": "drink-noun",
+    "pos": "noun",
+    "en": "the drink",
+    "nl": "de drank"
+   },
+   {
+    "concept": "mug",
+    "pos": "noun",
+    "en": "the mug, the cup",
+    "nl": "de beker"
+   },
+   {
+    "concept": "ice",
+    "pos": "noun",
+    "en": "the ice, the ice cream",
+    "nl": "het ijs"
+   },
+   {
+    "concept": "soup",
+    "pos": "noun",
+    "en": "the soup",
+    "nl": "de soep"
+   },
+   {
+    "concept": "fish",
+    "pos": "noun",
+    "en": "the fish",
+    "nl": "de vis"
+   },
+   {
+    "concept": "meal",
+    "pos": "noun",
+    "en": "the meal",
+    "nl": "de maaltijd"
+   },
+   {
+    "concept": "dish",
+    "pos": "noun",
+    "en": "the dish",
+    "nl": "het gerecht"
+   },
+   {
+    "concept": "terrace",
+    "pos": "noun",
+    "en": "the terrace",
+    "nl": "het terras"
+   },
+   {
+    "concept": "pub",
+    "pos": "noun",
+    "en": "the pub",
+    "nl": "de kroeg"
+   },
+   {
+    "concept": "order",
+    "pos": "verb",
+    "en": "to order",
+    "nl": "bestellen"
+   },
+   {
+    "concept": "arrange-to-meet",
+    "pos": "verb",
+    "en": "to arrange to meet",
+    "nl": "afspreken"
+   },
+   {
+    "concept": "come-along",
+    "pos": "verb",
+    "en": "to come along",
+    "nl": "meegaan"
+   },
+   {
+    "concept": "share",
+    "pos": "verb",
+    "en": "to share, to divide",
+    "nl": "delen"
+   },
+   {
+    "concept": "enjoy",
+    "pos": "verb",
+    "en": "to enjoy",
+    "nl": "genieten"
+   },
+   {
+    "concept": "cheers",
+    "pos": "interjection",
+    "en": "cheers",
+    "nl": "proost"
+   },
+   {
+    "concept": "if-need-be",
+    "pos": "adjective",
+    "en": "if need be, possibly",
+    "nl": "eventueel"
+   },
+   {
+    "concept": "planning-to",
+    "pos": "adverb",
+    "en": "planning to",
+    "nl": "van plan"
+   },
+   {
+    "concept": "somebody",
+    "pos": "pronoun",
+    "en": "somebody",
+    "nl": "iemand"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "opus",
+  "judge": "sonnet"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "opus",
+   "tokens": 101407,
+   "seconds": 83,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29305,
+   "seconds": 22,
+   "prompt": 4,
+   "with": [
+    "theft",
+    "weather",
+    "doctor",
+    "kitchen"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29829,
+   "seconds": 25,
+   "prompt": 4,
+   "with": [
+    "theft",
+    "weather",
+    "doctor",
+    "kitchen"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 4738,
+   "seconds": 5,
+   "prompt": 4,
+   "with": [
+    "faces",
+    "newhome",
+    "schoolletter",
+    "lost",
+    "theft",
+    "weather",
+    "jobsearch",
+    "myself",
+    "doctor"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 4709,
+   "seconds": 4,
+   "prompt": 4,
+   "with": [
+    "faces",
+    "newhome",
+    "schoolletter",
+    "lost",
+    "theft",
+    "weather",
+    "jobsearch",
+    "myself",
+    "doctor"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 8713,
+   "seconds": 5,
+   "prompt": 4,
+   "with": [
+    "faces",
+    "newhome",
+    "schoolletter",
+    "lost",
+    "jobsearch",
+    "weather"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 8778,
+   "seconds": 5,
+   "prompt": 4,
+   "with": [
+    "faces",
+    "newhome",
+    "schoolletter",
+    "lost",
+    "jobsearch",
+    "weather"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 25471,
+   "seconds": 11,
+   "prompt": 4,
+   "with": [
+    "faces",
+    "newhome",
+    "lost",
+    "weather"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 25690,
+   "seconds": 12,
+   "prompt": 4,
+   "with": [
+    "faces",
+    "newhome",
+    "lost",
+    "weather"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 5623,
+   "seconds": 5,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "castle",
+    "because",
+    "love",
+    "tears",
+    "marsh",
+    "hallway",
+    "visit",
+    "yesterday",
+    "backhome",
+    "myself",
+    "jobsearch",
+    "schoolletter",
+    "newhome",
+    "faces",
+    "farm",
+    "zoo",
+    "body",
+    "character",
+    "trouble",
+    "caliph"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 5444,
+   "seconds": 4,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "castle",
+    "because",
+    "love",
+    "tears",
+    "marsh",
+    "hallway",
+    "visit",
+    "yesterday",
+    "backhome",
+    "myself",
+    "jobsearch",
+    "schoolletter",
+    "newhome",
+    "faces",
+    "farm",
+    "zoo",
+    "body",
+    "character",
+    "trouble",
+    "caliph"
+   ]
+  }
+ ],
+ "items": {
+  "w:wine": {
+   "tries": [
+    {
+     "hash": "091e979d5393c4ef",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:drink-noun": {
+   "tries": [
+    {
+     "hash": "4175cdc0cc226b99",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:mug": {
+   "tries": [
+    {
+     "hash": "138f4d82c51b2acd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:ice": {
+   "tries": [
+    {
+     "hash": "48897d779b78cf25",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:soup": {
+   "tries": [
+    {
+     "hash": "092272322936faf5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:fish": {
+   "tries": [
+    {
+     "hash": "ce41bfdc9fb31082",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:meal": {
+   "tries": [
+    {
+     "hash": "72ffb8604ebe7cc7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:dish": {
+   "tries": [
+    {
+     "hash": "da153729b6a2457c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:terrace": {
+   "tries": [
+    {
+     "hash": "b056f067e227f588",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:pub": {
+   "tries": [
+    {
+     "hash": "e2f60208682feb1e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:order": {
+   "tries": [
+    {
+     "hash": "48ee6eaf9b44d1f0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:arrange-to-meet": {
+   "tries": [
+    {
+     "hash": "beadf052410e5809",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:come-along": {
+   "tries": [
+    {
+     "hash": "32d7a57dcd99b0b6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:share": {
+   "tries": [
+    {
+     "hash": "d33e6e54b5cb9572",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:enjoy": {
+   "tries": [
+    {
+     "hash": "b065c0ded397bef8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:cheers": {
+   "tries": [
+    {
+     "hash": "971a5f6cc96c61ff",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:if-need-be": {
+   "tries": [
+    {
+     "hash": "6abb2ff3d913470f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:planning-to": {
+   "tries": [
+    {
+     "hash": "fa773092931b8567",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:somebody": {
+   "tries": [
+    {
+     "hash": "0753a81d4c91804a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "5189830bbc435995",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The most usual way to order is missing on both sides: “Mag ik de soep en de vis?” and “Can/Could I have the soup and the fish, please?”."
+      }
+     }
+    },
+    {
+     "hash": "5cc6c9bf68999905",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "a33aa198176eb406",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "da9545c9225b2012",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“iets afspreken” is not covered in English: “Shall we arrange something for/on Saturday?”, which many would give first, is missing."
+      }
+     }
+    },
+    {
+     "hash": "a0cdcdb93ac827fc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "a15dd549da0e62ee",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "81b37d3f4e098075",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "eb72997d7d4787ae",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "133549ae0d0719c6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "dbc45304c8edacbd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "ynyyy",
+       "reason": "“Proost, laten we van de maaltijd genieten” is a toast said aloud at the table, not something one texts to someone; the question belongs in speech, not texting."
+      },
+      "b": {
+       "marks": "ynyyy",
+       "reason": "“Proost, laten we van de maaltijd genieten” is a toast spoken at the table, not a text message, and “maaltijd” is stiff there. The channel must be speech."
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "46b64f1de8d6bb04",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "451456ddb6ce68fb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The accepted answer “I can possibly pay for the whole meal” is not natural English; “can” must go from that form, leaving “I could possibly pay”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The accepted “I can possibly pay for the whole meal” is not natural English; it should be “I could possibly pay” only."
+      }
+     }
+    },
+    {
+     "hash": "57063fc7d7012d78",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The common “Desnoods kan ik de hele maaltijd betalen” / “Ik kan desnoods …” is missing for “If need be”."
+      }
+     }
+    },
+    {
+     "hash": "a9a704583e53017e",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“het eten” is missing beside “de maaltijd”: many natives would first say “Ik kan eventueel het eten koken/maken/klaarmaken”."
+      },
+      "b": {
+       "marks": "ynyyn",
+       "reason": "“de maaltijd koken/maken” is stiff in a text message; a native would say “het eten koken/maken”, and “het eten” is not accepted."
+      }
+     }
+    },
+    {
+     "hash": "c896f7b5349c7f2c",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The very common end position is missing: “Ik kan {ook} later komen [als het nodig is|als het moet|zo nodig]” must be accepted, as the English accepts “I can come later if necessary”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "969dc4508df1431b",
+     "life": 3,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "9bcfcbe62bba2384",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "90ff58a5ca328037",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "40e6b24806220b06",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "s9",
+   "life": 1,
+   "text": "A sentence pair. Level A2, channel texting.\nDutch:\n  - Ik kan eventueel {voor} de hele maaltijd betalen.\n  - Eventueel kan ik {voor} de hele maaltijd betalen.\n  - [Zo nodig|Als het nodig is|Als het moet] kan ik {voor} de hele maaltijd betalen.\n  - Ik kan [zo nodig|als het nodig is|als het moet] {voor} de hele maaltijd betalen.\nEnglish:\n  - [If need be|If necessary|If needed|Possibly], I [can|could] pay for the [whole|entire] meal.\n  - I could possibly pay for the [whole|entire] meal.\nTip for the learner: “Eventueel” looks like “eventually”, but it means “if need be” or “possibly”.",
+   "reasons": [
+    "The common “Desnoods kan ik de hele maaltijd betalen” / “Ik kan desnoods …” is missing for “If need be”."
+   ]
+  },
+  {
+   "item": "s9",
+   "life": 2,
+   "text": "A sentence pair. Level A2, channel texting.\nDutch:\n  - Ik kan [eventueel|desnoods|zo nodig|als het nodig is|als het moet] {ook} later komen.\n  - [Eventueel|Desnoods|Zo nodig|Als het nodig is|Als het moet] kan ik {ook} later komen.\n  - Ik zou eventueel {ook} later kunnen komen.\nEnglish:\n  - [If need be|If necessary|If needed|If I have to|Possibly], I [can|could] come later.\n  - I [can|could] {also} come later [if need be|if necessary|if needed|if I have to].\n  - I could possibly come later.\n  - I might be able to come later.\nTip for the learner: “Eventueel” looks like “eventually”, but it means “if need be” or “possibly”.",
+   "reasons": [
+    "The very common end position is missing: “Ik kan {ook} later komen [als het nodig is|als het moet|zo nodig]” must be accepted, as the English accepts “I can come later if necessary”."
+   ]
+  }
+ ],
+ "code": 1
+}

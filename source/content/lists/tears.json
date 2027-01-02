@@ -1,0 +1,274 @@
+{
+  "id": "tears",
+  "kind": "full",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "level": "A2",
+  "topic": "tales",
+  "channel": "stories",
+  "title": {
+    "en": "Laughter and tears",
+    "nl": "Lachen en huilen"
+  },
+  "can": {
+    "en": "I can read how people in a story feel and say why.",
+    "nl": "Ik kan lezen hoe mensen in een verhaal zich voelen en zeggen waarom."
+  },
+  "words": [
+    {
+      "concept": "choir",
+      "pos": "noun",
+      "en": "the choir",
+      "nl": "het koor"
+    },
+    {
+      "concept": "ball-gown",
+      "pos": "noun",
+      "en": "the ball gown",
+      "nl": "de baljurk"
+    },
+    {
+      "concept": "grin",
+      "pos": "noun",
+      "en": "the grin",
+      "nl": "de grijns"
+    },
+    {
+      "concept": "sigh",
+      "pos": "noun",
+      "en": "the sigh",
+      "nl": "de zucht"
+    },
+    {
+      "concept": "surprise-verbazing",
+      "pos": "noun",
+      "en": "the surprise, the amazement",
+      "nl": "de verbazing"
+    },
+    {
+      "concept": "grin-verb",
+      "pos": "verb",
+      "en": "to grin",
+      "nl": "grijnzen"
+    },
+    {
+      "concept": "chuckle",
+      "pos": "verb",
+      "en": "to chuckle",
+      "nl": "grinniken"
+    },
+    {
+      "concept": "scream",
+      "pos": "verb",
+      "en": "to scream",
+      "nl": "gillen"
+    },
+    {
+      "concept": "shiver",
+      "pos": "verb",
+      "en": "to shiver (with cold)",
+      "nl": "bibberen"
+    },
+    {
+      "concept": "shiver-verb",
+      "pos": "verb",
+      "en": "to shiver, to shudder",
+      "nl": "rillen"
+    },
+    {
+      "concept": "sigh-verb",
+      "pos": "verb",
+      "en": "to sigh",
+      "nl": "zuchten"
+    },
+    {
+      "concept": "sob",
+      "pos": "verb",
+      "en": "to sob",
+      "nl": "snikken"
+    },
+    {
+      "concept": "wail",
+      "pos": "verb",
+      "en": "to wail, to moan",
+      "nl": "jammeren"
+    },
+    {
+      "concept": "groan",
+      "pos": "verb",
+      "en": "to groan",
+      "nl": "kreunen"
+    },
+    {
+      "concept": "mumble",
+      "pos": "verb",
+      "en": "to mumble",
+      "nl": "mompelen"
+    },
+    {
+      "concept": "stammer",
+      "pos": "verb",
+      "en": "to stammer",
+      "nl": "stotteren"
+    },
+    {
+      "concept": "ponder",
+      "pos": "verb",
+      "en": "to ponder",
+      "nl": "peinzen"
+    },
+    {
+      "concept": "out-loud",
+      "pos": "adverb",
+      "en": "out loud",
+      "nl": "hardop"
+    },
+    {
+      "concept": "loud",
+      "pos": "adjective",
+      "en": "loud",
+      "nl": "luid"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "Olga [screamed|shrieked|yelled|shouted|was screaming|was shrieking|was yelling|was shouting], but [nobody|no one] heard her."
+      ],
+      "nl": [
+        "Olga [gilde|schreeuwde|krijste], maar niemand hoorde haar."
+      ],
+      "tips": {
+        "en-nl": "The stem of “gillen” is “gil”, with one l. The past adds “-de”: “gilde”."
+      }
+    },
+    {
+      "id": "s2",
+      "en": [
+        "Daan [shivered|trembled] [with|from|because of] the cold and [wailed|moaned] loudly.",
+        "Daan was [shivering|trembling] [with|from|because of] the cold and [wailing|moaning] loudly."
+      ],
+      "nl": [
+        "Daan [bibberde|rilde|beefde|trilde] van [de kou|kou] en jammerde [luid|hard|luidkeels]."
+      ]
+    },
+    {
+      "id": "s3",
+      "en": [
+        "The soldier [groaned|moaned|was groaning|was moaning] [with|in|from|because of] pain."
+      ],
+      "nl": [
+        "De soldaat [kreunde|kermde] van [de pijn|pijn]."
+      ],
+      "tips": {
+        "en-nl": "Dutch often says “de” here: “van de pijn”, “van de kou”. English has no “the” in “with pain”."
+      }
+    },
+    {
+      "id": "s4",
+      "en": [
+        "Sara [gave a sigh|let out a sigh|heaved a sigh|sighed], and her dog sighed [too|as well].",
+        "Sara [gave a sigh|let out a sigh|heaved a sigh|sighed], and her dog also sighed.",
+        "Sara [gave a sigh|let out a sigh|heaved a sigh|sighed], and so did her dog.",
+        "Sara [gave a sigh|let out a sigh|heaved a sigh|sighed], and her dog {did} too."
+      ],
+      "nl": [
+        "Sara [gaf een zucht|slaakte een zucht|zuchtte], en haar hond {zuchtte} ook."
+      ]
+    },
+    {
+      "id": "s5",
+      "en": [
+        "I [shuddered|shivered|trembled] when I saw the ghost."
+      ],
+      "nl": [
+        "Ik [rilde|huiverde|beefde|bibberde|trilde] toen ik [het spook|de geest] zag.",
+        "Toen ik [het spook|de geest] zag, [rilde|huiverde|beefde|bibberde|trilde] ik."
+      ]
+    },
+    {
+      "id": "s6",
+      "en": [
+        "I read the letter [out loud|aloud] and {I} [started|began] [to sob|sobbing]."
+      ],
+      "nl": [
+        "Ik las de brief hardop {voor} en {ik} begon te snikken."
+      ]
+    },
+    {
+      "id": "s7",
+      "en": [
+        "The boy grinned, and his grin [got|grew|became] [bigger and bigger|wider and wider|broader and broader].",
+        "The boy grinned, and his grin [kept getting|kept growing] [bigger|wider|broader]."
+      ],
+      "nl": [
+        "De jongen grijnsde, en zijn grijns werd steeds [groter|breder].",
+        "De jongen grijnsde, en zijn grijns werd [groter en groter|breder en breder|almaar groter|almaar breder]."
+      ],
+      "tips": {
+        "en-nl": "“Steeds groter” is “bigger and bigger”. Dutch says “steeds” one time, and English says the adjective two times."
+      }
+    },
+    {
+      "id": "s8",
+      "en": [
+        "The prince was so nervous {that} he [stammered|stuttered|was stammering|was stuttering]."
+      ],
+      "nl": [
+        "De prins was zo [zenuwachtig|nerveus|gespannen] dat hij {ervan} [stotterde|stamelde]."
+      ]
+    },
+    {
+      "id": "s9",
+      "en": [
+        "To my [surprise|amazement|astonishment], the choir [started|began] [to chuckle|chuckling|to snigger|sniggering]."
+      ],
+      "nl": [
+        "Tot mijn [verbazing|verrassing|verwondering] begon het koor te [grinniken|gniffelen].",
+        "Het koor begon tot mijn [verbazing|verrassing|verwondering] te [grinniken|gniffelen]."
+      ],
+      "tips": {
+        "en-nl": "“Tot mijn verbazing” comes first, so “begon” stands before “het koor”. The second verb goes to the end."
+      }
+    },
+    {
+      "id": "s10",
+      "en": [
+        "Fatima [pondered|pondered over|thought about] her [grandma's|grandmother's|gran's] [last|final] words for hours.",
+        "Fatima [pondered|thought about] the last words of her [grandma|grandmother|gran] for hours."
+      ],
+      "nl": [
+        "Fatima peinsde [urenlang|uren] over de laatste woorden van haar [oma|grootmoeder].",
+        "Fatima dacht [urenlang|uren] na over de laatste woorden van haar [oma|grootmoeder].",
+        "Fatima [peinsde urenlang|dacht urenlang na] over haar oma's laatste woorden.",
+        "Urenlang peinsde Fatima over de laatste woorden van haar [oma|grootmoeder]."
+      ]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Giulia tried on her grandma's old ball gown. “It's much too big,” she mumbled. “You look just like a curtain!” said her brother Luca, and he laughed. Giulia started to cry. Then Grandma came upstairs. She made the dress smaller. At the party Giulia cried again, but this time from happiness.",
+      "nl": "Giulia paste de oude baljurk van haar oma. “Hij is veel te groot”, mompelde ze. “Je lijkt wel een gordijn!” zei haar broer Luca, en hij lachte. Giulia begon te huilen. Toen kwam oma naar boven. Ze maakte de jurk kleiner. Op het feest huilde Giulia weer, maar deze keer van geluk."
+    },
+    "question": {
+      "en": "Why did Giulia cry at the party?",
+      "nl": "Waarom huilde Giulia op het feest?"
+    },
+    "options": {
+      "en": [
+        "She was happy",
+        "Her dress was too big",
+        "Her brother was angry"
+      ],
+      "nl": [
+        "Ze was gelukkig",
+        "Haar jurk was te groot",
+        "Haar broer was boos"
+      ]
+    }
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "id": "laundry",
+  "kind": "full",
+  "level": "A2",
+  "topic": "housing",
+  "channel": "speech",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": { "en": "The washing and ironing", "nl": "De was en de strijk" },
+  "can": {
+    "en": "I can talk about jobs in the house and share them.",
+    "nl": "Ik kan over klusjes in huis praten en ze verdelen."
+  },
+  "words": [
+    { "concept": "washing", "pos": "noun", "en": "the washing, the laundry", "nl": "de was" },
+    { "concept": "tumble-dryer", "pos": "noun", "en": "the tumble dryer", "nl": "de wasdroger" },
+    { "concept": "cupboard", "pos": "noun", "en": "the cupboard", "nl": "de kast" },
+    { "concept": "sheet", "pos": "noun", "en": "the sheet", "nl": "het laken" },
+    { "concept": "blanket", "pos": "noun", "en": "the blanket", "nl": "de deken" },
+    { "concept": "pillow", "pos": "noun", "en": "the pillow, the cushion", "nl": "het kussen" },
+    { "concept": "stain", "pos": "noun", "en": "the stain", "nl": "de vlek" },
+    { "concept": "handkerchief", "pos": "noun", "en": "the handkerchief", "nl": "de zakdoek" },
+    { "concept": "trouser-pocket", "pos": "noun", "en": "the trouser pocket", "nl": "de broekzak" },
+    { "concept": "stove", "pos": "noun", "en": "the stove, the heater", "nl": "de kachel" },
+    { "concept": "piece-of-furniture", "pos": "noun", "en": "the piece of furniture", "nl": "het meubel" },
+    { "concept": "windowsill", "pos": "noun", "en": "the windowsill", "nl": "de vensterbank" },
+    { "concept": "dry-verb", "pos": "verb", "en": "to dry", "nl": "drogen" },
+    { "concept": "iron", "pos": "verb", "en": "to iron", "nl": "strijken" },
+    { "concept": "sweep", "pos": "verb", "en": "to sweep", "nl": "vegen" },
+    { "concept": "push-verb", "pos": "verb", "en": "to push, to slide", "nl": "schuiven" },
+    { "concept": "put-on-verb", "pos": "verb", "en": "to put on, to set up", "nl": "opzetten" },
+    { "concept": "regular", "pos": "adjective", "en": "regular", "nl": "regelmatig" },
+    { "concept": "by-itself", "pos": "adverb", "en": "by itself", "nl": "vanzelf" },
+    { "concept": "about-it", "pos": "adverb", "en": "about it, for it", "nl": "erom" },
+    { "concept": "go-down", "pos": "verb", "en": "to go down, to drop", "nl": "zakken" },
+    { "concept": "lift", "pos": "verb", "en": "to lift", "nl": "tillen" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["Who [is doing|does|will do|is going to do] the [washing|laundry] today?"],
+      "nl": [
+        "Wie doet {er} vandaag de was?",
+        "Wie doet de was vandaag?",
+        "Wie gaat {er} vandaag de was doen?"
+      ],
+      "tips": { "en-nl": "“Wie doet…?” asks who does a job. Dutch uses the plain present here, where English says “is doing”." }
+    },
+    {
+      "id": "s2",
+      "en": ["It is your turn to [iron|do the ironing]."],
+      "nl": [
+        "Het is [jouw|je|uw|jullie] beurt om te strijken.",
+        "[Jij bent|Je bent|U bent|Jullie zijn] aan de beurt om te strijken.",
+        "Het is [jouw|je|uw|jullie] beurt om de strijk te doen."
+      ]
+    },
+    {
+      "id": "s3",
+      "en": [
+        "Who [is sweeping|sweeps|will sweep|is going to sweep] the kitchen floor?",
+        "Who [is sweeping|sweeps|will sweep|is going to sweep] the floor in the kitchen?"
+      ],
+      "nl": [
+        "Wie veegt [de vloer in de keuken|de keukenvloer|de vloer van de keuken] {aan}?",
+        "Wie gaat [de vloer in de keuken|de keukenvloer|de vloer van de keuken] [vegen|aanvegen]?",
+        "Wie is [de vloer in de keuken|de keukenvloer|de vloer van de keuken] aan het vegen?"
+      ]
+    },
+    {
+      "id": "s4",
+      "en": ["It is my turn to dry the [sheets|bed sheets|bedsheets]."],
+      "nl": [
+        "Het is mijn beurt om de lakens te drogen.",
+        "Ik ben aan de beurt om de lakens te drogen."
+      ],
+      "tips": { "en-nl": "After “Het is mijn beurt om”, the thing comes first. Then “te” and the verb stand at the end." }
+    },
+    {
+      "id": "s5",
+      "en": ["That stain [will not|does not|is not going to] [go away|disappear|come out] [by itself|on its own]."],
+      "nl": [
+        "Die vlek gaat niet [vanzelf|uit zichzelf] weg.",
+        "Die vlek verdwijnt niet [vanzelf|uit zichzelf].",
+        "Die vlek gaat er niet [vanzelf|uit zichzelf] uit.",
+        "Die vlek [zal|gaat] niet [vanzelf|uit zichzelf] verdwijnen.",
+        "Die vlek zal niet [vanzelf|uit zichzelf] weggaan."
+      ]
+    },
+    {
+      "id": "s6",
+      "en": ["[Will you|Would you|Can you|Could you|Do you want to] put the blanket in the [cupboard|wardrobe|closet]?"],
+      "nl": [
+        "[Wil jij|Wil je|Wilt u|Willen jullie|Kun jij|Kun je|Kan je|Kunt u|Kunnen jullie] de deken in de kast [leggen|doen]?",
+        "[Zou jij|Zou je|Zou u] de deken in de kast willen [leggen|doen]?",
+        "Leg [jij|je] de deken in de kast?"
+      ]
+    },
+    {
+      "id": "s7",
+      "en": [
+        "There is a [handkerchief|hanky|tissue] in your [trouser|trousers|pants] pocket.",
+        "There is a [handkerchief|hanky|tissue] in the pocket of your [trousers|pants].",
+        "You [have|have got] a [handkerchief|hanky|tissue] in your [trouser|trousers|pants] pocket.",
+        "You [have|have got] a [handkerchief|hanky|tissue] in the pocket of your [trousers|pants]."
+      ],
+      "nl": [
+        "Er zit een [zakdoek|zakdoekje] in [je|jouw|uw] broekzak.",
+        "Er zit een [zakdoek|zakdoekje] in de zak van [je|jouw|uw] broek.",
+        "In [je|jouw|uw] broekzak zit een [zakdoek|zakdoekje].",
+        "In de zak van [je|jouw|uw] broek zit een [zakdoek|zakdoekje].",
+        "[Je hebt|Jij hebt] een [zakdoek|zakdoekje] in [je|jouw] broekzak {zitten}.",
+        "[Je hebt|Jij hebt] een [zakdoek|zakdoekje] in de zak van [je|jouw] broek.",
+        "U [hebt|heeft] een [zakdoek|zakdoekje] in uw broekzak {zitten}.",
+        "U [hebt|heeft] een [zakdoek|zakdoekje] in de zak van uw broek."
+      ],
+      "tips": { "en-nl": "Dutch often says “er zit” for a thing inside something small, such as a pocket. English just says “there is”." }
+    },
+    {
+      "id": "s8",
+      "en": ["It is your turn to [empty|unload] the [tumble dryer|tumble drier|dryer|drier]."],
+      "nl": [
+        "Het is [jouw|je|uw|jullie] beurt om de [wasdroger|droger] [leeg te halen|leeg te maken|uit te ruimen].",
+        "[Jij bent|Je bent|U bent|Jullie zijn] aan de beurt om de [wasdroger|droger] [leeg te halen|leeg te maken]."
+      ],
+      "tips": { "en-nl": "“Leeghalen” is a verb that splits, so “te” goes in the middle: “leeg te halen”." }
+    },
+    {
+      "id": "s9",
+      "en": [
+        "This piece of furniture is too heavy to [lift|pick up] [alone|on your own|by yourself|on my own|by myself].",
+        "This furniture is too heavy to [lift|pick up] [alone|on your own|by yourself|on my own|by myself]."
+      ],
+      "nl": [
+        "Dit [meubel|meubelstuk] is te zwaar om [alleen|in je eentje|in mijn eentje] [te tillen|op te tillen]."
+      ]
+    },
+    {
+      "id": "s10",
+      "en": ["Shall we [push|slide|move] the [sofa|couch|settee] [to|over to|towards] the window together?"],
+      "nl": [
+        "Zullen we samen de bank naar het raam [schuiven|duwen]?",
+        "Zullen we de bank samen naar het raam [schuiven|duwen]?"
+      ]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Bart, listen a moment. We need to clean regularly, so we are sharing the work. Eva is ill, but her fever is already going down. So today it is your turn to clean the windowsill. Put the cushions back on the sofa too. The heater is on, so close the window. And who is doing the washing? I am doing that, because you always forget it. Luckily, I can laugh about it! But first I will put some coffee on.",
+      "nl": "Bart, luister even. We moeten regelmatig schoonmaken, dus we delen het werk. Eva is ziek, maar haar koorts zakt al. Daarom is het vandaag jouw beurt om de vensterbank schoon te maken. Leg ook de kussens weer op de bank. De kachel is aan, dus doe het raam dicht. En wie doet de was? Dat doe ik, want jij vergeet het altijd. Gelukkig kan ik erom lachen! Maar eerst zet ik koffie op."
+    },
+    "question": { "en": "What does Bart have to do today?", "nl": "Wat moet Bart vandaag doen?" },
+    "options": {
+      "en": ["Clean the windowsill", "Do the washing", "Make the coffee"],
+      "nl": ["De vensterbank schoonmaken", "De was doen", "Koffie zetten"]
+    }
+  }
+}

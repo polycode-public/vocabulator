@@ -1,0 +1,152 @@
+{
+  "id": "treasure",
+  "kind": "full",
+  "level": "A2",
+  "topic": "tales",
+  "channel": "stories",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": { "en": "The lost treasure", "nl": "De verloren schat" },
+  "can": {
+    "en": "I can read a story about a treasure and guess how it ends.",
+    "nl": "Ik kan een verhaal over een schat lezen en raden hoe het afloopt."
+  },
+  "words": [
+    { "concept": "treasure", "pos": "noun", "en": "the treasure", "nl": "de schat" },
+    { "concept": "gold", "pos": "noun", "en": "the gold", "nl": "het goud" },
+    { "concept": "silver", "pos": "noun", "en": "the silver", "nl": "het zilver" },
+    { "concept": "gold-coin", "pos": "noun", "en": "the gold coin", "nl": "het goudstuk" },
+    { "concept": "coin", "pos": "noun", "en": "the coin", "nl": "de munt" },
+    { "concept": "gem", "pos": "noun", "en": "the gem", "nl": "de edelsteen" },
+    { "concept": "pearl", "pos": "noun", "en": "the pearl", "nl": "de parel" },
+    { "concept": "ring", "pos": "noun", "en": "the ring", "nl": "de ring" },
+    { "concept": "reward", "pos": "noun", "en": "the reward", "nl": "de beloning" },
+    { "concept": "villain", "pos": "noun", "en": "the villain", "nl": "de schurk" },
+    { "concept": "arrow", "pos": "noun", "en": "the arrow", "nl": "de pijl" },
+    { "concept": "sign", "pos": "noun", "en": "the sign", "nl": "het teken" },
+    { "concept": "hole", "pos": "noun", "en": "the hole", "nl": "het gat" },
+    { "concept": "hatch", "pos": "noun", "en": "the hatch, the shutter", "nl": "het luik" },
+    { "concept": "hide", "pos": "verb", "en": "to hide (something)", "nl": "verbergen" },
+    { "concept": "discover", "pos": "verb", "en": "to discover", "nl": "ontdekken" },
+    { "concept": "guess", "pos": "verb", "en": "to guess", "nl": "raden" },
+    { "concept": "rob-verb", "pos": "verb", "en": "to rob, to plunder", "nl": "roven" },
+    { "concept": "loot", "pos": "verb", "en": "to loot", "nl": "plunderen" },
+    { "concept": "reward-verb", "pos": "verb", "en": "to reward", "nl": "belonen" },
+    { "concept": "missing", "pos": "adjective", "en": "missing, lost", "nl": "zoek" },
+    { "concept": "hide-verb", "pos": "verb", "en": "to hide", "nl": "verstoppen" },
+    { "concept": "because-of-which", "pos": "adverb", "en": "because of which", "nl": "waardoor" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["Can you guess how [the|this] [story|tale] [ends|finishes|turns out]?"],
+      "nl": [
+        "[Kun|Kan] [je|jij] raden hoe [het|dit] verhaal [afloopt|eindigt]?",
+        "[Kunt u|Kunnen jullie|Kan u] raden hoe [het|dit] verhaal [afloopt|eindigt]?"
+      ],
+      "tips": { "en-nl": "“Aflopen” splits in a plain sentence: “Het verhaal loopt goed af.” After “hoe” in the middle of a sentence, it stays whole at the end: “hoe het afloopt”." }
+    },
+    {
+      "id": "s2",
+      "en": [
+        "[Suddenly|All of a sudden] the ring was [missing|lost|gone].",
+        "[Suddenly|All of a sudden] the ring had [gone|disappeared|vanished]."
+      ],
+      "nl": [
+        "[Ineens|Opeens|Plotseling] was de ring [zoek|weg|kwijt|verdwenen].",
+        "De ring was [ineens|opeens|plotseling] [zoek|weg|kwijt|verdwenen]."
+      ],
+      "tips": { "en-nl": "When “ineens”, “toen” or “daarna” comes first, the verb comes next, and then the person or thing: “Ineens was de ring…”" }
+    },
+    {
+      "id": "s3",
+      "en": [
+        "[Then|After that|Next|Afterwards] Emma [found|discovered] gold and silver [under|beneath|underneath] the [hatch|trapdoor].",
+        "Emma then [found|discovered] gold and silver [under|beneath|underneath] the [hatch|trapdoor]."
+      ],
+      "nl": [
+        "[Toen|Daarna|Vervolgens] [vond|ontdekte] Emma goud en zilver onder het luik.",
+        "Emma [vond|ontdekte] [toen|daarna|vervolgens] goud en zilver onder het luik.",
+        "[Toen|Daarna|Vervolgens] heeft Emma goud en zilver onder het luik [gevonden|ontdekt].",
+        "Emma heeft [toen|daarna|vervolgens] goud en zilver onder het luik [gevonden|ontdekt].",
+        "[Toen|Daarna|Vervolgens] [vond|ontdekte] Emma onder het luik goud en zilver.",
+        "Emma [vond|ontdekte] [toen|daarna|vervolgens] onder het luik goud en zilver.",
+        "[Toen|Daarna|Vervolgens] heeft Emma onder het luik goud en zilver [gevonden|ontdekt].",
+        "Emma heeft [toen|daarna|vervolgens] onder het luik goud en zilver [gevonden|ontdekt]."
+      ]
+    },
+    {
+      "id": "s4",
+      "en": ["[Suddenly|All of a sudden] the [villain|crook|scoundrel|baddie|bad guy] gave a [sign|signal]."],
+      "nl": [
+        "[Plotseling|Opeens|Ineens] gaf de [schurk|boef|slechterik] een [teken|signaal|sein].",
+        "De [schurk|boef|slechterik] gaf [ineens|opeens|plotseling] een [teken|signaal|sein]."
+      ]
+    },
+    {
+      "id": "s5",
+      "en": ["The arrow [pointed|was pointing] [to|at|towards] a hole in the [ground|floor|earth]."],
+      "nl": ["De pijl wees naar een [gat|kuil] in de [grond|aarde]."]
+    },
+    {
+      "id": "s6",
+      "en": ["As a reward, the girl [got|received|was given] an old coin."],
+      "nl": [
+        "Als beloning kreeg het meisje een [oude munt|oud muntje|oud muntstuk].",
+        "Het meisje kreeg als beloning een [oude munt|oud muntje|oud muntstuk].",
+        "Het meisje kreeg een [oude munt|oud muntje|oud muntstuk] als beloning.",
+        "Als beloning heeft het meisje een [oude munt|oud muntje|oud muntstuk] gekregen."
+      ]
+    },
+    {
+      "id": "s7",
+      "en": ["[After that|Then|Afterwards|Next], the soldiers [looted|plundered|ransacked] the [city|town]."],
+      "nl": [
+        "[Daarna|Toen|Vervolgens] plunderden de soldaten de stad.",
+        "De soldaten plunderden [daarna|toen|vervolgens] de stad.",
+        "[Daarna|Toen|Vervolgens] hebben de soldaten de stad geplunderd."
+      ]
+    },
+    {
+      "id": "s8",
+      "en": ["The king rewarded Roy with [a|one] thousand [gold coins|gold pieces|pieces of gold]."],
+      "nl": [
+        "De koning beloonde Roy met duizend [goudstukken|gouden munten].",
+        "De koning heeft Roy beloond met duizend [goudstukken|gouden munten].",
+        "De koning heeft Roy met duizend [goudstukken|gouden munten] beloond."
+      ]
+    },
+    {
+      "id": "s9",
+      "en": ["Where can we [hide|conceal] the [gems|gemstones|jewels|precious stones] and {the} pearls?"],
+      "nl": ["Waar kunnen [we|wij] de [edelstenen|juwelen] en {de} parels [verbergen|verstoppen]?"],
+      "tips": { "en-nl": "“Verbergen” and “verstoppen” both mean “to hide”. “Verstoppen” is the word of every day, and “verbergen” is a little more formal." }
+    },
+    {
+      "id": "s10",
+      "en": [
+        "Then the map [got|became] wet, so {that} [nobody|no one] could read it.",
+        "Then the map [got|became] wet, [because of which|which meant that|as a result of which] [nobody|no one] could read it."
+      ],
+      "nl": [
+        "[Toen|Daarna] werd de kaart nat, [waardoor|zodat] niemand [hem|die] [kon lezen|lezen kon].",
+        "[Toen|Daarna] werd de kaart nat, dus niemand kon [hem|die] lezen.",
+        "[Toen|Daarna] werd de kaart nat, dus kon niemand [hem|die] lezen.",
+        "De kaart werd [toen|daarna] nat, [waardoor|zodat] niemand [hem|die] kon lezen."
+      ],
+      "tips": { "en-nl": "“Waardoor” joins a cause to its result, where English often says “so”. The verbs after it go to the end: “waardoor niemand hem kon lezen”." }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Long ago, a gang stole a treasure from the queen's palace. The crooks hid everything in a dark forest. A year later, Fatima was walking there with her dog. Suddenly the dog began to dig. Then Fatima discovered an old chest full of gold and pearls. After that, she took the chest to the palace. “What would you like as a reward?” asked the queen. Fatima thought for a moment and pointed to her dog. Guess what he got: a big sausage!",
+      "nl": "Lang geleden roofde een bende een schat uit het paleis van de koningin. De boeven verstopten alles in een donker bos. Een jaar later liep Fatima daar met haar hond. Ineens begon de hond te graven. Toen ontdekte Fatima een oude kist vol goud en parels. Daarna bracht ze de kist naar het paleis. “Wat wil je als beloning?” vroeg de koningin. Fatima dacht even na en wees naar haar hond. Raad eens wat hij kreeg: een grote worst!"
+    },
+    "question": { "en": "What did the dog get as a reward?", "nl": "Wat kreeg de hond als beloning?" },
+    "options": {
+      "en": ["A big sausage", "A gold ring", "A chest full of pearls"],
+      "nl": ["Een grote worst", "Een gouden ring", "Een kist vol parels"]
+    }
+  }
+}

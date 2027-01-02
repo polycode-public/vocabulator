@@ -1,0 +1,295 @@
+{
+  "id": "body",
+  "kind": "full",
+  "level": "A2",
+  "topic": "health",
+  "channel": "letters",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "Good for your body",
+    "nl": "Goed voor je lichaam"
+  },
+  "can": {
+    "en": "I can read a letter about health and say what is good for me.",
+    "nl": "Ik kan een brief over gezondheid lezen en zeggen wat goed voor me is."
+  },
+  "words": [
+    {
+      "concept": "body",
+      "pos": "noun",
+      "en": "the body",
+      "nl": "het lichaam"
+    },
+    {
+      "concept": "body-noun",
+      "pos": "noun",
+      "en": "the body (everyday word)",
+      "nl": "het lijf"
+    },
+    {
+      "concept": "chest-noun",
+      "pos": "noun",
+      "en": "the chest, the breast",
+      "nl": "de borst"
+    },
+    {
+      "concept": "tongue",
+      "pos": "noun",
+      "en": "the tongue",
+      "nl": "de tong"
+    },
+    {
+      "concept": "food",
+      "pos": "noun",
+      "en": "the food",
+      "nl": "het voedsel"
+    },
+    {
+      "concept": "thirst",
+      "pos": "noun",
+      "en": "the thirst",
+      "nl": "de dorst"
+    },
+    {
+      "concept": "skin-noun",
+      "pos": "noun",
+      "en": "the skin, the sheet (of paper)",
+      "nl": "het vel"
+    },
+    {
+      "concept": "sex",
+      "pos": "noun",
+      "en": "the sex",
+      "nl": "de seks"
+    },
+    {
+      "concept": "poison",
+      "pos": "noun",
+      "en": "the poison",
+      "nl": "het vergif"
+    },
+    {
+      "concept": "trouble",
+      "pos": "noun",
+      "en": "the trouble, the load",
+      "nl": "de last"
+    },
+    {
+      "concept": "advice-noun",
+      "pos": "noun",
+      "en": "the advice",
+      "nl": "de raad"
+    },
+    {
+      "concept": "make-love",
+      "pos": "verb",
+      "en": "to make love",
+      "nl": "vrijen"
+    },
+    {
+      "concept": "develop",
+      "pos": "verb",
+      "en": "to develop",
+      "nl": "ontwikkelen"
+    },
+    {
+      "concept": "be-careful",
+      "pos": "verb",
+      "en": "to be careful, to look after",
+      "nl": "oppassen"
+    },
+    {
+      "concept": "rub",
+      "pos": "verb",
+      "en": "to rub",
+      "nl": "wrijven"
+    },
+    {
+      "concept": "pass-verb",
+      "pos": "verb",
+      "en": "to pass, to go over",
+      "nl": "overgaan"
+    },
+    {
+      "concept": "upright",
+      "pos": "adverb",
+      "en": "upright",
+      "nl": "rechtop"
+    },
+    {
+      "concept": "various",
+      "pos": "adjective",
+      "en": "various",
+      "nl": "divers"
+    },
+    {
+      "concept": "natural",
+      "pos": "adjective",
+      "en": "natural, of course",
+      "nl": "natuurlijk"
+    },
+    {
+      "concept": "off",
+      "pos": "adverb",
+      "en": "off, finished",
+      "nl": "af"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "[Sport|Exercise|Playing sport|Doing sport|Exercising] is good for my body.",
+        "Sports are good for my body."
+      ],
+      "nl": [
+        "[Sport|Sporten] is goed voor mijn [lichaam|lijf]."
+      ]
+    },
+    {
+      "id": "s2",
+      "en": [
+        "Smoking is [poison|poisonous] [for|to] your body."
+      ],
+      "nl": [
+        "Roken is [vergif|gif] voor [uw|je|jouw] lichaam."
+      ]
+    },
+    {
+      "id": "s3",
+      "en": [
+        "Is it good to sit [upright|up straight|straight]?"
+      ],
+      "nl": [
+        "Is het goed om [rechtop|recht] te zitten?"
+      ]
+    },
+    {
+      "id": "s4",
+      "en": [
+        "I often have [trouble|problems|issues] with my chest.",
+        "My chest often [bothers|troubles] me.",
+        "I often have chest [trouble|problems]."
+      ],
+      "nl": [
+        "Ik heb vaak [last van|problemen met] mijn borst.",
+        "Vaak heb ik [last van|problemen met] mijn borst."
+      ],
+      "tips": {
+        "en-nl": "“Last hebben van” is a fixed phrase for a part of the body that troubles you. English says “trouble with”, but Dutch says “van”."
+      }
+    },
+    {
+      "id": "s5",
+      "en": [
+        "You [can|may] ask us [anything|everything] about sex."
+      ],
+      "nl": [
+        "[U kunt|U mag|Jullie kunnen|Jullie mogen] ons alles over seks vragen.",
+        "[U kunt|U mag|Jullie kunnen|Jullie mogen] ons alles vragen over seks."
+      ]
+    },
+    {
+      "id": "s6",
+      "en": [
+        "The pain [usually|normally] [passes|goes away|disappears] [by itself|on its own].",
+        "[Usually|Normally] the pain [passes|goes away|disappears] [by itself|on its own]."
+      ],
+      "nl": [
+        "De pijn gaat [meestal|gewoonlijk] vanzelf [over|weg].",
+        "[Meestal|Gewoonlijk] gaat de pijn vanzelf [over|weg].",
+        "De pijn verdwijnt [meestal|gewoonlijk] vanzelf.",
+        "[Meestal|Gewoonlijk] verdwijnt de pijn vanzelf."
+      ],
+      "tips": {
+        "en-nl": "“Overgaan” splits, and “over” goes to the end. Dutch uses it for a pain or an illness that stops."
+      }
+    },
+    {
+      "id": "s7",
+      "en": [
+        "It is not good to rub your eyes.",
+        "It is [bad|not a good idea] to rub your eyes.",
+        "Rubbing your eyes is [not good|bad]."
+      ],
+      "nl": [
+        "Het is [niet goed|slecht] om in [uw|jullie] ogen te wrijven.",
+        "In [uw|jullie] ogen wrijven is [niet goed|slecht]."
+      ],
+      "tips": {
+        "en-nl": "After “goed” comes “om”, and “te” stands just before the verb at the end. Dutch people rub “in” their eyes."
+      }
+    },
+    {
+      "id": "s8",
+      "en": [
+        "Is it safe to make love again?",
+        "Is it safe to have sex again?"
+      ],
+      "nl": [
+        "Is het veilig om weer [te vrijen|seks te hebben]?",
+        "Is het weer veilig om [te vrijen|seks te hebben]?"
+      ]
+    },
+    {
+      "id": "s9",
+      "en": [
+        "[Could|Can|Would] you give me {some} advice?",
+        "[Could|Can|Would] you advise me?"
+      ],
+      "nl": [
+        "[Zou u|Zouden jullie] [mij|me] [raad|advies|wat advies] kunnen geven?",
+        "[Kunt u|Kunnen jullie] [mij|me] [raad|advies|wat advies] geven?",
+        "[Zou u mij kunnen|Zou u me kunnen|Kunt u mij|Kunt u me] adviseren?"
+      ]
+    },
+    {
+      "id": "s10",
+      "en": [
+        "If you are thirsty, you [could|can] drink {some} water.",
+        "When you are thirsty, you [could|can] drink {some} water.",
+        "You [could|can] drink {some} water [if|when] you are thirsty."
+      ],
+      "nl": [
+        "Als u dorst [hebt|heeft], zou u {wat} water kunnen drinken.",
+        "Wanneer u dorst [hebt|heeft], zou u {wat} water kunnen drinken.",
+        "[Als|Wanneer] u dorst [hebt|heeft], kunt u {wat} water drinken.",
+        "U zou {wat} water kunnen drinken [als|wanneer] u dorst [hebt|heeft].",
+        "U kunt {wat} water drinken [als|wanneer] u dorst [hebt|heeft].",
+        "[Als|Wanneer] jullie dorst hebben, zouden jullie {wat} water kunnen drinken.",
+        "[Als|Wanneer] jullie dorst hebben, kunnen jullie {wat} water drinken.",
+        "Jullie zouden {wat} water kunnen drinken [als|wanneer] jullie dorst hebben.",
+        "Jullie kunnen {wat} water drinken [als|wanneer] jullie dorst hebben."
+      ],
+      "tips": {
+        "en-nl": "“Zou” with “kunnen” gives friendly advice, like “you could”. Dutch also says that you “have” thirst: “dorst hebben”."
+      }
+    }
+  ],
+  "passage": {
+    "text": {
+      "nl": "Beste meneer Bakker, Ons boek over gezondheid is af. Het is goed om te weten wat uw lijf nodig heeft. Kies bijvoorbeeld vaker vers voedsel. U zou ook meer thee kunnen drinken in plaats van frisdrank. U moet wel oppassen met hete thee, want u kunt uw tong verbranden. Het boek ligt vanaf maandag in onze praktijk. Bij deze brief zit een vel papier met diverse tips. Samen met artsen ontwikkelen wij ook een cursus. U kunt ons natuurlijk altijd bellen. Met vriendelijke groet, Hans Visser",
+      "en": "Dear Mr Bakker, Our book about health is finished. It is good to know what your body needs. For example, choose fresh food more often. You could also drink more tea instead of soft drinks. But you do have to be careful with hot tea, because you can burn your tongue. The book will be at our practice from Monday. With this letter there is a sheet of paper with various tips. Together with doctors, we are also developing a course. Of course, you can always call us. Kind regards, Hans Visser"
+    },
+    "question": {
+      "en": "What does Mr Bakker get with this letter?",
+      "nl": "Wat krijgt meneer Bakker bij deze brief?"
+    },
+    "options": {
+      "en": [
+        "A sheet of paper with tips",
+        "The book about health",
+        "A box of tea"
+      ],
+      "nl": [
+        "Een vel papier met tips",
+        "Het boek over gezondheid",
+        "Een doos thee"
+      ]
+    }
+  }
+}

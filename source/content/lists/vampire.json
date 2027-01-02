@@ -1,0 +1,164 @@
+{
+  "id": "vampire",
+  "kind": "full",
+  "level": "A2",
+  "topic": "tales",
+  "channel": "stories",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": { "en": "A night of horror", "nl": "Een griezelige nacht" },
+  "can": {
+    "en": "I can read a scary story and say when I was afraid.",
+    "nl": "Ik kan een eng verhaal lezen en zeggen wanneer ik bang was."
+  },
+  "words": [
+    { "concept": "vampire", "pos": "noun", "en": "the vampire", "nl": "de vampier" },
+    { "concept": "burial-vault", "pos": "noun", "en": "the burial vault", "nl": "de grafkelder" },
+    { "concept": "coffin", "pos": "noun", "en": "the coffin", "nl": "de doodskist" },
+    { "concept": "corpse", "pos": "noun", "en": "the corpse", "nl": "het lijk" },
+    { "concept": "bier", "pos": "noun", "en": "the bier", "nl": "de lijkbaar" },
+    { "concept": "shadow", "pos": "noun", "en": "the shadow", "nl": "de schaduw" },
+    { "concept": "moonlight", "pos": "noun", "en": "the moonlight", "nl": "het maanlicht" },
+    { "concept": "scream-noun", "pos": "noun", "en": "the scream", "nl": "de gil" },
+    { "concept": "breath", "pos": "noun", "en": "the breath", "nl": "de adem" },
+    { "concept": "spirit", "pos": "noun", "en": "the spirit, the ghost", "nl": "de geest" },
+    { "concept": "dagger", "pos": "noun", "en": "the dagger", "nl": "de dolk" },
+    { "concept": "door-knocker", "pos": "noun", "en": "the door knocker", "nl": "de klopper" },
+    { "concept": "shake-verb", "pos": "verb", "en": "to shake, to tremble", "nl": "beven" },
+    { "concept": "sneak", "pos": "verb", "en": "to sneak, to creep", "nl": "sluipen" },
+    { "concept": "bite-off", "pos": "verb", "en": "to bite off", "nl": "afbijten" },
+    { "concept": "lick", "pos": "verb", "en": "to lick", "nl": "likken" },
+    { "concept": "hiss", "pos": "verb", "en": "to hiss", "nl": "sissen" },
+    { "concept": "tug", "pos": "verb", "en": "to tug", "nl": "rukken" },
+    { "concept": "unconscious", "pos": "adjective", "en": "unconscious", "nl": "bewusteloos" },
+    { "concept": "nasty", "pos": "adjective", "en": "nasty", "nl": "akelig" },
+    { "concept": "behead", "pos": "verb", "en": "to behead", "nl": "onthoofden" },
+    { "concept": "forward", "pos": "adverb", "en": "forward", "nl": "naar voren" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["[Suddenly|All of a sudden] I heard a [scream|shriek|yell]."],
+      "nl": [
+        "[Plotseling|Opeens|Ineens|Plots] hoorde ik een [gil|schreeuw|kreet].",
+        "Ik hoorde [plotseling|opeens|ineens|plots] een [gil|schreeuw|kreet]."
+      ]
+    },
+    {
+      "id": "s2",
+      "en": ["He felt his hands [shake|shaking|tremble|trembling]."],
+      "nl": [
+        "Hij voelde zijn handen [beven|trillen].",
+        "Hij voelde [dat|hoe] zijn handen [beefden|trilden].",
+        "Hij heeft zijn handen voelen [beven|trillen]."
+      ],
+      "tips": {
+        "en-nl": "After “voelde”, “hoorde” and “zag”, the second verb is the whole verb, with no “te”. So “beven” is both “shake” and “shaking” here."
+      }
+    },
+    {
+      "id": "s3",
+      "en": ["I saw a shadow [move|moving] behind the curtain."],
+      "nl": [
+        "Ik zag een schaduw achter het gordijn bewegen.",
+        "Ik zag een schaduw bewegen achter het gordijn.",
+        "Ik zag achter het gordijn een schaduw bewegen.",
+        "Achter het gordijn zag ik een schaduw bewegen.",
+        "Ik heb een schaduw achter het gordijn zien bewegen.",
+        "Ik heb achter het gordijn een schaduw zien bewegen.",
+        "Ik heb een schaduw zien bewegen achter het gordijn."
+      ]
+    },
+    {
+      "id": "s4",
+      "en": ["I was [afraid|scared|frightened] when I heard the [door knocker|knocker]."],
+      "nl": [
+        "Ik was [bang|angstig] toen ik de [klopper|deurklopper] hoorde.",
+        "Toen ik de [klopper|deurklopper] hoorde, was ik [bang|angstig]."
+      ],
+      "tips": {
+        "en-nl": "For one moment in the past, “when” is “toen”, not “wanneer”. The verb then goes to the end: “toen ik de klopper hoorde”."
+      }
+    },
+    {
+      "id": "s5",
+      "en": ["We saw a [ghost|spirit] [dancing|dance] in the moonlight."],
+      "nl": [
+        "[We|Wij] zagen een [geest|spook] in het maanlicht dansen.",
+        "[We|Wij] zagen een [geest|spook] dansen in het maanlicht.",
+        "[We|Wij] zagen in het maanlicht een [geest|spook] dansen.",
+        "In het maanlicht zagen [we|wij] een [geest|spook] dansen.",
+        "[We|Wij] hebben een [geest|spook] in het maanlicht zien dansen.",
+        "[We|Wij] hebben een [geest|spook] zien dansen in het maanlicht."
+      ]
+    },
+    {
+      "id": "s6",
+      "en": [
+        "The wolf [almost|nearly] bit off my finger.",
+        "The wolf [almost|nearly] bit my finger off."
+      ],
+      "nl": [
+        "De wolf beet [bijna|haast] mijn vinger af.",
+        "De wolf beet mijn vinger [bijna|haast] af.",
+        "De wolf heeft [bijna|haast] mijn vinger afgebeten.",
+        "De wolf heeft mijn vinger [bijna|haast] afgebeten."
+      ],
+      "tips": {
+        "en-nl": "“Afbijten” splits, and “af” goes to the very end. English can say “bit off my finger”, but Dutch never puts “af” before “mijn vinger” here."
+      }
+    },
+    {
+      "id": "s7",
+      "en": ["I heard [someone|somebody] [sneak|sneaking|creep|creeping] into my room."],
+      "nl": [
+        "Ik hoorde iemand mijn kamer in sluipen.",
+        "Ik hoorde iemand mijn kamer [binnensluipen|binnen sluipen].",
+        "Ik heb iemand mijn kamer [in|binnen] horen sluipen."
+      ],
+      "tips": {
+        "en-nl": "“Mijn kamer in”, with “in” after the noun, means “into my room”. “In mijn kamer” says where somebody is."
+      }
+    },
+    {
+      "id": "s8",
+      "en": ["The vampire licked the blood [off|from] the dagger."],
+      "nl": [
+        "De vampier likte het bloed van de dolk {af}.",
+        "De vampier heeft het bloed van de dolk [gelikt|afgelikt]."
+      ]
+    },
+    {
+      "id": "s9",
+      "en": ["The [corpse|body|dead body] [lay|was lying] on a bier in the [burial vault|vault|crypt|tomb]."],
+      "nl": [
+        "Het lijk lag op een [lijkbaar|baar] in de [grafkelder|crypte].",
+        "Het lijk lag in de [grafkelder|crypte] op een [lijkbaar|baar].",
+        "In de [grafkelder|crypte] lag het lijk op een [lijkbaar|baar]."
+      ]
+    },
+    {
+      "id": "s10",
+      "en": ["The knight [jumped|leapt|sprang] [forward|forwards] and [beheaded|decapitated] the monster."],
+      "nl": [
+        "De ridder sprong [naar voren|vooruit] en onthoofdde het monster.",
+        "De ridder is [naar voren|vooruit] gesprongen en heeft het monster onthoofd."
+      ],
+      "tips": {
+        "en-nl": "“Onthoofdde” has a double d. The stem “onthoofd” ends in d, and the past adds “-de”."
+      }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "It was a nasty night. Peter was sleeping in an old castle. Suddenly he heard someone walking. He went to the cellar and saw a coffin. Then he felt cold breath on his neck. “Come here,” hissed a voice. A hand tugged at his coat. Peter screamed and fell to the floor, unconscious. When he woke up, he heard someone laughing. It was not a vampire. It was his sister, with a white mask. “Sorry,” she said. “It was a joke!”",
+      "nl": "Het was een akelige nacht. Peter sliep in een oud kasteel. Plotseling hoorde hij iemand lopen. Hij ging naar de kelder en zag een doodskist staan. Toen voelde hij koude adem in zijn nek. “Kom hier,” siste een stem. Een hand rukte aan zijn jas. Peter gilde en viel bewusteloos op de grond. Toen hij wakker werd, hoorde hij iemand lachen. Het was geen vampier. Het was zijn zus, met een wit masker. “Sorry,” zei ze. “Het was een grap!”"
+    },
+    "question": { "en": "Who tugged at Peter's coat?", "nl": "Wie rukte aan de jas van Peter?" },
+    "options": {
+      "en": ["His sister", "A vampire", "A ghost"],
+      "nl": ["Zijn zus", "Een vampier", "Een geest"]
+    }
+  }
+}

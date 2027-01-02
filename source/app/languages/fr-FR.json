@@ -1,6 +1,6 @@
 {
  "tag": "fr-FR",
- "small": "le la les l un une des du de d s il te vous plait je j on nous tu ce c ca est sont a au aux que qu mon ma se me",
+ "small": "le la les l un une des du de d s plait c ca ce est sont a au aux que qu se",
  "hard": "ne n pas jamais sans rien plus quel qui quand ou combien",
  "real": "cette sent",
  "numbers": {
@@ -20,6 +20,33 @@
   "one": "un une",
   "suffix": "er ère e ème",
   "parts": "demi demie quart"
+ },
+ "persons": {
+  "1s": "je j/me m moi/mon ma mes mien mienne miens miennes",
+  "2": "tu vous/te t toi vous/ton ta tes votre vos tien tienne tiens tiennes",
+  "3m": "il/lui/son sa ses sien sienne",
+  "3f": "elle/elle lui/son sa ses sien sienne",
+  "3n": "il",
+  "1p": "nous on/nous/notre nos",
+  "3p": "ils elles/eux elles leur/leur leurs"
+ },
+ "fixed": [
+  "s il vous plait",
+  "s il te plait",
+  "il vous plait",
+  "il te plait",
+  "vous plait",
+  "te plait",
+  "t il",
+  "t elle",
+  "t on"
+ ],
+ "contractions": {
+  "endings": {
+   "-t-il": "il",
+   "-t-elle": "elle",
+   "-t-on": "on"
+  }
  },
  "articles": {
   "le": "masculine",

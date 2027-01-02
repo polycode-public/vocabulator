@@ -1,0 +1,293 @@
+{
+  "id": "doctor",
+  "kind": "full",
+  "level": "A2",
+  "topic": "health",
+  "channel": "speech",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "At the doctor’s",
+    "nl": "Bij de dokter"
+  },
+  "can": {
+    "en": "I can tell a doctor what hurts and since when.",
+    "nl": "Ik kan een dokter vertellen waar het pijn doet en sinds wanneer."
+  },
+  "words": [
+    {
+      "concept": "doctor",
+      "pos": "noun",
+      "en": "the doctor",
+      "nl": "de dokter"
+    },
+    {
+      "concept": "gp",
+      "pos": "noun",
+      "en": "the GP, the family doctor",
+      "nl": "de huisarts"
+    },
+    {
+      "concept": "pain",
+      "pos": "noun",
+      "en": "the pain",
+      "nl": "de pijn"
+    },
+    {
+      "concept": "patient",
+      "pos": "noun",
+      "en": "the patient",
+      "nl": "de patiënt"
+    },
+    {
+      "concept": "practice",
+      "pos": "noun",
+      "en": "the practice, the surgery",
+      "nl": "de praktijk"
+    },
+    {
+      "concept": "head",
+      "pos": "noun",
+      "en": "the head",
+      "nl": "het hoofd"
+    },
+    {
+      "concept": "throat",
+      "pos": "noun",
+      "en": "the throat",
+      "nl": "de keel"
+    },
+    {
+      "concept": "belly",
+      "pos": "noun",
+      "en": "the belly, the tummy",
+      "nl": "de buik"
+    },
+    {
+      "concept": "stomach",
+      "pos": "noun",
+      "en": "the stomach",
+      "nl": "de maag"
+    },
+    {
+      "concept": "back-noun",
+      "pos": "noun",
+      "en": "the back",
+      "nl": "de rug"
+    },
+    {
+      "concept": "leg",
+      "pos": "noun",
+      "en": "the leg",
+      "nl": "het been"
+    },
+    {
+      "concept": "knee",
+      "pos": "noun",
+      "en": "the knee",
+      "nl": "de knie"
+    },
+    {
+      "concept": "fever",
+      "pos": "noun",
+      "en": "the fever",
+      "nl": "de koorts"
+    },
+    {
+      "concept": "cough",
+      "pos": "verb",
+      "en": "to cough",
+      "nl": "hoesten"
+    },
+    {
+      "concept": "examine",
+      "pos": "verb",
+      "en": "to examine",
+      "nl": "onderzoeken"
+    },
+    {
+      "concept": "move",
+      "pos": "verb",
+      "en": "to move",
+      "nl": "bewegen"
+    },
+    {
+      "concept": "serious",
+      "pos": "adjective",
+      "en": "serious",
+      "nl": "ernstig"
+    },
+    {
+      "concept": "weak",
+      "pos": "adjective",
+      "en": "weak",
+      "nl": "zwak"
+    },
+    {
+      "concept": "somewhere",
+      "pos": "adverb",
+      "en": "somewhere",
+      "nl": "ergens"
+    },
+    {
+      "concept": "still-adverb",
+      "pos": "adverb",
+      "en": "all the time, constantly",
+      "nl": "steeds"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "Where does it hurt?",
+        "Where is it [hurting|sore|painful]?",
+        "Where is the pain?",
+        "Where do you have pain?",
+        "Where have you got pain?"
+      ],
+      "nl": [
+        "Waar doet het [pijn|zeer]?",
+        "Waar [heb je|heb jij|heeft u|hebt u] pijn?",
+        "Waar zit de pijn?"
+      ]
+    },
+    {
+      "id": "s2",
+      "en": [
+        "I am a patient [at|of|in|with] this [practice|surgery|clinic].",
+        "I am a patient at this doctor's surgery."
+      ],
+      "nl": [
+        "Ik ben {een} [patiënt|patiënte] [bij|van|in] deze [praktijk|huisartsenpraktijk]."
+      ],
+      "tips": {
+        "en-nl": "Dutch often leaves out “een” when you say what somebody is: “Ik ben patiënt.”"
+      }
+    },
+    {
+      "id": "s3",
+      "en": [
+        "Is it [serious|anything serious|something serious], doctor?"
+      ],
+      "nl": [
+        "Is het [ernstig|iets ernstigs|erg], dokter?",
+        "Dokter, is het [ernstig|iets ernstigs|erg]?"
+      ]
+    },
+    {
+      "id": "s4",
+      "en": [
+        "My throat [hurts|is sore|is hurting] and [I am coughing|I cough|I have a cough|I have got a cough].",
+        "I [have|have got] a sore throat and [I am coughing|I cough|a cough|I have a cough|I have got a cough]."
+      ],
+      "nl": [
+        "Mijn keel doet [pijn|zeer] en ik [hoest|moet hoesten|ben aan het hoesten].",
+        "Ik heb [keelpijn|pijn in mijn keel|pijn aan mijn keel|een zere keel] en {ik} hoest.",
+        "Ik heb [keelpijn|pijn in mijn keel|een zere keel] en ik [moet hoesten|ben aan het hoesten]."
+      ],
+      "tips": {
+        "en-nl": "In Dutch, a part of the body “does pain”: “Mijn keel doet pijn.” “Doet” comes from “doen”, to do."
+      }
+    },
+    {
+      "id": "s5",
+      "en": [
+        "I [cannot|am unable to|am not able to] move my leg."
+      ],
+      "nl": [
+        "Ik kan mijn been niet bewegen."
+      ]
+    },
+    {
+      "id": "s6",
+      "en": [
+        "My [GP|doctor|family doctor] lives somewhere in this village."
+      ],
+      "nl": [
+        "Mijn [huisarts|dokter] woont ergens in dit dorp.",
+        "Ergens in dit dorp woont mijn [huisarts|dokter]."
+      ]
+    },
+    {
+      "id": "s7",
+      "en": [
+        "I have had [back pain|backache|a backache|a sore back|a bad back|pain in my back|a pain in my back] for a week {now}.",
+        "My back has [hurt|been hurting|been sore|ached|been aching] for a week {now}."
+      ],
+      "nl": [
+        "Ik heb [al|nu al|sinds|al sinds] een week [pijn in mijn rug|pijn aan mijn rug|rugpijn|last van mijn rug].",
+        "Mijn rug doet [al|nu al|sinds|al sinds] een week [pijn|zeer].",
+        "[Al|Sinds|Al sinds] een week heb ik [pijn in mijn rug|rugpijn]."
+      ],
+      "tips": {
+        "en-nl": "The pain still goes on, so Dutch uses the present: “ik heb al een week pijn”. English says “I have had”."
+      }
+    },
+    {
+      "id": "s8",
+      "en": [
+        "My knee has [hurt|been hurting|been sore|been painful|ached|been aching] since yesterday.",
+        "I have had [pain in my knee|a pain in my knee|knee pain|a sore knee|a painful knee] since yesterday."
+      ],
+      "nl": [
+        "Ik heb {al} sinds gisteren [pijn aan mijn knie|pijn in mijn knie|last van mijn knie|kniepijn|een zere knie].",
+        "Sinds gisteren heb ik [pijn aan mijn knie|pijn in mijn knie|last van mijn knie|kniepijn|een zere knie].",
+        "Mijn knie doet {al} sinds gisteren [pijn|zeer].",
+        "Sinds gisteren doet mijn knie [pijn|zeer].",
+        "Ik heb [pijn aan|pijn in] mijn knie sinds gisteren."
+      ],
+      "tips": {
+        "en-nl": "You have pain “aan” or “in” a part of the body: “pijn aan mijn knie”. “Mijn knie doet pijn” means the same."
+      }
+    },
+    {
+      "id": "s9",
+      "en": [
+        "The doctor [wants|would like] to [examine|check] your [tummy|belly|stomach|abdomen]."
+      ],
+      "nl": [
+        "De [dokter|arts] wil {graag} [je|jouw|uw] buik {even} onderzoeken."
+      ]
+    },
+    {
+      "id": "s10",
+      "en": [
+        "I [do not have|have not got] a [fever|temperature], but I [still feel|am still feeling|am still] weak.",
+        "I have no [fever|temperature], but I [still feel|am still feeling|am still] weak."
+      ],
+      "nl": [
+        "Ik heb geen koorts, maar ik voel [me|mij] [nog steeds|nog altijd|nog] [zwak|slap].",
+        "Ik heb geen koorts, maar ik ben [nog steeds|nog altijd|nog] [zwak|slap]."
+      ],
+      "tips": {
+        "en-nl": "“Steeds” alone means “all the time”. With “nog” before it, it means “still”."
+      }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Hello doctor, I am Roos Visser. I am a new patient at your practice. My stomach has hurt since Monday. My head hurts too, and I am tired all the time. I do not have a fever. Can you examine my tummy?",
+      "nl": "Hallo dokter, ik ben Roos Visser. Ik ben een nieuwe patiënt in uw praktijk. Ik heb sinds maandag pijn in mijn maag. Mijn hoofd doet ook pijn, en ik ben steeds moe. Ik heb geen koorts. Kunt u mijn buik onderzoeken?"
+    },
+    "question": {
+      "en": "Since when has Roos had pain in her stomach?",
+      "nl": "Sinds wanneer heeft Roos pijn in haar maag?"
+    },
+    "options": {
+      "en": [
+        "Since Monday",
+        "Since Wednesday",
+        "Since Saturday"
+      ],
+      "nl": [
+        "Sinds maandag",
+        "Sinds woensdag",
+        "Sinds zaterdag"
+      ]
+    }
+  }
+}

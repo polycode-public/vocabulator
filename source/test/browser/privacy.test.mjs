@@ -9,12 +9,17 @@ import { canonical, isLink, NS } from '../../app/core.js';
 import { day } from '../../app/count.js';
 import { make, UI } from '../../app/strings.js';
 import { lists } from '../../build/content.mjs';
+import { readManifest, siteName } from '../../large/files.mjs';
 import { typeOf } from '../../publish/types.mjs';
 import { make as asker } from '../../signal/ask.mjs';
 import { memory } from '../../signal/counts.mjs';
 import { make as counter } from '../../signal/handler.mjs';
 import { isReportId, memory as queue, REASONS } from '../../signal/reports.mjs';
 
+/** A word among the tiles. The first word of a sentence stands there with no capital. */
+const tile = w => new RegExp(`^${RegExp.escape(w)}$`, 'i');
+
+const LARGE = new Set((await readManifest()).map(siteName)); // the site has these too, and the build does not
 const dist = new URL('../../dist/', import.meta.url), en = make('en'), market = lists.find(l => l.id === 'market'), TYPED = 'mijn buurvrouw Ana7 zegt ja';
 let browser;
 before(async () => { browser = await chromium.launch(); });
@@ -37,7 +42,7 @@ function leaks({ method, url, headers, body }, secrets, home) {
   if (at.origin !== new URL(home).origin) return [`${url}: another host`];
   if (at.search || at.hash) found.push(`${name}: the address has ${at.search || at.hash}`);
   const file = at.pathname === '/' ? 'index.html' : at.pathname.slice(1), rule = MESSAGES[name];
-  if (!rule && (method !== 'GET' || !existsSync(new URL(file, dist)))) found.push(`${name}: this is not a file of the site`);
+  if (!rule && (method !== 'GET' || !(existsSync(new URL(file, dist)) || LARGE.has(file)))) found.push(`${name}: this is not a file of the site`);
   for (const key of Object.keys(headers)) if (!OF_THE_BROWSER.has(key)) found.push(`${name}: the header ${key}`);
   // A file of the site can be asked for by another file of it, and that address holds nothing more.
   if (headers.referer) { const from = new URL(headers.referer), by = from.pathname === '/' ? 'index.html' : from.pathname.slice(1); if (from.origin !== at.origin || from.search || from.hash || !existsSync(new URL(by, dist))) found.push(`${name}: the header referer is ${headers.referer}`); }
@@ -96,7 +101,7 @@ async function lesson(page) {
     const title = await page.locator('.lesson h2').first().innerText(), prompt = await page.locator('.say').count() ? await page.locator('.say').first().innerText() : '', s = market.sents.find(x => [x.t.en, x.t.nl].some(y => canonical(y) === prompt));
     let mark = 'ok';
     if (title === en('q_passage')) await page.locator('.opts button').getByText(market.read.o.en[0], { exact: true }).click();
-    else if (title === en('q_build', { t: 'Dutch' })) for (const w of canonical(s.t.nl).replace(/[.,!?]/g, '').split(' ')) await page.locator('#pool button').getByText(w, { exact: true }).first().click();
+    else if (title === en('q_build', { t: 'Dutch' })) for (const w of canonical(s.t.nl).replace(/[.,!?]/g, '').split(' ')) await page.locator('#pool button').getByText(tile(w)).first().click();
     else if (title === en('q_speak')) { await page.locator('#self').click(); await page.locator('#y').click(); }
     else if (!wrong && title === en('q_write', { t: 'Dutch' })) { wrong = true; mark = 'no'; await page.locator('#ans').fill(TYPED); }
     else await page.locator('#ans').fill(canonical(canonical(s.t.en) === prompt ? s.t.nl : s.t.en));
@@ -114,7 +119,7 @@ async function journey(t, change) {
   const site = await serve(t, change), page = await device(t, site), secrets = { 'what the learner typed': TYPED };
   const shown = await lesson(page);
   await page.evaluate(() => { location.hash = 'more'; }); await page.locator('#ls2').selectOption('cy'); await page.locator('#lg2').click(); await page.locator('#bx').waitFor();
-  await go(page, 'learn'); await page.locator('#dl').click(); await page.locator('main').getByText(en('allhere'), { exact: true }).waitFor();
+  await go(page, 'learn'); await page.locator('#dl').click(); await page.locator('main').getByText(en('allhere'), { exact: true }).waitFor({ timeout: 60_000 });
   await go(page, 'share');
   await page.locator('#cp').click();
   const link = await page.evaluate(() => navigator.clipboard.readText()), [, hash] = link.split('#');

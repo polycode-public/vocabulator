@@ -5,9 +5,11 @@ import { test } from 'node:test';
 import { device, en, site } from './helper.mjs';
 
 const s = site(), LISTED = 'http://localhost:8206', OTHER = 'http://localhost:8207'; // brands.json lists the first one for the brand partner-test
+/** Runs inside the frame, before the app. The entries come as data, so no code is made from text. */
+const put = sent => { if (self === top || localStorage.made) return; localStorage.made = 1; const open = indexedDB.open.bind(indexedDB); indexedDB.open = (...a) => { const r = open(...a); r.addEventListener('success', () => { const x = r.result.transaction('kv', 'readwrite'); x.objectStore('kv').put(sent, 'sent'); }, { once: true }); return r; }; };
 /** A page of another site with the market list in a frame. `store` is put into the frame's own store before the app starts. */
 async function host(t, origin, brand, sent) {
-  const d = await device(t, s, { init: sent && `if (self !== top && !localStorage.made) { localStorage.made = 1; const open = indexedDB.open.bind(indexedDB); indexedDB.open = (...a) => { const r = open(...a); r.addEventListener('success', () => { const x = r.result.transaction('kv', 'readwrite'); x.objectStore('kv').put(${JSON.stringify(sent)}, 'sent'); }, { once: true }); return r; }; }` }), asked = [];
+  const d = await device(t, s, { setup: c => sent && c.addInitScript(put, sent) }), asked = [];
   d.context.on('request', r => asked.push(`${r.method()} ${new URL(r.url()).pathname}`));
   await d.context.route('**/signal/report', r => r.fulfill({ status: 204 }));
   const server = createServer((q, r) => r.writeHead(200, { 'content-type': 'text/html' }).end(`<script>heard = []; addEventListener('message', e => heard.push(e.data));</script><iframe id="f" width="380" height="800" src="${s.url}?embed=1&list=market${brand ? `&brand=${brand}` : ''}"></iframe>`));

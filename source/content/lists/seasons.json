@@ -1,0 +1,289 @@
+{
+  "id": "seasons",
+  "kind": "full",
+  "level": "A2",
+  "topic": "time",
+  "channel": "letters",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "Months and seasons",
+    "nl": "Maanden en seizoenen"
+  },
+  "can": {
+    "en": "I can write about the months, the seasons and the holidays of the year.",
+    "nl": "Ik kan schrijven over de maanden, de seizoenen en de feestdagen van het jaar."
+  },
+  "words": [
+    {
+      "concept": "january",
+      "pos": "properNoun",
+      "en": "January",
+      "nl": "januari"
+    },
+    {
+      "concept": "february",
+      "pos": "properNoun",
+      "en": "February",
+      "nl": "februari"
+    },
+    {
+      "concept": "march",
+      "pos": "properNoun",
+      "en": "March",
+      "nl": "maart"
+    },
+    {
+      "concept": "april",
+      "pos": "properNoun",
+      "en": "April",
+      "nl": "april"
+    },
+    {
+      "concept": "may-propernoun",
+      "pos": "properNoun",
+      "en": "May",
+      "nl": "mei"
+    },
+    {
+      "concept": "july",
+      "pos": "properNoun",
+      "en": "July",
+      "nl": "juli"
+    },
+    {
+      "concept": "august",
+      "pos": "properNoun",
+      "en": "August",
+      "nl": "augustus"
+    },
+    {
+      "concept": "october",
+      "pos": "properNoun",
+      "en": "October",
+      "nl": "oktober"
+    },
+    {
+      "concept": "november",
+      "pos": "properNoun",
+      "en": "November",
+      "nl": "november"
+    },
+    {
+      "concept": "december",
+      "pos": "properNoun",
+      "en": "December",
+      "nl": "december"
+    },
+    {
+      "concept": "spring",
+      "pos": "noun",
+      "en": "the spring",
+      "nl": "de lente"
+    },
+    {
+      "concept": "autumn",
+      "pos": "noun",
+      "en": "the autumn",
+      "nl": "de herfst"
+    },
+    {
+      "concept": "new-year",
+      "pos": "properNoun",
+      "en": "the New Year",
+      "nl": "Nieuwjaar"
+    },
+    {
+      "concept": "public-holiday",
+      "pos": "noun",
+      "en": "the public holiday",
+      "nl": "de feestdag"
+    },
+    {
+      "concept": "date",
+      "pos": "noun",
+      "en": "the date",
+      "nl": "de datum"
+    },
+    {
+      "concept": "celebrate",
+      "pos": "verb",
+      "en": "to celebrate",
+      "nl": "vieren"
+    },
+    {
+      "concept": "warm",
+      "pos": "adjective",
+      "en": "warm",
+      "nl": "warm"
+    },
+    {
+      "concept": "sunny",
+      "pos": "adjective",
+      "en": "sunny",
+      "nl": "zonnig"
+    },
+    {
+      "concept": "yearly",
+      "pos": "adjective",
+      "en": "yearly, annual",
+      "nl": "jaarlijks"
+    },
+    {
+      "concept": "usually",
+      "pos": "adverb",
+      "en": "usually, mostly",
+      "nl": "meestal"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "It is cold here in January."
+      ],
+      "nl": [
+        "In januari is het hier koud.",
+        "Het is hier koud in januari.",
+        "Het is hier in januari koud.",
+        "Hier is het koud in januari.",
+        "Hier is het in januari koud."
+      ],
+      "tips": {
+        "en-nl": "Dutch writes the months with a small letter: “januari”, “februari”, “maart”."
+      }
+    },
+    {
+      "id": "s2",
+      "en": [
+        "[Spring|The spring|Springtime] [begins|starts|will begin|will start] in March."
+      ],
+      "nl": [
+        "[De lente|Het voorjaar] [begint|start] in maart.",
+        "In maart [begint|start] [de lente|het voorjaar]."
+      ]
+    },
+    {
+      "id": "s3",
+      "en": [
+        "We [celebrate|are celebrating|will celebrate] King's Day in April."
+      ],
+      "nl": [
+        "In april vieren [we|wij] Koningsdag.",
+        "[We|Wij] vieren Koningsdag in april.",
+        "[We|Wij] vieren in april Koningsdag."
+      ],
+      "tips": {
+        "en-nl": "In Dutch the verb is the second part of the sentence. So “vieren” comes straight after “in april”, and “we” comes after the verb."
+      }
+    },
+    {
+      "id": "s4",
+      "en": [
+        "It is [usually|mostly|normally|generally] [warm and sunny|sunny and warm] in July."
+      ],
+      "nl": [
+        "In juli is het [meestal|gewoonlijk|normaal gesproken] [warm en zonnig|zonnig en warm].",
+        "Het is in juli [meestal|gewoonlijk|normaal gesproken] [warm en zonnig|zonnig en warm].",
+        "Het is [meestal|gewoonlijk|normaal gesproken] [warm en zonnig|zonnig en warm] in juli.",
+        "Meestal is het in juli [warm en zonnig|zonnig en warm].",
+        "Meestal is het [warm en zonnig|zonnig en warm] in juli."
+      ]
+    },
+    {
+      "id": "s5",
+      "en": [
+        "It [often|frequently] rains in [autumn|the autumn|fall|the fall]."
+      ],
+      "nl": [
+        "In [de herfst|het najaar] regent het [vaak|dikwijls].",
+        "Het regent [vaak|dikwijls] in [de herfst|het najaar].",
+        "Het regent in [de herfst|het najaar] [vaak|dikwijls]."
+      ],
+      "tips": {
+        "en-nl": "A season keeps its article in Dutch: “in de herfst”. A month has no article."
+      }
+    },
+    {
+      "id": "s6",
+      "en": [
+        "We [have|have got] two [public holidays|bank holidays|holidays] in May."
+      ],
+      "nl": [
+        "In mei hebben [we|wij] twee {officiële} feestdagen.",
+        "[We|Wij] hebben in mei twee {officiële} feestdagen.",
+        "[We|Wij] hebben twee {officiële} feestdagen in mei."
+      ]
+    },
+    {
+      "id": "s7",
+      "en": [
+        "Our school [is|will be] [closed|shut] in August."
+      ],
+      "nl": [
+        "In augustus is onze school [dicht|gesloten].",
+        "Onze school is in augustus [dicht|gesloten].",
+        "Onze school is [dicht|gesloten] in augustus."
+      ]
+    },
+    {
+      "id": "s8",
+      "en": [
+        "Our [yearly|annual] [party|celebration] [is|will be] in November."
+      ],
+      "nl": [
+        "Ons jaarlijkse [feest|feestje] is in november.",
+        "In november is ons jaarlijkse [feest|feestje]."
+      ],
+      "tips": {
+        "en-nl": "An adjective after “ons” gets “-e”: “jaarlijks” becomes “jaarlijkse”."
+      }
+    },
+    {
+      "id": "s9",
+      "en": [
+        "How do you celebrate [New Year|the New Year|New Year's|New Year's Day|New Year's Eve], [Mrs|Ms|Miss] Visser?"
+      ],
+      "nl": [
+        "Hoe viert u [Nieuwjaar|het nieuwe jaar|oud en nieuw], mevrouw Visser?",
+        "Mevrouw Visser, hoe viert u [Nieuwjaar|het nieuwe jaar|oud en nieuw]?"
+      ]
+    },
+    {
+      "id": "s10",
+      "en": [
+        "My [trip|journey] [is|will be] in October, but I [don't know the date yet|don't yet know the date|still don't know the date]."
+      ],
+      "nl": [
+        "Mijn reis is in oktober, maar ik [weet|ken] de datum nog niet.",
+        "Mijn reis is in oktober, maar de datum [weet|ken] ik nog niet.",
+        "In oktober is mijn reis, maar ik [weet|ken] de datum nog niet."
+      ]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Dear Mrs Smit, Every year we have a big party with the whole street. Usually we do that in December, but then it is cold and many people are on holiday. So this year the party is in June. In February we will send you the date. Can you help us? Yours sincerely, Yara Meijer",
+      "nl": "Beste mevrouw Smit, Elk jaar vieren we een groot feest met de hele straat. Meestal doen we dat in december, maar dan is het koud en hebben veel mensen vakantie. Dit jaar is het feest daarom in juni. In februari sturen we u de datum. Kunt u ons helpen? Met vriendelijke groet, Yara Meijer"
+    },
+    "question": {
+      "en": "When is the party this year?",
+      "nl": "Wanneer is het feest dit jaar?"
+    },
+    "options": {
+      "en": [
+        "In June",
+        "In December",
+        "In February"
+      ],
+      "nl": [
+        "In juni",
+        "In december",
+        "In februari"
+      ]
+    }
+  }
+}

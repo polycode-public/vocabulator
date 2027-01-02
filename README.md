@@ -2,7 +2,7 @@
 
 A free, offline-first Dutch course for British English speakers. Its address is https://vocabulator.polycode.co.uk.
 
-The course teaches the whole of level A1 in 28 lists of words, each with 28 exercises. Six short lists come beside it. Spanish, French and English as languages to learn have the six short lists alone.
+The course teaches the whole of the levels A1 and A2 in 100 lists of words, each with 28 exercises. Six short lists come beside it. Spanish, French and English as languages to learn have the six short lists alone.
 
 It is still a preview, and no native speaker has read the Dutch. The page [About this preview](https://vocabulator.polycode.co.uk/#about) says what that means.
 
@@ -47,4 +47,4 @@ npx serve .
 
 ## Licences
 
-Copyright (C) 2026 Polycode Limited. The code is under AGPL-3.0-only ([LICENSE](LICENSE)). The exercises, the word lists 1 to 6 and the posts are under CC BY-SA 4.0 ([LICENSE-CONTENT](LICENSE-CONTENT)). Outside sources keep their own licences: see [LICENSES.md](LICENSES.md). The CEFR word levels and the word lists 7 to 34 are CC BY-NC-SA 4.0, for non-commercial use only.
+Copyright (C) 2026 Polycode Limited. The code is under AGPL-3.0-only ([LICENSE](LICENSE)). The exercises, the word lists 1 to 6 and the posts are under CC BY-SA 4.0 ([LICENSE-CONTENT](LICENSE-CONTENT)). Outside sources keep their own licences: see [LICENSES.md](LICENSES.md). The CEFR word levels and the word lists of the course, from number 7 on, are CC BY-NC-SA 4.0, for non-commercial use only.

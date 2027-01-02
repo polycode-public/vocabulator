@@ -1,15 +1,17 @@
 # Source
 
-The product. The course is Dutch from English: the whole of level A1 in the lists 7 to 34, and the six short lists 1 to 6. It is still a preview. Nothing here writes outside this folder.
+The product. The course is Dutch from English: the whole of level A1 in the lists 7 to 34 and of level A2 in the lists 35 to 106, and the six short lists 1 to 6. It is still a preview. Nothing here writes outside this folder.
 
 | Folder | What it holds |
 |---|---|
 | `accessibility/` | The checks of the app against WCAG 2.2 AA, and the text of the page on accessibility |
 | `app/` | The browser app: plain JavaScript modules, styles and brands. `languages/` holds the words of each language that marking needs, and `fsrs.js` the schedule of the reviews. The build adds `catalogue.json`, `packs/` and `preview/` |
 | `build/` | Quirk posts, and the scripts that turn the content into files. `lists.json` is the permanent register of lists and steps |
+| `quirks/` | The script of the quirk pages. The build writes each page of `/quirks/` from `build/posts.mjs`, and the site map |
 | `channel/` | Script, captions and description for each of six videos, written by the build |
 | `content/` | The lessons as records: lists, topics, channels, levels and corrections. [Its own README](content/README.md) says how to write them |
 | `dist/` | The site, made by `npm run site`. It holds everything that the address serves, and nothing else |
+| `large/` | The files that are too large for git, such as the speech model: a manifest, and what fetches and checks them. [Its README](large/README.md) says how |
 | `levels/` | The levels of Dutch words, from NT2Lex. CC BY-NC-SA 4.0, for non-commercial use only |
 | `mcp/` | The MCP server for AI assistants |
 | `pipeline/` | The open sources: one command fetches them, checks them and makes our files. [Its README](pipeline/README.md) says how |
@@ -76,7 +78,7 @@ npm run test:browser
 ## Other commands
 
 - `npm run build` makes the lesson files in `app/` and the copies in `mcp/` and `signal/`.
-- `npm run bundle` makes `vocabulator.mcpb`, which installs in Claude Desktop.
+- `npm run bundle` makes the release of the MCP server in `mcp/out/`: the npm package, and `vocabulator.mcpb`, which installs in Claude Desktop. Run `npm --prefix mcp ci` before it. A person starts `.github/workflows/release.yml` to publish both.
 - `node build/stats-sample.mjs` makes the sample figures that a test reads, in `test/fixtures/`.
 
 ## Progress: the code, the link and the file
@@ -97,8 +99,8 @@ Sizes, measured with `node test/sizes.mjs` on a made-up learner who finishes the
 |---|---|---|---|---|---|
 | A1, 28 lists | 12 | 1,298 | 63 | 1,391 | 0.9 MB |
 | A1, 28 lists | 28 | 3,978 | 63 | 3,251 | 2.9 MB |
-| A1 and A2, 104 lists | 12 | 7,378 | 63 | 5,213 | 5.3 MB |
-| A1 and A2, 104 lists | 28 | 23,224 | 63 | 13,122 | 16.8 MB |
+| A1 and A2, 100 lists | 12 | 6,972 | 63 | 5,010 | 5.0 MB |
+| A1 and A2, 100 lists | 28 | 22,117 | 63 | 12,483 | 16.0 MB |
 | A1 to C1, 233 lists | 12 | 22,087 | 63 | 12,478 | 16.0 MB |
 | A1 to C1, 233 lists | 28 | 74,275 | 63 | 31,690 | 53.8 MB |
 

@@ -1,0 +1,843 @@
+{
+ "list": "dream",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "tales",
+  "channel": "stories",
+  "title": {
+   "en": "A strange dream",
+   "nl": "Een vreemde droom"
+  },
+  "can": {
+   "en": "I can tell a dream and say what was strange in it.",
+   "nl": "Ik kan een droom vertellen en zeggen wat er vreemd aan was."
+  },
+  "grammar": "“Alsof” with the past, and “het leek”.",
+  "words": [
+   {
+    "concept": "flame",
+    "pos": "noun",
+    "en": "the flame",
+    "nl": "de vlam"
+   },
+   {
+    "concept": "thought",
+    "pos": "noun",
+    "en": "the thought",
+    "nl": "de gedachte"
+   },
+   {
+    "concept": "beam",
+    "pos": "noun",
+    "en": "the beam, the ray",
+    "nl": "de straal"
+   },
+   {
+    "concept": "figure-noun",
+    "pos": "noun",
+    "en": "the figure",
+    "nl": "het figuur"
+   },
+   {
+    "concept": "shape-noun",
+    "pos": "noun",
+    "en": "the shape, the figure",
+    "nl": "de gestalte"
+   },
+   {
+    "concept": "fruit-noun",
+    "pos": "noun",
+    "en": "the fruit",
+    "nl": "de vrucht"
+   },
+   {
+    "concept": "distance",
+    "pos": "noun",
+    "en": "the distance",
+    "nl": "de verte"
+   },
+   {
+    "concept": "image",
+    "pos": "noun",
+    "en": "the image, the statue",
+    "nl": "het beeld"
+   },
+   {
+    "concept": "sparkle",
+    "pos": "verb",
+    "en": "to sparkle",
+    "nl": "schitteren"
+   },
+   {
+    "concept": "light-up",
+    "pos": "verb",
+    "en": "to light up",
+    "nl": "verlichten"
+   },
+   {
+    "concept": "stare",
+    "pos": "verb",
+    "en": "to stare",
+    "nl": "staren"
+   },
+   {
+    "concept": "take-out",
+    "pos": "verb",
+    "en": "to take out, to be up to",
+    "nl": "uithalen"
+   },
+   {
+    "concept": "grown-up",
+    "pos": "adjective",
+    "en": "grown-up",
+    "nl": "volwassen"
+   },
+   {
+    "concept": "vague",
+    "pos": "adjective",
+    "en": "vague",
+    "nl": "vaag"
+   },
+   {
+    "concept": "gloomy",
+    "pos": "adjective",
+    "en": "gloomy",
+    "nl": "somber"
+   },
+   {
+    "concept": "in-the-air",
+    "pos": "adverb",
+    "en": "in the air",
+    "nl": "in de lucht"
+   },
+   {
+    "concept": "stand-still",
+    "pos": "verb",
+    "en": "to stand still",
+    "nl": "stilstaan"
+   },
+   {
+    "concept": "step-verb",
+    "pos": "verb",
+    "en": "to step",
+    "nl": "treden"
+   },
+   {
+    "concept": "desperate",
+    "pos": "adjective",
+    "en": "desperate",
+    "nl": "wanhopig"
+   },
+   {
+    "concept": "excite",
+    "pos": "verb",
+    "en": "to excite",
+    "nl": "opwinden"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 104298,
+   "seconds": 798,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29179,
+   "seconds": 293,
+   "prompt": 4,
+   "with": [
+    "war",
+    "tears"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29791,
+   "seconds": 296,
+   "prompt": 4,
+   "with": [
+    "war",
+    "tears"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 83650,
+   "seconds": 949,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 14134,
+   "seconds": 180,
+   "prompt": 4,
+   "with": [
+    "sadnews",
+    "carriage",
+    "war",
+    "relatives",
+    "monastery",
+    "hallway",
+    "trouble",
+    "tears"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 14293,
+   "seconds": 182,
+   "prompt": 4,
+   "with": [
+    "sadnews",
+    "carriage",
+    "war",
+    "relatives",
+    "monastery",
+    "hallway",
+    "trouble",
+    "tears"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 94481,
+   "seconds": 1111,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 5566,
+   "seconds": 91,
+   "prompt": 4,
+   "with": [
+    "caliph",
+    "sadnews",
+    "relatives",
+    "carriage",
+    "tears",
+    "war",
+    "marsh",
+    "vampire"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 5724,
+   "seconds": 92,
+   "prompt": 4,
+   "with": [
+    "caliph",
+    "sadnews",
+    "relatives",
+    "carriage",
+    "tears",
+    "war",
+    "marsh",
+    "vampire"
+   ]
+  }
+ ],
+ "items": {
+  "w:flame": {
+   "tries": [
+    {
+     "hash": "faada11930a2b255",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:thought": {
+   "tries": [
+    {
+     "hash": "e66bcb5b8eabecba",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:beam": {
+   "tries": [
+    {
+     "hash": "733294d69f272a72",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:figure-noun": {
+   "tries": [
+    {
+     "hash": "6d43d0c3830fd1f6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "nyyyy",
+       "reason": "“Het figuur” is only a person's body shape; for a figure, as in a shape or character in a story, it must be “de figuur”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "e4e7e35bae8522f7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:shape-noun": {
+   "tries": [
+    {
+     "hash": "4a964a7a3ff4b03e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:fruit-noun": {
+   "tries": [
+    {
+     "hash": "87b592a8dd01629f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:distance": {
+   "tries": [
+    {
+     "hash": "b15d5c42ff01a476",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:image": {
+   "tries": [
+    {
+     "hash": "fcb9edb2f8f48d7d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sparkle": {
+   "tries": [
+    {
+     "hash": "1029ece00f8b8e53",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:light-up": {
+   "tries": [
+    {
+     "hash": "7a5de5f750e1f68d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:stare": {
+   "tries": [
+    {
+     "hash": "c45003d47c9e56d5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:take-out": {
+   "tries": [
+    {
+     "hash": "43a5d912be9dfa54",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:grown-up": {
+   "tries": [
+    {
+     "hash": "88036279ebb22fd6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:vague": {
+   "tries": [
+    {
+     "hash": "29136f0f3428e775",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:gloomy": {
+   "tries": [
+    {
+     "hash": "511dc90f8d91f10d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:in-the-air": {
+   "tries": [
+    {
+     "hash": "a4c28331f4b7dda8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:stand-still": {
+   "tries": [
+    {
+     "hash": "b8af25968cbd01ad",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:step-verb": {
+   "tries": [
+    {
+     "hash": "384ed27c99f55f16",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:desperate": {
+   "tries": [
+    {
+     "hash": "ef99ab7801e0b478",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:excite": {
+   "tries": [
+    {
+     "hash": "6c96af2e65bd2f77",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "2bb9cadfd7f4d46d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The English accepts only “a strange and gloomy dream”; “a strange, gloomy dream” (without “and”) is missing, although the Dutch accepts both forms."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "843ae38f9d7036f1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The English lacks “sombre”, the word many British speakers would give first for “sombere”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "d89219ea6c80aec0",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "b3c2d1735f78c1ae",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "834556612d3a51c3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "16a5c109bd11c952",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“A golden ray/beam of light lit up the dark room” is missing, although the Dutch accepts “lichtstraal” and “lichtbundel”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The English lacks “a golden ray of light” / “a golden beam of light”, which many natives would give first, although the Dutch accepts “lichtstraal” and “lichtbundel”."
+      }
+     }
+    },
+    {
+     "hash": "7b03cbd8154eb098",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "6ecc5eed18698c46",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "e0dc2c8e91a43ad4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "ecac0759ed6ad209",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "79aea249572a5819",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "90bb946d79958041",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“The fruit shone as if it were made of gold” is missing: the second English pattern accepts only “it was made of gold”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The English lacks the very common “as if it were made of gold”; the fruit pattern accepts only “it was made of gold”."
+      }
+     }
+    },
+    {
+     "hash": "00b5bde8a680ef28",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "786f80ac6a71ead9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "b91414d8043629f1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "s1",
+   "life": 1,
+   "text": "A sentence pair. Level A2, channel stories.\nDutch:\n  - Ik had een [vreemde|rare|gekke] en sombere droom.\n  - Ik had een [vreemde|rare|gekke], sombere droom.\n  - Ik had een sombere en [vreemde|rare|gekke] droom.\n  - Ik had een sombere, [vreemde|rare|gekke] droom.\n  - Ik heb een [vreemde|rare|gekke] en sombere droom gehad.\n  - Ik heb een [vreemde|rare|gekke], sombere droom gehad.\n  - Ik heb een sombere en [vreemde|rare|gekke] droom gehad.\n  - Ik heb een sombere, [vreemde|rare|gekke] droom gehad.\nEnglish:\n  - I had a [strange|weird|odd] and [gloomy|dark|bleak] dream.\n  - I had a [strange|weird|odd], [gloomy|dark|bleak] dream.\n  - I had a [gloomy|dark|bleak] and [strange|weird|odd] dream.\n  - I had a [gloomy|dark|bleak], [strange|weird|odd] dream.",
+   "reasons": [
+    "The English lacks “sombre”, the word many British speakers would give first for “sombere”."
+   ]
+  }
+ ]
+}

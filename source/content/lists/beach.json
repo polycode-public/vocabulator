@@ -1,0 +1,303 @@
+{
+  "id": "beach",
+  "kind": "full",
+  "level": "A2",
+  "topic": "travel",
+  "channel": "texting",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "Dunes and waves",
+    "nl": "Duinen en golven"
+  },
+  "can": {
+    "en": "I can write about a day at the coast and what we did there.",
+    "nl": "Ik kan schrijven over een dag aan de kust en wat we daar deden."
+  },
+  "words": [
+    {
+      "concept": "coast",
+      "pos": "noun",
+      "en": "the coast",
+      "nl": "de kust"
+    },
+    {
+      "concept": "dune",
+      "pos": "noun",
+      "en": "the dune",
+      "nl": "het duin"
+    },
+    {
+      "concept": "sand",
+      "pos": "noun",
+      "en": "the sand",
+      "nl": "het zand"
+    },
+    {
+      "concept": "wave",
+      "pos": "noun",
+      "en": "the wave",
+      "nl": "de golf"
+    },
+    {
+      "concept": "edge",
+      "pos": "noun",
+      "en": "the edge",
+      "nl": "de rand"
+    },
+    {
+      "concept": "ball-noun",
+      "pos": "noun",
+      "en": "the ball",
+      "nl": "de bal"
+    },
+    {
+      "concept": "tent",
+      "pos": "noun",
+      "en": "the tent",
+      "nl": "de tent"
+    },
+    {
+      "concept": "hut",
+      "pos": "noun",
+      "en": "the hut",
+      "nl": "de hut"
+    },
+    {
+      "concept": "push",
+      "pos": "verb",
+      "en": "to push",
+      "nl": "duwen"
+    },
+    {
+      "concept": "roll",
+      "pos": "verb",
+      "en": "to roll",
+      "nl": "rollen"
+    },
+    {
+      "concept": "walk-around",
+      "pos": "verb",
+      "en": "to walk around",
+      "nl": "rondlopen"
+    },
+    {
+      "concept": "wave-verb",
+      "pos": "verb",
+      "en": "to wave",
+      "nl": "zwaaien"
+    },
+    {
+      "concept": "blow",
+      "pos": "verb",
+      "en": "to blow",
+      "nl": "blazen"
+    },
+    {
+      "concept": "bare",
+      "pos": "adjective",
+      "en": "bare, naked",
+      "nl": "bloot"
+    },
+    {
+      "concept": "fantastic",
+      "pos": "adjective",
+      "en": "fantastic",
+      "nl": "fantastisch"
+    },
+    {
+      "concept": "cheerful",
+      "pos": "adjective",
+      "en": "cheerful",
+      "nl": "vrolijk"
+    },
+    {
+      "concept": "there-adverb",
+      "pos": "adverb",
+      "en": "there (going)",
+      "nl": "heen"
+    },
+    {
+      "concept": "from-adverb",
+      "pos": "adverb",
+      "en": "from (a place)",
+      "nl": "vandaan"
+    },
+    {
+      "concept": "far-away",
+      "pos": "adjective",
+      "en": "far away",
+      "nl": "ver weg"
+    },
+    {
+      "concept": "just-like-that",
+      "pos": "adverb",
+      "en": "just like that",
+      "nl": "zomaar"
+    },
+    {
+      "concept": "tip",
+      "pos": "noun",
+      "en": "the tip",
+      "nl": "de tip"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "We're [at the seaside|by the sea|at the coast|on the coast] today."
+      ],
+      "nl": [
+        "[We|Wij] zijn vandaag [aan zee|aan de kust].",
+        "Vandaag zijn [we|wij] [aan zee|aan de kust].",
+        "[We|Wij] zijn [aan zee|aan de kust] vandaag."
+      ],
+      "tips": {
+        "en-nl": "“Aan zee” has no word for “the”. For the beach you do need it: “op het strand”."
+      }
+    },
+    {
+      "id": "s2",
+      "en": [
+        "The waves are [fantastic|great|amazing|brilliant|wonderful] here."
+      ],
+      "nl": [
+        "De golven zijn hier [fantastisch|geweldig].",
+        "De golven hier zijn [fantastisch|geweldig].",
+        "Hier zijn de golven [fantastisch|geweldig]."
+      ]
+    },
+    {
+      "id": "s3",
+      "en": [
+        "Where does all that sand come from?",
+        "Where is all that sand [from|coming from]?"
+      ],
+      "nl": [
+        "Waar komt al dat zand vandaan?"
+      ],
+      "tips": {
+        "en-nl": "“Where from” is “waar … vandaan”. “Waar” starts the question, and “vandaan” waits until the end."
+      }
+    },
+    {
+      "id": "s4",
+      "en": [
+        "We went to the [coast|seaside] [just like that|on a whim|on impulse|for no reason|for no particular reason]."
+      ],
+      "nl": [
+        "[We|Wij] zijn zomaar naar de kust gegaan.",
+        "[We|Wij] gingen zomaar naar de kust."
+      ]
+    },
+    {
+      "id": "s5",
+      "en": [
+        "The ball [rolled|has rolled] [down|off] the dune."
+      ],
+      "nl": [
+        "De bal is van het duin {af} gerold.",
+        "De bal is het duin [af gerold|afgerold].",
+        "De bal rolde van het duin {af}.",
+        "De bal rolde het duin af.",
+        "De bal is van het duin naar beneden gerold.",
+        "De bal rolde van het duin naar beneden."
+      ]
+    },
+    {
+      "id": "s6",
+      "en": [
+        "We walked to the beach [in|with|on] bare feet.",
+        "We walked to the beach barefoot.",
+        "We walked to the beach in our bare feet."
+      ],
+      "nl": [
+        "[We|Wij] zijn [op|met] blote voeten naar het strand [gelopen|gewandeld].",
+        "[We|Wij] [liepen|wandelden] [op|met] blote voeten naar het strand.",
+        "[Op|Met] blote voeten zijn [we|wij] naar het strand [gelopen|gewandeld]."
+      ],
+      "tips": {
+        "en-nl": "“Lopen” takes “zijn” when you say where you went: “we zijn naar het strand gelopen”. With no goal it takes “hebben”: “we hebben gelopen”."
+      }
+    },
+    {
+      "id": "s7",
+      "en": [
+        "The wind [blew|has blown] our tent into the sea."
+      ],
+      "nl": [
+        "De wind heeft onze tent [in zee|in de zee|de zee in] geblazen.",
+        "De wind blies onze tent [in zee|in de zee|de zee in]."
+      ]
+    },
+    {
+      "id": "s8",
+      "en": [
+        "Mohammed [pushed|has pushed|shoved|has shoved] me [into|in] the water."
+      ],
+      "nl": [
+        "Mohammed heeft [me|mij] [in het water|het water in] geduwd.",
+        "Mohammed duwde [me|mij] [in het water|het water in]."
+      ]
+    },
+    {
+      "id": "s9",
+      "en": [
+        "Roos [waved|has waved] [to|at] us [cheerfully|happily] from the boat."
+      ],
+      "nl": [
+        "Roos heeft vanaf de boot vrolijk naar ons gezwaaid.",
+        "Roos heeft vrolijk naar ons gezwaaid [vanaf|van] de boot.",
+        "Roos heeft vrolijk [vanaf|van] de boot naar ons gezwaaid.",
+        "Roos zwaaide vanaf de boot vrolijk naar ons.",
+        "Roos zwaaide vrolijk naar ons [vanaf|van] de boot.",
+        "Vanaf de boot zwaaide Roos vrolijk naar ons.",
+        "Vanaf de boot heeft Roos vrolijk naar ons gezwaaid."
+      ]
+    },
+    {
+      "id": "s10",
+      "en": [
+        "We went there [by|on the] bus, but [we walked|walked] back.",
+        "We took the bus there, but [we walked|walked] back.",
+        "We went there by bus, but [we came|we went|came|went] back on foot."
+      ],
+      "nl": [
+        "Heen zijn [we|wij] met de bus gegaan, maar terug [hebben|zijn] [we|wij] gelopen.",
+        "[We|Wij] zijn er met de bus [heen|naartoe] gegaan, maar [we|wij] zijn teruggelopen.",
+        "[We|Wij] zijn heen met de bus gegaan, maar terug [hebben|zijn] [we|wij] gelopen.",
+        "Heen gingen [we|wij] met de bus, maar terug [hebben|zijn] [we|wij] gelopen.",
+        "[We|Wij] gingen er met de bus [heen|naartoe], maar [we|wij] liepen terug."
+      ],
+      "tips": {
+        "en-nl": "“Heen” is the way there and “terug” is the way back. When one of them comes first, the verb comes straight after it."
+      }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Hi Lucía! I've got a tip for you. Yesterday we went to the beach and walked around in the dunes. There's an old hut at the edge of the dunes. They sell delicious soup there. It isn't far away: we walked there from the station in ten minutes. After the soup we stayed by the sea for a while. You should go there too!",
+      "nl": "Hoi Lucía! Ik heb een tip voor je. Gisteren zijn we naar het strand gegaan en hebben we in de duinen rondgelopen. Aan de rand van de duinen staat een oude hut. Daar verkopen ze heerlijke soep. Het is niet ver weg: vanaf het station zijn we er in tien minuten heen gelopen. Na de soep zijn we nog even aan zee gebleven. Ga er ook eens heen!"
+    },
+    "question": {
+      "en": "Where is the old hut?",
+      "nl": "Waar staat de oude hut?"
+    },
+    "options": {
+      "en": [
+        "At the edge of the dunes",
+        "Next to the station",
+        "On a boat"
+      ],
+      "nl": [
+        "Aan de rand van de duinen",
+        "Naast het station",
+        "Op een boot"
+      ]
+    }
+  }
+}

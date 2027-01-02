@@ -1,0 +1,965 @@
+{
+ "list": "myself",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "meeting",
+  "channel": "speech",
+  "title": {
+   "en": "Sorry, my mistake",
+   "nl": "Sorry, mijn fout"
+  },
+  "can": {
+   "en": "I can say sorry, and talk about what I do and how I feel.",
+   "nl": "Ik kan sorry zeggen en vertellen wat ik doe en hoe ik me voel."
+  },
+  "grammar": "Reflexive verbs: “Ik vergis me”, “jij vergist je”, “zij vergist zich”.",
+  "words": [
+   {
+    "concept": "be-wrong",
+    "pos": "verb",
+    "en": "to be wrong, to make a mistake",
+    "nl": "vergissen"
+   },
+   {
+    "concept": "remember",
+    "pos": "verb",
+    "en": "to remember",
+    "nl": "herinneren"
+   },
+   {
+    "concept": "be-ashamed",
+    "pos": "verb",
+    "en": "to be ashamed",
+    "nl": "schamen"
+   },
+   {
+    "concept": "feel",
+    "pos": "verb",
+    "en": "to feel",
+    "nl": "voelen"
+   },
+   {
+    "concept": "be-bored",
+    "pos": "verb",
+    "en": "to be bored",
+    "nl": "vervelen"
+   },
+   {
+    "concept": "relax",
+    "pos": "verb",
+    "en": "to relax",
+    "nl": "ontspannen"
+   },
+   {
+    "concept": "interfere",
+    "pos": "verb",
+    "en": "to interfere",
+    "nl": "bemoeien"
+   },
+   {
+    "concept": "be-sorry",
+    "pos": "verb",
+    "en": "to be sorry, to regret",
+    "nl": "spijten"
+   },
+   {
+    "concept": "mistake",
+    "pos": "noun",
+    "en": "the mistake",
+    "nl": "de fout"
+   },
+   {
+    "concept": "hurry",
+    "pos": "noun",
+    "en": "the hurry",
+    "nl": "de haast"
+   },
+   {
+    "concept": "rest",
+    "pos": "noun",
+    "en": "the rest, the calm",
+    "nl": "de rust"
+   },
+   {
+    "concept": "feeling",
+    "pos": "noun",
+    "en": "the feeling",
+    "nl": "het gevoel"
+   },
+   {
+    "concept": "myself",
+    "pos": "pronoun",
+    "en": "myself",
+    "nl": "mezelf"
+   },
+   {
+    "concept": "yourself",
+    "pos": "pronoun",
+    "en": "yourself",
+    "nl": "jezelf"
+   },
+   {
+    "concept": "himself",
+    "pos": "pronoun",
+    "en": "himself, herself, themselves",
+    "nl": "zichzelf"
+   },
+   {
+    "concept": "wrong",
+    "pos": "adjective",
+    "en": "wrong",
+    "nl": "verkeerd"
+   },
+   {
+    "concept": "bad",
+    "pos": "adjective",
+    "en": "bad",
+    "nl": "slecht"
+   },
+   {
+    "concept": "quiet-adjective",
+    "pos": "adjective",
+    "en": "quiet, calm",
+    "nl": "rustig"
+   },
+   {
+    "concept": "sure",
+    "pos": "adjective",
+    "en": "sure, certain",
+    "nl": "zeker"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "opus",
+  "judge": "sonnet"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "opus",
+   "tokens": 98565,
+   "seconds": 81,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29247,
+   "seconds": 21,
+   "prompt": 4,
+   "with": [
+    "because",
+    "mornings"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 30420,
+   "seconds": 24,
+   "prompt": 4,
+   "with": [
+    "because",
+    "mornings"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 4447,
+   "seconds": 4,
+   "prompt": 4,
+   "with": [
+    "kitchen",
+    "doctor",
+    "worktask",
+    "mornings",
+    "because"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 4366,
+   "seconds": 3,
+   "prompt": 4,
+   "with": [
+    "kitchen",
+    "doctor",
+    "worktask",
+    "mornings",
+    "because"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 2767,
+   "seconds": 3,
+   "prompt": 4,
+   "with": [
+    "lost",
+    "newhome",
+    "schoolletter",
+    "childhood",
+    "compare",
+    "jobsearch"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 2824,
+   "seconds": 3,
+   "prompt": 4,
+   "with": [
+    "lost",
+    "newhome",
+    "schoolletter",
+    "childhood",
+    "compare",
+    "jobsearch"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 1579,
+   "seconds": 2,
+   "prompt": 4,
+   "with": [
+    "faces",
+    "newhome",
+    "schoolletter",
+    "lost",
+    "theft",
+    "weather",
+    "dinner",
+    "jobsearch",
+    "doctor"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 1570,
+   "seconds": 1,
+   "prompt": 4,
+   "with": [
+    "faces",
+    "newhome",
+    "schoolletter",
+    "lost",
+    "theft",
+    "weather",
+    "dinner",
+    "jobsearch",
+    "doctor"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 2811,
+   "seconds": 3,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "castle",
+    "because",
+    "dinner",
+    "love",
+    "tears",
+    "marsh",
+    "hallway",
+    "visit",
+    "yesterday",
+    "backhome",
+    "jobsearch",
+    "schoolletter",
+    "newhome",
+    "faces",
+    "farm",
+    "zoo",
+    "body",
+    "character",
+    "trouble",
+    "caliph"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 2722,
+   "seconds": 2,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "castle",
+    "because",
+    "dinner",
+    "love",
+    "tears",
+    "marsh",
+    "hallway",
+    "visit",
+    "yesterday",
+    "backhome",
+    "jobsearch",
+    "schoolletter",
+    "newhome",
+    "faces",
+    "farm",
+    "zoo",
+    "body",
+    "character",
+    "trouble",
+    "caliph"
+   ]
+  }
+ ],
+ "items": {
+  "w:be-wrong": {
+   "tries": [
+    {
+     "hash": "2a5e12fbcc57ec3b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:remember": {
+   "tries": [
+    {
+     "hash": "b98b105891687ea4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "Bare “herinneren” means “to remind”; “to remember” is “zich herinneren”, so the English must give “to remind” or the Dutch meaning is misleading."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "67b485da8c65b149",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:be-ashamed": {
+   "tries": [
+    {
+     "hash": "6b7f93c0a9b98531",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:feel": {
+   "tries": [
+    {
+     "hash": "75f82052ef054714",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:be-bored": {
+   "tries": [
+    {
+     "hash": "cf8e9990b771590a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "Bare “vervelen” means “to bore”; “to be bored” is “zich vervelen”, so the English as given is misleading."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "0d51c99cba13ae95",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:relax": {
+   "tries": [
+    {
+     "hash": "fd9b5aef8107752a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:interfere": {
+   "tries": [
+    {
+     "hash": "237a8c441ed9f6fa",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:be-sorry": {
+   "tries": [
+    {
+     "hash": "20ac397f45e7ea69",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:mistake": {
+   "tries": [
+    {
+     "hash": "d8f8d8b890ace3ba",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:hurry": {
+   "tries": [
+    {
+     "hash": "939a8d41b8f38534",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:rest": {
+   "tries": [
+    {
+     "hash": "869d75d11beb1ec1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:feeling": {
+   "tries": [
+    {
+     "hash": "da03fd6431721962",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:myself": {
+   "tries": [
+    {
+     "hash": "8a3e22a2f7a11f0f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:yourself": {
+   "tries": [
+    {
+     "hash": "fcc7cdad8f83d4fc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:himself": {
+   "tries": [
+    {
+     "hash": "aedc1b8a9e80f4f2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:wrong": {
+   "tries": [
+    {
+     "hash": "aab63a27448bfab2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:bad": {
+   "tries": [
+    {
+     "hash": "eb608041780573a5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:quiet-adjective": {
+   "tries": [
+    {
+     "hash": "4a9f4793afdde1bb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sure": {
+   "tries": [
+    {
+     "hash": "0ac9545f913d9578",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "d86f9de108eb8d40",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The second Dutch pattern lacks “mij vergist”, which the first accepts; it must be “[me vergist|mij vergist|…]”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "49ae5cd32364f931",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“Ik had het mis” / “ik had het fout” is missing, the usual Dutch for the accepted “I was wrong” and “I got it wrong”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "9cb735658ab7a293",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "b8f4a61f3baa4893",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "a625dce9757ca5d7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“Ik voel me niet lekker” is missing; it is what many natives would say first for “I don't feel well”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The very common “Ik voel me niet lekker (vandaag)” / “Vandaag voel ik me niet lekker” is missing for “I don't feel well” / “I feel unwell”."
+      }
+     }
+    },
+    {
+     "hash": "a3eed1ca68c0afbf",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“Ik voel me ziek (vandaag)” is missing, the first answer many would give for the accepted “I feel ill today”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The Dutch patterns lack “ziek”: “Ik voel me vandaag ziek” is a very common answer, and the English accepts “ill”."
+      }
+     }
+    },
+    {
+     "hash": "9dccf1e586472d6e",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yynyn",
+       "reason": "Crossed forms change the meaning: “is vaak alleen” is accepted as “is often lonely” and “is vaak eenzaam” as “is often alone”; “is vaak eenzaam” must pair with “is often lonely” and “is vaak alleen” with “is often alone”."
+      },
+      "b": {
+       "marks": "yynyn",
+       "reason": "“Is vaak alleen” and “is often alone” mean being by oneself, not feeling lonely, so “Mijn oma is vaak alleen” and “My grandma is often alone” must not match “eenzaam/feels lonely”."
+      }
+     }
+    },
+    {
+     "hash": "7117211422035627",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "04bca5e96247c7c0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "9b5aef3ad39d408e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "e1a4fe03426e63ec",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "English accepts “sometimes” and “occasionally”, but the Dutch lacks the common “af en toe” beside “soms”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "bdf1f1956977eddd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "8712a7a314ec840f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "e72456dc41e34ab4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "e6411f12cfca2482",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "d046aca3f8c8ca03",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "0d870b50361d6538",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "c04d8a052b2c4a6f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "d2abfcac31b9f4ad",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "s1",
+   "life": 1,
+   "text": "A sentence pair. Level A2, channel speech.\nDutch:\n  - Sorry, ik heb [me vergist|mij vergist|een fout gemaakt|een vergissing gemaakt].\n  - Het spijt [me|mij], ik heb [me vergist|mij vergist|een fout gemaakt|een vergissing gemaakt].\nEnglish:\n  - Sorry, I [made a mistake|have made a mistake|was wrong|was mistaken|got it wrong].\n  - I'm sorry, I [made a mistake|have made a mistake|was wrong|was mistaken|got it wrong].\nTip for the learner: “Vergissen” needs a small word for the same person: “ik vergis me”, “jij vergist je”, “zij vergist zich”. English has no such word here.",
+   "reasons": [
+    "“Ik had het mis” / “ik had het fout” is missing, the usual Dutch for the accepted “I was wrong” and “I got it wrong”."
+   ]
+  },
+  {
+   "item": "s3",
+   "life": 1,
+   "text": "A sentence pair. Level A2, channel speech.\nDutch:\n  - Ik voel me vandaag [slecht|niet goed|niet lekker|rot].\n  - Ik voel me [slecht|niet goed|niet lekker|rot] vandaag.\n  - Vandaag voel ik me [slecht|niet goed|niet lekker|rot].\nEnglish:\n  - I [feel|am feeling] [bad|unwell|ill|awful|terrible] today.\n  - I [don't feel|am not feeling] [well|good] today.",
+   "reasons": [
+    "“Ik voel me ziek (vandaag)” is missing, the first answer many would give for the accepted “I feel ill today”.",
+    "The Dutch patterns lack “ziek”: “Ik voel me vandaag ziek” is a very common answer, and the English accepts “ill”."
+   ]
+  }
+ ]
+}

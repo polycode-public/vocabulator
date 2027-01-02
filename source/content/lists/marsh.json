@@ -1,0 +1,298 @@
+{
+  "id": "marsh",
+  "kind": "full",
+  "level": "A2",
+  "topic": "nature",
+  "channel": "stories",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "The hunt in the marsh",
+    "nl": "De jacht in het moeras"
+  },
+  "can": {
+    "en": "I can read a story about the wild and say what the animals do.",
+    "nl": "Ik kan een verhaal over de wildernis lezen en zeggen wat de dieren doen."
+  },
+  "words": [
+    {
+      "concept": "hunt-noun",
+      "pos": "noun",
+      "en": "the hunt",
+      "nl": "de jacht"
+    },
+    {
+      "concept": "marsh",
+      "pos": "noun",
+      "en": "the marsh, the swamp",
+      "nl": "het moeras"
+    },
+    {
+      "concept": "bow-noun",
+      "pos": "noun",
+      "en": "the bow, the arch",
+      "nl": "de boog"
+    },
+    {
+      "concept": "swine",
+      "pos": "noun",
+      "en": "the swine, the boar",
+      "nl": "het zwijn"
+    },
+    {
+      "concept": "goose",
+      "pos": "noun",
+      "en": "the goose",
+      "nl": "de gans"
+    },
+    {
+      "concept": "mosquito",
+      "pos": "noun",
+      "en": "the mosquito",
+      "nl": "de mug"
+    },
+    {
+      "concept": "mouth-noun",
+      "pos": "noun",
+      "en": "the mouth (of an animal), the beak",
+      "nl": "de bek"
+    },
+    {
+      "concept": "tree-trunk",
+      "pos": "noun",
+      "en": "the tree trunk",
+      "nl": "de boomstam"
+    },
+    {
+      "concept": "spring-bron",
+      "pos": "noun",
+      "en": "the spring, the source",
+      "nl": "de bron"
+    },
+    {
+      "concept": "stone-noun",
+      "pos": "noun",
+      "en": "the stone",
+      "nl": "de steen"
+    },
+    {
+      "concept": "fire-noun",
+      "pos": "noun",
+      "en": "the fire",
+      "nl": "het vuur"
+    },
+    {
+      "concept": "earth",
+      "pos": "noun",
+      "en": "the earth",
+      "nl": "de aarde"
+    },
+    {
+      "concept": "sting",
+      "pos": "noun",
+      "en": "the sting, the stab",
+      "nl": "de steek"
+    },
+    {
+      "concept": "shoot",
+      "pos": "verb",
+      "en": "to shoot",
+      "nl": "schieten"
+    },
+    {
+      "concept": "chop",
+      "pos": "verb",
+      "en": "to chop",
+      "nl": "hakken"
+    },
+    {
+      "concept": "flow",
+      "pos": "verb",
+      "en": "to flow, to stream",
+      "nl": "stromen"
+    },
+    {
+      "concept": "fish-verb",
+      "pos": "verb",
+      "en": "to fish",
+      "nl": "vissen"
+    },
+    {
+      "concept": "growl",
+      "pos": "verb",
+      "en": "to growl, to hum",
+      "nl": "brommen"
+    },
+    {
+      "concept": "peer",
+      "pos": "verb",
+      "en": "to peer",
+      "nl": "turen"
+    },
+    {
+      "concept": "kill-verb",
+      "pos": "verb",
+      "en": "to kill (everyday word)",
+      "nl": "doodmaken"
+    },
+    {
+      "concept": "wild-adjective",
+      "pos": "adjective",
+      "en": "wild",
+      "nl": "wild"
+    },
+    {
+      "concept": "deep",
+      "pos": "adjective",
+      "en": "deep",
+      "nl": "diep"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "The geese [flew|were flying] [over|across] the [marsh|swamp|bog]."
+      ],
+      "nl": [
+        "De ganzen vlogen over het moeras {heen}."
+      ],
+      "tips": {
+        "en-nl": "A strong verb changes its vowel in the past: “vliegen”, “vloog”. With more than one, Dutch adds -en: “de gans vloog”, “de ganzen vlogen”. English has “flew” for both."
+      }
+    },
+    {
+      "id": "s2",
+      "en": [
+        "A mosquito [bit|stung] Sara [on|in] [her|the] arm."
+      ],
+      "nl": [
+        "Een mug [stak|prikte] Sara in [haar|de] arm."
+      ],
+      "tips": {
+        "en-nl": "In English a mosquito bites, but in Dutch it stings: “steken”. The past is “stak”."
+      }
+    },
+    {
+      "id": "s3",
+      "en": [
+        "The bear [fished|was fishing] in the deep river."
+      ],
+      "nl": [
+        "De beer viste in de diepe rivier.",
+        "De beer was in de diepe rivier aan het vissen.",
+        "De beer was aan het vissen in de diepe rivier."
+      ]
+    },
+    {
+      "id": "s4",
+      "en": [
+        "Clear water [flowed|streamed|ran|was flowing|was streaming|was running] [from|out of] the [spring|source].",
+        "There was clear water [flowing|streaming|running] [from|out of] the [spring|source]."
+      ],
+      "nl": [
+        "Er stroomde helder water uit de bron.",
+        "Helder water stroomde uit de bron.",
+        "Uit de bron stroomde {er} helder water."
+      ],
+      "tips": {
+        "en-nl": "Dutch often starts with “er” when something new comes into the story. English leaves it out here."
+      }
+    },
+    {
+      "id": "s5",
+      "en": [
+        "Hans [shot|fired] at the wolf with his bow.",
+        "With his bow, Hans [shot|fired] at the wolf."
+      ],
+      "nl": [
+        "Hans schoot met zijn boog [op|naar] de wolf.",
+        "Hans schoot [op|naar] de wolf met zijn boog.",
+        "Met zijn boog schoot Hans [op|naar] de wolf."
+      ]
+    },
+    {
+      "id": "s6",
+      "en": [
+        "A wild [boar|swine|pig] [swam|was swimming] to the [other|opposite|far] side.",
+        "A wild [boar|swine|pig] [swam|was swimming] across."
+      ],
+      "nl": [
+        "Een [wild zwijn|everzwijn] zwom naar de [overkant|andere kant|overzijde]."
+      ]
+    },
+    {
+      "id": "s7",
+      "en": [
+        "The wolf had a goose in [its|his] [mouth|jaws]."
+      ],
+      "nl": [
+        "De wolf had een gans in [zijn|de] [bek|muil]."
+      ],
+      "tips": {
+        "en-nl": "An animal has a “bek”, and a person has a “mond”. English says “mouth” for both."
+      }
+    },
+    {
+      "id": "s8",
+      "en": [
+        "Lars [chopped|cut] the [tree trunk|trunk|log] [into|to] [pieces|bits].",
+        "Lars [chopped|cut] the [tree trunk|trunk|log] up into [pieces|bits].",
+        "Lars [chopped|cut] up the [tree trunk|trunk|log] into [pieces|bits]."
+      ],
+      "nl": [
+        "Lars hakte de [boomstam|stam] in [stukken|stukjes]."
+      ]
+    },
+    {
+      "id": "s9",
+      "en": [
+        "We [sat|were sitting] [by|near|beside|next to|at] the fire and peered into the [dark|darkness].",
+        "We were sitting [by|near|beside|next to|at] the fire and peering into the [dark|darkness]."
+      ],
+      "nl": [
+        "[We|Wij] zaten [bij|naast] het vuur en tuurden [in het donker|het donker in|in de duisternis|de duisternis in]."
+      ]
+    },
+    {
+      "id": "s10",
+      "en": [
+        "After the hunt, Wouter never wanted to kill [an animal|any animals|animals|another animal] again.",
+        "Wouter never wanted to kill [an animal|any animals|animals|another animal] again after the hunt.",
+        "After the hunt, Wouter never again wanted to kill [an animal|any animals|animals]."
+      ],
+      "nl": [
+        "Na de jacht [wilde|wou] Wouter nooit [meer|weer] [een dier|dieren] [doodmaken|doden].",
+        "Wouter [wilde|wou] na de jacht nooit [meer|weer] [een dier|dieren] [doodmaken|doden]."
+      ],
+      "tips": {
+        "en-nl": "“Never again” is “nooit meer”, and the two words stay together. The second verb, “doodmaken”, goes to the end."
+      }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "It was the first day of the hunt. Lucía was sitting quietly on a stone and peering over the marsh. Suddenly she felt a sting in her hand. It was a mosquito. She screamed, and all the geese flew away. Then a big boar came out of the bushes. It growled and dug in the wet earth. Lucía grabbed her bow and shot, but the arrow fell into the water. The boar swam to the other side and disappeared into the forest.",
+      "nl": "Het was de eerste dag van de jacht. Lucía zat stil op een steen en tuurde over het moeras. Plotseling voelde ze een steek in haar hand. Het was een mug. Ze gilde, en alle ganzen vlogen weg. Toen kwam er een groot zwijn uit de struiken. Het bromde en groef in de natte aarde. Lucía pakte haar boog en schoot, maar de pijl viel in het water. Het zwijn zwom naar de overkant en verdween in het bos."
+    },
+    "question": {
+      "en": "Why did the geese fly away?",
+      "nl": "Waarom vlogen de ganzen weg?"
+    },
+    "options": {
+      "en": [
+        "Because Lucía screamed",
+        "Because Lucía shot an arrow",
+        "Because the boar growled"
+      ],
+      "nl": [
+        "Omdat Lucía gilde",
+        "Omdat Lucía een pijl schoot",
+        "Omdat het zwijn bromde"
+      ]
+    }
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "id": "quarrel",
+  "kind": "full",
+  "level": "A2",
+  "topic": "meeting",
+  "channel": "speech",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": { "en": "An argument", "nl": "Een ruzie" },
+  "can": { "en": "I can say why I am angry and make up with somebody.", "nl": "Ik kan zeggen waarom ik boos ben en het weer goedmaken." },
+  "words": [
+    { "concept": "argument", "pos": "noun", "en": "the argument, the quarrel", "nl": "de ruzie" },
+    { "concept": "fault", "pos": "noun", "en": "the fault, the debt", "nl": "de schuld" },
+    { "concept": "nonsense", "pos": "noun", "en": "the nonsense", "nl": "de onzin" },
+    { "concept": "gossip", "pos": "noun", "en": "the gossip", "nl": "de roddel" },
+    { "concept": "dislike", "pos": "noun", "en": "the dislike", "nl": "de hekel" },
+    { "concept": "regret", "pos": "noun", "en": "the regret", "nl": "de spijt" },
+    { "concept": "lie-verb", "pos": "verb", "en": "to lie (not tell the truth)", "nl": "liegen" },
+    { "concept": "call-names", "pos": "verb", "en": "to call names", "nl": "schelden" },
+    { "concept": "forgive", "pos": "verb", "en": "to forgive", "nl": "vergeven" },
+    { "concept": "complain", "pos": "verb", "en": "to complain", "nl": "klagen" },
+    { "concept": "grumble", "pos": "verb", "en": "to grumble", "nl": "mopperen" },
+    { "concept": "deceive", "pos": "verb", "en": "to deceive", "nl": "bedriegen" },
+    { "concept": "be-silent", "pos": "verb", "en": "to be silent", "nl": "zwijgen" },
+    { "concept": "angry-adjective", "pos": "adjective", "en": "angry", "nl": "kwaad" },
+    { "concept": "furious", "pos": "adjective", "en": "furious", "nl": "woedend" },
+    { "concept": "cross", "pos": "adjective", "en": "cross", "nl": "nijdig" },
+    { "concept": "mean-adjective", "pos": "adjective", "en": "mean, nasty", "nl": "gemeen" },
+    { "concept": "jealous", "pos": "adjective", "en": "jealous", "nl": "jaloers" },
+    { "concept": "cheeky", "pos": "adjective", "en": "cheeky", "nl": "brutaal" },
+    { "concept": "what-do-you-mean", "pos": "adverb", "en": "what do you mean, how so", "nl": "hoezo" },
+    { "concept": "not-true", "pos": "adjective", "en": "not true", "nl": "niet waar" },
+    { "concept": "anyway", "pos": "adverb", "en": "anyway", "nl": "maar goed" },
+    { "concept": "stop-verb", "pos": "verb", "en": "to stop", "nl": "ophouden" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["Why [are you looking|do you look] so [angry|mad|cross]?"],
+      "nl": ["Waarom kijk [je|jij] zo [kwaad|boos]?", "Waarom [kijkt u|kijken jullie] zo [kwaad|boos]?", "Waarom zie [je|jij] er zo [kwaad|boos] uit?", "Waarom [ziet u|zien jullie] er zo [kwaad|boos] uit?"]
+    },
+    {
+      "id": "s2",
+      "en": ["[That|It] is not true. [It|That] is your fault.", "[That|It] is not true. You are to blame."],
+      "nl": ["[Dat|Het] is niet waar. [Het|Dat] is [jouw|je|uw|jullie] schuld.", "Dat is niet waar. Het ligt aan [jou|u|jullie]."]
+    },
+    {
+      "id": "s3",
+      "en": ["I [hate|dislike|detest|cannot stand] [gossip|gossiping|rumours]."],
+      "nl": ["Ik [heb een hekel aan|haat] [roddels|geroddel|roddelen].", "Ik kan niet tegen [roddels|geroddel|roddelen]."],
+      "tips": { "en-nl": "Dutch has no everyday verb here. You “have a dislike” of something: “een hekel hebben aan”." }
+    },
+    {
+      "id": "s4",
+      "en": ["[Nonsense|Rubbish|What nonsense|What rubbish]! I {have} never said that."],
+      "nl": ["[Onzin|Wat een onzin|Flauwekul]! [Dat heb ik|Ik heb dat] nooit gezegd."]
+    },
+    {
+      "id": "s5",
+      "en": ["Why [did you lie|have you lied|were you lying] to me?", "Why did you tell me [a lie|lies]?"],
+      "nl": [
+        "Waarom heb [je|jij] tegen [me|mij] gelogen?",
+        "Waarom [hebt u|heeft u|hebben jullie] tegen [me|mij] gelogen?",
+        "Waarom heb [je|jij] gelogen tegen [me|mij]?",
+        "Waarom heb [je|jij] [me|mij] voorgelogen?",
+        "Waarom [loog je|loog jij|loog u|logen jullie] tegen [me|mij]?"
+      ],
+      "tips": { "en-nl": "In Dutch you lie “against” somebody: “liegen tegen”." }
+    },
+    {
+      "id": "s6",
+      "en": ["[What do you mean|How so|Why]? You [should not|must not|ought not to] be so [jealous|envious].", "[What do you mean|How so|Why]? Do not [be|act] so [jealous|envious]."],
+      "nl": [
+        "[Hoezo|Wat bedoel je|Hoe bedoel je]? [Je|Jij] moet niet zo jaloers zijn.",
+        "[Hoezo|Wat bedoel je|Hoe bedoel je]? [Je|Jij] zou niet zo jaloers moeten zijn.",
+        "[Hoezo|Wat bedoel je|Hoe bedoel je]? [Doe|Wees] niet zo jaloers.",
+        "[Hoezo|Wat bedoelt u|Hoe bedoelt u]? U [moet niet zo jaloers|zou niet zo jaloers moeten] zijn.",
+        "[Hoezo|Wat bedoelen jullie|Hoe bedoelen jullie]? Jullie [moeten niet zo jaloers|zouden niet zo jaloers moeten] zijn."
+      ],
+      "tips": { "en-nl": "“Je moet niet zo…” tells somebody to stop doing something. The second verb stands at the end: “zijn”." }
+    },
+    {
+      "id": "s7",
+      "en": ["She never stops [complaining|moaning]."],
+      "nl": [
+        "[Ze|Zij] [houdt nooit op|stopt nooit] met [klagen|zeuren].",
+        "[Ze|Zij] houdt nooit op te [klagen|zeuren]."
+      ],
+      "tips": { "en-nl": "“Ophouden” splits in two: “ze houdt… op”. You stop “with” something: “met klagen”." }
+    },
+    {
+      "id": "s8",
+      "en": ["He [called me names|was calling me names|swore at me]. [That|It] was [mean|nasty]."],
+      "nl": [
+        "Hij schold [me|mij] uit. [Dat|Het] was gemeen.",
+        "Hij heeft [me|mij] uitgescholden. [Dat|Het] was gemeen.",
+        "Hij [schold op|schold tegen] [me|mij]. [Dat|Het] was gemeen.",
+        "Hij heeft [op|tegen] [me|mij] gescholden. [Dat|Het] was gemeen."
+      ],
+      "tips": { "en-nl": "With a person, “schelden” becomes “uitschelden”. It splits in two, and “uit” goes to the end." }
+    },
+    {
+      "id": "s9",
+      "en": ["I am [furious|livid] because you {have} [deceived me|cheated me|cheated on me|tricked me]."],
+      "nl": [
+        "Ik ben [woedend|razend|woest] omdat [je|jij] me [hebt bedrogen|bedrogen hebt].",
+        "Ik ben woedend omdat [je|jij] mij [hebt bedrogen|bedrogen hebt].",
+        "Ik ben woedend omdat je me [hebt misleid|misleid hebt|bedroog].",
+        "Ik ben woedend omdat [u me hebt|u me heeft|jullie me hebben] bedrogen.",
+        "Ik ben woedend, want [je|jij] hebt [me|mij] bedrogen."
+      ]
+    },
+    {
+      "id": "s10",
+      "en": ["[Anyway|But anyway|Anyhow], I [regret it|am sorry]. Can you forgive me?"],
+      "nl": [
+        "[Maar goed|Hoe dan ook], ik heb er spijt van. [Kun je|Kan je|Kun jij|Kunt u|Kunnen jullie] [me|mij] vergeven?",
+        "[Maar goed|Hoe dan ook], [ik heb spijt|het spijt me]. [Kun je|Kan je|Kun jij|Kunt u|Kunnen jullie] [me|mij] vergeven?"
+      ],
+      "tips": { "en-nl": "“Spijt” is a noun, so you “have” it. “Er… van” says what you regret: “it”." }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Sem, why have you been silent all evening? I can see that you are cross. I was cheeky to your mother, that is true. I grumbled about her soup, and that was not nice. But you shouldn't stay angry for so long. I hate arguments. Tomorrow I'll call your mother and say sorry. Anyway, shall we have a cup of tea now?",
+      "nl": "Sem, waarom heb je de hele avond gezwegen? Ik zie dat je nijdig bent. Ik was brutaal tegen je moeder, dat is waar. Ik heb over haar soep gemopperd, en dat was niet aardig. Maar je moet niet zo lang boos blijven. Ik heb een hekel aan ruzie. Morgen bel ik je moeder en zeg ik sorry. Maar goed, zullen we nu een kop thee drinken?"
+    },
+    "question": { "en": "Why is Sem cross?", "nl": "Waarom is Sem nijdig?" },
+    "options": {
+      "en": ["Somebody grumbled about his mother's soup", "His mother did not call him", "He has to make soup tomorrow"],
+      "nl": ["Iemand mopperde over de soep van zijn moeder", "Zijn moeder heeft hem niet gebeld", "Hij moet morgen soep maken"]
+    }
+  }
+}

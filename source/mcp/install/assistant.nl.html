@@ -1,0 +1,26 @@
+<h1>Lessen met een AI-assistent</h1>
+<p>Een AI-assistent, zoals Claude, kan onze lessen Nederlands geven in een chat. Een klein gratis programma van ons geeft de assistent de lessen, de regels voor het nakijken en de bronnen.</p>
+<p class="lede"><b>In het kort:</b> je chat gaat naar het bedrijf van je assistent, en niet naar ons. Ons programma verstuurt niets van wat je schrijft.</p>
+<section id="waits">
+<h2>Nog niet klaar</h2>
+<p>Het programma is nog niet uitgebracht. Zodra dat zo is, staat hier hoe je het toevoegt.</p>
+</section>
+<section id="install">
+<h2>Zo voeg je het toe</h2>
+<h3>Claude Desktop</h3>
+<ol><li>Download <a href="https://github.com/polycode-public/vocabulator/releases/download/mcp-v{{version}}/vocabulator.mcpb">vocabulator.mcpb</a>.</li><li>Open het bestand met Claude Desktop en ga akkoord met de installatie.</li><li>Vraag: ‘Leer me Nederlands met Vocabulator.’</li></ol>
+<h3>Een andere assistent, met npm</h3>
+<p>De assistent moet MCP kennen, en je computer heeft Node.js 22 of later nodig. Zet dit in de instellingen van de assistent voor MCP-servers:</p>
+<pre dir="ltr"><code>{ &quot;mcpServers&quot;: { &quot;vocabulator&quot;: { &quot;command&quot;: &quot;npx&quot;, &quot;args&quot;: [&quot;-y&quot;, &quot;vocabulator-mcp&quot;] } } }</code></pre>
+<p>In Claude Code typ je deze opdracht:</p>
+<pre dir="ltr"><code>claude mcp add vocabulator -- npx -y vocabulator-mcp</code></pre>
+<p>Vraag: ‘Leer me Nederlands met Vocabulator.’</p>
+</section>
+<h2>Wat gaat waarheen</h2>
+<ul><li><b>Je chat</b> gaat naar het bedrijf van je AI-assistent. Wij zien die niet. In de regels van dat bedrijf staat wat het bewaart.</li><li><b>Ons programma</b> draait op je eigen computer. De lessen zitten erin, dus het werkt zonder verbinding met ons.</li><li><b>De nieuwste lessen</b> komen van deze website, alleen als je dat aanzet. Het programma vraagt ons dan om bestanden, zoals je browser dat doet voor deze pagina. Het verstuurt geen antwoord en geen voortgang.</li><li><b>Je voortgang</b> krijg je aan het eind van de les terug als link. Open die, en de app weet wat je hebt geleerd. In de link staat geen naam en niets van wat je typte.</li></ul>
+<h2>Wat je ermee mag doen</h2>
+<p>Je kunt het gratis gebruiken om zelf te leren. Je mag de oefeningen en de definities delen, als je de bron noemt.</p>
+<p>De woordniveaus en de woordenlijsten van de cursus zijn alleen voor niet-commercieel gebruik. Niemand mag ze dus gebruiken in betaalde lessen.</p>
+<p>De assistent toont de bronnen aan het eind van elke les. <a href="LICENSES.html">Alle bronnen en licenties</a></p>
+<h2>Het is een preview</h2>
+<p>AI heeft het Nederlands in de lessen geschreven en gecontroleerd, en geen moedertaalspreker heeft het gelezen. De goede antwoorden komen van ons. De uitleg komt van de assistent, en die kan fout zijn.</p>

@@ -1,0 +1,822 @@
+{
+ "list": "because",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "meeting",
+  "channel": "texting",
+  "title": {
+   "en": "I think that it is true",
+   "nl": "Ik denk dat het klopt"
+  },
+  "can": {
+   "en": "I can give my opinion and my reasons.",
+   "nl": "Ik kan zeggen wat ik vind en waarom."
+  },
+  "grammar": "The verb at the end after “dat”, “omdat”, “doordat” and “hoewel”.",
+  "words": [
+   {
+    "concept": "believe",
+    "pos": "verb",
+    "en": "to believe",
+    "nl": "geloven"
+   },
+   {
+    "concept": "hope",
+    "pos": "verb",
+    "en": "to hope",
+    "nl": "hopen"
+   },
+   {
+    "concept": "mean",
+    "pos": "verb",
+    "en": "to mean",
+    "nl": "bedoelen"
+   },
+   {
+    "concept": "mean-verb",
+    "pos": "verb",
+    "en": "to mean (of a word)",
+    "nl": "betekenen"
+   },
+   {
+    "concept": "get-verb",
+    "pos": "verb",
+    "en": "to get, to understand",
+    "nl": "snappen"
+   },
+   {
+    "concept": "doubt",
+    "pos": "verb",
+    "en": "to doubt",
+    "nl": "twijfelen"
+   },
+   {
+    "concept": "explain",
+    "pos": "verb",
+    "en": "to explain",
+    "nl": "uitleggen"
+   },
+   {
+    "concept": "explanation",
+    "pos": "noun",
+    "en": "the explanation",
+    "nl": "de uitleg"
+   },
+   {
+    "concept": "idea",
+    "pos": "noun",
+    "en": "the idea",
+    "nl": "het idee"
+   },
+   {
+    "concept": "conversation",
+    "pos": "noun",
+    "en": "the conversation",
+    "nl": "het gesprek"
+   },
+   {
+    "concept": "truth",
+    "pos": "noun",
+    "en": "the truth",
+    "nl": "de waarheid"
+   },
+   {
+    "concept": "because-of-the-fact-that",
+    "pos": "conjunction",
+    "en": "because of the fact that",
+    "nl": "doordat"
+   },
+   {
+    "concept": "so-that",
+    "pos": "conjunction",
+    "en": "so that",
+    "nl": "zodat"
+   },
+   {
+    "concept": "although",
+    "pos": "conjunction",
+    "en": "although",
+    "nl": "hoewel"
+   },
+   {
+    "concept": "possible",
+    "pos": "adjective",
+    "en": "possible",
+    "nl": "mogelijk"
+   },
+   {
+    "concept": "impossible",
+    "pos": "adjective",
+    "en": "impossible",
+    "nl": "onmogelijk"
+   },
+   {
+    "concept": "probably",
+    "pos": "adverb",
+    "en": "probably",
+    "nl": "waarschijnlijk"
+   },
+   {
+    "concept": "clear",
+    "pos": "adjective",
+    "en": "clear",
+    "nl": "duidelijk"
+   },
+   {
+    "concept": "unfortunately",
+    "pos": "adverb",
+    "en": "unfortunately",
+    "nl": "helaas"
+   },
+   {
+    "concept": "actually",
+    "pos": "adverb",
+    "en": "actually",
+    "nl": "eigenlijk"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "opus",
+  "judge": "sonnet"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "opus",
+   "tokens": 100023,
+   "seconds": 90,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 30222,
+   "seconds": 21,
+   "prompt": 4,
+   "with": [
+    "mornings",
+    "myself"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 31434,
+   "seconds": 25,
+   "prompt": 4,
+   "with": [
+    "mornings",
+    "myself"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 1779,
+   "seconds": 1,
+   "prompt": 4,
+   "with": [
+    "kitchen",
+    "doctor",
+    "worktask",
+    "myself",
+    "mornings"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 1746,
+   "seconds": 1,
+   "prompt": 4,
+   "with": [
+    "kitchen",
+    "doctor",
+    "worktask",
+    "myself",
+    "mornings"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 5623,
+   "seconds": 5,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "castle",
+    "dinner",
+    "love",
+    "tears",
+    "marsh",
+    "hallway",
+    "visit",
+    "yesterday",
+    "backhome",
+    "myself",
+    "jobsearch",
+    "schoolletter",
+    "newhome",
+    "faces",
+    "farm",
+    "zoo",
+    "body",
+    "character",
+    "trouble",
+    "caliph"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 5444,
+   "seconds": 4,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "castle",
+    "dinner",
+    "love",
+    "tears",
+    "marsh",
+    "hallway",
+    "visit",
+    "yesterday",
+    "backhome",
+    "myself",
+    "jobsearch",
+    "schoolletter",
+    "newhome",
+    "faces",
+    "farm",
+    "zoo",
+    "body",
+    "character",
+    "trouble",
+    "caliph"
+   ]
+  }
+ ],
+ "items": {
+  "w:believe": {
+   "tries": [
+    {
+     "hash": "8c829f09d1cb2c15",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:hope": {
+   "tries": [
+    {
+     "hash": "ff11102288d0bb99",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:mean": {
+   "tries": [
+    {
+     "hash": "56c9420f7b5ec6e2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:mean-verb": {
+   "tries": [
+    {
+     "hash": "eac29020476d6df3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:get-verb": {
+   "tries": [
+    {
+     "hash": "b8c1bf0bbb2d7cbe",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:doubt": {
+   "tries": [
+    {
+     "hash": "5036537fdffe9e6e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:explain": {
+   "tries": [
+    {
+     "hash": "bd87b702d5d2e324",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:explanation": {
+   "tries": [
+    {
+     "hash": "4434a4f2bd781ba2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:idea": {
+   "tries": [
+    {
+     "hash": "0c51fbcb12439ac3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:conversation": {
+   "tries": [
+    {
+     "hash": "9bb3a3ac25cdf513",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:truth": {
+   "tries": [
+    {
+     "hash": "bea1735ff7794503",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:because-of-the-fact-that": {
+   "tries": [
+    {
+     "hash": "317b1622be6b69c4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“because of the fact that” lacks the meaning nearly everybody gives first for “doordat”: “because” (a wordy paraphrase alone is misleading); add “because”."
+      }
+     }
+    },
+    {
+     "hash": "8f5f0f03ad9670e1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:so-that": {
+   "tries": [
+    {
+     "hash": "59367624750d542e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:although": {
+   "tries": [
+    {
+     "hash": "76aad19cd5dac0e3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:possible": {
+   "tries": [
+    {
+     "hash": "cd1f3226297ac9a9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:impossible": {
+   "tries": [
+    {
+     "hash": "080d287f3699d681",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:probably": {
+   "tries": [
+    {
+     "hash": "67ace057a3f80442",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:clear": {
+   "tries": [
+    {
+     "hash": "40faade53b101e8d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:unfortunately": {
+   "tries": [
+    {
+     "hash": "87a33f37da50736c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:actually": {
+   "tries": [
+    {
+     "hash": "c41ad604466b00a3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "dad472d2c33e0c49",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "36d9fd1058485472",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "0a6afe23f1ff5c4e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "00d505695b34ddc9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "60fc45c83f491f1f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "1e72eeae88b18b65",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "0387bfdd3d60da61",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "c39a361984ee4254",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "12e9c7201b2000fb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "1eb655a5ee98a94d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The accepted “I find it a good idea” is not natural English; it should be removed or be “I find it to be a good idea”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "00eb52275b6b00fa",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "79efdd1cebfdbe84",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "0b6ee13f2b415d87",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "71e63ce8a3ef3f55",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

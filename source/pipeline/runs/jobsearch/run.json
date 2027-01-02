@@ -1,0 +1,916 @@
+{
+ "list": "jobsearch",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "work",
+  "channel": "email",
+  "title": {
+   "en": "Looking for a job",
+   "nl": "Op zoek naar een baan"
+  },
+  "can": {
+   "en": "I can write to a company about a job and say what I can do.",
+   "nl": "Ik kan een bedrijf schrijven over een baan en zeggen wat ik kan."
+  },
+  "grammar": "The perfect tense in a letter: “Ik heb drie jaar in een winkel gewerkt.”",
+  "words": [
+   {
+    "concept": "job-noun",
+    "pos": "noun",
+    "en": "the job",
+    "nl": "de baan"
+   },
+   {
+    "concept": "company",
+    "pos": "noun",
+    "en": "the company",
+    "nl": "het bedrijf"
+   },
+   {
+    "concept": "experience-noun",
+    "pos": "noun",
+    "en": "the experience",
+    "nl": "de ervaring"
+   },
+   {
+    "concept": "training",
+    "pos": "noun",
+    "en": "the training, the education",
+    "nl": "de opleiding"
+   },
+   {
+    "concept": "course",
+    "pos": "noun",
+    "en": "the course",
+    "nl": "de cursus"
+   },
+   {
+    "concept": "contact",
+    "pos": "noun",
+    "en": "the contact",
+    "nl": "het contact"
+   },
+   {
+    "concept": "email",
+    "pos": "noun",
+    "en": "the email",
+    "nl": "de mail"
+   },
+   {
+    "concept": "staff",
+    "pos": "noun",
+    "en": "the staff",
+    "nl": "het personeel"
+   },
+   {
+    "concept": "employee",
+    "pos": "noun",
+    "en": "the employee",
+    "nl": "de medewerker"
+   },
+   {
+    "concept": "chance",
+    "pos": "noun",
+    "en": "the chance",
+    "nl": "de kans"
+   },
+   {
+    "concept": "future",
+    "pos": "noun",
+    "en": "the future",
+    "nl": "de toekomst"
+   },
+   {
+    "concept": "looking",
+    "pos": "adverb",
+    "en": "looking (for)",
+    "nl": "op zoek"
+   },
+   {
+    "concept": "earn",
+    "pos": "verb",
+    "en": "to earn",
+    "nl": "verdienen"
+   },
+   {
+    "concept": "reply-verb",
+    "pos": "verb",
+    "en": "to reply, to react",
+    "nl": "reageren"
+   },
+   {
+    "concept": "register",
+    "pos": "verb",
+    "en": "to register, to sign up",
+    "nl": "inschrijven"
+   },
+   {
+    "concept": "take-care",
+    "pos": "verb",
+    "en": "to take care, to make sure",
+    "nl": "zorgen"
+   },
+   {
+    "concept": "suitable",
+    "pos": "adjective",
+    "en": "suitable",
+    "nl": "geschikt"
+   },
+   {
+    "concept": "active",
+    "pos": "adjective",
+    "en": "active",
+    "nl": "actief"
+   },
+   {
+    "concept": "enthusiastic",
+    "pos": "adjective",
+    "en": "enthusiastic",
+    "nl": "enthousiast"
+   },
+   {
+    "concept": "soon-binnenkort",
+    "pos": "adverb",
+    "en": "soon, shortly",
+    "nl": "binnenkort"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "opus",
+  "judge": "sonnet"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "opus",
+   "tokens": 99712,
+   "seconds": 92,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 26981,
+   "seconds": 17,
+   "prompt": 4,
+   "with": [
+    "compare",
+    "childhood"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28505,
+   "seconds": 23,
+   "prompt": 4,
+   "with": [
+    "compare",
+    "childhood"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 1845,
+   "seconds": 2,
+   "prompt": 4,
+   "with": [
+    "lost",
+    "newhome",
+    "schoolletter",
+    "childhood",
+    "myself",
+    "compare"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 1883,
+   "seconds": 2,
+   "prompt": 4,
+   "with": [
+    "lost",
+    "newhome",
+    "schoolletter",
+    "childhood",
+    "myself",
+    "compare"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 1579,
+   "seconds": 2,
+   "prompt": 4,
+   "with": [
+    "faces",
+    "newhome",
+    "schoolletter",
+    "lost",
+    "theft",
+    "weather",
+    "dinner",
+    "myself",
+    "doctor"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 1570,
+   "seconds": 1,
+   "prompt": 4,
+   "with": [
+    "faces",
+    "newhome",
+    "schoolletter",
+    "lost",
+    "theft",
+    "weather",
+    "dinner",
+    "myself",
+    "doctor"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 8713,
+   "seconds": 5,
+   "prompt": 4,
+   "with": [
+    "faces",
+    "newhome",
+    "schoolletter",
+    "lost",
+    "weather",
+    "dinner"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 8778,
+   "seconds": 5,
+   "prompt": 4,
+   "with": [
+    "faces",
+    "newhome",
+    "schoolletter",
+    "lost",
+    "weather",
+    "dinner"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 2811,
+   "seconds": 3,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "castle",
+    "because",
+    "dinner",
+    "love",
+    "tears",
+    "marsh",
+    "hallway",
+    "visit",
+    "yesterday",
+    "backhome",
+    "myself",
+    "schoolletter",
+    "newhome",
+    "faces",
+    "farm",
+    "zoo",
+    "body",
+    "character",
+    "trouble",
+    "caliph"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 2722,
+   "seconds": 2,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "castle",
+    "because",
+    "dinner",
+    "love",
+    "tears",
+    "marsh",
+    "hallway",
+    "visit",
+    "yesterday",
+    "backhome",
+    "myself",
+    "schoolletter",
+    "newhome",
+    "faces",
+    "farm",
+    "zoo",
+    "body",
+    "character",
+    "trouble",
+    "caliph"
+   ]
+  }
+ ],
+ "items": {
+  "w:job-noun": {
+   "tries": [
+    {
+     "hash": "2e1bdc9fbd9c9357",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:company": {
+   "tries": [
+    {
+     "hash": "b0ca2c4aff048b74",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:experience-noun": {
+   "tries": [
+    {
+     "hash": "d8e024403dfbb367",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:training": {
+   "tries": [
+    {
+     "hash": "9d5fe11a84c35816",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:course": {
+   "tries": [
+    {
+     "hash": "396f35fde3f8ec89",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:contact": {
+   "tries": [
+    {
+     "hash": "5edc0a2c4b688687",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:email": {
+   "tries": [
+    {
+     "hash": "00506dced134462b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:staff": {
+   "tries": [
+    {
+     "hash": "0f07ec93be0c15ae",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:employee": {
+   "tries": [
+    {
+     "hash": "f9765cd47ddb337d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:chance": {
+   "tries": [
+    {
+     "hash": "a4d6cbbbbde84957",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:future": {
+   "tries": [
+    {
+     "hash": "95a19fb108ada379",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:looking": {
+   "tries": [
+    {
+     "hash": "07214c637971042c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:earn": {
+   "tries": [
+    {
+     "hash": "efa9139ca721779a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:reply-verb": {
+   "tries": [
+    {
+     "hash": "9c599c047708846b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:register": {
+   "tries": [
+    {
+     "hash": "97a48d2b078353b6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:take-care": {
+   "tries": [
+    {
+     "hash": "4b2fb55d44982b39",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:suitable": {
+   "tries": [
+    {
+     "hash": "5283e3566156d54a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:active": {
+   "tries": [
+    {
+     "hash": "e9bf3bdaa6380cc3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:enthusiastic": {
+   "tries": [
+    {
+     "hash": "fab2126bf441c072",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:soon-binnenkort": {
+   "tries": [
+    {
+     "hash": "daf6b6276bbfd29c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "5f6cfb4b9dc10f4f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "a6ed827db66c342a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“Zoekt uw bedrijf nog steeds werknemers?” (also with “je/jouw”) is missing: “werknemers” is accepted only without “steeds” and only with “uw/jullie”."
+      }
+     }
+    },
+    {
+     "hash": "339bd140ea6200b2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "417e107490e7b01a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "83d7f90a972ff145",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "d4b5ee527d7a841d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "9a5cc71c20a09815",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "a84439293d5de78c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "b8004e051611a635",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“Gisteren heb ik uw e-mail beantwoord” and “Gisteren heb ik op uw mail geantwoord” are missing. The accepted “reacted to your email” is a Dutchism that does not mean “replied to”."
+      }
+     }
+    },
+    {
+     "hash": "bf6e5860b94fe00e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The “beantwoord” answers accept only “uw” and “je”, so the likely “Ik heb gisteren jullie mail beantwoord” (and “jouw mail”) is missing."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The “beantwoord” forms and “Ik reageerde” accept only “uw/je”, so “Ik heb gisteren jouw mail beantwoord” (and “jullie”) is wrongly rejected."
+      }
+     }
+    },
+    {
+     "hash": "412301c60d826f85",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The third pattern, “… mijn mail beantwoorden?”, leaves out “Kan je” and “Kan jij”, which the other patterns accept; “Kan je mijn mail beantwoorden?” must be accepted."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The third pattern lacks “Kan je” and “Kan jij”, so the common “Kan je mijn mail beantwoorden?” is rejected although the other patterns accept these forms."
+      }
+     }
+    },
+    {
+     "hash": "6e71f756ad313e2c",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "8e4e0a0f533ab279",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "30b54f32050067e8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "71c7a8c2591eb162",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "af985d52f8dd3c53",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "s8",
+   "life": 1,
+   "text": "A sentence pair. Level A2, channel email.\nDutch:\n  - Ik heb gisteren op [uw|je|jouw|jullie] [mail|e-mail] [gereageerd|geantwoord].\n  - Gisteren heb ik op [uw|je|jouw|jullie] [mail|e-mail] [gereageerd|geantwoord].\n  - Ik heb gisteren gereageerd op [uw|je|jouw|jullie] [mail|e-mail].\n  - Ik heb gisteren [uw|je] [mail|e-mail] beantwoord.\n  - Ik heb [uw|je] [mail|e-mail] gisteren beantwoord.\n  - Ik reageerde gisteren op [uw|je] [mail|e-mail].\n  - Gisteren heb ik [uw|je] [mail|e-mail] beantwoord.\nEnglish:\n  - I [replied to|responded to|answered] your [email|mail] yesterday.\nTip for the learner: Dutch uses “ik heb gereageerd” with “gisteren”. English can't say “I have replied yesterday”.",
+   "reasons": [
+    "The “beantwoord” answers accept only “uw” and “je”, so the likely “Ik heb gisteren jullie mail beantwoord” (and “jouw mail”) is missing.",
+    "The “beantwoord” forms and “Ik reageerde” accept only “uw/je”, so “Ik heb gisteren jouw mail beantwoord” (and “jullie”) is wrongly rejected."
+   ]
+  }
+ ]
+}

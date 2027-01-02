@@ -1,0 +1,773 @@
+{
+ "list": "forest",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "nature",
+  "channel": "speech",
+  "title": {
+   "en": "A walk in the woods",
+   "nl": "Een wandeling in het bos"
+  },
+  "can": {
+   "en": "I can talk about a walk and say what I see on the way.",
+   "nl": "Ik kan over een wandeling vertellen en zeggen wat ik onderweg zie."
+  },
+  "grammar": "Two-way places: “in het bos” and “het bos in”.",
+  "words": [
+   {
+    "concept": "wood",
+    "pos": "noun",
+    "en": "the wood, the forest",
+    "nl": "het bos"
+   },
+   {
+    "concept": "tree",
+    "pos": "noun",
+    "en": "the tree",
+    "nl": "de boom"
+   },
+   {
+    "concept": "branch",
+    "pos": "noun",
+    "en": "the branch",
+    "nl": "de tak"
+   },
+   {
+    "concept": "leaf",
+    "pos": "noun",
+    "en": "the leaf",
+    "nl": "het blad"
+   },
+   {
+    "concept": "bush",
+    "pos": "noun",
+    "en": "the bush",
+    "nl": "de struik"
+   },
+   {
+    "concept": "grass",
+    "pos": "noun",
+    "en": "the grass",
+    "nl": "het gras"
+   },
+   {
+    "concept": "moss",
+    "pos": "noun",
+    "en": "the moss",
+    "nl": "het mos"
+   },
+   {
+    "concept": "flower",
+    "pos": "noun",
+    "en": "the flower",
+    "nl": "de bloem"
+   },
+   {
+    "concept": "plant",
+    "pos": "noun",
+    "en": "the plant",
+    "nl": "de plant"
+   },
+   {
+    "concept": "ground",
+    "pos": "noun",
+    "en": "the ground",
+    "nl": "de grond"
+   },
+   {
+    "concept": "walk-noun",
+    "pos": "noun",
+    "en": "the walk",
+    "nl": "de wandeling"
+   },
+   {
+    "concept": "path",
+    "pos": "noun",
+    "en": "the path",
+    "nl": "het pad"
+   },
+   {
+    "concept": "nature",
+    "pos": "noun",
+    "en": "the nature",
+    "nl": "de natuur"
+   },
+   {
+    "concept": "fox",
+    "pos": "noun",
+    "en": "the fox",
+    "nl": "de vos"
+   },
+   {
+    "concept": "point",
+    "pos": "verb",
+    "en": "to point",
+    "nl": "wijzen"
+   },
+   {
+    "concept": "grow",
+    "pos": "verb",
+    "en": "to grow",
+    "nl": "groeien"
+   },
+   {
+    "concept": "beautiful-adjective",
+    "pos": "adjective",
+    "en": "beautiful, magnificent",
+    "nl": "prachtig"
+   },
+   {
+    "concept": "up",
+    "pos": "adverb",
+    "en": "up, upwards",
+    "nl": "omhoog"
+   },
+   {
+    "concept": "further",
+    "pos": "adverb",
+    "en": "further",
+    "nl": "verder"
+   },
+   {
+    "concept": "hey",
+    "pos": "interjection",
+    "en": "hey",
+    "nl": "hé"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 100324,
+   "seconds": 255,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28793,
+   "seconds": 118,
+   "prompt": 4,
+   "with": [
+    "pharmacy",
+    "parcel"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28701,
+   "seconds": 121,
+   "prompt": 4,
+   "with": [
+    "pharmacy",
+    "parcel"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 84255,
+   "seconds": 425,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 15156,
+   "seconds": 128,
+   "prompt": 4,
+   "with": [
+    "chat",
+    "townhall",
+    "pharmacy",
+    "studies",
+    "parcel"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 15184,
+   "seconds": 130,
+   "prompt": 4,
+   "with": [
+    "chat",
+    "townhall",
+    "pharmacy",
+    "studies",
+    "parcel"
+   ]
+  }
+ ],
+ "items": {
+  "w:wood": {
+   "tries": [
+    {
+     "hash": "ce3c6ca054545f02",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:tree": {
+   "tries": [
+    {
+     "hash": "ff4ad808ab4ccff7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:branch": {
+   "tries": [
+    {
+     "hash": "393e0935496a4cfb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:leaf": {
+   "tries": [
+    {
+     "hash": "5bf52abda763c763",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:bush": {
+   "tries": [
+    {
+     "hash": "d81b3a21312028e5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:grass": {
+   "tries": [
+    {
+     "hash": "44fb04ef223814f0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:moss": {
+   "tries": [
+    {
+     "hash": "ab7eb800883b6446",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:flower": {
+   "tries": [
+    {
+     "hash": "670a58fb1c50ce1f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:plant": {
+   "tries": [
+    {
+     "hash": "0aff34bc8c5aceee",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:ground": {
+   "tries": [
+    {
+     "hash": "4d2730f12a157cff",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:walk-noun": {
+   "tries": [
+    {
+     "hash": "3f1225a4f70ebead",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:path": {
+   "tries": [
+    {
+     "hash": "3f4ab54f024abfa9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:nature": {
+   "tries": [
+    {
+     "hash": "b0605b09da74c064",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "nynyn",
+       "reason": "“The nature” is wrong English for “de natuur” and reads as someone's character; it must be “nature”, with no article."
+      },
+      "b": {
+       "marks": "nyyyn",
+       "reason": "“the nature” is wrong English for “de natuur”; it must be “nature” with no article, as “the nature” means the character of something."
+      }
+     }
+    },
+    {
+     "hash": "26b4f2b38e9c5b78",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:fox": {
+   "tries": [
+    {
+     "hash": "782d76a0d91baaa5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:point": {
+   "tries": [
+    {
+     "hash": "0cc7010c2a934640",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:grow": {
+   "tries": [
+    {
+     "hash": "dbf2b9919b396e05",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:beautiful-adjective": {
+   "tries": [
+    {
+     "hash": "d361786587e23528",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:up": {
+   "tries": [
+    {
+     "hash": "2fa667084a4be710",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:further": {
+   "tries": [
+    {
+     "hash": "0d2683965f134676",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:hey": {
+   "tries": [
+    {
+     "hash": "3a692c90b0b2d146",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "cdc860179689253c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“We wandelen in het bos” has no accepted “We walk in the woods”, nor “We're going to walk in the woods” for “We gaan in het bos wandelen”. “een boswandeling in het bos” is also redundant."
+      }
+     }
+    },
+    {
+     "hash": "12d7c4d5943febc8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "09b921fd3bc4c8b8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“Welk soort plant” is accepted but the equally common “welke soort plant” (“soort” is usually a de-word) is missing; add “Hé, welke soort plant is dat?”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "0282a39e469b0bb8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "7d92b25c9136bdb5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "1f00ee286ec27da5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "ad5beefa0305256d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "20b819c45e40d748",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "b68981457cd39cbd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "2548d64ca542c784",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "English “continue / carry on / keep going” will lead many to “doorgaan” (“Roos, wil je {nog} doorgaan of ben je moe?”), which is not accepted."
+      }
+     }
+    },
+    {
+     "hash": "518f52e2d1e1b83c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "65464e28e57ee733",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "425e2364aa978f34",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "6b9ac50995de5d3f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

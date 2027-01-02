@@ -1,0 +1,154 @@
+{
+  "id": "worries",
+  "kind": "full",
+  "level": "A2",
+  "topic": "feelings",
+  "channel": "texting",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": { "en": "Worried and nervous", "nl": "Bezorgd en zenuwachtig" },
+  "can": {
+    "en": "I can say what I am worried about and calm somebody down.",
+    "nl": "Ik kan zeggen waar ik me zorgen over maak en iemand geruststellen."
+  },
+  "words": [
+    { "concept": "fear", "pos": "noun", "en": "the fear", "nl": "de angst" },
+    { "concept": "worry", "pos": "noun", "en": "the worry, the care", "nl": "de zorg" },
+    { "concept": "fright", "pos": "noun", "en": "the fright", "nl": "de schrik" },
+    { "concept": "danger", "pos": "noun", "en": "the danger", "nl": "het gevaar" },
+    { "concept": "secret", "pos": "noun", "en": "the secret", "nl": "het geheim" },
+    { "concept": "courage", "pos": "noun", "en": "the courage", "nl": "de moed" },
+    { "concept": "be-startled", "pos": "verb", "en": "to be startled", "nl": "schrikken" },
+    { "concept": "dare", "pos": "verb", "en": "to dare", "nl": "durven" },
+    { "concept": "tremble", "pos": "verb", "en": "to tremble", "nl": "trillen" },
+    { "concept": "hesitate", "pos": "verb", "en": "to hesitate", "nl": "aarzelen" },
+    { "concept": "get-used", "pos": "verb", "en": "to get used to", "nl": "wennen" },
+    { "concept": "worried", "pos": "adjective", "en": "worried", "nl": "bezorgd" },
+    { "concept": "nervous-adjective", "pos": "adjective", "en": "nervous", "nl": "zenuwachtig" },
+    { "concept": "anxious", "pos": "adjective", "en": "anxious, frightened", "nl": "angstig" },
+    { "concept": "tense", "pos": "adjective", "en": "tense", "nl": "gespannen" },
+    { "concept": "uneasy", "pos": "adjective", "en": "worried, uneasy", "nl": "ongerust" },
+    { "concept": "restless", "pos": "adjective", "en": "restless", "nl": "onrustig" },
+    { "concept": "awful", "pos": "adjective", "en": "awful", "nl": "vreselijk" },
+    { "concept": "so-far", "pos": "adverb", "en": "so far", "nl": "tot nu toe" },
+    { "concept": "as-if", "pos": "conjunction", "en": "as if", "nl": "alsof" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["I'm [worried|concerned|anxious|worrying] about my son.", "I worry about my son."],
+      "nl": ["Ik maak [me|mij] zorgen [over|om] mijn zoon.", "Ik ben [bezorgd|ongerust] [over|om] mijn zoon."],
+      "tips": { "en-nl": "“Zich zorgen maken” goes with “over”. “Me” changes with the person: “jij maakt je zorgen”, “zij maakt zich zorgen”." }
+    },
+    {
+      "id": "s2",
+      "en": ["I'm [very|really] nervous about tomorrow."],
+      "nl": ["Ik ben [erg|heel|echt|zeer] [zenuwachtig|nerveus] [voor|over] morgen."]
+    },
+    {
+      "id": "s3",
+      "en": [
+        "I was [startled|frightened|scared] by that [awful|terrible|horrible|dreadful] [noise|sound].",
+        "That [awful|terrible|horrible] noise [startled|frightened|scared] me.",
+        "That awful noise gave me a fright."
+      ],
+      "nl": [
+        "Ik ben geschrokken van dat [vreselijke|verschrikkelijke|afschuwelijke] [geluid|lawaai].",
+        "Ik schrok van dat [vreselijke|verschrikkelijke|afschuwelijke] [geluid|lawaai].",
+        "Ik ben van dat [vreselijke|verschrikkelijke|afschuwelijke] [geluid|lawaai] geschrokken.",
+        "Dat vreselijke [geluid|lawaai] [liet me schrikken|heeft me laten schrikken]."
+      ],
+      "tips": { "en-nl": "“Schrikken” goes with “van”, and its perfect tense has “zijn”: “ik ben geschrokken”." }
+    },
+    {
+      "id": "s4",
+      "en": ["I [don't dare|daren't|don't dare to] [go in|go inside|come in|come inside], I'm [afraid|scared|frightened] of your dog."],
+      "nl": [
+        "Ik durf niet naar binnen {te gaan}, ik ben bang voor [je|jouw|jullie|uw] hond.",
+        "Ik durf niet [naar binnen te komen|binnen te komen], ik ben bang voor [je|jouw|jullie|uw] hond."
+      ],
+      "tips": { "en-nl": "You are “bang voor” something: “voor”, where English has “of”. After “durf niet naar binnen” the verb “gaan” can stay out." }
+    },
+    {
+      "id": "s5",
+      "en": ["[Don't worry|Don't be worried], [you'll|you're going to] get [used|accustomed] to your new school."],
+      "nl": [
+        "Maak je {maar} geen zorgen, [je|jij] went {wel} aan [je|jouw] nieuwe school.",
+        "Maak je geen zorgen, je [zult|zal|gaat] {wel} [wennen aan je nieuwe school|aan je nieuwe school wennen].",
+        "Maak je geen zorgen, je raakt {wel} gewend aan je nieuwe school.",
+        "[Geen zorgen|Wees niet bezorgd|Wees niet ongerust], je went {wel} aan je nieuwe school.",
+        "[Maakt u zich|Maak u] geen zorgen, u went {wel} aan uw nieuwe school.",
+        "[Maken jullie je|Maak je] {maar} geen zorgen, jullie wennen {wel} aan jullie nieuwe school.",
+        "[Maken jullie je|Maak je] geen zorgen, jullie [zullen|gaan] {wel} [wennen aan jullie nieuwe school|aan jullie nieuwe school wennen]."
+      ],
+      "tips": { "en-nl": "“Je went” is the present tense, where English has “you'll”. The little word “wel” makes it a comfort: it will be all right." }
+    },
+    {
+      "id": "s6",
+      "en": ["There [is no|isn't any] danger, so don't be [afraid|scared|frightened] of the storm."],
+      "nl": ["Er is geen gevaar, dus wees {maar} niet bang voor de storm."]
+    },
+    {
+      "id": "s7",
+      "en": [
+        "[So far|Thus far] [only|just] Emma knows how tense I am.",
+        "[Only|Just] Emma knows so far how tense I am.",
+        "[Only|Just] Emma knows how tense I am so far.",
+        "Only Emma so far knows how tense I am.",
+        "So far Emma is the only [one|person] who knows how tense I am.",
+        "Emma is the only [one|person] so far who knows how tense I am.",
+        "[Until now|Up to now] [only|just] Emma has known how tense I am.",
+        "[Until now|Up to now] Emma has been the only [one|person] who knows how tense I am.",
+        "Emma is the only [one|person] who knows how tense I am so far."
+      ],
+      "nl": [
+        "[Tot nu toe|Tot nog toe|Tot dusver] weet [alleen|enkel] Emma hoe gespannen ik ben.",
+        "[Alleen|Enkel] Emma weet [tot nu toe|tot nog toe|tot dusver] hoe gespannen ik ben.",
+        "[Tot nu toe|Tot nog toe|Tot dusver] is Emma de enige die weet hoe gespannen ik ben.",
+        "Emma is [tot nu toe|tot nog toe|tot dusver] de enige die weet hoe gespannen ik ben."
+      ]
+    },
+    {
+      "id": "s8",
+      "en": [
+        "My hands [are trembling|are shaking|tremble|shake] [as if|as though] [I'm|I was|I were] cold.",
+        "My hands are [trembling|shaking] like [I'm|I was] cold."
+      ],
+      "nl": ["Mijn handen [trillen|beven|zijn aan het trillen|zijn aan het beven] alsof ik het koud [heb|had]."],
+      "tips": { "en-nl": "In Dutch you “have it cold”: “ik heb het koud”. After “alsof” the verb goes to the end." }
+    },
+    {
+      "id": "s9",
+      "en": ["Don't hesitate to [call|ring|phone] me [if|when] you're [frightened|anxious|scared|afraid]."],
+      "nl": [
+        "Aarzel niet {om} [me|mij] te bellen [als|wanneer] [je|jij] [angstig|bang] bent.",
+        "Als je [angstig|bang] bent, aarzel dan niet {om} [me|mij] te bellen.",
+        "Aarzel niet om [me|mij] te bellen als u [angstig|bang] bent.",
+        "Aarzel niet om [me|mij] te bellen als jullie [angstig|bang] zijn."
+      ]
+    },
+    {
+      "id": "s10",
+      "en": [
+        "I [don't have|haven't got] the [courage|nerve|guts] to tell my [dad|father] the secret.",
+        "I [don't have|haven't got] the [courage|nerve|guts] to tell the secret to my [dad|father]."
+      ],
+      "nl": [
+        "Ik heb [niet de moed|de moed niet|niet het lef|het lef niet] om [mijn vader|mijn pa|papa] het geheim te vertellen.",
+        "Ik heb [niet de moed|de moed niet|niet het lef|het lef niet] om het geheim aan [mijn vader|mijn pa|papa] te vertellen."
+      ]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Hi Ana, Grandad was very restless last night. Fear kept him awake. He heard a noise in the kitchen and was afraid of a thief. What a fright! But it was only the neighbours' cat. He's asleep now, but Mum is still uneasy and I'm worried too. His heart is our biggest worry. Can you give him a ring tonight?",
+      "nl": "Hoi Ana, opa was vannacht erg onrustig. Hij heeft van angst niet geslapen. Hij hoorde een geluid in de keuken en was bang voor een dief. Wat een schrik! Maar het was alleen de kat van de buren. Nu slaapt hij, maar mama is nog ongerust en ik ben ook bezorgd. Zijn hart is onze grootste zorg. Kun je hem vanavond even bellen?"
+    },
+    "question": { "en": "What was in the kitchen?", "nl": "Wat was er in de keuken?" },
+    "options": {
+      "en": ["The neighbours' cat", "A thief", "Grandad's dog"],
+      "nl": ["De kat van de buren", "Een dief", "De hond van opa"]
+    }
+  }
+}

@@ -1,0 +1,739 @@
+{
+ "list": "seasons",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "time",
+  "channel": "letters",
+  "title": {
+   "en": "Months and seasons",
+   "nl": "Maanden en seizoenen"
+  },
+  "can": {
+   "en": "I can write about the months, the seasons and the holidays of the year.",
+   "nl": "Ik kan schrijven over de maanden, de seizoenen en de feestdagen van het jaar."
+  },
+  "grammar": "The present tense, with “in” before a month and the verb in second place after a time.",
+  "words": [
+   {
+    "concept": "january",
+    "pos": "properNoun",
+    "en": "January",
+    "nl": "januari"
+   },
+   {
+    "concept": "february",
+    "pos": "properNoun",
+    "en": "February",
+    "nl": "februari"
+   },
+   {
+    "concept": "march",
+    "pos": "properNoun",
+    "en": "March",
+    "nl": "maart"
+   },
+   {
+    "concept": "april",
+    "pos": "properNoun",
+    "en": "April",
+    "nl": "april"
+   },
+   {
+    "concept": "may-propernoun",
+    "pos": "properNoun",
+    "en": "May",
+    "nl": "mei"
+   },
+   {
+    "concept": "july",
+    "pos": "properNoun",
+    "en": "July",
+    "nl": "juli"
+   },
+   {
+    "concept": "august",
+    "pos": "properNoun",
+    "en": "August",
+    "nl": "augustus"
+   },
+   {
+    "concept": "october",
+    "pos": "properNoun",
+    "en": "October",
+    "nl": "oktober"
+   },
+   {
+    "concept": "november",
+    "pos": "properNoun",
+    "en": "November",
+    "nl": "november"
+   },
+   {
+    "concept": "december",
+    "pos": "properNoun",
+    "en": "December",
+    "nl": "december"
+   },
+   {
+    "concept": "spring",
+    "pos": "noun",
+    "en": "the spring",
+    "nl": "de lente"
+   },
+   {
+    "concept": "autumn",
+    "pos": "noun",
+    "en": "the autumn",
+    "nl": "de herfst"
+   },
+   {
+    "concept": "new-year",
+    "pos": "properNoun",
+    "en": "the New Year",
+    "nl": "nieuwjaar"
+   },
+   {
+    "concept": "public-holiday",
+    "pos": "noun",
+    "en": "the public holiday",
+    "nl": "de feestdag"
+   },
+   {
+    "concept": "date",
+    "pos": "noun",
+    "en": "the date",
+    "nl": "de datum"
+   },
+   {
+    "concept": "celebrate",
+    "pos": "verb",
+    "en": "to celebrate",
+    "nl": "vieren"
+   },
+   {
+    "concept": "warm",
+    "pos": "adjective",
+    "en": "warm",
+    "nl": "warm"
+   },
+   {
+    "concept": "sunny",
+    "pos": "adjective",
+    "en": "sunny",
+    "nl": "zonnig"
+   },
+   {
+    "concept": "yearly",
+    "pos": "adjective",
+    "en": "yearly",
+    "nl": "jaarlijks"
+   },
+   {
+    "concept": "usually",
+    "pos": "adverb",
+    "en": "usually, mostly",
+    "nl": "meestal"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "opus",
+  "judge": "sonnet"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "opus",
+   "tokens": 97305,
+   "seconds": 68,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28004,
+   "seconds": 19,
+   "prompt": 4,
+   "with": [
+    "bignumbers",
+    "colours"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28287,
+   "seconds": 18,
+   "prompt": 4,
+   "with": [
+    "bignumbers",
+    "colours"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 10740,
+   "seconds": 7,
+   "prompt": 4,
+   "with": [
+    "visit",
+    "colours",
+    "yesterday",
+    "bignumbers",
+    "backhome"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 10865,
+   "seconds": 7,
+   "prompt": 4,
+   "with": [
+    "visit",
+    "colours",
+    "yesterday",
+    "bignumbers",
+    "backhome"
+   ]
+  }
+ ],
+ "items": {
+  "w:january": {
+   "tries": [
+    {
+     "hash": "8592aec98188d10e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:february": {
+   "tries": [
+    {
+     "hash": "c64c9ca8cee7667e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:march": {
+   "tries": [
+    {
+     "hash": "e550cf7d8c0f4175",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:april": {
+   "tries": [
+    {
+     "hash": "65e015b7f08a0c00",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:may-propernoun": {
+   "tries": [
+    {
+     "hash": "74031f1f014d9d90",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:july": {
+   "tries": [
+    {
+     "hash": "21c613a1d4c5228c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:august": {
+   "tries": [
+    {
+     "hash": "3edf93f58cfc2129",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:october": {
+   "tries": [
+    {
+     "hash": "b5b18dce9d9aac37",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:november": {
+   "tries": [
+    {
+     "hash": "c03847372f97835c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:december": {
+   "tries": [
+    {
+     "hash": "57123e9a1b0fda0f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:spring": {
+   "tries": [
+    {
+     "hash": "5dc25e503b5e92c8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:autumn": {
+   "tries": [
+    {
+     "hash": "d6d2576395418064",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:new-year": {
+   "tries": [
+    {
+     "hash": "e1d82837ba3f8129",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "nyyyy",
+       "reason": "“nieuwjaar” as the name of the holiday must be “Nieuwjaar”, with a capital."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "7d7ea53dba389694",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:public-holiday": {
+   "tries": [
+    {
+     "hash": "d081c557c9713187",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:date": {
+   "tries": [
+    {
+     "hash": "1a85507610f2e441",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:celebrate": {
+   "tries": [
+    {
+     "hash": "4631fefff064a776",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:warm": {
+   "tries": [
+    {
+     "hash": "cd0cd40ff3ded5e2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sunny": {
+   "tries": [
+    {
+     "hash": "3898a38e82adf172",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:yearly": {
+   "tries": [
+    {
+     "hash": "96a90a9b078b2f58",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:usually": {
+   "tries": [
+    {
+     "hash": "d0ed37897b94502a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "cb8c52da4f6a3385",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "2954514d1a9eaf9a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "c2ad3ac5cf0da33a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "27a0990340e51507",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "491b726ae1c4ad2e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "aef7a26de4860340",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "2438398bbe0fd4ab",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "bc402cb9e23c0590",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "038ec9e1826872b5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“oud en nieuw” is missing: many natives would first say “Hoe viert u oud en nieuw” for “How do you celebrate New Year”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The Dutch lacks “oud en nieuw” (“Hoe viert u oud en nieuw?”), which many natives would give first for “New Year” / “New Year's”."
+      }
+     }
+    },
+    {
+     "hash": "c9b8c985899816d3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "97e9445054a00a59",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "428276847078a21f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

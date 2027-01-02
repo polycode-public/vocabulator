@@ -1,0 +1,302 @@
+{
+  "id": "newhome",
+  "kind": "full",
+  "level": "A2",
+  "topic": "housing",
+  "channel": "email",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "A new flat",
+    "nl": "Een nieuwe woning"
+  },
+  "can": {
+    "en": "I can write about a flat to rent and ask questions about it.",
+    "nl": "Ik kan schrijven over een woning die te huur is en er vragen over stellen."
+  },
+  "words": [
+    {
+      "concept": "floor-noun",
+      "pos": "noun",
+      "en": "the floor, the storey",
+      "nl": "de verdieping"
+    },
+    {
+      "concept": "building",
+      "pos": "noun",
+      "en": "the building",
+      "nl": "het gebouw"
+    },
+    {
+      "concept": "neighbourhood",
+      "pos": "noun",
+      "en": "the neighbourhood",
+      "nl": "de buurt"
+    },
+    {
+      "concept": "surroundings",
+      "pos": "noun",
+      "en": "the surroundings",
+      "nl": "de omgeving"
+    },
+    {
+      "concept": "cellar",
+      "pos": "noun",
+      "en": "the cellar",
+      "nl": "de kelder"
+    },
+    {
+      "concept": "roof",
+      "pos": "noun",
+      "en": "the roof",
+      "nl": "het dak"
+    },
+    {
+      "concept": "corridor",
+      "pos": "noun",
+      "en": "the corridor, the hall",
+      "nl": "de gang"
+    },
+    {
+      "concept": "owner",
+      "pos": "noun",
+      "en": "the owner",
+      "nl": "de eigenaar"
+    },
+    {
+      "concept": "entrance",
+      "pos": "noun",
+      "en": "the entrance",
+      "nl": "de ingang"
+    },
+    {
+      "concept": "rent",
+      "pos": "verb",
+      "en": "to rent",
+      "nl": "huren"
+    },
+    {
+      "concept": "move-house",
+      "pos": "verb",
+      "en": "to move house",
+      "nl": "verhuizen"
+    },
+    {
+      "concept": "look-at",
+      "pos": "verb",
+      "en": "to look at, to view",
+      "nl": "bekijken"
+    },
+    {
+      "concept": "ask-verb",
+      "pos": "verb",
+      "en": "to ask (a question)",
+      "nl": "stellen"
+    },
+    {
+      "concept": "downstairs",
+      "pos": "adverb",
+      "en": "downstairs",
+      "nl": "beneden"
+    },
+    {
+      "concept": "opposite",
+      "pos": "preposition",
+      "en": "opposite",
+      "nl": "tegenover"
+    },
+    {
+      "concept": "from",
+      "pos": "preposition",
+      "en": "from",
+      "nl": "vanaf"
+    },
+    {
+      "concept": "with-it",
+      "pos": "adverb",
+      "en": "with it, included",
+      "nl": "erbij"
+    },
+    {
+      "concept": "in-it",
+      "pos": "adverb",
+      "en": "in it",
+      "nl": "erin"
+    },
+    {
+      "concept": "satisfied",
+      "pos": "adjective",
+      "en": "satisfied",
+      "nl": "tevreden"
+    },
+    {
+      "concept": "free-adjective",
+      "pos": "adjective",
+      "en": "free",
+      "nl": "vrij"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "The [flat|apartment|home|house] is [free|available|vacant] from May.",
+        "The [flat|apartment|home|house] is [free|available] [as of May|from May onwards]."
+      ],
+      "nl": [
+        "De [woning|flat] is [vrij|beschikbaar] vanaf mei.",
+        "De [woning|flat] is vanaf mei [vrij|beschikbaar].",
+        "Het appartement is [vrij|beschikbaar] vanaf mei.",
+        "Het appartement is vanaf mei [vrij|beschikbaar].",
+        "Vanaf mei is [de woning|de flat|het appartement] [vrij|beschikbaar]."
+      ]
+    },
+    {
+      "id": "s2",
+      "en": [
+        "Is the [cellar|basement] [included|part of it]?",
+        "Does the [cellar|basement] [come with it|belong to it]?"
+      ],
+      "nl": [
+        "[Hoort|Zit] de kelder erbij?",
+        "Is de kelder [erbij|inbegrepen|erbij inbegrepen]?"
+      ],
+      "tips": {
+        "en-nl": "“Erbij” is “er” and “bij” in one word. “Hoort erbij” means that something is part of what you get."
+      }
+    },
+    {
+      "id": "s3",
+      "en": [
+        "There are two bedrooms downstairs.",
+        "Downstairs there are two bedrooms."
+      ],
+      "nl": [
+        "Er zijn beneden twee slaapkamers.",
+        "Er zijn twee slaapkamers beneden.",
+        "Beneden zijn {er} twee slaapkamers."
+      ]
+    },
+    {
+      "id": "s4",
+      "en": [
+        "There is a supermarket [opposite|across from|facing] the entrance.",
+        "[Opposite|Across from] the entrance there is a supermarket.",
+        "Opposite the entrance is a supermarket."
+      ],
+      "nl": [
+        "Er [is|zit] een supermarkt tegenover de ingang.",
+        "Er [is|zit] tegenover de ingang een supermarkt.",
+        "Tegenover de ingang [is|zit] {er} een supermarkt."
+      ]
+    },
+    {
+      "id": "s5",
+      "en": [
+        "Are you [satisfied|happy|pleased|content] with the [neighbourhood|area]?"
+      ],
+      "nl": [
+        "[Bent u|Ben je|Ben jij|Zijn jullie] tevreden [over|met] de [buurt|wijk]?"
+      ],
+      "tips": {
+        "en-nl": "After “tevreden”, Dutch often has “over” where English has “with”."
+      }
+    },
+    {
+      "id": "s6",
+      "en": [
+        "How many [flats|apartments|homes] are there on this [floor|storey]?",
+        "How many [flats|apartments|homes] does this [floor|storey] have?"
+      ],
+      "nl": [
+        "Hoeveel [woningen|flats|appartementen] zijn er op deze [verdieping|etage]?",
+        "Hoeveel [woningen|flats|appartementen] heeft deze [verdieping|etage]?"
+      ],
+      "tips": {
+        "en-nl": "With a number or “hoeveel”, Dutch uses “er” to say that something is there: “Er zijn twee kamers.”"
+      }
+    },
+    {
+      "id": "s7",
+      "en": [
+        "We [are viewing|will view|are going to view|view] [a flat|an apartment|a home|a house] tomorrow.",
+        "We [are looking at|will look at|are going to look at|are seeing|are going to see] [a flat|an apartment|a home|a house] tomorrow."
+      ],
+      "nl": [
+        "[We|Wij] [bekijken|bezichtigen] morgen [een woning|een flat|een appartement|een huis].",
+        "Morgen [bekijken|bezichtigen] [we|wij] [een woning|een flat|een appartement|een huis].",
+        "[We|Wij] gaan morgen [een woning|een flat|een appartement|een huis] [bekijken|bezichtigen].",
+        "Morgen gaan [we|wij] [een woning|een flat|een appartement|een huis] [bekijken|bezichtigen]."
+      ],
+      "tips": {
+        "en-nl": "“Bekijken” takes the thing at once: “een woning bekijken”. English needs “at” with “look”."
+      }
+    },
+    {
+      "id": "s8",
+      "en": [
+        "[May|Can] I ask the owner [a few|some|a couple of] questions?",
+        "[May|Can] I put [a few|some|a couple of] questions to the owner?"
+      ],
+      "nl": [
+        "[Mag|Kan] ik de eigenaar [een paar|enkele|wat] vragen stellen?",
+        "[Mag|Kan] ik [een paar|enkele|wat] vragen aan de eigenaar stellen?",
+        "[Mag|Kan] ik [een paar|enkele|wat] vragen stellen aan de eigenaar?"
+      ],
+      "tips": {
+        "en-nl": "You “put” a question in Dutch: “een vraag stellen”. “Een vraag vragen” is wrong."
+      }
+    },
+    {
+      "id": "s9",
+      "en": [
+        "The [cellar|basement] is small, but my [bike|bicycle] [fits in it|fits in there|fits inside|fits in|will fit in it|goes in it]."
+      ],
+      "nl": [
+        "De kelder is klein, maar mijn fiets past [erin|daarin].",
+        "De kelder is klein, maar mijn fiets past er wel in."
+      ],
+      "tips": {
+        "en-nl": "Dutch does not say “in het” for “in it”. It says “erin”, in one word."
+      }
+    },
+    {
+      "id": "s10",
+      "en": [
+        "We're [moving house|moving|going to move] in June because we want to rent a [bigger|larger] [flat|apartment|home|house].",
+        "[We'll move|We move] in June because we want to rent a [bigger|larger] [flat|apartment]."
+      ],
+      "nl": [
+        "[We|Wij] verhuizen in juni, omdat [we|wij] een [grotere woning|grotere flat|groter appartement] willen huren.",
+        "[We|Wij] gaan in juni verhuizen, omdat [we|wij] een [grotere woning|grotere flat|groter appartement] willen huren.",
+        "In juni verhuizen [we|wij], omdat [we|wij] een [grotere woning|grotere flat|groter appartement] willen huren.",
+        "[We|Wij] verhuizen in juni, want [we|wij] willen een [grotere woning|grotere flat|groter appartement] huren."
+      ]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Dear Ms Visser, The flat on the second floor of the building is still free. There are three rooms, and there is a toilet in the hall. On the roof there is a garden for everyone. The surroundings are quiet, but there is no space for your car. The owner would like to meet you. Can you come on Thursday? Kind regards, Chidi Smit",
+      "nl": "Beste mevrouw Visser, De woning op de tweede verdieping van het gebouw is nog vrij. Er zijn drie kamers, en er is een toilet in de gang. Op het dak is een tuin voor iedereen. De omgeving is rustig, maar er is geen plek voor uw auto. De eigenaar wil u graag ontmoeten. Kunt u donderdag komen? Met vriendelijke groet, Chidi Smit"
+    },
+    "question": {
+      "en": "Where is the garden?",
+      "nl": "Waar is de tuin?"
+    },
+    "options": {
+      "en": [
+        "On the roof",
+        "Behind the building",
+        "Next to the entrance"
+      ],
+      "nl": [
+        "Op het dak",
+        "Achter het gebouw",
+        "Naast de ingang"
+      ]
+    }
+  }
+}

@@ -1,0 +1,802 @@
+{
+ "list": "doctor",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "health",
+  "channel": "speech",
+  "title": {
+   "en": "At the doctor’s",
+   "nl": "Bij de dokter"
+  },
+  "can": {
+   "en": "I can tell a doctor what hurts and since when.",
+   "nl": "Ik kan een dokter vertellen waar het pijn doet en sinds wanneer."
+  },
+  "grammar": "“Pijn hebben aan” and “pijn doen”, with the present tense for what still goes on.",
+  "words": [
+   {
+    "concept": "doctor",
+    "pos": "noun",
+    "en": "the doctor",
+    "nl": "de dokter"
+   },
+   {
+    "concept": "gp",
+    "pos": "noun",
+    "en": "the GP, the family doctor",
+    "nl": "de huisarts"
+   },
+   {
+    "concept": "pain",
+    "pos": "noun",
+    "en": "the pain",
+    "nl": "de pijn"
+   },
+   {
+    "concept": "patient",
+    "pos": "noun",
+    "en": "the patient",
+    "nl": "de patiënt"
+   },
+   {
+    "concept": "practice",
+    "pos": "noun",
+    "en": "the practice, the surgery",
+    "nl": "de praktijk"
+   },
+   {
+    "concept": "head",
+    "pos": "noun",
+    "en": "the head",
+    "nl": "het hoofd"
+   },
+   {
+    "concept": "throat",
+    "pos": "noun",
+    "en": "the throat",
+    "nl": "de keel"
+   },
+   {
+    "concept": "belly",
+    "pos": "noun",
+    "en": "the belly, the tummy",
+    "nl": "de buik"
+   },
+   {
+    "concept": "stomach",
+    "pos": "noun",
+    "en": "the stomach",
+    "nl": "de maag"
+   },
+   {
+    "concept": "back-noun",
+    "pos": "noun",
+    "en": "the back",
+    "nl": "de rug"
+   },
+   {
+    "concept": "leg",
+    "pos": "noun",
+    "en": "the leg",
+    "nl": "het been"
+   },
+   {
+    "concept": "knee",
+    "pos": "noun",
+    "en": "the knee",
+    "nl": "de knie"
+   },
+   {
+    "concept": "fever",
+    "pos": "noun",
+    "en": "the fever",
+    "nl": "de koorts"
+   },
+   {
+    "concept": "cough",
+    "pos": "verb",
+    "en": "to cough",
+    "nl": "hoesten"
+   },
+   {
+    "concept": "examine",
+    "pos": "verb",
+    "en": "to examine",
+    "nl": "onderzoeken"
+   },
+   {
+    "concept": "move",
+    "pos": "verb",
+    "en": "to move",
+    "nl": "bewegen"
+   },
+   {
+    "concept": "serious",
+    "pos": "adjective",
+    "en": "serious",
+    "nl": "ernstig"
+   },
+   {
+    "concept": "weak",
+    "pos": "adjective",
+    "en": "weak",
+    "nl": "zwak"
+   },
+   {
+    "concept": "somewhere",
+    "pos": "adverb",
+    "en": "somewhere",
+    "nl": "ergens"
+   },
+   {
+    "concept": "still-adverb",
+    "pos": "adverb",
+    "en": "still, all the time",
+    "nl": "steeds"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "opus",
+  "judge": "sonnet"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "opus",
+   "tokens": 98385,
+   "seconds": 71,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 27570,
+   "seconds": 23,
+   "prompt": 4,
+   "with": [
+    "kitchen",
+    "worktask",
+    "myself",
+    "mornings",
+    "because"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 27070,
+   "seconds": 17,
+   "prompt": 4,
+   "with": [
+    "kitchen",
+    "worktask",
+    "myself",
+    "mornings",
+    "because"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 1954,
+   "seconds": 1,
+   "prompt": 4,
+   "with": [
+    "theft",
+    "weather",
+    "dinner",
+    "kitchen"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 1989,
+   "seconds": 2,
+   "prompt": 4,
+   "with": [
+    "theft",
+    "weather",
+    "dinner",
+    "kitchen"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 1579,
+   "seconds": 2,
+   "prompt": 4,
+   "with": [
+    "faces",
+    "newhome",
+    "schoolletter",
+    "lost",
+    "theft",
+    "weather",
+    "dinner",
+    "jobsearch",
+    "myself"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 1570,
+   "seconds": 1,
+   "prompt": 4,
+   "with": [
+    "faces",
+    "newhome",
+    "schoolletter",
+    "lost",
+    "theft",
+    "weather",
+    "dinner",
+    "jobsearch",
+    "myself"
+   ]
+  }
+ ],
+ "items": {
+  "w:doctor": {
+   "tries": [
+    {
+     "hash": "e2ca49de535e00bd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:gp": {
+   "tries": [
+    {
+     "hash": "3548436c8690d543",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:pain": {
+   "tries": [
+    {
+     "hash": "487847246184d035",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:patient": {
+   "tries": [
+    {
+     "hash": "a7291880c6b102a2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:practice": {
+   "tries": [
+    {
+     "hash": "07681435c5674cf5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:head": {
+   "tries": [
+    {
+     "hash": "c016f3c6e48738dc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:throat": {
+   "tries": [
+    {
+     "hash": "46eb09be6dcda98f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:belly": {
+   "tries": [
+    {
+     "hash": "9c9dff6ad0e74e86",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:stomach": {
+   "tries": [
+    {
+     "hash": "c18aab2cf7e86c39",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:back-noun": {
+   "tries": [
+    {
+     "hash": "29323bc21d04572d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:leg": {
+   "tries": [
+    {
+     "hash": "3bb0a78a4fec8166",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:knee": {
+   "tries": [
+    {
+     "hash": "66d7fc152d5450a7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:fever": {
+   "tries": [
+    {
+     "hash": "a256944ac4271c84",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:cough": {
+   "tries": [
+    {
+     "hash": "48003f362a57c65c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:examine": {
+   "tries": [
+    {
+     "hash": "a04bc3c1a268e13d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:move": {
+   "tries": [
+    {
+     "hash": "4a72adf39dcda7d3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:serious": {
+   "tries": [
+    {
+     "hash": "0dffaf398fbd5eb9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:weak": {
+   "tries": [
+    {
+     "hash": "7a99e8755cda7831",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:somewhere": {
+   "tries": [
+    {
+     "hash": "5cdf915c26389cbf",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:still-adverb": {
+   "tries": [
+    {
+     "hash": "6813a6a636265fa5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yynyn",
+       "reason": "“still” is misleading for “steeds” on its own, which means “all the time, constantly” (or “more and more”); “still” is “nog steeds”."
+      },
+      "b": {
+       "marks": "yynyn",
+       "reason": "“Steeds” alone does not mean “still” (that is “nog steeds”); the English should be “all the time, constantly”, not lead with “still”."
+      }
+     }
+    },
+    {
+     "hash": "bfc1d2644a7ebdad",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "949178bdff9f923d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "09d15097396525e6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "4a429e52283c3edc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "e15e42f972eaeb2a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "3e40d6b173988ae8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "936446651ca7657d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“Is there a GP nearby?” / “around here?” without “somewhere/anywhere” is missing, though many would give it first; “somewhere|anywhere” must be optional."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The English accepts “GP” and “family doctor” but not plain “doctor”, which many British speakers would give first (“Is there a doctor anywhere around here?”)."
+      }
+     }
+    },
+    {
+     "hash": "96a7c54254b4b2d4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "English accepts “doctor” as well as “GP”, but Dutch accepts only “huisarts”; the very common “dokter” is missing (“Is er hier ergens een dokter?”)."
+      }
+     }
+    },
+    {
+     "hash": "542eb57d45522920",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "bcd6c749d2956435",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "5450ce3285faef4d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "2217b6f38d5e56cb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "a38663f7164c7b69",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "707984436410be6a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "s6",
+   "life": 1,
+   "text": "A sentence pair. Level A2, channel speech.\nDutch:\n  - Is {er} hier ergens een huisarts?\n  - Is er ergens een huisarts {hier} in de buurt?\n  - Is {er} hier ergens in de buurt een huisarts?\n  - Is er ergens {hier} in de buurt een huisarts?\n  - Is {er} hier in de buurt ergens een huisarts?\n  - Is er een huisarts {hier} ergens in de buurt?\n  - Zit {er} hier ergens een huisarts?\nEnglish:\n  - Is there a [GP|family doctor|doctor] [somewhere|anywhere|] [around here|near here|here|nearby|in the area]?\n  - Is there a [GP|family doctor|doctor] [around here|near here|nearby] [somewhere|anywhere]?",
+   "reasons": [
+    "English accepts “doctor” as well as “GP”, but Dutch accepts only “huisarts”; the very common “dokter” is missing (“Is er hier ergens een dokter?”)."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,302 @@
+{
+  "id": "neighbourhood",
+  "kind": "full",
+  "level": "A2",
+  "topic": "housing",
+  "channel": "letters",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "A letter to the neighbours",
+    "nl": "Een brief aan de buren"
+  },
+  "can": {
+    "en": "I can write to my neighbours about a problem or a plan.",
+    "nl": "Ik kan mijn buren schrijven over een probleem of een plan."
+  },
+  "words": [
+    {
+      "concept": "neighbour-buur",
+      "pos": "noun",
+      "en": "the neighbour",
+      "nl": "de buur"
+    },
+    {
+      "concept": "bell",
+      "pos": "noun",
+      "en": "the bell",
+      "nl": "de bel"
+    },
+    {
+      "concept": "front-door",
+      "pos": "noun",
+      "en": "the front door",
+      "nl": "de voordeur"
+    },
+    {
+      "concept": "courtyard",
+      "pos": "noun",
+      "en": "the courtyard",
+      "nl": "de binnenplaats"
+    },
+    {
+      "concept": "smoke",
+      "pos": "noun",
+      "en": "the smoke",
+      "nl": "de rook"
+    },
+    {
+      "concept": "prove",
+      "pos": "verb",
+      "en": "to prove",
+      "nl": "bewijzen"
+    },
+    {
+      "concept": "offer",
+      "pos": "verb",
+      "en": "to offer",
+      "nl": "bieden"
+    },
+    {
+      "concept": "lend",
+      "pos": "verb",
+      "en": "to lend, to borrow",
+      "nl": "lenen"
+    },
+    {
+      "concept": "pleasant-adjective",
+      "pos": "adjective",
+      "en": "pleasant",
+      "nl": "prettig"
+    },
+    {
+      "concept": "dead-quiet",
+      "pos": "adjective",
+      "en": "dead quiet",
+      "nl": "doodstil"
+    },
+    {
+      "concept": "next-to-that",
+      "pos": "adverb",
+      "en": "next to that, besides",
+      "nl": "daarnaast"
+    },
+    {
+      "concept": "on-that",
+      "pos": "adverb",
+      "en": "on that",
+      "nl": "daarop"
+    },
+    {
+      "concept": "for-this",
+      "pos": "adverb",
+      "en": "for this, before this",
+      "nl": "hiervoor"
+    },
+    {
+      "concept": "with-this",
+      "pos": "adverb",
+      "en": "with this",
+      "nl": "hiermee"
+    },
+    {
+      "concept": "because-of-this",
+      "pos": "adverb",
+      "en": "because of this",
+      "nl": "hierdoor"
+    },
+    {
+      "concept": "every-time",
+      "pos": "adverb",
+      "en": "every time",
+      "nl": "telkens"
+    },
+    {
+      "concept": "only-adjective",
+      "pos": "adjective",
+      "en": "only, any",
+      "nl": "enig"
+    },
+    {
+      "concept": "not-even",
+      "pos": "adverb",
+      "en": "not even",
+      "nl": "niet eens"
+    },
+    {
+      "concept": "for-weeks",
+      "pos": "adjective",
+      "en": "for weeks",
+      "nl": "wekenlang"
+    },
+    {
+      "concept": "for-hours",
+      "pos": "adjective",
+      "en": "for hours",
+      "nl": "urenlang"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "We are your new neighbours."
+      ],
+      "nl": [
+        "[We|Wij] zijn [uw|jullie] nieuwe buren."
+      ]
+    },
+    {
+      "id": "s2",
+      "en": [
+        "Would you help us with this?",
+        "Would you [be willing|like] to help us with this?",
+        "Would you mind helping us with this?",
+        "Would you give us a hand with this?"
+      ],
+      "nl": [
+        "[Zou u|Zouden jullie] ons [hiermee|hierbij] willen helpen {alstublieft}?",
+        "[Wilt u|Willen jullie] ons [hiermee|hierbij] helpen {alstublieft}?"
+      ],
+      "tips": {
+        "en-nl": "“Zou u … willen” is a polite “would you”. The other verb goes to the end, after “willen”."
+      }
+    },
+    {
+      "id": "s3",
+      "en": [
+        "Would you lend me two chairs?",
+        "Would you be willing to lend me two chairs?",
+        "Would you mind lending me two chairs?"
+      ],
+      "nl": [
+        "[Zou u|Zouden jullie] [mij|me] twee stoelen willen lenen {alstublieft}?",
+        "[Zou u|Zouden jullie] twee stoelen aan [mij|me] willen [lenen|uitlenen]?",
+        "[Wilt u|Willen jullie] [mij|me] twee stoelen lenen {alstublieft}?",
+        "[Wilt u|Willen jullie] twee stoelen aan [mij|me] [lenen|uitlenen]?"
+      ],
+      "tips": {
+        "en-nl": "“Lenen” is both “to lend” and “to borrow”. Here “mij” shows who gets the chairs."
+      }
+    },
+    {
+      "id": "s4",
+      "en": [
+        "Every time your bell rings, our baby wakes up.",
+        "[Every time|Each time|Whenever] your [bell|doorbell] [rings|goes], our baby [wakes up|wakes]."
+      ],
+      "nl": [
+        "[Telkens|Elke keer|Iedere keer] [als|wanneer] [uw|jullie] bel gaat, wordt onze baby wakker.",
+        "Onze baby wordt [telkens|elke keer|iedere keer] wakker [als|wanneer] [uw|jullie] bel gaat."
+      ]
+    },
+    {
+      "id": "s5",
+      "en": [
+        "Your car has been in front of my front door for weeks.",
+        "Your car has been [parked|standing|sitting] in front of my front door for weeks {now}.",
+        "Your car has been {parked} outside my front door for weeks {now}."
+      ],
+      "nl": [
+        "[Uw|Jullie] auto staat al [wekenlang|weken] voor mijn voordeur {geparkeerd}.",
+        "Al [wekenlang|weken] staat [uw|jullie] auto voor mijn voordeur {geparkeerd}."
+      ],
+      "tips": {
+        "en-nl": "The car is still there, so Dutch uses the present tense with “al”: “staat al wekenlang”."
+      }
+    },
+    {
+      "id": "s6",
+      "en": [
+        "Would you turn your music down after eleven o'clock?",
+        "Would you [be willing to turn|mind turning] your music down after eleven {o'clock}?",
+        "Would you [turn your music down|lower your music|play your music more quietly|make your music quieter] after eleven {o'clock}?"
+      ],
+      "nl": [
+        "[Zou u uw|Zouden jullie je|Zouden jullie jullie] muziek na elf uur zachter willen [zetten|doen]?",
+        "Zou u na elf uur uw muziek zachter willen [zetten|doen]?",
+        "[Wilt u uw|Willen jullie je|Willen jullie jullie] muziek na elf uur zachter [zetten|doen]?"
+      ]
+    },
+    {
+      "id": "s7",
+      "en": [
+        "Smoke is coming into my kitchen and I am coughing because of this.",
+        "Smoke [is coming|comes|is getting|gets] into my kitchen and [I am coughing|I cough|I have to cough] because of [this|that].",
+        "Smoke [is coming|comes|is getting|gets] into my kitchen and [this|that] [makes|is making] me cough.",
+        "There is smoke coming into my kitchen and [I am coughing|I cough|I have to cough] because of [this|that]."
+      ],
+      "nl": [
+        "Er komt rook [in mijn keuken|mijn keuken in|mijn keuken binnen] en [hierdoor|daardoor] [moet ik hoesten|hoest ik].",
+        "Er komt rook [in mijn keuken|mijn keuken in|mijn keuken binnen] en ik [moet hierdoor hoesten|moet daardoor hoesten|hoest hierdoor|hoest daardoor]."
+      ],
+      "tips": {
+        "en-nl": "Dutch often says “ik moet hoesten” where English says “I am coughing”."
+      }
+    },
+    {
+      "id": "s8",
+      "en": [
+        "Would you please not leave your dog alone for hours?",
+        "Would you {please} not leave your dog [alone|on its own|by itself] for hours {on end}?",
+        "Would you mind not leaving your dog [alone|on its own|by itself] for hours {on end}?"
+      ],
+      "nl": [
+        "[Zou u uw|Zouden jullie je|Zouden jullie jullie] hond niet [urenlang|uren] alleen willen [laten|achterlaten] {alstublieft}?",
+        "[Wilt u uw|Willen jullie je|Willen jullie jullie] hond {alstublieft} niet [urenlang|uren] alleen laten?"
+      ]
+    },
+    {
+      "id": "s9",
+      "en": [
+        "We have a plan for the courtyard, but we need money for this.",
+        "We [have|have got] a plan for the courtyard, but we need {some} money for [this|that|it].",
+        "We [have|have got] a plan for the courtyard, but for [this|that] we need {some} money."
+      ],
+      "nl": [
+        "[We|Wij] hebben een plan voor de binnenplaats, maar [hiervoor|daarvoor] hebben [we|wij] geld nodig.",
+        "[We|Wij] hebben een plan voor de binnenplaats, maar [we|wij] hebben [hiervoor|daarvoor] geld nodig.",
+        "[We|Wij] hebben een plan voor de binnenplaats, maar [hier|daar] hebben [we|wij] geld voor nodig.",
+        "[We|Wij] hebben een plan voor de binnenplaats, maar [we|wij] hebben [hier|daar|er] geld voor nodig."
+      ],
+      "tips": {
+        "en-nl": "After “hiervoor” the verb comes first, and then “we”: “hiervoor hebben we”."
+      }
+    },
+    {
+      "id": "s10",
+      "en": [
+        "I cannot prove that your cat stole my fish.",
+        "I [cannot|am not able to] prove {that} your cat [stole|has stolen] my fish."
+      ],
+      "nl": [
+        "Ik kan niet [bewijzen|aantonen] dat [uw|jullie] [kat|poes] mijn vis [heeft gestolen|gestolen heeft]."
+      ]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Dear neighbours, On Saturday 6 June we want to give a party in the courtyard. There will be a long table with soup, bread and cheese on it. Besides that, we are offering you free soft drinks. The only problem is the noise. We will stop the music at eleven o'clock, and after that it will be dead quiet again. Would you bring a chair? We do not even have enough chairs for our own family. We hope for a pleasant evening with all our neighbours. Kind regards, Fatima and Daan Visser",
+      "nl": "Beste buren, Op zaterdag 6 juni willen wij een feest geven op de binnenplaats. Er komt een lange tafel en daarop staan soep, brood en kaas. Daarnaast bieden wij u gratis frisdrank. Het enige probleem is het lawaai. Wij stoppen om elf uur met de muziek en daarna is het weer doodstil. Zou u een stoel willen meenemen? Wij hebben niet eens genoeg stoelen voor onze eigen familie. Wij hopen op een prettige avond met al onze buren. Met vriendelijke groet, Fatima en Daan Visser"
+    },
+    "question": {
+      "en": "What do Fatima and Daan ask the neighbours to bring?",
+      "nl": "Wat vragen Fatima en Daan de buren mee te nemen?"
+    },
+    "options": {
+      "en": [
+        "A chair",
+        "Soft drinks",
+        "A long table"
+      ],
+      "nl": [
+        "Een stoel",
+        "Frisdrank",
+        "Een lange tafel"
+      ]
+    }
+  }
+}

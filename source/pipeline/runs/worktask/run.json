@@ -1,0 +1,848 @@
+{
+ "list": "worktask",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "corporate",
+  "channel": "email",
+  "title": {
+   "en": "A problem at work",
+   "nl": "Een probleem op het werk"
+  },
+  "can": {
+   "en": "I can write about a problem at work and suggest what to do.",
+   "nl": "Ik kan schrijven over een probleem op het werk en zeggen wat we kunnen doen."
+  },
+  "grammar": "“Om te” with a verb, and the order after “dat”.",
+  "words": [
+   {
+    "concept": "department",
+    "pos": "noun",
+    "en": "the department",
+    "nl": "de afdeling"
+   },
+   {
+    "concept": "task",
+    "pos": "noun",
+    "en": "the task, the assignment",
+    "nl": "de opdracht"
+   },
+   {
+    "concept": "solution",
+    "pos": "noun",
+    "en": "the solution",
+    "nl": "de oplossing"
+   },
+   {
+    "concept": "decision",
+    "pos": "noun",
+    "en": "the decision",
+    "nl": "het besluit"
+   },
+   {
+    "concept": "complaint",
+    "pos": "noun",
+    "en": "the complaint",
+    "nl": "de klacht"
+   },
+   {
+    "concept": "customer",
+    "pos": "noun",
+    "en": "the customer",
+    "nl": "de klant"
+   },
+   {
+    "concept": "subject-noun",
+    "pos": "noun",
+    "en": "the subject",
+    "nl": "het onderwerp"
+   },
+   {
+    "concept": "attention",
+    "pos": "noun",
+    "en": "the attention",
+    "nl": "de aandacht"
+   },
+   {
+    "concept": "discuss",
+    "pos": "verb",
+    "en": "to discuss",
+    "nl": "bespreken"
+   },
+   {
+    "concept": "arrange",
+    "pos": "verb",
+    "en": "to arrange",
+    "nl": "regelen"
+   },
+   {
+    "concept": "check",
+    "pos": "verb",
+    "en": "to check",
+    "nl": "controleren"
+   },
+   {
+    "concept": "organise",
+    "pos": "verb",
+    "en": "to organise",
+    "nl": "organiseren"
+   },
+   {
+    "concept": "decide",
+    "pos": "verb",
+    "en": "to decide",
+    "nl": "beslissen"
+   },
+   {
+    "concept": "try",
+    "pos": "verb",
+    "en": "to try",
+    "nl": "proberen"
+   },
+   {
+    "concept": "difficult-adjective",
+    "pos": "adjective",
+    "en": "difficult, awkward",
+    "nl": "lastig"
+   },
+   {
+    "concept": "immediately",
+    "pos": "adjective",
+    "en": "immediately, direct",
+    "nl": "direct"
+   },
+   {
+    "concept": "of-that",
+    "pos": "adverb",
+    "en": "of that",
+    "nl": "daarvan"
+   },
+   {
+    "concept": "because-adverb",
+    "pos": "adverb",
+    "en": "because, you see",
+    "nl": "namelijk"
+   },
+   {
+    "concept": "such-a",
+    "pos": "determiner",
+    "en": "such a",
+    "nl": "zo'n"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 4
+ },
+ "models": {
+  "writer": "opus",
+  "judge": "sonnet"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "opus",
+   "tokens": 97839,
+   "seconds": 88,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 27570,
+   "seconds": 23,
+   "prompt": 4,
+   "with": [
+    "kitchen",
+    "doctor",
+    "myself",
+    "mornings",
+    "because"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 27070,
+   "seconds": 17,
+   "prompt": 4,
+   "with": [
+    "kitchen",
+    "doctor",
+    "myself",
+    "mornings",
+    "because"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 14056,
+   "seconds": 13,
+   "prompt": 4,
+   "with": [
+    "castle",
+    "because",
+    "dinner",
+    "love",
+    "tears",
+    "marsh",
+    "hallway",
+    "visit",
+    "yesterday",
+    "backhome",
+    "myself",
+    "jobsearch",
+    "schoolletter",
+    "newhome",
+    "faces",
+    "farm",
+    "zoo",
+    "body",
+    "character",
+    "trouble",
+    "caliph"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 13610,
+   "seconds": 10,
+   "prompt": 4,
+   "with": [
+    "castle",
+    "because",
+    "dinner",
+    "love",
+    "tears",
+    "marsh",
+    "hallway",
+    "visit",
+    "yesterday",
+    "backhome",
+    "myself",
+    "jobsearch",
+    "schoolletter",
+    "newhome",
+    "faces",
+    "farm",
+    "zoo",
+    "body",
+    "character",
+    "trouble",
+    "caliph"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 9618,
+   "seconds": 4,
+   "prompt": 4,
+   "with": [
+    "schoolletter",
+    "castle",
+    "body",
+    "trouble",
+    "tears",
+    "theft",
+    "sadnews"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 9695,
+   "seconds": 4,
+   "prompt": 4,
+   "with": [
+    "schoolletter",
+    "castle",
+    "body",
+    "trouble",
+    "tears",
+    "theft",
+    "sadnews"
+   ]
+  }
+ ],
+ "items": {
+  "w:department": {
+   "tries": [
+    {
+     "hash": "0c2d57423adeccf9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:task": {
+   "tries": [
+    {
+     "hash": "da4a179c71b8ca5a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:solution": {
+   "tries": [
+    {
+     "hash": "4ff621fab495cd59",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:decision": {
+   "tries": [
+    {
+     "hash": "9ee0ed28cbc5f969",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:complaint": {
+   "tries": [
+    {
+     "hash": "749a50dae82db979",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:customer": {
+   "tries": [
+    {
+     "hash": "1401581883117acd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:subject-noun": {
+   "tries": [
+    {
+     "hash": "dbe06b13ce1a3c89",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:attention": {
+   "tries": [
+    {
+     "hash": "8b7a232a68583668",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:discuss": {
+   "tries": [
+    {
+     "hash": "b4a8f05c94fc14ae",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:arrange": {
+   "tries": [
+    {
+     "hash": "25041b69c28e3a0d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:check": {
+   "tries": [
+    {
+     "hash": "2015417e2517f684",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:organise": {
+   "tries": [
+    {
+     "hash": "d829ac14ea959d62",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:decide": {
+   "tries": [
+    {
+     "hash": "2f27dd640e8a9a3a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:try": {
+   "tries": [
+    {
+     "hash": "f4c9d63d22ca1f67",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:difficult-adjective": {
+   "tries": [
+    {
+     "hash": "0691611987e6e879",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:immediately": {
+   "tries": [
+    {
+     "hash": "788bbeb8a37b6201",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:of-that": {
+   "tries": [
+    {
+     "hash": "b8811f52b1d217f8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:because-adverb": {
+   "tries": [
+    {
+     "hash": "d799ef4f6731452c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:such-a": {
+   "tries": [
+    {
+     "hash": "aa823050f8ae0e14",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "a8cfada2c60fe132",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“klus” is missing (“een lastige klus”), the first Dutch word many would give for the accepted “job”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "26b55ad39f251c87",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "77b67d89cfe34657",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“Wat denk je ervan / daarvan?” (denk je, denkt u, denken jullie) is missing, although many natives would give it first for “What do you think of that?”."
+      }
+     }
+    },
+    {
+     "hash": "47baa0d163c9719e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "eca713a06c13e47a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "1b2d36614782f56d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "38d915ce222592da",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "72e4955d565481ce",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "c9017e152e434fe3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“take a decision” is missing beside “make a decision”, although it is common British English, mirrors “een besluit nemen” and is accepted in q31."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "4bd3103d34216703",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The English lacks “should”: “I think we should decide quickly” is what many natives would give first for “Ik vind dat we snel moeten beslissen”."
+      }
+     }
+    },
+    {
+     "hash": "57860955bec8211f",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "8831f29ec223eb51",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“Dit soort klacht” / “Dit soort klachten verdient onze aandacht” is missing, the natural Dutch for the accepted “This kind of complaint”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "ce0ce7204a81136d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "eda02585d6a0f4e4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "8e062c32f91d9326",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "d00a6761301178cc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "ynyny",
+       "reason": "“een werkzaamheid van jouw afdeling” is not natural and is too formal for A2; it must be “een taak van jouw afdeling” or “werk voor jouw afdeling”."
+      },
+      "b": {
+       "marks": "ynyny",
+       "reason": "“Een werkzaamheid van jouw afdeling” is stiff and unnatural, and hard for A2; say “een taak van jouw afdeling” or “werk voor jouw afdeling”."
+      }
+     }
+    },
+    {
+     "hash": "a57b5ca6d6ecb27c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "s7",
+   "life": 1,
+   "text": "A sentence pair. Level A2, channel email.\nDutch:\n  - Ik [denk|vind] dat [we|wij] snel [moeten beslissen|een besluit moeten nemen|een beslissing moeten nemen].\n  - Volgens mij moeten [we|wij] snel [beslissen|een besluit nemen|een beslissing nemen].\nEnglish:\n  - I think {that} we [have to|must|need to] [decide|make a decision|take a decision] [quickly|soon|fast].\nTip for the learner: After “dat” the verbs go to the end: “moeten beslissen”. English can leave out “that”, but Dutch always needs “dat”.",
+   "reasons": [
+    "The English lacks “should”: “I think we should decide quickly” is what many natives would give first for “Ik vind dat we snel moeten beslissen”."
+   ]
+  }
+ ]
+}

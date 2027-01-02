@@ -1,0 +1,758 @@
+{
+ "list": "ship",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "travel",
+  "channel": "stories",
+  "title": {
+   "en": "On board a ship",
+   "nl": "Aan boord van een schip"
+  },
+  "can": {
+   "en": "I can read about a journey by ship and say how it ended.",
+   "nl": "Ik kan over een reis per schip lezen en zeggen hoe die afliep."
+  },
+  "grammar": "The order “tijd, manier, plaats”: “’s nachts stil over zee”.",
+  "words": [
+   {
+    "concept": "ship",
+    "pos": "noun",
+    "en": "the ship",
+    "nl": "het schip"
+   },
+   {
+    "concept": "board",
+    "pos": "noun",
+    "en": "the board (of a ship), the collar",
+    "nl": "het boord"
+   },
+   {
+    "concept": "mast",
+    "pos": "noun",
+    "en": "the mast",
+    "nl": "de mast"
+   },
+   {
+    "concept": "sailor",
+    "pos": "noun",
+    "en": "the sailor",
+    "nl": "de matroos"
+   },
+   {
+    "concept": "helmsman",
+    "pos": "noun",
+    "en": "the helmsman",
+    "nl": "de stuurman"
+   },
+   {
+    "concept": "captain",
+    "pos": "noun",
+    "en": "the captain",
+    "nl": "de kapitein"
+   },
+   {
+    "concept": "speed",
+    "pos": "noun",
+    "en": "the speed, the voyage",
+    "nl": "de vaart"
+   },
+   {
+    "concept": "whale",
+    "pos": "noun",
+    "en": "the whale",
+    "nl": "de walvis"
+   },
+   {
+    "concept": "whaler",
+    "pos": "noun",
+    "en": "the whaler",
+    "nl": "de walvisvaarder"
+   },
+   {
+    "concept": "harpoon",
+    "pos": "noun",
+    "en": "the harpoon",
+    "nl": "de harpoen"
+   },
+   {
+    "concept": "harpooner",
+    "pos": "noun",
+    "en": "the harpooner",
+    "nl": "de harpoenier"
+   },
+   {
+    "concept": "chain",
+    "pos": "noun",
+    "en": "the chain",
+    "nl": "de ketting"
+   },
+   {
+    "concept": "sail",
+    "pos": "verb",
+    "en": "to sail",
+    "nl": "varen"
+   },
+   {
+    "concept": "sink",
+    "pos": "verb",
+    "en": "to sink",
+    "nl": "zinken"
+   },
+   {
+    "concept": "drown",
+    "pos": "verb",
+    "en": "to drown",
+    "nl": "verdrinken"
+   },
+   {
+    "concept": "hoist",
+    "pos": "verb",
+    "en": "to hoist",
+    "nl": "hijsen"
+   },
+   {
+    "concept": "row",
+    "pos": "verb",
+    "en": "to row",
+    "nl": "roeien"
+   },
+   {
+    "concept": "wild",
+    "pos": "adjective",
+    "en": "wild, fierce",
+    "nl": "woest"
+   },
+   {
+    "concept": "down-adverb",
+    "pos": "adverb",
+    "en": "down, downwards",
+    "nl": "omlaag"
+   },
+   {
+    "concept": "end-aflopen",
+    "pos": "verb",
+    "en": "to end, to go off",
+    "nl": "aflopen"
+   },
+   {
+    "concept": "on-the-way-adverb",
+    "pos": "adverb",
+    "en": "on the way",
+    "nl": "op weg"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 104314,
+   "seconds": 543,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29953,
+   "seconds": 232,
+   "prompt": 4,
+   "with": [
+    "hallway",
+    "relatives"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 30616,
+   "seconds": 235,
+   "prompt": 4,
+   "with": [
+    "hallway",
+    "relatives"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 93428,
+   "seconds": 732,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 3997,
+   "seconds": 43,
+   "prompt": 4,
+   "with": [
+    "relatives",
+    "sewing",
+    "hallway",
+    "pool",
+    "trouble",
+    "treasure"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 4004,
+   "seconds": 43,
+   "prompt": 4,
+   "with": [
+    "relatives",
+    "sewing",
+    "hallway",
+    "pool",
+    "trouble",
+    "treasure"
+   ]
+  }
+ ],
+ "items": {
+  "w:ship": {
+   "tries": [
+    {
+     "hash": "2b289e6948ccf9c7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:board": {
+   "tries": [
+    {
+     "hash": "c799433e9140d68e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“The board (of a ship)” is misleading English; “het boord” is the side of a ship (as in “aan boord”, on board), besides the collar."
+      },
+      "b": {
+       "marks": "yynyn",
+       "reason": "“the board (of a ship)” is misleading English: “boord” is the side of a ship (“aan boord” = on board), not a board."
+      }
+     }
+    },
+    {
+     "hash": "ff4025c02f40d34c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:mast": {
+   "tries": [
+    {
+     "hash": "928ff1fbc43e5c8c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sailor": {
+   "tries": [
+    {
+     "hash": "a899c881d704c9cc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:helmsman": {
+   "tries": [
+    {
+     "hash": "a822c3686c6b9879",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:captain": {
+   "tries": [
+    {
+     "hash": "e52a8024a5aa6c55",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:speed": {
+   "tries": [
+    {
+     "hash": "e1a6cd1d5999709e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:whale": {
+   "tries": [
+    {
+     "hash": "7cb140912ebf9db2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:whaler": {
+   "tries": [
+    {
+     "hash": "f3e6e81e8de7759e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:harpoon": {
+   "tries": [
+    {
+     "hash": "574b25206a316f83",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:harpooner": {
+   "tries": [
+    {
+     "hash": "811cf6ce32a5bd10",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:chain": {
+   "tries": [
+    {
+     "hash": "7de74f6012032e9f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sail": {
+   "tries": [
+    {
+     "hash": "e0ca3fcf7529b167",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sink": {
+   "tries": [
+    {
+     "hash": "d90157364b60b12f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:drown": {
+   "tries": [
+    {
+     "hash": "9a08925b09880dec",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:hoist": {
+   "tries": [
+    {
+     "hash": "5c81417c3a602e28",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:row": {
+   "tries": [
+    {
+     "hash": "c655300672f260c9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:wild": {
+   "tries": [
+    {
+     "hash": "bd320cc84eedcdd9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:down-adverb": {
+   "tries": [
+    {
+     "hash": "aa6559fa5d1f14e4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:end-aflopen": {
+   "tries": [
+    {
+     "hash": "0528c570bbeb839c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:on-the-way-adverb": {
+   "tries": [
+    {
+     "hash": "02ccb40778214ead",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "ff8735008a05fbe5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "8e27798e90f0fc0d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "48ab5d527ece94eb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "6d75cf1f154cc173",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "39c217470e484497",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "fc511267b4e5af87",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "a66065ddbd6b2356",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "cc0137b776c8f5be",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "383d1ca0a0ff5069",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "5ffbc79c5907bc95",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "80436cf5865044a0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

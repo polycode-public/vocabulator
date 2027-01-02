@@ -1,0 +1,949 @@
+{
+ "list": "yesterday",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "time",
+  "channel": "texting",
+  "title": {
+   "en": "What I did yesterday",
+   "nl": "Wat ik gisteren heb gedaan"
+  },
+  "can": {
+   "en": "I can write what I did yesterday and today.",
+   "nl": "Ik kan schrijven wat ik gisteren en vandaag heb gedaan."
+  },
+  "grammar": "The perfect tense with “hebben”: “Ik heb gekookt.” The second verb stands at the end.",
+  "words": [
+   {
+    "concept": "yesterday",
+    "pos": "adverb",
+    "en": "yesterday",
+    "nl": "gisteren"
+   },
+   {
+    "concept": "this-morning",
+    "pos": "adverb",
+    "en": "this morning",
+    "nl": "vanmorgen"
+   },
+   {
+    "concept": "this-afternoon",
+    "pos": "adverb",
+    "en": "this afternoon",
+    "nl": "vanmiddag"
+   },
+   {
+    "concept": "this-evening",
+    "pos": "adverb",
+    "en": "this evening, tonight",
+    "nl": "vanavond"
+   },
+   {
+    "concept": "last-night",
+    "pos": "adverb",
+    "en": "last night, tonight",
+    "nl": "vannacht"
+   },
+   {
+    "concept": "afternoon",
+    "pos": "noun",
+    "en": "the afternoon",
+    "nl": "de middag"
+   },
+   {
+    "concept": "night",
+    "pos": "noun",
+    "en": "the night",
+    "nl": "de nacht"
+   },
+   {
+    "concept": "film",
+    "pos": "noun",
+    "en": "the film",
+    "nl": "de film"
+   },
+   {
+    "concept": "museum",
+    "pos": "noun",
+    "en": "the museum",
+    "nl": "het museum"
+   },
+   {
+    "concept": "supermarket",
+    "pos": "noun",
+    "en": "the supermarket",
+    "nl": "de supermarkt"
+   },
+   {
+    "concept": "dinner",
+    "pos": "noun",
+    "en": "the dinner, the evening meal",
+    "nl": "het avondeten"
+   },
+   {
+    "concept": "cook",
+    "pos": "verb",
+    "en": "to cook",
+    "nl": "koken"
+   },
+   {
+    "concept": "have-lunch",
+    "pos": "verb",
+    "en": "to have lunch",
+    "nl": "lunchen"
+   },
+   {
+    "concept": "go-shopping",
+    "pos": "verb",
+    "en": "to go shopping",
+    "nl": "winkelen"
+   },
+   {
+    "concept": "go-for-a-walk",
+    "pos": "verb",
+    "en": "to go for a walk",
+    "nl": "wandelen"
+   },
+   {
+    "concept": "do-sport",
+    "pos": "verb",
+    "en": "to do sport",
+    "nl": "sporten"
+   },
+   {
+    "concept": "miss",
+    "pos": "verb",
+    "en": "to miss",
+    "nl": "missen"
+   },
+   {
+    "concept": "just",
+    "pos": "adverb",
+    "en": "just",
+    "nl": "net"
+   },
+   {
+    "concept": "for-a-moment",
+    "pos": "adverb",
+    "en": "for a moment",
+    "nl": "even"
+   },
+   {
+    "concept": "busy",
+    "pos": "adjective",
+    "en": "busy",
+    "nl": "druk"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "opus",
+  "judge": "sonnet"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "opus",
+   "tokens": 105687,
+   "seconds": 81,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 31304,
+   "seconds": 21,
+   "prompt": 4,
+   "with": [
+    "visit",
+    "backhome"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 30622,
+   "seconds": 23,
+   "prompt": 4,
+   "with": [
+    "visit",
+    "backhome"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 16110,
+   "seconds": 10,
+   "prompt": 4,
+   "with": [
+    "visit",
+    "colours",
+    "seasons",
+    "bignumbers",
+    "backhome"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 16297,
+   "seconds": 11,
+   "prompt": 4,
+   "with": [
+    "visit",
+    "colours",
+    "seasons",
+    "bignumbers",
+    "backhome"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 14993,
+   "seconds": 5,
+   "prompt": 4,
+   "with": [
+    "visit",
+    "colours"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 15168,
+   "seconds": 6,
+   "prompt": 4,
+   "with": [
+    "visit",
+    "colours"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 18817,
+   "seconds": 7,
+   "prompt": 4,
+   "with": [
+    "visit",
+    "colours"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 18770,
+   "seconds": 7,
+   "prompt": 4,
+   "with": [
+    "visit",
+    "colours"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 36023,
+   "seconds": 6,
+   "prompt": 4,
+   "with": [
+    "visit"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 36128,
+   "seconds": 7,
+   "prompt": 4,
+   "with": [
+    "visit"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 2811,
+   "seconds": 3,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "castle",
+    "because",
+    "dinner",
+    "love",
+    "tears",
+    "marsh",
+    "hallway",
+    "visit",
+    "backhome",
+    "myself",
+    "jobsearch",
+    "schoolletter",
+    "newhome",
+    "faces",
+    "farm",
+    "zoo",
+    "body",
+    "character",
+    "trouble",
+    "caliph"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 2722,
+   "seconds": 2,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "castle",
+    "because",
+    "dinner",
+    "love",
+    "tears",
+    "marsh",
+    "hallway",
+    "visit",
+    "backhome",
+    "myself",
+    "jobsearch",
+    "schoolletter",
+    "newhome",
+    "faces",
+    "farm",
+    "zoo",
+    "body",
+    "character",
+    "trouble",
+    "caliph"
+   ]
+  }
+ ],
+ "items": {
+  "w:yesterday": {
+   "tries": [
+    {
+     "hash": "cce66055d83938ac",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:this-morning": {
+   "tries": [
+    {
+     "hash": "b5cdbea4d2e332f5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:this-afternoon": {
+   "tries": [
+    {
+     "hash": "73597a2bfe24561c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:this-evening": {
+   "tries": [
+    {
+     "hash": "a90e554257a3800b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:last-night": {
+   "tries": [
+    {
+     "hash": "f9dfa44d74802c14",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:afternoon": {
+   "tries": [
+    {
+     "hash": "9211ec53f8563fab",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:night": {
+   "tries": [
+    {
+     "hash": "17f371ef65dd6e01",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:film": {
+   "tries": [
+    {
+     "hash": "ecadbf10836ce5cb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:museum": {
+   "tries": [
+    {
+     "hash": "8a674a6729c6fa47",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:supermarket": {
+   "tries": [
+    {
+     "hash": "d79d88a4934189a8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:dinner": {
+   "tries": [
+    {
+     "hash": "e415e4741f131fb3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:cook": {
+   "tries": [
+    {
+     "hash": "6811c3cb92ee1ab0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:have-lunch": {
+   "tries": [
+    {
+     "hash": "66686f81fd9bbda9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:go-shopping": {
+   "tries": [
+    {
+     "hash": "ea2ad267c1a0974f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:go-for-a-walk": {
+   "tries": [
+    {
+     "hash": "2820c0840d93a0b4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:do-sport": {
+   "tries": [
+    {
+     "hash": "3e7d1631bf315908",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:miss": {
+   "tries": [
+    {
+     "hash": "6626fe70181d02da",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:just": {
+   "tries": [
+    {
+     "hash": "27168e3b9b431e75",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:for-a-moment": {
+   "tries": [
+    {
+     "hash": "2152f5b9c5a50af0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:busy": {
+   "tries": [
+    {
+     "hash": "cfbc28ccb0ed1837",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "ff010c6ae5be0721",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "ad7b4d51eeaee434",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "e2ca9cc7260b821a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "ynyyn",
+       "reason": "“Wil je vanavond aan sport doen?” is not said: “aan sport doen” is a habit; for tonight it must be “(gaan) sporten”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“Wil je vanavond aan sport doen?” is not natural Dutch: “aan sport doen” is for a regular habit, not one evening. Drop that form and keep “(gaan) sporten”."
+      }
+     }
+    },
+    {
+     "hash": "ed064ece600f388d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "9e27b54fcc0bec3c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "Common orders are missing: “Ik ben gisteren in het park gaan wandelen”, “Ik ging gisteren in het park wandelen” and “Ik wandelde gisteren in het park”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "6a20294e45602533",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "11e8f1735b6e31c3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "d235ec1e7c5c44db",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "ynyyn",
+       "reason": "“Can you call me for a moment/minute?” is a literal calque of “even” that natives would not text; it should be “Can you just/quickly call me?” or “Can you give me a quick call?”."
+      }
+     }
+    },
+    {
+     "hash": "4d37e979d98c0396",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“Can you call me?” is missing, although “Can you give me a call?” is accepted without an adverb; the first pattern must be “Can you {just|quickly|briefly} [call|phone|ring] me?”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "Plain “Can you call/ring me?” is not accepted (the first pattern forces “just”, “quickly” or “briefly”), although many would leave “even” untranslated."
+      }
+     }
+    },
+    {
+     "hash": "2a18d2ac7e3755aa",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The accepted “I was briefly in the garden for a moment” is tautological and must be dropped. The very common “I was just in the garden” is missing, because “just” is only accepted with “for a moment”."
+      },
+      "b": {
+       "marks": "ynnyn",
+       "reason": "“Ik was een ogenblik/moment in de tuin” is stiff and unnatural in a text message; “I have been in the garden for a while” means you are still there, unlike the Dutch. The very common “I was just in the garden” is missing."
+      }
+     }
+    },
+    {
+     "hash": "f9792272af1205c3",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The English lacks the present perfect that many British speakers would give first for “Ik ben even in de tuin geweest” / “Ik was even in de tuin”: “I’ve just been in the garden” (also “I’ve been in the garden for a bit”)."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“I have just been in the garden” (and “I have been in the garden for a bit”) is missing; it is what many British speakers would give first, especially for “Ik ben even in de tuin geweest”."
+      }
+     }
+    },
+    {
+     "hash": "661123329bceec9d",
+     "life": 3,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "af2a8052e3dd31d5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "0fc56c5b392787d2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "afebbc02c4713e48",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "c62504be92526657",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "21453f6e90a83648",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "8c39dfac13f7293b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "s6",
+   "life": 1,
+   "text": "A sentence pair. Level A2, channel texting.\nDutch:\n  - [Kun je|Kan je|Kun jij|Kan jij|Kunt u|Kunnen jullie] [me|mij] [even|eventjes] bellen?\nEnglish:\n  - Can you [just|quickly|briefly] [call|phone|ring] me?\n  - Can you [call|phone|ring] me quickly?\n  - Can you give me a {quick} [call|ring]?\nTip for the learner: “Even” makes a request small and friendly. English often uses “just” or “quickly” for this.",
+   "reasons": [
+    "“Can you call me?” is missing, although “Can you give me a call?” is accepted without an adverb; the first pattern must be “Can you {just|quickly|briefly} [call|phone|ring] me?”.",
+    "Plain “Can you call/ring me?” is not accepted (the first pattern forces “just”, “quickly” or “briefly”), although many would leave “even” untranslated."
+   ]
+  },
+  {
+   "item": "s6",
+   "life": 2,
+   "text": "A sentence pair. Level A2, channel texting.\nDutch:\n  - Ik was [even|eventjes] in de tuin.\n  - Ik ben [even|eventjes] in de tuin geweest.\nEnglish:\n  - I was in the garden for a [moment|minute|while|bit|second].\n  - I was just in the garden {for a moment}.\n  - I was briefly in the garden.\nTip for the learner: “Even” says that something takes little time. People use it very often, and English then says “just” or “for a moment”.",
+   "reasons": [
+    "The English lacks the present perfect that many British speakers would give first for “Ik ben even in de tuin geweest” / “Ik was even in de tuin”: “I’ve just been in the garden” (also “I’ve been in the garden for a bit”).",
+    "“I have just been in the garden” (and “I have been in the garden for a bit”) is missing; it is what many British speakers would give first, especially for “Ik ben even in de tuin geweest”."
+   ]
+  }
+ ]
+}

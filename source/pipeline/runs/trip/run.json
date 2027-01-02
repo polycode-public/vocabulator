@@ -1,0 +1,883 @@
+{
+ "list": "trip",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "travel",
+  "channel": "email",
+  "title": {
+   "en": "A trip through the country",
+   "nl": "Een reis door het land"
+  },
+  "can": {
+   "en": "I can write a plan for a trip and say what there is to see.",
+   "nl": "Ik kan een plan voor een reis schrijven en zeggen wat er te zien is."
+  },
+  "grammar": "“Te” with a verb: “er is veel te zien”, and “die” and “dat” after a noun.",
+  "words": [
+   {
+    "concept": "capital",
+    "pos": "noun",
+    "en": "the capital",
+    "nl": "de hoofdstad"
+   },
+   {
+    "concept": "canal",
+    "pos": "noun",
+    "en": "the canal",
+    "nl": "de gracht"
+   },
+   {
+    "concept": "bridge",
+    "pos": "noun",
+    "en": "the bridge",
+    "nl": "de brug"
+   },
+   {
+    "concept": "river",
+    "pos": "noun",
+    "en": "the river",
+    "nl": "de rivier"
+   },
+   {
+    "concept": "mountain",
+    "pos": "noun",
+    "en": "the mountain",
+    "nl": "de berg"
+   },
+   {
+    "concept": "dyke",
+    "pos": "noun",
+    "en": "the dyke",
+    "nl": "de dijk"
+   },
+   {
+    "concept": "tower",
+    "pos": "noun",
+    "en": "the tower",
+    "nl": "de toren"
+   },
+   {
+    "concept": "market",
+    "pos": "noun",
+    "en": "the market",
+    "nl": "de markt"
+   },
+   {
+    "concept": "castle",
+    "pos": "noun",
+    "en": "the castle",
+    "nl": "het kasteel"
+   },
+   {
+    "concept": "church",
+    "pos": "noun",
+    "en": "the church",
+    "nl": "de kerk"
+   },
+   {
+    "concept": "trip",
+    "pos": "noun",
+    "en": "the trip, the tour",
+    "nl": "de tocht"
+   },
+   {
+    "concept": "region",
+    "pos": "noun",
+    "en": "the region",
+    "nl": "de streek"
+   },
+   {
+    "concept": "holiday-park",
+    "pos": "noun",
+    "en": "the holiday park",
+    "nl": "het vakantiepark"
+   },
+   {
+    "concept": "end-noun",
+    "pos": "noun",
+    "en": "the end, the distance",
+    "nl": "het eind"
+   },
+   {
+    "concept": "beginning",
+    "pos": "noun",
+    "en": "the beginning",
+    "nl": "het begin"
+   },
+   {
+    "concept": "reach",
+    "pos": "verb",
+    "en": "to reach",
+    "nl": "bereiken"
+   },
+   {
+    "concept": "walk-on",
+    "pos": "verb",
+    "en": "to walk on",
+    "nl": "doorlopen"
+   },
+   {
+    "concept": "french",
+    "pos": "adjective",
+    "en": "French",
+    "nl": "frans"
+   },
+   {
+    "concept": "spanish",
+    "pos": "adjective",
+    "en": "Spanish",
+    "nl": "spaans"
+   },
+   {
+    "concept": "popular",
+    "pos": "adjective",
+    "en": "popular",
+    "nl": "populair"
+   },
+   {
+    "concept": "in-which",
+    "pos": "adverb",
+    "en": "in which",
+    "nl": "waarin"
+   },
+   {
+    "concept": "therefore-adverb",
+    "pos": "adverb",
+    "en": "therefore, indeed",
+    "nl": "dan ook"
+   },
+   {
+    "concept": "ahead",
+    "pos": "adverb",
+    "en": "ahead, forward",
+    "nl": "vooruit"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 101426,
+   "seconds": 483,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 30707,
+   "seconds": 202,
+   "prompt": 4,
+   "with": [
+    "repairs",
+    "goodnews"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 30251,
+   "seconds": 203,
+   "prompt": 4,
+   "with": [
+    "repairs",
+    "goodnews"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 84755,
+   "seconds": 643,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 6278,
+   "seconds": 69,
+   "prompt": 4,
+   "with": [
+    "goodnews",
+    "worries",
+    "match",
+    "chat",
+    "townhall",
+    "repairs",
+    "accident",
+    "pharmacy",
+    "trades",
+    "farm"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 6283,
+   "seconds": 69,
+   "prompt": 4,
+   "with": [
+    "goodnews",
+    "worries",
+    "match",
+    "chat",
+    "townhall",
+    "repairs",
+    "accident",
+    "pharmacy",
+    "trades",
+    "farm"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 81834,
+   "seconds": 968,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 4720,
+   "seconds": 63,
+   "prompt": 4,
+   "with": [
+    "dutchfood",
+    "news",
+    "chat",
+    "goodnews",
+    "pharmacy",
+    "worries"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 4958,
+   "seconds": 64,
+   "prompt": 4,
+   "with": [
+    "dutchfood",
+    "news",
+    "chat",
+    "goodnews",
+    "pharmacy",
+    "worries"
+   ]
+  }
+ ],
+ "items": {
+  "w:capital": {
+   "tries": [
+    {
+     "hash": "ef1c144aaffdf862",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:canal": {
+   "tries": [
+    {
+     "hash": "5cf52988831aac07",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:bridge": {
+   "tries": [
+    {
+     "hash": "0d5108091de2a914",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:river": {
+   "tries": [
+    {
+     "hash": "00404d8abbcf9177",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:mountain": {
+   "tries": [
+    {
+     "hash": "f0a8772245cc7f93",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:dyke": {
+   "tries": [
+    {
+     "hash": "d49ad0c22bd02c97",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:tower": {
+   "tries": [
+    {
+     "hash": "bc108610cbe8987f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:market": {
+   "tries": [
+    {
+     "hash": "829ea8c5d22ef405",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:castle": {
+   "tries": [
+    {
+     "hash": "ca5d5fefa5a6cb2a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:church": {
+   "tries": [
+    {
+     "hash": "91f3317340b23997",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:trip": {
+   "tries": [
+    {
+     "hash": "bd74f1c5279b761e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:region": {
+   "tries": [
+    {
+     "hash": "254c8ff5c0685eee",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:holiday-park": {
+   "tries": [
+    {
+     "hash": "5b6fbf8643fc1875",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:end-noun": {
+   "tries": [
+    {
+     "hash": "004d6ad032da4384",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:beginning": {
+   "tries": [
+    {
+     "hash": "d1b75d1d22a303df",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:reach": {
+   "tries": [
+    {
+     "hash": "de8e6f4a084fce51",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:walk-on": {
+   "tries": [
+    {
+     "hash": "98c753c537670288",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:french": {
+   "tries": [
+    {
+     "hash": "230b62248fa81de8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:spanish": {
+   "tries": [
+    {
+     "hash": "f04ef65e7921da71",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:popular": {
+   "tries": [
+    {
+     "hash": "7d8c645f21124d72",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:in-which": {
+   "tries": [
+    {
+     "hash": "34f972eb2333820c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:therefore-adverb": {
+   "tries": [
+    {
+     "hash": "285b0c73638d633b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:ahead": {
+   "tries": [
+    {
+     "hash": "2bc719ac1d74d6b8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "2e91309ba6c4e128",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "b2d3789a5a01452a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "dd9350b3f0b52c89",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "b30b8fe34fa0ab52",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "3266c3154ab7fdf6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "9577f8f93e8f6e90",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The Dutch lacks “in deze omgeving” (also “in deze buurt”), which many natives would give first for “in this area”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "8e39b9103440354c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "2b6168634addd768",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "8c3a58c49b8adf13",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "d5c76ab29d0d0dd7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "7e2eea601ae57716",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The English lacks “The tour is free, so it is very popular”, the most natural British rendering of “en dus erg populair”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "21e46398a1f19e83",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The accepted “indeed” (“free and indeed popular”, “it is indeed popular”) loses the cause that “dus”, “daarom” and “dan ook” give; it must be removed, leaving “therefore” or “so”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The accepted “indeed popular” (“is free and is indeed popular”) does not say that it is popular because it is free, as “dan ook / daarom / dus” does; “indeed” must be removed (use “therefore”, “so” or “consequently”)."
+      }
+     }
+    },
+    {
+     "hash": "6978e2c15522913c",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "5f6f6959cfa2c1a6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "s10",
+   "life": 1,
+   "text": "A sentence pair. Level A2, channel email.\nDutch:\n  - De [tocht|tour|rondleiding] is gratis en {is} [dan ook|daarom|daardoor|dus] populair.\n  - De [tocht|tour|rondleiding] is gratis, dus [hij is|is hij] populair.\n  - De [tocht|tour|rondleiding] is gratis, {en} [daarom|daardoor] is hij populair.\n  - De [tocht|tour|rondleiding] is gratis en hij is [dan ook|daarom|daardoor|dus] populair.\nEnglish:\n  - The [tour|trip] is free and [therefore|so|indeed] popular.\n  - The [tour|trip] is free and is [therefore|indeed] popular.\n  - The [tour|trip] is free, {and} [so|therefore] it is popular.\n  - The [tour|trip] is free and it is [therefore|indeed] popular.\nTip for the learner: “Dan ook” says that something is no surprise after what came before. It never stands first in the sentence.",
+   "reasons": [
+    "The accepted “indeed” (“free and indeed popular”, “it is indeed popular”) loses the cause that “dus”, “daarom” and “dan ook” give; it must be removed, leaving “therefore” or “so”.",
+    "The accepted “indeed popular” (“is free and is indeed popular”) does not say that it is popular because it is free, as “dan ook / daarom / dus” does; “indeed” must be removed (use “therefore”, “so” or “consequently”)."
+   ]
+  }
+ ]
+}

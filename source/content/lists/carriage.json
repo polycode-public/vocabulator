@@ -1,0 +1,122 @@
+{
+  "id": "carriage",
+  "kind": "full",
+  "level": "A2",
+  "topic": "tales",
+  "channel": "stories",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": { "en": "By carriage through the night", "nl": "Met de koets door de nacht" },
+  "can": { "en": "I can follow a story about a journey in the old days.", "nl": "Ik kan een verhaal over een reis van vroeger volgen." },
+  "words": [
+    { "concept": "carriage-noun", "pos": "noun", "en": "the carriage (old word)", "nl": "het rijtuig" },
+    { "concept": "coachman", "pos": "noun", "en": "the coachman", "nl": "de koetsier" },
+    { "concept": "cart", "pos": "noun", "en": "the cart", "nl": "de kar" },
+    { "concept": "wagon", "pos": "noun", "en": "the wagon, the car", "nl": "de wagen" },
+    { "concept": "sledge", "pos": "noun", "en": "the sledge", "nl": "de slee" },
+    { "concept": "whip", "pos": "noun", "en": "the whip", "nl": "de zweep" },
+    { "concept": "watchman", "pos": "noun", "en": "the watchman", "nl": "de wachter" },
+    { "concept": "ten-cent-coin", "pos": "noun", "en": "the ten-cent coin", "nl": "het dubbeltje" },
+    { "concept": "shilling", "pos": "noun", "en": "the shilling", "nl": "de shilling" },
+    { "concept": "draught", "pos": "noun", "en": "the appetite", "nl": "de trek" },
+    { "concept": "fall-noun", "pos": "noun", "en": "the fall, the trap", "nl": "de val" },
+    { "concept": "blow-klap", "pos": "noun", "en": "the blow, the bang", "nl": "de klap" },
+    { "concept": "gallows", "pos": "noun", "en": "the gallows", "nl": "de galg" },
+    { "concept": "drag", "pos": "verb", "en": "to drag", "nl": "slepen" },
+    { "concept": "run-fast", "pos": "verb", "en": "to run fast", "nl": "hollen" },
+    { "concept": "stamp", "pos": "verb", "en": "to stamp", "nl": "stampen" },
+    { "concept": "walk-up", "pos": "verb", "en": "to walk up (to)", "nl": "aanlopen" },
+    { "concept": "push-dringen", "pos": "verb", "en": "to push, to be urgent", "nl": "dringen" },
+    { "concept": "lame", "pos": "adjective", "en": "lame", "nl": "kreupel" },
+    { "concept": "towards-adverb", "pos": "adverb", "en": "towards", "nl": "tegemoet" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["The [coachman|coach driver|carriage driver|driver] had a long whip."],
+      "nl": ["De koetsier had een lange zweep."]
+    },
+    {
+      "id": "s2",
+      "en": ["The old horse was [lame|crippled]."],
+      "nl": ["Het oude paard [was kreupel|was mank|liep kreupel|liep mank]."]
+    },
+    {
+      "id": "s3",
+      "en": [
+        "We [rode|drove|travelled|went] through the snow [on the sledge|in the sledge|by sledge|on the sleigh|in the sleigh|by sleigh|on the sled|in the sled|by sled].",
+        "We [rode|drove|went] [on the sledge|in the sledge|by sledge|on the sleigh|in the sleigh|by sleigh|on the sled|in the sled|by sled] through the snow."
+      ],
+      "nl": [
+        "[We|Wij] reden [met|op|in] de slee door de sneeuw.",
+        "[We|Wij] reden door de sneeuw [met|op|in] de slee."
+      ],
+      "tips": { "en-nl": "“Reden” is the past of “rijden”. Dutch uses this one verb for both “to ride” and “to drive”." }
+    },
+    {
+      "id": "s4",
+      "en": ["The [journey|trip|ride] to London cost [a|one] shilling."],
+      "nl": ["De [reis|tocht|rit] naar Londen kostte [een|één] shilling."]
+    },
+    {
+      "id": "s5",
+      "en": ["The [watchman|night watchman|guard] came [towards us|toward us|to meet us|up to us]."],
+      "nl": ["De [wachter|bewaker|nachtwaker] kwam [ons tegemoet|naar ons toe|op ons af|onze kant op]."],
+      "tips": { "en-nl": "“Tegemoet” stands after the person: “ons tegemoet”. In English, “towards” comes before “us”." }
+    },
+    {
+      "id": "s6",
+      "en": ["The [boys|lads] [dragged|pulled|hauled] the cart to the [stable|stables|barn|cowshed]."],
+      "nl": ["De jongens [sleepten|trokken|sleurden] de kar naar de stal."]
+    },
+    {
+      "id": "s7",
+      "en": ["I [slept|was asleep|was sleeping] [until|till] I heard a loud [bang|crash|thud]."],
+      "nl": [
+        "Ik sliep [totdat|tot] ik een [harde|luide] [klap|knal|dreun] hoorde.",
+        "Ik heb geslapen [totdat|tot] ik een [harde|luide] [klap|knal|dreun] hoorde."
+      ],
+      "tips": { "en-nl": "“Totdat” means “until”, and it sends the verb to the end: “totdat ik een harde klap hoorde”." }
+    },
+    {
+      "id": "s8",
+      "en": [
+        "The horse [stamped|was stamping] on the ground while the [coachman|coach driver|driver] [waited|was waiting].",
+        "While the [coachman|coach driver|driver] [waited|was waiting], the horse [stamped|was stamping] on the ground."
+      ],
+      "nl": [
+        "Het paard stampte op de grond terwijl de koetsier [wachtte|stond te wachten|aan het wachten was].",
+        "Terwijl de koetsier [wachtte|stond te wachten|aan het wachten was], stampte het paard op de grond."
+      ]
+    },
+    {
+      "id": "s9",
+      "en": ["We [ran|ran fast|raced|rushed] [until|till] we saw the [carriage|coach]."],
+      "nl": ["[We|Wij] [holden|renden] [totdat|tot] [we|wij] [het rijtuig|de koets] zagen."]
+    },
+    {
+      "id": "s10",
+      "en": [
+        "While the people [were pushing|pushed] [at|by] the gate, the [wagon|car] drove [away|off].",
+        "The [wagon|car] drove [away|off] while the people [were pushing|pushed] [at|by] the gate."
+      ],
+      "nl": [
+        "Terwijl de mensen bij de poort [drongen|duwden|stonden te dringen|aan het dringen waren], reed de wagen weg.",
+        "De wagen reed weg terwijl de mensen bij de poort [drongen|duwden|stonden te dringen|aan het dringen waren]."
+      ],
+      "tips": { "en-nl": "After “terwijl” (while), the verb goes to the end. When that part comes first, the next part starts with its verb: “reed de wagen weg”." }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "It was a cold night in winter. Lisa and her father were riding through the forest in a carriage. While the coachman was singing a song, the horse had a bad fall. After that, it was lame. The coachman stayed with the horse, and Lisa and her father walked on until they came to an old gallows. Suddenly a man came walking up. Lisa was hungry, so he gave her bread. Her father gave him a ten-cent coin. Then the man took them to a warm inn in his wagon.",
+      "nl": "Het was een koude nacht in de winter. Lisa en haar vader reden in een rijtuig door het bos. Terwijl de koetsier een lied zong, maakte het paard een lelijke val. Daarna was het kreupel. De koetsier bleef bij het paard, en Lisa en haar vader liepen verder totdat ze bij een oude galg kwamen. Plotseling kwam er een man aanlopen. Lisa had trek, dus hij gaf haar brood. Haar vader gaf hem een dubbeltje. Toen bracht de man hen met zijn wagen naar een warme herberg."
+    },
+    "question": { "en": "Why did Lisa and her father walk on?", "nl": "Waarom liepen Lisa en haar vader verder?" },
+    "options": {
+      "en": ["The horse was lame", "The coachman was asleep", "They had no money"],
+      "nl": ["Het paard was kreupel", "De koetsier sliep", "Ze hadden geen geld"]
+    }
+  }
+}

@@ -1,0 +1,774 @@
+{
+ "list": "palace",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "tales",
+  "channel": "stories",
+  "title": {
+   "en": "The king and the queen",
+   "nl": "De koning en de koningin"
+  },
+  "can": {
+   "en": "I can read a tale about a king and say what he wanted.",
+   "nl": "Ik kan een verhaal over een koning lezen en zeggen wat hij wilde."
+  },
+  "grammar": "“Liet” and “laten” for what somebody has done: “De koning liet hem komen.”",
+  "words": [
+   {
+    "concept": "king",
+    "pos": "noun",
+    "en": "the king",
+    "nl": "de koning"
+   },
+   {
+    "concept": "queen",
+    "pos": "noun",
+    "en": "the queen",
+    "nl": "de koningin"
+   },
+   {
+    "concept": "prince",
+    "pos": "noun",
+    "en": "the prince",
+    "nl": "de prins"
+   },
+   {
+    "concept": "princess",
+    "pos": "noun",
+    "en": "the princess",
+    "nl": "de prinses"
+   },
+   {
+    "concept": "ruler",
+    "pos": "noun",
+    "en": "the ruler, the frost",
+    "nl": "de vorst"
+   },
+   {
+    "concept": "order-noun",
+    "pos": "noun",
+    "en": "the order, the command",
+    "nl": "het bevel"
+   },
+   {
+    "concept": "messenger",
+    "pos": "noun",
+    "en": "the messenger",
+    "nl": "de boodschapper"
+   },
+   {
+    "concept": "bride",
+    "pos": "noun",
+    "en": "the bride",
+    "nl": "de bruid"
+   },
+   {
+    "concept": "bridegroom",
+    "pos": "noun",
+    "en": "the bridegroom",
+    "nl": "de bruidegom"
+   },
+   {
+    "concept": "wedding-dress",
+    "pos": "noun",
+    "en": "the wedding dress",
+    "nl": "de bruidsjurk"
+   },
+   {
+    "concept": "marriage",
+    "pos": "noun",
+    "en": "the marriage",
+    "nl": "het huwelijk"
+   },
+   {
+    "concept": "honeymoon",
+    "pos": "noun",
+    "en": "the honeymoon",
+    "nl": "de huwelijksreis"
+   },
+   {
+    "concept": "bow",
+    "pos": "noun",
+    "en": "the bow (for a king)",
+    "nl": "de buiging"
+   },
+   {
+    "concept": "minstrel",
+    "pos": "noun",
+    "en": "the minstrel",
+    "nl": "de minstreel"
+   },
+   {
+    "concept": "noble-noun",
+    "pos": "noun",
+    "en": "the noble",
+    "nl": "de edele"
+   },
+   {
+    "concept": "bow-verb",
+    "pos": "verb",
+    "en": "to bow, to bend",
+    "nl": "buigen"
+   },
+   {
+    "concept": "swear",
+    "pos": "verb",
+    "en": "to swear (an oath)",
+    "nl": "zweren"
+   },
+   {
+    "concept": "promise",
+    "pos": "verb",
+    "en": "to promise",
+    "nl": "beloven"
+   },
+   {
+    "concept": "promise-noun",
+    "pos": "noun",
+    "en": "the promise",
+    "nl": "de belofte"
+   },
+   {
+    "concept": "rich",
+    "pos": "adjective",
+    "en": "rich",
+    "nl": "rijk"
+   },
+   {
+    "concept": "proud",
+    "pos": "adjective",
+    "en": "proud",
+    "nl": "trots"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 97537,
+   "seconds": 121,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 27792,
+   "seconds": 64,
+   "prompt": 4,
+   "with": [
+    "laundry",
+    "beach"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28606,
+   "seconds": 67,
+   "prompt": 4,
+   "with": [
+    "laundry",
+    "beach"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 83774,
+   "seconds": 249,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 8325,
+   "seconds": 35,
+   "prompt": 4,
+   "with": [
+    "quarrel",
+    "money",
+    "music",
+    "castle",
+    "neighbourhood",
+    "zoo",
+    "laundry"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 8341,
+   "seconds": 35,
+   "prompt": 4,
+   "with": [
+    "quarrel",
+    "money",
+    "music",
+    "castle",
+    "neighbourhood",
+    "zoo",
+    "laundry"
+   ]
+  }
+ ],
+ "items": {
+  "w:king": {
+   "tries": [
+    {
+     "hash": "b309e507b850782b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:queen": {
+   "tries": [
+    {
+     "hash": "b0b6a750adf0405d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:prince": {
+   "tries": [
+    {
+     "hash": "db6f56c616094eaf",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:princess": {
+   "tries": [
+    {
+     "hash": "73b31a221e050258",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:ruler": {
+   "tries": [
+    {
+     "hash": "a945fba51b3065aa",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:order-noun": {
+   "tries": [
+    {
+     "hash": "adb1beedd63230fc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:messenger": {
+   "tries": [
+    {
+     "hash": "e3bd14d2c8cb4cbb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:bride": {
+   "tries": [
+    {
+     "hash": "46fbb12531ba4965",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:bridegroom": {
+   "tries": [
+    {
+     "hash": "c677d4fa8c581670",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:wedding-dress": {
+   "tries": [
+    {
+     "hash": "7a20080b6b628c0a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:marriage": {
+   "tries": [
+    {
+     "hash": "1ccd85cc7e4ac2da",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:honeymoon": {
+   "tries": [
+    {
+     "hash": "1088a584734fb79b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:bow": {
+   "tries": [
+    {
+     "hash": "3848a3495b3ea42b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:minstrel": {
+   "tries": [
+    {
+     "hash": "494c959a7f1f06a5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:noble-noun": {
+   "tries": [
+    {
+     "hash": "82faaec76958fc04",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:bow-verb": {
+   "tries": [
+    {
+     "hash": "a97e8ebaa47137e4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:swear": {
+   "tries": [
+    {
+     "hash": "69981c31b90af70b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:promise": {
+   "tries": [
+    {
+     "hash": "fe7a302ffb3e6d16",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:promise-noun": {
+   "tries": [
+    {
+     "hash": "5a7f65d4dfbe608d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:rich": {
+   "tries": [
+    {
+     "hash": "5d327014ad5d70a0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:proud": {
+   "tries": [
+    {
+     "hash": "99bbe9410e2b16d7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "1d53228215e62737",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "3608a226bb49042a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "e44d39aad2eb4603",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The accepted “bowed for the queen” is not idiomatic English (a copy of Dutch “voor”); it must be “bowed to” or “bowed before”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The accepted “bowed for the queen” is wrong English; it must be “bowed to” or “bowed before” the queen."
+      }
+     }
+    },
+    {
+     "hash": "ac5eaa702e62e8a7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "2f9e4f561af1db8e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "a6b14a1b520ff0a6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "41dad5bdf799e90e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "43e92c44235c6323",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "b07621a23f6f6832",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "9ef9140a5cf72db7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“De koning beval de poort te openen” is missing, although the English accepts “ordered|commanded the gate to be opened”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The common answer “De koning beval de poort te openen” (also “beval om …”) is missing, although it is the natural Dutch for “The king ordered the gate to be opened”."
+      }
+     }
+    },
+    {
+     "hash": "8d7e8111a193e597",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "9ac48e3d8829eb21",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "c26314945d671069",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

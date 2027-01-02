@@ -1,0 +1,920 @@
+{
+ "list": "theft",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "society",
+  "channel": "speech",
+  "title": {
+   "en": "At the police station",
+   "nl": "Op het politiebureau"
+  },
+  "can": {
+   "en": "I can report a theft and say what is gone.",
+   "nl": "Ik kan aangifte doen van een diefstal en zeggen wat er weg is."
+  },
+  "grammar": "“Is gestolen” for what somebody did: the passive in the perfect tense.",
+  "words": [
+   {
+    "concept": "police",
+    "pos": "noun",
+    "en": "the police",
+    "nl": "de politie"
+   },
+   {
+    "concept": "police-station",
+    "pos": "noun",
+    "en": "the police station",
+    "nl": "het politiebureau"
+   },
+   {
+    "concept": "thief",
+    "pos": "noun",
+    "en": "the thief",
+    "nl": "de dief"
+   },
+   {
+    "concept": "inspector",
+    "pos": "noun",
+    "en": "the inspector",
+    "nl": "de inspecteur"
+   },
+   {
+    "concept": "detective",
+    "pos": "noun",
+    "en": "the detective",
+    "nl": "de detective"
+   },
+   {
+    "concept": "crook",
+    "pos": "noun",
+    "en": "the crook",
+    "nl": "de boef"
+   },
+   {
+    "concept": "gang",
+    "pos": "noun",
+    "en": "the gang",
+    "nl": "de bende"
+   },
+   {
+    "concept": "bag",
+    "pos": "noun",
+    "en": "the bag",
+    "nl": "de tas"
+   },
+   {
+    "concept": "track",
+    "pos": "noun",
+    "en": "the track, the trace",
+    "nl": "het spoor"
+   },
+   {
+    "concept": "steal",
+    "pos": "verb",
+    "en": "to steal",
+    "nl": "stelen"
+   },
+   {
+    "concept": "rob",
+    "pos": "verb",
+    "en": "to rob",
+    "nl": "beroven"
+   },
+   {
+    "concept": "arrest",
+    "pos": "verb",
+    "en": "to arrest",
+    "nl": "arresteren"
+   },
+   {
+    "concept": "disappear",
+    "pos": "verb",
+    "en": "to disappear",
+    "nl": "verdwijnen"
+   },
+   {
+    "concept": "tackle",
+    "pos": "verb",
+    "en": "to tackle, to deal with",
+    "nl": "aanpakken"
+   },
+   {
+    "concept": "catch",
+    "pos": "verb",
+    "en": "to catch (in the act)",
+    "nl": "betrappen"
+   },
+   {
+    "concept": "lost",
+    "pos": "adjective",
+    "en": "lost, gone",
+    "nl": "kwijt"
+   },
+   {
+    "concept": "guilty",
+    "pos": "adjective",
+    "en": "guilty",
+    "nl": "schuldig"
+   },
+   {
+    "concept": "secretly",
+    "pos": "adjective",
+    "en": "secretly",
+    "nl": "stiekem"
+   },
+   {
+    "concept": "honest",
+    "pos": "adjective",
+    "en": "honest, fair",
+    "nl": "eerlijk"
+   },
+   {
+    "concept": "outside-the-door",
+    "pos": "adverb",
+    "en": "outside the door",
+    "nl": "voor de deur"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 4
+ },
+ "models": {
+  "writer": "opus",
+  "judge": "sonnet"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "opus",
+   "tokens": 98308,
+   "seconds": 101,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 30282,
+   "seconds": 23,
+   "prompt": 4,
+   "with": [
+    "weather",
+    "dinner",
+    "doctor",
+    "kitchen"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 30823,
+   "seconds": 26,
+   "prompt": 4,
+   "with": [
+    "weather",
+    "dinner",
+    "doctor",
+    "kitchen"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 4738,
+   "seconds": 5,
+   "prompt": 4,
+   "with": [
+    "faces",
+    "newhome",
+    "schoolletter",
+    "lost",
+    "weather",
+    "dinner",
+    "jobsearch",
+    "myself",
+    "doctor"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 4709,
+   "seconds": 4,
+   "prompt": 4,
+   "with": [
+    "faces",
+    "newhome",
+    "schoolletter",
+    "lost",
+    "weather",
+    "dinner",
+    "jobsearch",
+    "myself",
+    "doctor"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 9618,
+   "seconds": 4,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "schoolletter",
+    "castle",
+    "body",
+    "trouble",
+    "tears",
+    "sadnews"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 9695,
+   "seconds": 4,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "schoolletter",
+    "castle",
+    "body",
+    "trouble",
+    "tears",
+    "sadnews"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 24645,
+   "seconds": 7,
+   "prompt": 4,
+   "with": [
+    "castle",
+    "tears"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 24564,
+   "seconds": 6,
+   "prompt": 4,
+   "with": [
+    "castle",
+    "tears"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 24767,
+   "seconds": 8,
+   "prompt": 4,
+   "with": [
+    "tears"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 24413,
+   "seconds": 5,
+   "prompt": 4,
+   "with": [
+    "tears"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 18448,
+   "seconds": 4,
+   "prompt": 4,
+   "with": [
+    "tears"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 18310,
+   "seconds": 4,
+   "prompt": 4,
+   "with": [
+    "tears"
+   ]
+  }
+ ],
+ "items": {
+  "w:police": {
+   "tries": [
+    {
+     "hash": "c5f5aebcb56aa1ab",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:police-station": {
+   "tries": [
+    {
+     "hash": "0e0104edfc72bcdd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:thief": {
+   "tries": [
+    {
+     "hash": "5dadbf1094ae2eaa",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:inspector": {
+   "tries": [
+    {
+     "hash": "4555b12849b614b3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:detective": {
+   "tries": [
+    {
+     "hash": "157913957b7c2fe3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:crook": {
+   "tries": [
+    {
+     "hash": "6761039f2c6d645f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:gang": {
+   "tries": [
+    {
+     "hash": "2e47cef1ae262805",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:bag": {
+   "tries": [
+    {
+     "hash": "4b88b8347fba5608",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:track": {
+   "tries": [
+    {
+     "hash": "56295fb449ab568a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:steal": {
+   "tries": [
+    {
+     "hash": "ade89aa318a88bba",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:rob": {
+   "tries": [
+    {
+     "hash": "bf3bf69379c7f5c1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:arrest": {
+   "tries": [
+    {
+     "hash": "8dd9c96d8b702e16",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:disappear": {
+   "tries": [
+    {
+     "hash": "8adb6ad2a07fcac8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:tackle": {
+   "tries": [
+    {
+     "hash": "69233f3cbe25f9ab",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:catch": {
+   "tries": [
+    {
+     "hash": "ebf09a4d2cf9e194",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:lost": {
+   "tries": [
+    {
+     "hash": "7814ca097e396a8e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:guilty": {
+   "tries": [
+    {
+     "hash": "0ec55345d7dd64c5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:secretly": {
+   "tries": [
+    {
+     "hash": "e66da515acf4a655",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:honest": {
+   "tries": [
+    {
+     "hash": "e2c2eb08046321f5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:outside-the-door": {
+   "tries": [
+    {
+     "hash": "c5a55dccd447683a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "d1b794897bfe638e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "c34eb3dc70b1635f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "6a343a9f0d5809f0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "dcb7efbb08681cfa",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The pattern “Ik [kom|wil] {graag} …” accepts “Ik kom graag een misdaad aangeven/melden”, which means “I am happy to come and report a crime” and is not what a native would say; “graag” belongs with “wil” only."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The accepted form “Ik kom graag een misdaad [aangeven|melden]” is wrong: “graag” does not go with “ik kom” here. It must be “Ik kom een misdaad aangeven” or “Ik wil graag een misdaad aangeven”."
+      }
+     }
+    },
+    {
+     "hash": "fb622df550e376bf",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“Ik zou graag aangifte doen” is missing. It is a very common way to say “I would like to report a crime”, but only “Ik zou {graag} aangifte willen doen” is accepted."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "808bf84150e0bdac",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The pattern accepts “Ik zou aangifte doen” (without “graag” or “willen”), which means “I would report it”, not “I want/would like to report a crime”. It must be “Ik zou graag aangifte doen” or “Ik zou aangifte willen doen”."
+      }
+     }
+    },
+    {
+     "hash": "be9b1f6490e43d92",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "8964b61dd250d43d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "Dutch accepts the short “bureau”, but English lacks the equally common “the station” (“Do I have to come to the station?”)."
+      }
+     }
+    },
+    {
+     "hash": "76e283c680af8d70",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "df0999cb8f500eb5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "646245de4035d2bb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "90cb0c1a99795ab1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "b6dd322a546b40b5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "nyyyn",
+       "reason": "The accepted answer “The police has to …” is wrong in British English, where “police” is plural; it must be “The police have to”."
+      },
+      "b": {
+       "marks": "nyyyn",
+       "reason": "The accepted “The police has to” is wrong in British English: “police” is plural, so “has to” must be removed (only “have to”)."
+      }
+     }
+    },
+    {
+     "hash": "152203d58852d0e1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "bf11a6fab22626e7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "9c4b935241e64afa",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "6c369656179a8762",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "ynyyy",
+       "reason": "English “he has found a trace” is not what a native would say here; it must be “he has found a clue”."
+      },
+      "b": {
+       "marks": "ynyyy",
+       "reason": "“he has found a trace” is not what an English speaker would say for a receipt with a name; it must be “a clue”."
+      }
+     }
+    },
+    {
+     "hash": "8ac6386cf7b7cab0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "s3",
+   "life": 1,
+   "text": "A sentence pair. Level A2, channel speech.\nDutch:\n  - Ik wil {graag} aangifte doen.\n  - Ik zou {graag} aangifte willen doen.\n  - Ik wil {graag} een misdaad [aangeven|melden].\n  - Ik kom aangifte doen.\n  - Ik kom een misdaad [aangeven|melden].\nEnglish:\n  - I [want|would like] to report a crime.\n  - I [want|would like] to [file|make] a {police} report.\n  - I have come to report a crime.\nTip for the learner: “Aangifte doen” is what you do at the police station: you report a crime, and the police write it down.",
+   "reasons": [
+    "“Ik zou graag aangifte doen” is missing. It is a very common way to say “I would like to report a crime”, but only “Ik zou {graag} aangifte willen doen” is accepted."
+   ]
+  }
+ ]
+}

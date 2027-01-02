@@ -1,0 +1,980 @@
+{
+ "list": "newhome",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "housing",
+  "channel": "email",
+  "title": {
+   "en": "A new flat",
+   "nl": "Een nieuwe woning"
+  },
+  "can": {
+   "en": "I can write about a flat to rent and ask questions about it.",
+   "nl": "Ik kan schrijven over een woning die te huur is en er vragen over stellen."
+  },
+  "grammar": "“Er” with a number or a place: “Er zijn twee kamers”, “erin”, “erbij”.",
+  "words": [
+   {
+    "concept": "floor-noun",
+    "pos": "noun",
+    "en": "the floor, the storey",
+    "nl": "de verdieping"
+   },
+   {
+    "concept": "building",
+    "pos": "noun",
+    "en": "the building",
+    "nl": "het gebouw"
+   },
+   {
+    "concept": "neighbourhood",
+    "pos": "noun",
+    "en": "the neighbourhood",
+    "nl": "de buurt"
+   },
+   {
+    "concept": "surroundings",
+    "pos": "noun",
+    "en": "the surroundings",
+    "nl": "de omgeving"
+   },
+   {
+    "concept": "cellar",
+    "pos": "noun",
+    "en": "the cellar",
+    "nl": "de kelder"
+   },
+   {
+    "concept": "roof",
+    "pos": "noun",
+    "en": "the roof",
+    "nl": "het dak"
+   },
+   {
+    "concept": "corridor",
+    "pos": "noun",
+    "en": "the corridor, the hall",
+    "nl": "de gang"
+   },
+   {
+    "concept": "owner",
+    "pos": "noun",
+    "en": "the owner",
+    "nl": "de eigenaar"
+   },
+   {
+    "concept": "entrance",
+    "pos": "noun",
+    "en": "the entrance",
+    "nl": "de ingang"
+   },
+   {
+    "concept": "rent",
+    "pos": "verb",
+    "en": "to rent",
+    "nl": "huren"
+   },
+   {
+    "concept": "move-house",
+    "pos": "verb",
+    "en": "to move house",
+    "nl": "verhuizen"
+   },
+   {
+    "concept": "look-at",
+    "pos": "verb",
+    "en": "to look at, to view",
+    "nl": "bekijken"
+   },
+   {
+    "concept": "ask-verb",
+    "pos": "verb",
+    "en": "to ask, to put",
+    "nl": "stellen"
+   },
+   {
+    "concept": "downstairs",
+    "pos": "adverb",
+    "en": "downstairs",
+    "nl": "beneden"
+   },
+   {
+    "concept": "opposite",
+    "pos": "preposition",
+    "en": "opposite",
+    "nl": "tegenover"
+   },
+   {
+    "concept": "from",
+    "pos": "preposition",
+    "en": "from",
+    "nl": "vanaf"
+   },
+   {
+    "concept": "with-it",
+    "pos": "adverb",
+    "en": "with it, included",
+    "nl": "erbij"
+   },
+   {
+    "concept": "in-it",
+    "pos": "adverb",
+    "en": "in it",
+    "nl": "erin"
+   },
+   {
+    "concept": "satisfied",
+    "pos": "adjective",
+    "en": "satisfied",
+    "nl": "tevreden"
+   },
+   {
+    "concept": "free-adjective",
+    "pos": "adjective",
+    "en": "free",
+    "nl": "vrij"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "opus",
+  "judge": "sonnet"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "opus",
+   "tokens": 96777,
+   "seconds": 80,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28597,
+   "seconds": 30,
+   "prompt": 4,
+   "with": [
+    "lost",
+    "schoolletter",
+    "childhood",
+    "myself",
+    "compare",
+    "jobsearch"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29182,
+   "seconds": 35,
+   "prompt": 4,
+   "with": [
+    "lost",
+    "schoolletter",
+    "childhood",
+    "myself",
+    "compare",
+    "jobsearch"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 7897,
+   "seconds": 8,
+   "prompt": 4,
+   "with": [
+    "faces",
+    "schoolletter",
+    "lost",
+    "theft",
+    "weather",
+    "dinner",
+    "jobsearch",
+    "myself",
+    "doctor"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 7849,
+   "seconds": 7,
+   "prompt": 4,
+   "with": [
+    "faces",
+    "schoolletter",
+    "lost",
+    "theft",
+    "weather",
+    "dinner",
+    "jobsearch",
+    "myself",
+    "doctor"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 17425,
+   "seconds": 9,
+   "prompt": 4,
+   "with": [
+    "faces",
+    "schoolletter",
+    "lost",
+    "jobsearch",
+    "weather",
+    "dinner"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 17555,
+   "seconds": 10,
+   "prompt": 4,
+   "with": [
+    "faces",
+    "schoolletter",
+    "lost",
+    "jobsearch",
+    "weather",
+    "dinner"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 12736,
+   "seconds": 5,
+   "prompt": 4,
+   "with": [
+    "dinner",
+    "faces",
+    "lost",
+    "weather"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 12845,
+   "seconds": 6,
+   "prompt": 4,
+   "with": [
+    "dinner",
+    "faces",
+    "lost",
+    "weather"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 2811,
+   "seconds": 3,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "castle",
+    "because",
+    "dinner",
+    "love",
+    "tears",
+    "marsh",
+    "hallway",
+    "visit",
+    "yesterday",
+    "backhome",
+    "myself",
+    "jobsearch",
+    "schoolletter",
+    "faces",
+    "farm",
+    "zoo",
+    "body",
+    "character",
+    "trouble",
+    "caliph"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 2722,
+   "seconds": 2,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "castle",
+    "because",
+    "dinner",
+    "love",
+    "tears",
+    "marsh",
+    "hallway",
+    "visit",
+    "yesterday",
+    "backhome",
+    "myself",
+    "jobsearch",
+    "schoolletter",
+    "faces",
+    "farm",
+    "zoo",
+    "body",
+    "character",
+    "trouble",
+    "caliph"
+   ]
+  }
+ ],
+ "items": {
+  "w:floor-noun": {
+   "tries": [
+    {
+     "hash": "78a2adefb0735f86",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:building": {
+   "tries": [
+    {
+     "hash": "338452222d33a4a7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:neighbourhood": {
+   "tries": [
+    {
+     "hash": "4fc3618ea3830da7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:surroundings": {
+   "tries": [
+    {
+     "hash": "63228a1e17e543fc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:cellar": {
+   "tries": [
+    {
+     "hash": "d83460abde92a222",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:roof": {
+   "tries": [
+    {
+     "hash": "982310374bf079c8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:corridor": {
+   "tries": [
+    {
+     "hash": "8af900b1413189ce",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:owner": {
+   "tries": [
+    {
+     "hash": "4760d618bdb658ee",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:entrance": {
+   "tries": [
+    {
+     "hash": "e40cc6f09209a968",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:rent": {
+   "tries": [
+    {
+     "hash": "71d1c05aca74e510",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:move-house": {
+   "tries": [
+    {
+     "hash": "a89b6ee59299efc3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:look-at": {
+   "tries": [
+    {
+     "hash": "cd5d5c5f56eabeda",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:ask-verb": {
+   "tries": [
+    {
+     "hash": "a0479834d1822106",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yynyn",
+       "reason": "“To ask” alone is misleading, as “stellen” means ask only with a question; it must be “to ask (a question), to put”."
+      }
+     }
+    },
+    {
+     "hash": "bede36d88b5d13d8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“to put” is misleading: physically putting is “zetten” or “leggen”; the gloss should be “to ask (a question)”, at most with “to put (a question)”."
+      }
+     }
+    },
+    {
+     "hash": "5545ae00aab99d52",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:downstairs": {
+   "tries": [
+    {
+     "hash": "5a8787e97a2ec4bd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:opposite": {
+   "tries": [
+    {
+     "hash": "0557d2f57fc80dff",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:from": {
+   "tries": [
+    {
+     "hash": "c6e4076da0d2ad0d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:with-it": {
+   "tries": [
+    {
+     "hash": "e5ea6645a88ddc18",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:in-it": {
+   "tries": [
+    {
+     "hash": "cb8660e16b0a3ce6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:satisfied": {
+   "tries": [
+    {
+     "hash": "2c65cf5ef3db3f01",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:free-adjective": {
+   "tries": [
+    {
+     "hash": "06c00ff6a501b69c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "abd30fb0d6494575",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "0e184f4bfc160210",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "4b038344fb2c4176",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "71f696a11737315d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "632b03cee7f467af",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "06e84ee234313043",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The accepted answer “How many houses are there on this floor?” (or “does this floor have”) is wrong: the homes on one floor are not “houses”; drop “houses”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The accepted “How many houses are there on this floor / does this floor have” is wrong English for this: houses are not on a floor. “Houses” must be removed."
+      }
+     }
+    },
+    {
+     "hash": "eb2decc976e037da",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "fd10038f30561cbf",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“Kan ik zaterdag de woning bezichtigen?” is missing: “bezichtigen” is accepted only with the day after the object."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“Kan ik zaterdag de woning bezichtigen?” is missing, as is “Mag ik … bezichtigen”; “bezichtigen” is allowed only with “Kan” and one word order."
+      }
+     }
+    },
+    {
+     "hash": "8b7b337ae70e9eb3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "English accepts only “Can|May I”; “Could I view the flat on Saturday?”, the natural choice in an email, is missing."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "120fce824accacb9",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The English accepts “a house”, but the Dutch does not accept the matching common answer “een huis” (“We bekijken morgen een huis”)."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "c1f38289ec29a2e6",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "5cf540f7c24ae7ae",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "1d03de6c5277e75f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "nyyyn",
+       "reason": "Leaving out “wel” gives “mijn fiets past er in”, which must be written “past erin”."
+      },
+      "b": {
+       "marks": "nyyyn",
+       "reason": "With {wel} left out, the accepted form is “past er in”; it must be written “past erin”."
+      }
+     }
+    },
+    {
+     "hash": "27f3754546bc2703",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "07a78bb37808cd41",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“Wij” is accepted in the first two patterns but not in the others, so “Wij verhuizen in juni, want wij willen …” and “In juni verhuizen wij, omdat wij …” are rejected."
+      }
+     }
+    },
+    {
+     "hash": "b0caedcadfb5314d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "dba09e45aebc71bf",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "c092418273d006f7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "w:ask-verb",
+   "life": 1,
+   "text": "A word (verb). Level A2, channel email.\nDutch: stellen\nEnglish: to ask (a question), to put",
+   "reasons": [
+    "“to put” is misleading: physically putting is “zetten” or “leggen”; the gloss should be “to ask (a question)”, at most with “to put (a question)”."
+   ]
+  },
+  {
+   "item": "s7",
+   "life": 1,
+   "text": "A sentence pair. Level A2, channel email.\nDutch:\n  - [Kan|Mag] ik [de woning|de flat|het appartement] {op} zaterdag [bekijken|bezichtigen]?\n  - [Kan|Mag] ik {op} zaterdag [de woning|de flat|het appartement] [bekijken|bezichtigen]?\nEnglish:\n  - [Can|May] I [view|see|look at] the [flat|apartment|home|house] {on} Saturday?",
+   "reasons": [
+    "English accepts only “Can|May I”; “Could I view the flat on Saturday?”, the natural choice in an email, is missing."
+   ]
+  }
+ ]
+}

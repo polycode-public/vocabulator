@@ -1,0 +1,854 @@
+{
+ "list": "war",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "society",
+  "channel": "stories",
+  "title": {
+   "en": "A time of war",
+   "nl": "Een tijd van oorlog"
+  },
+  "can": {
+   "en": "I can read about war and freedom and say why people remember them.",
+   "nl": "Ik kan lezen over oorlog en vrijheid en zeggen waarom mensen eraan terugdenken."
+  },
+  "grammar": "“Toen” with the past, and “nadat” with “had” or “was”.",
+  "words": [
+   {
+    "concept": "war",
+    "pos": "noun",
+    "en": "the war",
+    "nl": "de oorlog"
+   },
+   {
+    "concept": "peace",
+    "pos": "noun",
+    "en": "the peace",
+    "nl": "de vrede"
+   },
+   {
+    "concept": "army",
+    "pos": "noun",
+    "en": "the army",
+    "nl": "het leger"
+   },
+   {
+    "concept": "weapon",
+    "pos": "noun",
+    "en": "the weapon",
+    "nl": "het wapen"
+   },
+   {
+    "concept": "gun",
+    "pos": "noun",
+    "en": "the gun",
+    "nl": "het geweer"
+   },
+   {
+    "concept": "struggle",
+    "pos": "noun",
+    "en": "the struggle",
+    "nl": "de strijd"
+   },
+   {
+    "concept": "fighter",
+    "pos": "noun",
+    "en": "the fighter",
+    "nl": "de strijder"
+   },
+   {
+    "concept": "army-commander",
+    "pos": "noun",
+    "en": "the army commander",
+    "nl": "de legerleider"
+   },
+   {
+    "concept": "traitor",
+    "pos": "noun",
+    "en": "the traitor",
+    "nl": "de verrader"
+   },
+   {
+    "concept": "flag",
+    "pos": "noun",
+    "en": "the flag",
+    "nl": "de vlag"
+   },
+   {
+    "concept": "attack",
+    "pos": "verb",
+    "en": "to attack",
+    "nl": "aanvallen"
+   },
+   {
+    "concept": "struggle-verb",
+    "pos": "verb",
+    "en": "to struggle, to fight",
+    "nl": "strijden"
+   },
+   {
+    "concept": "conquer",
+    "pos": "verb",
+    "en": "to conquer",
+    "nl": "veroveren"
+   },
+   {
+    "concept": "destroy",
+    "pos": "verb",
+    "en": "to destroy",
+    "nl": "verwoesten"
+   },
+   {
+    "concept": "liberate",
+    "pos": "verb",
+    "en": "to liberate, to free",
+    "nl": "bevrijden"
+   },
+   {
+    "concept": "flee",
+    "pos": "verb",
+    "en": "to flee",
+    "nl": "vluchten"
+   },
+   {
+    "concept": "survive",
+    "pos": "verb",
+    "en": "to survive",
+    "nl": "overleven"
+   },
+   {
+    "concept": "protect",
+    "pos": "verb",
+    "en": "to protect",
+    "nl": "beschermen"
+   },
+   {
+    "concept": "betray",
+    "pos": "verb",
+    "en": "to betray",
+    "nl": "verraden"
+   },
+   {
+    "concept": "blind",
+    "pos": "adjective",
+    "en": "blind",
+    "nl": "blind"
+   },
+   {
+    "concept": "hollow",
+    "pos": "adjective",
+    "en": "hollow",
+    "nl": "hol"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 101891,
+   "seconds": 738,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 30120,
+   "seconds": 302,
+   "prompt": 4,
+   "with": [
+    "tears",
+    "dream"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 30752,
+   "seconds": 306,
+   "prompt": 4,
+   "with": [
+    "tears",
+    "dream"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 82936,
+   "seconds": 956,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 10600,
+   "seconds": 135,
+   "prompt": 4,
+   "with": [
+    "sadnews",
+    "dream",
+    "carriage",
+    "relatives",
+    "monastery",
+    "hallway",
+    "trouble",
+    "tears"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 10720,
+   "seconds": 136,
+   "prompt": 4,
+   "with": [
+    "sadnews",
+    "dream",
+    "carriage",
+    "relatives",
+    "monastery",
+    "hallway",
+    "trouble",
+    "tears"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 89408,
+   "seconds": 1113,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 5566,
+   "seconds": 91,
+   "prompt": 4,
+   "with": [
+    "caliph",
+    "sadnews",
+    "relatives",
+    "carriage",
+    "tears",
+    "dream",
+    "marsh",
+    "vampire"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 5724,
+   "seconds": 92,
+   "prompt": 4,
+   "with": [
+    "caliph",
+    "sadnews",
+    "relatives",
+    "carriage",
+    "tears",
+    "dream",
+    "marsh",
+    "vampire"
+   ]
+  }
+ ],
+ "items": {
+  "w:war": {
+   "tries": [
+    {
+     "hash": "bb9f621388fe1ba0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:peace": {
+   "tries": [
+    {
+     "hash": "61fb04c8a61935f4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:army": {
+   "tries": [
+    {
+     "hash": "403e2b6ca6f70ebe",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:weapon": {
+   "tries": [
+    {
+     "hash": "f928c6e771b3afb3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:gun": {
+   "tries": [
+    {
+     "hash": "ea995f552d249b0b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:struggle": {
+   "tries": [
+    {
+     "hash": "282ad06946be7508",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:fighter": {
+   "tries": [
+    {
+     "hash": "130df57630594a1a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:army-commander": {
+   "tries": [
+    {
+     "hash": "a191cff4332f8b09",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:traitor": {
+   "tries": [
+    {
+     "hash": "d23f7cc975df6221",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:flag": {
+   "tries": [
+    {
+     "hash": "f3058e3eb3753592",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:attack": {
+   "tries": [
+    {
+     "hash": "c0f78bb68c036fa2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:struggle-verb": {
+   "tries": [
+    {
+     "hash": "9c056f503adc821f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:conquer": {
+   "tries": [
+    {
+     "hash": "45b09a7201147ba1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:destroy": {
+   "tries": [
+    {
+     "hash": "631fe6a721d023d0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:liberate": {
+   "tries": [
+    {
+     "hash": "bee9fe22b16e0370",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:flee": {
+   "tries": [
+    {
+     "hash": "eb01c89d2631af20",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:survive": {
+   "tries": [
+    {
+     "hash": "5d42d0a9b441253b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:protect": {
+   "tries": [
+    {
+     "hash": "55259ed5767b8f93",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:betray": {
+   "tries": [
+    {
+     "hash": "4058fe842fb248cd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:blind": {
+   "tries": [
+    {
+     "hash": "3f1561e2d28aad7d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:hollow": {
+   "tries": [
+    {
+     "hash": "aade8c82fc5d57eb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "68dc5299fc04de66",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "4b0132429b3e5be9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "c7a3fc4714aab8f0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "02bc251bea669b95",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The second Dutch pattern lacks “buiten” (“We hingen de vlag buiten toen de vrede kwam” is rejected although the first order accepts it), and the very common “de vlag uitsteken” (“staken we de vlag uit”) is missing."
+      }
+     }
+    },
+    {
+     "hash": "f770a7b4c9648bd2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "244d1762bd2540c0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "9bfd81fa8bb9261d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "35566abc39ad77a2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "614dcde6c9bfa10b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "8001001c62a1330f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“Danste iedereen in de straat” is wrong for dancing in the street(s) (it means within one particular street, and contradicts the tip); it must be “op straat”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The English accepts “streets” but the Dutch lacks “in de straten”, and it accepts “in de straat”, which here is not what a native says and contradicts the tip that Dutch says “op”, not “in”."
+      }
+     }
+    },
+    {
+     "hash": "00823e58251a49e2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "0ddd0150cdf82b8b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The “want” pattern accepts only “We” and “ze”, so “Wij denken aan de soldaten, want zij vochten voor onze vrijheid” is rejected."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The Dutch accepts “we” without “wij” in the third pattern and “ze” without “zij” in the second and third, so “Wij denken aan de soldaten, want zij vochten voor onze vrijheid” is rejected."
+      }
+     }
+    },
+    {
+     "hash": "f8270930e56d3d14",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The English lacks the very common continuous form “We are thinking of/about the soldiers” for “We denken aan”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“We are thinking of / about the soldiers” is missing; it is a natural first translation of “We denken aan de soldaten”, and only “We think of / about” is accepted."
+      }
+     }
+    },
+    {
+     "hash": "861e4a855fbd8db8",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "83f138d791847c03",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "s10",
+   "life": 1,
+   "text": "A sentence pair. Level A2, channel stories.\nDutch:\n  - [We|Wij] denken aan de soldaten, omdat [ze|zij] voor onze vrijheid [streden|vochten].\n  - [We|Wij] denken aan de soldaten, omdat [ze|zij] [streden|vochten] voor onze vrijheid.\n  - [We|Wij] denken aan de soldaten, omdat [ze|zij] voor onze vrijheid [hebben gestreden|hebben gevochten|gestreden hebben|gevochten hebben].\n  - [We|Wij] denken aan de soldaten, want [ze|zij] [streden|vochten] voor onze vrijheid.\n  - [We|Wij] denken aan de soldaten, want [ze|zij] hebben voor onze vrijheid [gestreden|gevochten].\nEnglish:\n  - We [think of|think about] the soldiers because they [fought|struggled|have fought] for our freedom.\nTip for the learner: “Denken aan” is “to think of”. Dutch uses “aan” here, where English has “of”.",
+   "reasons": [
+    "The English lacks the very common continuous form “We are thinking of/about the soldiers” for “We denken aan”.",
+    "“We are thinking of / about the soldiers” is missing; it is a natural first translation of “We denken aan de soldaten”, and only “We think of / about” is accepted."
+   ]
+  }
+ ]
+}

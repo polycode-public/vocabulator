@@ -117,6 +117,19 @@ Each record in `content/corrections/` is also a case for the trials of the judge
 
 The judges read English and Dutch, so a decision in another course is no case.
 
+## A fault that we found ourselves
+
+A record in `content/corrections/` can have no report, and then `foundBy` says who found the fault. When that is `claude`, two judges have to agree with it, each with a clean context. They get the same prompt and the same kind of file as in step 3, and they do not see what the record wants.
+
+1. Write the record by hand, as [the README of the content](../../content/README.md#a-correction) says. Look for the same fault in the other courses.
+2. Ask for the judges, and start the two agents that it names at the same time.
+   ```bash
+   node source/pipeline/reports/own.mjs
+   ```
+3. Run the same command again when they have ended. It puts the verdicts in `../runs/corrections.json`. It says `FINISHED`, or it says which judge wants something else.
+
+When a judge wants something else, take the record out. Never ask other judges for the same text. The maintainer can still choose it, and then `foundBy` is `maintainer`.
+
 ## The studio
 
 The page is on `127.0.0.1` alone. It refuses a request with another host name, from another origin or from another site. It calls no language model, and no file of it is on the site.

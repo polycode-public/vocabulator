@@ -1,0 +1,115 @@
+{
+  "id": "dutchfood",
+  "kind": "full",
+  "level": "A2",
+  "topic": "food",
+  "channel": "speech",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": { "en": "Cheese and pea soup", "nl": "Kaas en erwtensoep" },
+  "can": {
+    "en": "I can talk about Dutch food and say what it tastes like.",
+    "nl": "Ik kan over Nederlands eten praten en zeggen hoe het smaakt."
+  },
+  "words": [
+    { "concept": "bread", "pos": "noun", "en": "the bread", "nl": "het brood" },
+    { "concept": "cheese", "pos": "noun", "en": "the cheese", "nl": "de kaas" },
+    { "concept": "ham", "pos": "noun", "en": "the ham", "nl": "de ham" },
+    { "concept": "sausage", "pos": "noun", "en": "the sausage", "nl": "de worst" },
+    { "concept": "bacon", "pos": "noun", "en": "the bacon", "nl": "het spek" },
+    { "concept": "pea-soup", "pos": "noun", "en": "the pea soup", "nl": "de erwtensoep" },
+    { "concept": "mashed-potatoes-with-vegetables", "pos": "noun", "en": "the mashed potatoes with vegetables", "nl": "de stamppot" },
+    { "concept": "gravy", "pos": "noun", "en": "the gravy", "nl": "de jus" },
+    { "concept": "dutch-rusk", "pos": "noun", "en": "the Dutch rusk", "nl": "de beschuit" },
+    { "concept": "honey", "pos": "noun", "en": "the honey", "nl": "de honing" },
+    { "concept": "sugar", "pos": "noun", "en": "the sugar", "nl": "de suiker" },
+    { "concept": "taste", "pos": "noun", "en": "the taste, the flavour", "nl": "de smaak" },
+    { "concept": "hunger", "pos": "noun", "en": "the hunger", "nl": "de honger" },
+    { "concept": "bite", "pos": "noun", "en": "the bite", "nl": "de hap" },
+    { "concept": "sentence", "pos": "noun", "en": "the sentence, the wish (for something)", "nl": "de zin" },
+    { "concept": "taste-verb", "pos": "verb", "en": "to taste", "nl": "smaken" },
+    { "concept": "taste-proeven", "pos": "verb", "en": "to taste, to try", "nl": "proeven" },
+    { "concept": "delicious", "pos": "adjective", "en": "delicious", "nl": "heerlijk" },
+    { "concept": "fatty", "pos": "adjective", "en": "fatty, greasy", "nl": "vet" },
+    { "concept": "typical", "pos": "adjective", "en": "typical", "nl": "typisch" },
+    { "concept": "dutch-adjective", "pos": "adjective", "en": "Dutch", "nl": "Hollands" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["I [feel like|fancy|am in the mood for] {some} cheese.", "I feel like [having|eating] {some} cheese."],
+      "nl": ["Ik heb {wel} [zin|trek] in {wat} kaas.", "Ik heb zin om {wat} kaas te eten."],
+      "tips": { "en-nl": "“Zin hebben in” means “to feel like” or “to fancy” something. The food comes straight after “in”." }
+    },
+    {
+      "id": "s2",
+      "en": ["Do you like this sausage?", "Do you think this sausage is [nice|tasty|good|lovely]?", "Do you find this sausage [nice|tasty]?", "Is this sausage [nice|tasty|good], do you think?"],
+      "nl": ["Vind [je|jij] [deze worst|dit worstje] lekker?", "Vindt u [deze worst|dit worstje] lekker?", "Vinden jullie [deze worst|dit worstje] lekker?", "[Lust je|Lust jij|Lust u|Lusten jullie] [deze worst|dit worstje]?"],
+      "tips": { "en-nl": "To say that you like a food, Dutch uses “lekker vinden”: to find it tasty. “Lekker” goes to the end." }
+    },
+    {
+      "id": "s3",
+      "en": ["The gravy tastes [of|like] [onion|onions].", "The gravy has [a taste of onion|an onion taste|an onion flavour|a flavour of onion]."],
+      "nl": ["De jus smaakt naar [ui|uien|uitjes].", "De jus heeft een [smaak van ui|smaak van uien|uiensmaak]."],
+      "tips": { "en-nl": "“To taste of” something is “smaken naar” in Dutch." }
+    },
+    {
+      "id": "s4",
+      "en": ["[May|Can|Could|Might] I [taste|try|sample|have a taste of] this honey?", "Am I allowed to [taste|try] this honey?"],
+      "nl": ["[Mag|Kan] ik deze honing {even|eens} proeven?", "Mag ik {even} van deze honing proeven?", "Zou ik deze honing {even} mogen proeven?"]
+    },
+    {
+      "id": "s5",
+      "en": ["[Do you want|Would you like|Do you fancy] a [bite|mouthful] of my [Dutch rusk|rusk]?", "[Do you want|Would you like] to have a bite of my [Dutch rusk|rusk]?"],
+      "nl": ["[Wil je|Wil jij|Wilt u|Wil u|Willen jullie] een [hap|hapje] van mijn [beschuit|beschuitje]?"]
+    },
+    {
+      "id": "s6",
+      "en": [
+        "Do you [feel like|fancy] [mashed potatoes|mash] with [vegetables|veg] [tonight|this evening]?",
+        "Do you feel like having [mashed potatoes|mash] with vegetables [tonight|this evening]?",
+        "Are you in the mood for [mashed potatoes|mash] with vegetables [tonight|this evening]?",
+        "Do you [feel like|fancy] stamppot [tonight|this evening]?"
+      ],
+      "nl": [
+        "[Heb je|Heb jij|Hebt u|Heeft u|Hebben jullie] vanavond [zin|trek] in stamppot?",
+        "[Heb je|Heb jij|Hebt u|Heeft u|Hebben jullie] zin in stamppot vanavond?",
+        "[Heb je|Heb jij|Hebt u|Heeft u|Hebben jullie] zin om vanavond stamppot te eten?"
+      ]
+    },
+    {
+      "id": "s7",
+      "en": ["I am hungry, but we [have no|have got no] bread [and no|or] ham.", "I am hungry, but we [do not have|have not got] {any} bread [or|or any] ham."],
+      "nl": ["Ik heb [honger|trek], maar [we|wij] hebben geen brood [en geen|of] ham."],
+      "tips": { "en-nl": "Dutch says “ik heb honger”: I have hunger. English uses “to be” here." }
+    },
+    {
+      "id": "s8",
+      "en": ["I like the bacon, but it is [very|really] [fatty|greasy].", "I think the bacon is [nice|tasty|good|lovely], but {it is} [very|really] [fatty|greasy].", "I find the bacon [nice|tasty], but it is very [fatty|greasy]."],
+      "nl": ["Ik vind het spek lekker, maar {het is} {wel} [erg|heel] vet.", "Het spek vind ik lekker, maar {het is} {wel} [erg|heel] vet.", "Ik vind de bacon lekker, maar {hij is} {wel} [erg|heel] vet.", "De bacon vind ik lekker, maar {hij is} {wel} [erg|heel] vet."]
+    },
+    {
+      "id": "s9",
+      "en": ["Pea soup is typically Dutch and {it} [tastes|is] [delicious|wonderful|lovely|great|amazing|very good|really good|very tasty|really tasty]."],
+      "nl": ["Erwtensoep is typisch [Hollands|Nederlands] en {hij} smaakt [heerlijk|verrukkelijk|lekker|heel lekker|erg lekker].", "Erwtensoep is typisch [Hollands|Nederlands] en {hij} is [heerlijk|verrukkelijk|heel lekker|erg lekker].", "Snert is typisch [Hollands|Nederlands] en {hij} [smaakt|is] [heerlijk|heel lekker|erg lekker]."],
+      "tips": { "en-nl": "“Hollands” comes from Holland, the west of the country, but people use it for the whole of the Netherlands. “Nederlands” is the neutral word." }
+    },
+    {
+      "id": "s10",
+      "en": ["I [do not like|dislike] the [taste|flavour] of tea [without|with no] sugar.", "I do not think the [taste|flavour] of tea [without|with no] sugar is [nice|good]."],
+      "nl": ["Ik vind de smaak van thee zonder suiker niet lekker.", "De smaak van thee zonder suiker vind ik niet lekker.", "Ik [hou|houd] niet van de smaak van thee zonder suiker."]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Sara, are you hungry? There is still some bread with cheese, and we also have pea soup. My grandpa made it yesterday, with sausage and bacon. Just try it! I think it is delicious, but Tom does not want any soup. He likes the sausage, but he finds the bacon too fatty. He is hungry, though, so he is having Dutch rusk with honey. What do you feel like?",
+      "nl": "Sara, heb je honger? Er is nog brood met kaas, en we hebben ook erwtensoep. Die heeft mijn opa gisteren gemaakt, met worst en spek. Proef maar eens! Ik vind hem heerlijk, maar Tom wil geen soep. De worst vindt hij lekker, maar het spek vindt hij te vet. Hij heeft wel honger, dus hij neemt beschuit met honing. Waar heb jij zin in?"
+    },
+    "question": { "en": "Why does Tom not want any soup?", "nl": "Waarom wil Tom geen soep?" },
+    "options": {
+      "en": ["He finds the bacon too fatty", "He is not hungry", "He does not like the sausage"],
+      "nl": ["Hij vindt het spek te vet", "Hij heeft geen honger", "Hij vindt de worst niet lekker"]
+    }
+  }
+}

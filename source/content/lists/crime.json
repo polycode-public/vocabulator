@@ -1,0 +1,162 @@
+{
+  "id": "crime",
+  "kind": "full",
+  "level": "A2",
+  "topic": "society",
+  "channel": "news",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": { "en": "A case for the judge", "nl": "Een zaak voor de rechter" },
+  "can": {
+    "en": "I can read about a crime and a trial and say what happened.",
+    "nl": "Ik kan over een misdaad en een proces lezen en zeggen wat er is gebeurd."
+  },
+  "words": [
+    { "concept": "crime", "pos": "noun", "en": "the crime", "nl": "de misdaad" },
+    { "concept": "murder", "pos": "noun", "en": "the murder", "nl": "de moord" },
+    { "concept": "murderer", "pos": "noun", "en": "the murderer", "nl": "de moordenaar" },
+    { "concept": "case-noun", "pos": "noun", "en": "the case, the business", "nl": "de zaak" },
+    { "concept": "judge", "pos": "noun", "en": "the judge", "nl": "de rechter" },
+    { "concept": "trial", "pos": "noun", "en": "the trial, the process", "nl": "het proces" },
+    { "concept": "prison", "pos": "noun", "en": "the prison", "nl": "de gevangenis" },
+    { "concept": "arrest-noun", "pos": "noun", "en": "the arrest", "nl": "de arrestatie" },
+    { "concept": "guard", "pos": "noun", "en": "the guard", "nl": "de bewaker" },
+    { "concept": "punishment", "pos": "noun", "en": "the punishment", "nl": "de straf" },
+    { "concept": "loot-noun", "pos": "noun", "en": "the loot", "nl": "de buit" },
+    { "concept": "safe-noun", "pos": "noun", "en": "the safe", "nl": "de brandkast" },
+    { "concept": "intention", "pos": "noun", "en": "the intention", "nl": "de bedoeling" },
+    { "concept": "murder-verb", "pos": "verb", "en": "to murder", "nl": "vermoorden" },
+    { "concept": "kill", "pos": "verb", "en": "to kill", "nl": "doden" },
+    { "concept": "punish", "pos": "verb", "en": "to punish", "nl": "straffen" },
+    { "concept": "accuse", "pos": "verb", "en": "to accuse", "nl": "beschuldigen" },
+    { "concept": "escape", "pos": "verb", "en": "to escape", "nl": "ontsnappen" },
+    { "concept": "kidnap", "pos": "verb", "en": "to kidnap", "nl": "ontvoeren" },
+    { "concept": "false", "pos": "adjective", "en": "false", "nl": "vals" },
+    { "concept": "in-the-end", "pos": "adjective", "en": "in the end", "nl": "uiteindelijk" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["The [murderer|killer] [has been|was] arrested."],
+      "nl": ["De moordenaar [is|werd] [gearresteerd|opgepakt|aangehouden]."],
+      "tips": { "en-nl": "“Is gearresteerd” means “has been arrested”. Dutch has no word for “been” here." }
+    },
+    {
+      "id": "s2",
+      "en": ["The [loot|haul|booty] [was|lay|was lying] in the safe."],
+      "nl": ["De buit [lag|zat|was] in de [brandkast|kluis]."]
+    },
+    {
+      "id": "s3",
+      "en": ["A {security} guard [was|has been] murdered by a thief."],
+      "nl": [
+        "Een [bewaker|beveiliger] [werd|is] door een dief vermoord.",
+        "Een [bewaker|beveiliger] [werd|is] vermoord door een dief."
+      ],
+      "tips": { "en-nl": "“Werd” with “vermoord” tells what was done to somebody. “Door” is the “by” that says who did it." }
+    },
+    {
+      "id": "s4",
+      "en": [
+        "The judge [gave|has given] the thief a [heavy|severe|harsh|tough|stiff] [punishment|sentence].",
+        "The judge [gave|has given] a [heavy|severe|harsh|tough|stiff] [punishment|sentence] to the thief."
+      ],
+      "nl": [
+        "De rechter gaf de dief een [zware|strenge|hoge] straf.",
+        "De rechter heeft de dief een [zware|strenge|hoge] straf gegeven.",
+        "De rechter gaf een [zware|strenge|hoge] straf aan de dief.",
+        "De rechter heeft een [zware|strenge|hoge] straf aan de dief gegeven."
+      ]
+    },
+    {
+      "id": "s5",
+      "en": [
+        "[Nobody|No one] [was|has been] punished for this crime."
+      ],
+      "nl": [
+        "Niemand [werd|is] gestraft voor [deze misdaad|dit misdrijf].",
+        "Niemand [werd|is] voor [deze misdaad|dit misdrijf] gestraft.",
+        "Voor [deze misdaad|dit misdrijf] [werd|is] niemand gestraft.",
+        "Er [werd|is] niemand gestraft voor [deze misdaad|dit misdrijf].",
+        "Er [werd|is] niemand voor [deze misdaad|dit misdrijf] gestraft."
+      ]
+    },
+    {
+      "id": "s6",
+      "en": [
+        "After the arrest, a [long|lengthy] [trial|court case] [began|started].",
+        "A [long|lengthy] [trial|court case] [began|started] after the arrest."
+      ],
+      "nl": [
+        "Na de arrestatie begon {er} een [lang proces|lange rechtszaak].",
+        "Na de arrestatie is {er} een [lang proces|lange rechtszaak] begonnen.",
+        "Er begon een [lang proces|lange rechtszaak] na de arrestatie.",
+        "Er begon na de arrestatie een [lang proces|lange rechtszaak].",
+        "Er is na de arrestatie een [lang proces|lange rechtszaak] begonnen.",
+        "Een [lang proces|lange rechtszaak] begon na de arrestatie."
+      ]
+    },
+    {
+      "id": "s7",
+      "en": ["A baker [was|has been] [falsely|wrongly|wrongfully] accused of {a} murder."],
+      "nl": [
+        "Een bakker [werd|is] [vals|ten onrechte|onterecht|valselijk] beschuldigd van {een} moord.",
+        "Een bakker [werd|is] [vals|ten onrechte|onterecht|valselijk] van {een} moord beschuldigd."
+      ],
+      "tips": { "en-nl": "“Vals” does two jobs: it is “false” and also “falsely”. Dutch adds no ending like “-ly”." }
+    },
+    {
+      "id": "s8",
+      "en": [
+        "[In the end|Eventually|Ultimately|Finally], the thief [escaped from|has escaped from|broke out of] [prison|jail].",
+        "The thief [eventually|ultimately|finally] [escaped from|broke out of] [prison|jail]."
+      ],
+      "nl": [
+        "Uiteindelijk ontsnapte de dief uit de gevangenis.",
+        "Uiteindelijk is de dief uit de gevangenis ontsnapt.",
+        "Uiteindelijk is de dief ontsnapt uit de gevangenis.",
+        "De dief ontsnapte uiteindelijk uit de gevangenis.",
+        "De dief is uiteindelijk uit de gevangenis ontsnapt.",
+        "De dief is uiteindelijk ontsnapt uit de gevangenis."
+      ],
+      "tips": { "en-nl": "With “uiteindelijk” in front, the verb comes next, before “de dief”. Do not mix it up with “eindelijk”, which means “at last”." }
+    },
+    {
+      "id": "s9",
+      "en": [
+        "It was not the thief's [intention|aim|plan] to kill [anyone|anybody|someone|somebody].",
+        "The thief [did not intend|did not mean|was not planning] to kill [anyone|anybody|someone|somebody].",
+        "The thief had no intention of killing [anyone|anybody]."
+      ],
+      "nl": [
+        "Het was niet de bedoeling van de dief {om} iemand te doden.",
+        "De dief had niet de bedoeling {om} iemand te doden.",
+        "De dief was niet van plan {om} iemand te doden."
+      ]
+    },
+    {
+      "id": "s10",
+      "en": ["The case [is about|concerns|involves] a boy [who|that] [was|has been] [kidnapped|abducted]."],
+      "nl": [
+        "De [zaak|rechtszaak] gaat over een jongen die [is|werd] ontvoerd.",
+        "De [zaak|rechtszaak] gaat over een jongen die ontvoerd [is|werd]."
+      ],
+      "tips": { "en-nl": "After “die”, the verbs go to the end. “Die is ontvoerd” and “die ontvoerd is” are both right." }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Three men from Utrecht were severely punished by the judge yesterday. In March, a businessman was kidnapped by the men. The safe in his office was opened and all the money was stolen. After two days, the businessman escaped from a cellar and called the police. In the end, the loot was found in an old barn. The men are going to prison for six years.",
+      "nl": "Drie mannen uit Utrecht zijn gisteren door de rechter zwaar gestraft. In maart werd een zakenman door de mannen ontvoerd. De brandkast in zijn kantoor werd geopend en al het geld werd gestolen. Na twee dagen ontsnapte de zakenman uit een kelder en belde hij de politie. Uiteindelijk werd de buit in een oude schuur gevonden. De mannen gaan zes jaar naar de gevangenis."
+    },
+    "question": {
+      "en": "How did the businessman get free?",
+      "nl": "Hoe kwam de zakenman vrij?"
+    },
+    "options": {
+      "en": ["He escaped from a cellar", "The police found him in a barn", "The men let him go"],
+      "nl": ["Hij ontsnapte uit een kelder", "De politie vond hem in een schuur", "De mannen lieten hem gaan"]
+    }
+  }
+}

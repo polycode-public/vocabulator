@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Lessons with an AI assistant: Polycode Vocabulator</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="style.css">
+<style>.brand{color:inherit;text-decoration:none}main{max-width:900px;margin:auto;padding:28px 16px 60px;display:grid;gap:18px}section{display:grid;gap:18px}pre{background:var(--pale)}code{overflow-wrap:anywhere}</style></head><body>
+<header><div class="wrap"><div class="top"><a class="brand" href="./">Polycode Vocabulator</a><span class="preview">Preview</span></div></div></header>
+<main>
+<h1>Lessons with an AI assistant</h1>
+<p>An AI assistant, such as Claude, can teach our Dutch lessons in a chat. A small free program of ours gives it the lessons, the rules for marking and the sources.</p>
+<p class="lede"><b>The short form:</b> your chat goes to the company of your assistant, and not to us. Our program sends nothing that you write.</p>
+<section id="waits">
+<h2>Not ready yet</h2>
+<p>The program is not released yet. When it is, this page says how you add it.</p>
+</section>
+<section id="install">
+<h2>How you add it</h2>
+<h3>Claude Desktop</h3>
+<ol><li>Download <a href="https://github.com/polycode-public/vocabulator/releases/download/mcp-v{{version}}/vocabulator.mcpb">vocabulator.mcpb</a>.</li><li>Open the file with Claude Desktop, and agree to install it.</li><li>Ask: “Teach me some Dutch with Vocabulator.”</li></ol>
+<h3>Another assistant, with npm</h3>
+<p>The assistant must know MCP, and your computer needs Node.js 22 or later. Put this in the settings of the assistant for MCP servers:</p>
+<pre dir="ltr"><code>{ &quot;mcpServers&quot;: { &quot;vocabulator&quot;: { &quot;command&quot;: &quot;npx&quot;, &quot;args&quot;: [&quot;-y&quot;, &quot;vocabulator-mcp&quot;] } } }</code></pre>
+<p>In Claude Code, type this command:</p>
+<pre dir="ltr"><code>claude mcp add vocabulator -- npx -y vocabulator-mcp</code></pre>
+<p>Ask: “Teach me some Dutch with Vocabulator.”</p>
+</section>
+<h2>What goes where</h2>
+<ul><li><b>Your chat</b> goes to the company of your AI assistant. We do not see it. The rules of that company say what it keeps.</li><li><b>Our program</b> runs on your own computer. The lessons come with it, so it works with no connection to us.</li><li><b>The newest lessons</b> come from this website, only when you turn that on. The program then asks us for files, as your browser does for this page. It sends no answer and no progress.</li><li><b>Your progress</b> comes back as a link at the end of the lesson. Open it, and the app knows what you learned. The link holds no name and nothing that you typed.</li></ul>
+<h2>What you may do with it</h2>
+<p>You can use it free of charge for your own learning. You can share the exercises and the definitions, when you name the source.</p>
+<p>The word levels and the word lists of the course are for non-commercial use only. So nobody can use them in paid teaching.</p>
+<p>The assistant shows the sources at the end of each lesson. <a href="LICENSES.html">All sources and licences</a></p>
+<h2>It is a preview</h2>
+<p>AI wrote and checked the Dutch in the lessons, and no native speaker has read it. The right answers come from us. What the assistant explains comes from the assistant, and it can be wrong.</p>
+</main></body></html>

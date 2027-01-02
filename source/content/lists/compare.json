@@ -1,0 +1,278 @@
+{
+  "id": "compare",
+  "kind": "full",
+  "level": "A2",
+  "topic": "shopping",
+  "channel": "speech",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "Which one is better?",
+    "nl": "Welke is beter?"
+  },
+  "can": {
+    "en": "I can compare two things and say which one I want.",
+    "nl": "Ik kan twee dingen vergelijken en zeggen welk ding ik wil."
+  },
+  "words": [
+    {
+      "concept": "best",
+      "pos": "adjective",
+      "en": "best",
+      "nl": "best"
+    },
+    {
+      "concept": "high",
+      "pos": "adjective",
+      "en": "high",
+      "nl": "hoog"
+    },
+    {
+      "concept": "low",
+      "pos": "adjective",
+      "en": "low",
+      "nl": "laag"
+    },
+    {
+      "concept": "wide",
+      "pos": "adjective",
+      "en": "wide, broad",
+      "nl": "breed"
+    },
+    {
+      "concept": "narrow",
+      "pos": "adjective",
+      "en": "narrow",
+      "nl": "smal"
+    },
+    {
+      "concept": "strong",
+      "pos": "adjective",
+      "en": "strong",
+      "nl": "sterk"
+    },
+    {
+      "concept": "heavy",
+      "pos": "adjective",
+      "en": "heavy",
+      "nl": "zwaar"
+    },
+    {
+      "concept": "slow",
+      "pos": "adjective",
+      "en": "slow",
+      "nl": "langzaam"
+    },
+    {
+      "concept": "easy",
+      "pos": "adjective",
+      "en": "easy",
+      "nl": "makkelijk"
+    },
+    {
+      "concept": "handy",
+      "pos": "adjective",
+      "en": "handy",
+      "nl": "handig"
+    },
+    {
+      "concept": "modern",
+      "pos": "adjective",
+      "en": "modern",
+      "nl": "modern"
+    },
+    {
+      "concept": "less",
+      "pos": "adverb",
+      "en": "less",
+      "nl": "minder"
+    },
+    {
+      "concept": "different",
+      "pos": "adjective",
+      "en": "different",
+      "nl": "verschillend"
+    },
+    {
+      "concept": "equal",
+      "pos": "adjective",
+      "en": "equal, the same",
+      "nl": "gelijk"
+    },
+    {
+      "concept": "difference",
+      "pos": "noun",
+      "en": "the difference",
+      "nl": "het verschil"
+    },
+    {
+      "concept": "computer",
+      "pos": "noun",
+      "en": "the computer",
+      "nl": "de computer"
+    },
+    {
+      "concept": "device",
+      "pos": "noun",
+      "en": "the device",
+      "nl": "het apparaat"
+    },
+    {
+      "concept": "differ",
+      "pos": "verb",
+      "en": "to differ",
+      "nl": "verschillen"
+    },
+    {
+      "concept": "choose",
+      "pos": "verb",
+      "en": "to choose",
+      "nl": "kiezen"
+    },
+    {
+      "concept": "like",
+      "pos": "conjunction",
+      "en": "like, such as",
+      "nl": "zoals"
+    },
+    {
+      "concept": "not-only",
+      "pos": "adverb",
+      "en": "not only",
+      "nl": "niet alleen"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "[Which|What] computer is better, [this one or that one|this or that]?",
+        "Which is the better computer, this one or that one?"
+      ],
+      "nl": [
+        "Welke computer is beter, deze of die?"
+      ]
+    },
+    {
+      "id": "s2",
+      "en": [
+        "My car is slower than [yours|your car]."
+      ],
+      "nl": [
+        "Mijn [auto|wagen] is [langzamer|trager] dan [die van jou|die van u|die van jullie|de jouwe|de uwe|jouw auto|je auto|uw auto|jullie auto]."
+      ],
+      "tips": {
+        "en-nl": "To compare, Dutch adds -er, and “than” is “dan”. The spelling can change: the double “aa” at the end of “langzaam” becomes a single “a” in “langzamer”."
+      }
+    },
+    {
+      "id": "s3",
+      "en": [
+        "What's the difference between these two [devices|machines|appliances|gadgets]?"
+      ],
+      "nl": [
+        "Wat is het verschil tussen deze twee [apparaten|toestellen]?"
+      ]
+    },
+    {
+      "id": "s4",
+      "en": [
+        "This chair is too low, so I [want|would like] a [higher|taller] [one|chair]."
+      ],
+      "nl": [
+        "Deze stoel is te laag, [dus ik wil|dus wil ik|daarom wil ik] {graag} een hogere {stoel}."
+      ],
+      "tips": {
+        "en-nl": "Dutch has no word for “one” here. “Een hogere” is enough, and the -e stays because “stoel” is a “de” word."
+      }
+    },
+    {
+      "id": "s5",
+      "en": [
+        "Our bedroom is narrow, [so|that's why] we [want|would like] the smallest bed."
+      ],
+      "nl": [
+        "Onze slaapkamer is smal, [dus we willen|dus wij willen|dus willen we|dus willen wij|daarom willen we|daarom willen wij] {graag} het kleinste bed."
+      ]
+    },
+    {
+      "id": "s6",
+      "en": [
+        "This table is {just} as [wide|broad] as that [one|table], but [less heavy|not as heavy|lighter]."
+      ],
+      "nl": [
+        "Deze tafel is [even|net zo] breed als die {tafel}, maar [minder zwaar|niet zo zwaar|lichter]."
+      ],
+      "tips": {
+        "en-nl": "“As wide as” is “even breed als”. Use “als” when two things are the same, and “dan” when they are not."
+      }
+    },
+    {
+      "id": "s7",
+      "en": [
+        "I'm choosing the black [bike|bicycle] because it's the strongest {one}.",
+        "I [choose|will choose|pick|am picking|will pick] the black [bike|bicycle] because it's the strongest {one}."
+      ],
+      "nl": [
+        "Ik kies de zwarte fiets, want [die|hij] is [het sterkst|het sterkste|de sterkste].",
+        "Ik kies de zwarte fiets, omdat [die|hij] [het sterkst|het sterkste|de sterkste] is."
+      ],
+      "tips": {
+        "en-nl": "For “the strongest”, Dutch adds -st. With no noun after it, you say “het sterkst”, also for a “de” word such as “fiets”."
+      }
+    },
+    {
+      "id": "s8",
+      "en": [
+        "The prices are [the same|equal|identical], but the colours [are different|differ|vary]."
+      ],
+      "nl": [
+        "De prijzen zijn [gelijk|hetzelfde|even hoog], maar de kleuren [verschillen|zijn verschillend|zijn anders]."
+      ]
+    },
+    {
+      "id": "s9",
+      "en": [
+        "This [device|machine|appliance|gadget] is not only [handier|more convenient|more practical|more useful], but [also cheaper|cheaper too]."
+      ],
+      "nl": [
+        "Dit [apparaat|toestel] is niet alleen [handiger|praktischer], maar ook [goedkoper|minder duur]."
+      ]
+    },
+    {
+      "id": "s10",
+      "en": [
+        "For [children|kids], a game like this {one} is {the} easiest."
+      ],
+      "nl": [
+        "Voor kinderen is een [spel|spelletje] [zoals|als] dit het [makkelijkst|makkelijkste|gemakkelijkst|gemakkelijkste].",
+        "Een [spel|spelletje] [zoals|als] dit is het [makkelijkst|makkelijkste|gemakkelijkst|gemakkelijkste] voor kinderen."
+      ]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "We have two different computers. The grey one is the most modern, but it's also the most expensive and the heaviest. The white one is just as fast as the grey one, and it costs a hundred euros less. You travel a lot, so the white one is the best for you. It's lighter, and it's easy to take with you on the train.",
+      "nl": "We hebben twee verschillende computers. De grijze is het modernst, maar hij is ook het duurst en het zwaarst. De witte is even snel als de grijze, en hij kost honderd euro minder. Je reist veel, dus voor jou is de witte het best. Hij is lichter, en je neemt hem makkelijk mee in de trein."
+    },
+    "question": {
+      "en": "Why is the white computer the best for the customer?",
+      "nl": "Waarom is de witte computer het best voor de klant?"
+    },
+    "options": {
+      "en": [
+        "It's lighter and cheaper",
+        "It's faster and more modern",
+        "It's just as expensive, but faster"
+      ],
+      "nl": [
+        "Hij is lichter en goedkoper",
+        "Hij is sneller en moderner",
+        "Hij is even duur, maar sneller"
+      ]
+    }
+  }
+}

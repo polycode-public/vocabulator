@@ -1,6 +1,6 @@
 {
  "tag": "es-ES",
- "small": "el la los las un una unos unas por favor yo nosotros tu usted lo le les de del a al que es son esta estan mi se me",
+ "small": "el la los las un una unos unas por favor lo de del a al que es son esta estan se",
  "hard": "no nunca jamas sin nada quien que cuando donde cuanto",
  "real": "dios tras eres",
  "numbers": {
@@ -29,6 +29,53 @@
   "one": "un una",
   "suffix": "º ª",
   "parts": "medio media"
+ },
+ "persons": {
+  "1s": "yo/me mi conmigo/mi mis mio mia mios mias",
+  "2": "tu usted ustedes vosotros vosotras/te ti contigo os le les/tu tus su sus tuyo tuya suyo suya vuestro vuestra vuestros vuestras",
+  "3m": "/le/su sus suyo suya",
+  "3f": "ella/ella le/su sus suyo suya",
+  "1p": "nosotros nosotras/nos/nuestro nuestra nuestros nuestras",
+  "3p": "ellos ellas/ellos ellas les/su sus suyo suya"
+ },
+ "either": "le les",
+ "verbs": {
+  "after": "el la los las un una unos unas mi mis tus su sus del al este ese estos esos nuestro nuestra mucho mucha muchos muchas",
+  "persons": {
+   "1s": "soy estoy tengo voy vengo hago digo pongo salgo traigo doy veo sé puedo quiero empiezo pienso cierro entiendo prefiero siento pierdo vuelvo encuentro duermo pido repito sigo juego conozco conduzco oigo cojo he perdí estaré seré tendré haré podré iré",
+   "2": "eres tienes vas vienes haces dices pones sales traes das ves sabes puedes quieres empiezas piensas cierras entiendes prefieres sientes pierdes vuelves encuentras duermes pides repites sigues juegas conoces conduces oyes coges comes sois estáis tenéis vais venís hacéis podéis queréis sabéis has perdiste estarás serás tendrás harás podrás irás",
+   "2 3m 3f 3n": "tiene va viene hace dice pone sale trae da ve sabe puede quiere empieza piensa cierra entiende prefiere siente pierde vuelve encuentra duerme pide repite sigue juega conoce conduce oye coge come ha perdió estará será tendrá hará podrá irá",
+   "1p": "somos estamos tenemos vamos venimos hacemos decimos ponemos salimos traemos damos vemos sabemos podemos queremos empezamos pensamos cerramos entendemos preferimos sentimos perdemos volvemos encontramos dormimos pedimos repetimos seguimos jugamos conocemos conducimos oímos cogemos comemos hemos estaremos seremos tendremos haremos podremos iremos",
+   "2 3p": "tienen van vienen hacen dicen ponen salen traen dan ven saben pueden quieren empiezan piensan cierran entienden prefieren sienten pierden vuelven encuentran duermen piden repiten siguen juegan conocen conducen oyen cogen comen han perdieron estarán serán tendrán harán podrán irán"
+  },
+  "stems": {
+   "ar": "trabaj necesit habl lleg llev compr busc pag tom mir esper ayud estudi escuch gan dej entr us cambi llam gast bail cant cocin limpi lav viaj camin invit termin contest pregunt firm envi adjunt mand contrat reserv visit descans desayun cen prepar olvid record",
+   "er": "beb vend le aprend comprend respond corr deb cre romp",
+   "ir": "viv escrib abr recib sub decid asist permit discut"
+  },
+  "endings": {
+   "ar": {
+    "1s": "o aré",
+    "2": "as áis arás aréis",
+    "2 3m 3f 3n": "a ará",
+    "1p": "amos aremos",
+    "2 3p": "an arán"
+   },
+   "er": {
+    "1s": "o eré í",
+    "2": "es éis erás eréis iste",
+    "2 3m 3f 3n": "e erá ió",
+    "1p": "emos eremos",
+    "2 3p": "en erán ieron"
+   },
+   "ir": {
+    "1s": "o iré í",
+    "2": "es ís irás iréis iste",
+    "2 3m 3f 3n": "e irá ió",
+    "1p": "imos iremos",
+    "2 3p": "en irán ieron"
+   }
+  }
  },
  "articles": {
   "el": "masculine",

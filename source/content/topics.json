@@ -15,6 +15,11 @@
     "correspondence": { "en": "Letters and forms", "nl": "Brieven en formulieren", "es": "Cartas y formularios", "fr": "Lettres et formulaires" },
     "leisure": { "en": "Free time", "nl": "Vrije tijd", "es": "Tiempo libre", "fr": "Loisirs" },
     "travel": { "en": "Travel", "nl": "Reizen", "es": "Viajes", "fr": "Voyages" },
-    "health": { "en": "Health", "nl": "Gezondheid", "es": "Salud", "fr": "Santé" }
+    "health": { "en": "Health", "nl": "Gezondheid", "es": "Salud", "fr": "Santé" },
+    "work": { "en": "Jobs", "nl": "Beroepen", "es": "Oficios", "fr": "Métiers" },
+    "feelings": { "en": "Feelings", "nl": "Gevoelens", "es": "Sentimientos", "fr": "Sentiments" },
+    "society": { "en": "News and society", "nl": "Nieuws en samenleving", "es": "Actualidad y sociedad", "fr": "Actualité et société" },
+    "nature": { "en": "Nature and animals", "nl": "Natuur en dieren", "es": "Naturaleza y animales", "fr": "Nature et animaux" },
+    "tales": { "en": "Tales and history", "nl": "Verhalen en geschiedenis", "es": "Cuentos e historia", "fr": "Contes et histoire" }
   }
 }

@@ -1,0 +1,285 @@
+{
+  "id": "hallway",
+  "kind": "full",
+  "level": "A2",
+  "topic": "housing",
+  "channel": "speech",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "The hall and the table",
+    "nl": "De gang en de tafel"
+  },
+  "can": {
+    "en": "I can say where things belong and put them in order.",
+    "nl": "Ik kan zeggen waar dingen horen en ze op hun plaats zetten."
+  },
+  "words": [
+    {
+      "concept": "hall-noun",
+      "pos": "noun",
+      "en": "the hall",
+      "nl": "de hal"
+    },
+    {
+      "concept": "coat-noun",
+      "pos": "noun",
+      "en": "the coat, the cloak",
+      "nl": "de mantel"
+    },
+    {
+      "concept": "mirror",
+      "pos": "noun",
+      "en": "the mirror",
+      "nl": "de spiegel"
+    },
+    {
+      "concept": "plate-noun",
+      "pos": "noun",
+      "en": "the plate, the sign",
+      "nl": "het bord"
+    },
+    {
+      "concept": "vase",
+      "pos": "noun",
+      "en": "the vase",
+      "nl": "de vaas"
+    },
+    {
+      "concept": "pot",
+      "pos": "noun",
+      "en": "the pot, the jar",
+      "nl": "de pot"
+    },
+    {
+      "concept": "pile",
+      "pos": "noun",
+      "en": "the pile",
+      "nl": "de stapel"
+    },
+    {
+      "concept": "handle",
+      "pos": "noun",
+      "en": "the handle, the stem",
+      "nl": "de steel"
+    },
+    {
+      "concept": "iron-noun",
+      "pos": "noun",
+      "en": "the iron",
+      "nl": "het ijzer"
+    },
+    {
+      "concept": "side",
+      "pos": "noun",
+      "en": "the side",
+      "nl": "de kant"
+    },
+    {
+      "concept": "smell",
+      "pos": "noun",
+      "en": "the smell, the scent",
+      "nl": "de geur"
+    },
+    {
+      "concept": "electricity",
+      "pos": "noun",
+      "en": "the electricity",
+      "nl": "de elektriciteit"
+    },
+    {
+      "concept": "stick-verb",
+      "pos": "verb",
+      "en": "to stick",
+      "nl": "plakken"
+    },
+    {
+      "concept": "smell-verb",
+      "pos": "verb",
+      "en": "to smell",
+      "nl": "ruiken"
+    },
+    {
+      "concept": "lean-verb",
+      "pos": "verb",
+      "en": "to lean",
+      "nl": "leunen"
+    },
+    {
+      "concept": "tick",
+      "pos": "verb",
+      "en": "to tick, to tap",
+      "nl": "tikken"
+    },
+    {
+      "concept": "bang",
+      "pos": "verb",
+      "en": "to bang",
+      "nl": "bonken"
+    },
+    {
+      "concept": "pour-verb",
+      "pos": "verb",
+      "en": "to pour",
+      "nl": "gieten"
+    },
+    {
+      "concept": "spotted",
+      "pos": "adjective",
+      "en": "spotted",
+      "nl": "gespikkeld"
+    },
+    {
+      "concept": "bare-adjective",
+      "pos": "adjective",
+      "en": "bare, unpainted (of wood)",
+      "nl": "blank"
+    },
+    {
+      "concept": "put",
+      "pos": "verb",
+      "en": "to put, to sting",
+      "nl": "steken"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "The mirror [is hanging|hangs|is] in the [hall|hallway]."
+      ],
+      "nl": [
+        "De spiegel hangt in de [hal|gang].",
+        "In de [hal|gang] hangt de spiegel."
+      ]
+    },
+    {
+      "id": "s2",
+      "en": [
+        "[Put|Place|Stand|Set] the vase on the table."
+      ],
+      "nl": [
+        "[Zet|Plaats] de vaas {maar} op [tafel|de tafel]."
+      ],
+      "tips": {
+        "en-nl": "Use “zetten” when you put something upright, like a vase. Afterwards it “staat” there."
+      }
+    },
+    {
+      "id": "s3",
+      "en": [
+        "Your [coat|cloak] [is hanging|hangs|is] [next to|beside|by] the door."
+      ],
+      "nl": [
+        "[Je|Jouw|Uw] [mantel|jas] hangt [naast|bij] de deur.",
+        "[Naast|Bij] de deur hangt [je|jouw|uw] [mantel|jas]."
+      ]
+    },
+    {
+      "id": "s4",
+      "en": [
+        "The [pile|stack] of plates [is|stands|is standing|sits|is sitting] on this side."
+      ],
+      "nl": [
+        "De stapel {met} borden staat aan deze kant.",
+        "Aan deze kant staat de stapel {met} borden."
+      ],
+      "tips": {
+        "en-nl": "English says “is”, but Dutch says how a thing is placed. A pile “staat”, and a coat “hangt”."
+      }
+    },
+    {
+      "id": "s5",
+      "en": [
+        "Pour the tea [from|out of] the pot into a [spotted|spotty|speckled] [cup|teacup]."
+      ],
+      "nl": [
+        "[Giet|Schenk] de thee {maar} uit de pot in een [gespikkeld|gestippeld] [kopje|theekopje]."
+      ]
+    },
+    {
+      "id": "s6",
+      "en": [
+        "Where does the [pan|saucepan] with the long handle [belong|go|live]?"
+      ],
+      "nl": [
+        "Waar [hoort|moet] de [pan|steelpan] met [de lange steel|het lange handvat|de lange handgreep]?",
+        "Waar moet de [pan|steelpan] met [de lange steel|het lange handvat|de lange handgreep] heen?",
+        "Waar hoort de [pan|steelpan] met [de lange steel|het lange handvat|de lange handgreep] thuis?"
+      ],
+      "tips": {
+        "en-nl": "“Horen” is “to hear”, but with a place it also means “to belong”."
+      }
+    },
+    {
+      "id": "s7",
+      "en": [
+        "I [have stuck|stuck] the [map|card] [on|to|onto] the wall."
+      ],
+      "nl": [
+        "Ik heb de [kaart|landkaart|plattegrond] [op|aan] de muur geplakt.",
+        "Ik plakte de [kaart|landkaart|plattegrond] [op|aan] de muur."
+      ]
+    },
+    {
+      "id": "s8",
+      "en": [
+        "Don't lean {up} against the door.",
+        "Don't lean on the door.",
+        "[You shouldn't|You mustn't] lean against the door."
+      ],
+      "nl": [
+        "Leun niet tegen de deur {aan}.",
+        "[Je moet|Jij moet|U moet] niet tegen de deur {aan} leunen."
+      ]
+    },
+    {
+      "id": "s9",
+      "en": [
+        "The clock [is not hanging|does not hang|is not] straight, but it [is still ticking|still ticks].",
+        "The clock [is hanging|hangs|is] [crooked|askew|at an angle|wonky|lopsided], but it [is still ticking|still ticks]."
+      ],
+      "nl": [
+        "De klok hangt [niet recht|scheef], maar [hij|die] tikt [nog|nog steeds|nog altijd|nog wel]."
+      ]
+    },
+    {
+      "id": "s10",
+      "en": [
+        "You [must|have to|need to|should|have got to] [put|stick] the key in your pocket, {and} not on the table."
+      ],
+      "nl": [
+        "[Je|Jij] moet de sleutel in je zak [steken|stoppen|doen], niet op [tafel|de tafel] {leggen}.",
+        "U moet de sleutel in uw zak [steken|stoppen|doen], niet op [tafel|de tafel] {leggen}."
+      ],
+      "tips": {
+        "en-nl": "English has “put” for both. Dutch uses “leggen” for laying a thing flat, and “steken” for pushing it into something."
+      }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Come in! Take your wet shoes off, please, because this floor is bare wood. Hang your coat next to the mirror. You can put your gloves on the table. Don't put them on the chair, because the cat is sitting there. Can you smell that strange smell? That's the paint on the gate. It's made of iron, and it's lying in the hall because it's raining outside. We have no electricity today, so the bell isn't working. When you come back later, you have to bang hard on the door.",
+      "nl": "Kom binnen! Doe je natte schoenen maar uit, want deze vloer is van blank hout. Hang je jas maar naast de spiegel. Je handschoenen kun je op de tafel leggen. Leg ze niet op de stoel, want daar zit de kat. Ruik je die vreemde geur? Dat is de verf op het hek. Het is van ijzer en het ligt in de gang, omdat het buiten regent. We hebben vandaag geen elektriciteit, dus de bel doet het niet. Als je straks terugkomt, moet je hard op de deur bonken."
+    },
+    "question": {
+      "en": "Where should the gloves go?",
+      "nl": "Waar moeten de handschoenen liggen?"
+    },
+    "options": {
+      "en": [
+        "On the table",
+        "On the chair",
+        "Next to the mirror"
+      ],
+      "nl": [
+        "Op de tafel",
+        "Op de stoel",
+        "Naast de spiegel"
+      ]
+    }
+  }
+}

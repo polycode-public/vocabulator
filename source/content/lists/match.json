@@ -1,0 +1,305 @@
+{
+  "id": "match",
+  "kind": "full",
+  "level": "A2",
+  "topic": "leisure",
+  "channel": "texting",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "A day of sport",
+    "nl": "Een dag vol sport"
+  },
+  "can": {
+    "en": "I can write about a match and say who won.",
+    "nl": "Ik kan over een wedstrijd schrijven en zeggen wie er heeft gewonnen."
+  },
+  "words": [
+    {
+      "concept": "club",
+      "pos": "noun",
+      "en": "the club",
+      "nl": "de club"
+    },
+    {
+      "concept": "match",
+      "pos": "noun",
+      "en": "the match, the party (politics)",
+      "nl": "de partij"
+    },
+    {
+      "concept": "strength",
+      "pos": "noun",
+      "en": "the strength",
+      "nl": "de kracht"
+    },
+    {
+      "concept": "jump",
+      "pos": "noun",
+      "en": "the jump",
+      "nl": "de sprong"
+    },
+    {
+      "concept": "opponent",
+      "pos": "noun",
+      "en": "the opponent",
+      "nl": "de tegenstander"
+    },
+    {
+      "concept": "win",
+      "pos": "verb",
+      "en": "to win",
+      "nl": "winnen"
+    },
+    {
+      "concept": "lose",
+      "pos": "verb",
+      "en": "to lose",
+      "nl": "verliezen"
+    },
+    {
+      "concept": "train-verb",
+      "pos": "verb",
+      "en": "to train",
+      "nl": "trainen"
+    },
+    {
+      "concept": "join-in",
+      "pos": "verb",
+      "en": "to join in, to take part",
+      "nl": "meedoen"
+    },
+    {
+      "concept": "skate",
+      "pos": "verb",
+      "en": "to skate",
+      "nl": "schaatsen"
+    },
+    {
+      "concept": "beat",
+      "pos": "verb",
+      "en": "to beat",
+      "nl": "verslaan"
+    },
+    {
+      "concept": "cheer",
+      "pos": "verb",
+      "en": "to cheer",
+      "nl": "juichen"
+    },
+    {
+      "concept": "overtake",
+      "pos": "verb",
+      "en": "to overtake, to catch up",
+      "nl": "inhalen"
+    },
+    {
+      "concept": "pant",
+      "pos": "verb",
+      "en": "to pant",
+      "nl": "hijgen"
+    },
+    {
+      "concept": "hit",
+      "pos": "verb",
+      "en": "to hit, to touch",
+      "nl": "raken"
+    },
+    {
+      "concept": "firm-adjective",
+      "pos": "adjective",
+      "en": "considerable, big; hard, a lot",
+      "nl": "flink"
+    },
+    {
+      "concept": "other-day",
+      "pos": "adverb",
+      "en": "the other day, last",
+      "nl": "laatst"
+    },
+    {
+      "concept": "wrong-adjective",
+      "pos": "adjective",
+      "en": "wrong, missed",
+      "nl": "mis"
+    },
+    {
+      "concept": "terrible",
+      "pos": "adjective",
+      "en": "terrible",
+      "nl": "verschrikkelijk"
+    },
+    {
+      "concept": "in-front",
+      "pos": "adverb",
+      "en": "in front",
+      "nl": "voorop"
+    },
+    {
+      "concept": "stop-interjection",
+      "pos": "interjection",
+      "en": "stop, whoa",
+      "nl": "ho"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "[Stop|Whoa|Hold on|Hang on], wait {just} [a moment|a minute|a second|a bit]!"
+      ],
+      "nl": [
+        "[Ho|Stop], wacht [even|eens even|eventjes|een moment|een momentje]!"
+      ]
+    },
+    {
+      "id": "s2",
+      "en": [
+        "Who [won|has won|was the winner|is the winner]?"
+      ],
+      "nl": [
+        "Wie heeft er gewonnen?",
+        "Wie heeft gewonnen?",
+        "Wie won {er}?",
+        "Wie [was|is] de winnaar?"
+      ],
+      "tips": {
+        "en-nl": "Dutch often puts a small “er” in a question with “wie”. English has no word for it here."
+      }
+    },
+    {
+      "id": "s3",
+      "en": [
+        "Our club won yesterday.",
+        "Yesterday our club won."
+      ],
+      "nl": [
+        "Onze club won gisteren.",
+        "Gisteren won onze club.",
+        "Onze club heeft gisteren gewonnen.",
+        "Gisteren heeft onze club gewonnen."
+      ]
+    },
+    {
+      "id": "s4",
+      "en": [
+        "There's something [wrong|the matter|not right|up] with my knee.",
+        "Something's [wrong|the matter|not right|up] with my knee."
+      ],
+      "nl": [
+        "Er is iets [mis|aan de hand|niet goed|niet in orde] met mijn knie.",
+        "Er is met mijn knie iets [mis|aan de hand|niet goed|niet in orde]."
+      ]
+    },
+    {
+      "id": "s5",
+      "en": [
+        "We [beat|defeated|have beaten|have defeated] a [strong|tough] opponent.",
+        "We [won|have won] against a [strong|tough] opponent."
+      ],
+      "nl": [
+        "[We|Wij] versloegen een sterke [tegenstander|tegenstandster].",
+        "[We|Wij] hebben een sterke [tegenstander|tegenstandster] verslagen.",
+        "[We|Wij] wonnen van een sterke [tegenstander|tegenstandster].",
+        "[We|Wij] hebben van een sterke [tegenstander|tegenstandster] gewonnen.",
+        "[We|Wij] hebben gewonnen van een sterke [tegenstander|tegenstandster]."
+      ]
+    },
+    {
+      "id": "s6",
+      "en": [
+        "I lost a [tennis match|game of tennis|tennis game] [the other day|recently|not long ago].",
+        "[The other day|Recently] I lost a [tennis match|game of tennis|tennis game].",
+        "I recently lost a [tennis match|game of tennis|tennis game].",
+        "I've recently lost a [tennis match|game of tennis|tennis game]."
+      ],
+      "nl": [
+        "Ik verloor laatst een [partij tennis|tenniswedstrijd|tennispartij|partijtje tennis|potje tennis].",
+        "Laatst verloor ik een [partij tennis|tenniswedstrijd|tennispartij|partijtje tennis|potje tennis].",
+        "Ik heb laatst een [partij tennis|tenniswedstrijd|tennispartij|partijtje tennis|potje tennis] verloren.",
+        "Laatst heb ik een [partij tennis|tenniswedstrijd|tennispartij|partijtje tennis|potje tennis] verloren.",
+        "Ik verloor onlangs een [partij tennis|tenniswedstrijd].",
+        "Onlangs verloor ik een [partij tennis|tenniswedstrijd].",
+        "Ik heb onlangs een [partij tennis|tenniswedstrijd] verloren.",
+        "Onlangs heb ik een [partij tennis|tenniswedstrijd] verloren."
+      ],
+      "tips": {
+        "en-nl": "Strong verbs change their vowel in the past and add no “-te” or “-de”: “verliezen, verloor”, “winnen, won”, “lopen, liep”. Learn each one by heart."
+      }
+    },
+    {
+      "id": "s7",
+      "en": [
+        "I [jumped|leapt] high, but {I} [didn't touch|didn't hit|missed] the ball."
+      ],
+      "nl": [
+        "Ik sprong hoog, maar {ik} raakte de bal niet {aan}.",
+        "Ik sprong hoog, maar {ik} heb de bal niet [geraakt|aangeraakt].",
+        "Ik sprong hoog, maar {ik} miste de bal.",
+        "Ik heb hoog gesprongen, maar {ik} heb de bal niet [geraakt|aangeraakt].",
+        "Ik heb hoog gesprongen, maar de bal niet [geraakt|aangeraakt]."
+      ]
+    },
+    {
+      "id": "s8",
+      "en": [
+        "I [was panting|panted|was gasping|was out of breath] and {I} had no [strength left|more strength].",
+        "I [was panting|panted|was gasping|was out of breath] and {I} didn't have any [strength left|more strength]."
+      ],
+      "nl": [
+        "Ik hijgde en {ik} had geen [kracht|krachten] meer {over}.",
+        "Ik was aan het hijgen en {ik} had geen [kracht|krachten] meer {over}."
+      ]
+    },
+    {
+      "id": "s9",
+      "en": [
+        "Emma [was running|ran|was walking|was] [in front|ahead|in the lead], but I [overtook|passed|caught up with] her."
+      ],
+      "nl": [
+        "Emma [liep|rende] [voorop|vooraan|aan kop|op kop], maar ik haalde haar in.",
+        "Emma [liep|rende] [voorop|vooraan|aan kop|op kop], maar ik heb haar ingehaald."
+      ],
+      "tips": {
+        "en-nl": "“Inhalen” splits in the past tense too. “Haar” goes between the two parts: “ik haalde haar in”."
+      }
+    },
+    {
+      "id": "s10",
+      "en": [
+        "We went {ice} skating [although|though|even though] it was [terribly|awfully|dreadfully|horribly] cold."
+      ],
+      "nl": [
+        "[We|Wij] gingen schaatsen, hoewel het [verschrikkelijk|vreselijk|ontzettend] koud was.",
+        "[We|Wij] zijn gaan schaatsen, hoewel het [verschrikkelijk|vreselijk|ontzettend] koud was.",
+        "Hoewel het [verschrikkelijk|vreselijk|ontzettend] koud was, gingen [we|wij] schaatsen.",
+        "[We|Wij] gingen schaatsen, ook al was het [verschrikkelijk|vreselijk|ontzettend] koud."
+      ]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Hello Marc! I took part in a race at our club today. I have trained hard for weeks. First Ana ran in front, but she fell at the last jump. Then I won! Everyone cheered. Ana lost, but luckily she wasn't angry.",
+      "nl": "Hallo Marc! Ik deed vandaag mee aan een wedstrijd bij onze club. Ik heb wekenlang flink getraind. Eerst liep Ana voorop, maar ze viel bij de laatste sprong. Toen won ik! Iedereen juichte. Ana verloor, maar gelukkig was ze niet boos."
+    },
+    "question": {
+      "en": "Why did Ana lose?",
+      "nl": "Waarom verloor Ana?"
+    },
+    "options": {
+      "en": [
+        "She fell",
+        "She was ill",
+        "She arrived too late"
+      ],
+      "nl": [
+        "Ze viel",
+        "Ze was ziek",
+        "Ze kwam te laat"
+      ]
+    }
+  }
+}

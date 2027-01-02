@@ -1,0 +1,301 @@
+{
+  "id": "bignumbers",
+  "kind": "full",
+  "level": "A2",
+  "topic": "shopping",
+  "channel": "speech",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "Big numbers",
+    "nl": "Grote getallen"
+  },
+  "can": {
+    "en": "I can count above forty and talk about prices and amounts.",
+    "nl": "Ik kan verder tellen dan veertig en praten over prijzen en hoeveelheden."
+  },
+  "words": [
+    {
+      "concept": "forty",
+      "pos": "numeral",
+      "en": "forty",
+      "nl": "veertig"
+    },
+    {
+      "concept": "fifty",
+      "pos": "numeral",
+      "en": "fifty",
+      "nl": "vijftig"
+    },
+    {
+      "concept": "sixty",
+      "pos": "numeral",
+      "en": "sixty",
+      "nl": "zestig"
+    },
+    {
+      "concept": "seventy",
+      "pos": "numeral",
+      "en": "seventy",
+      "nl": "zeventig"
+    },
+    {
+      "concept": "eighty",
+      "pos": "numeral",
+      "en": "eighty",
+      "nl": "tachtig"
+    },
+    {
+      "concept": "ninety",
+      "pos": "numeral",
+      "en": "ninety",
+      "nl": "negentig"
+    },
+    {
+      "concept": "hundred",
+      "pos": "numeral",
+      "en": "a hundred",
+      "nl": "honderd"
+    },
+    {
+      "concept": "thousand",
+      "pos": "numeral",
+      "en": "a thousand",
+      "nl": "duizend"
+    },
+    {
+      "concept": "million",
+      "pos": "numeral",
+      "en": "a million",
+      "nl": "miljoen"
+    },
+    {
+      "concept": "whole-lot-of",
+      "pos": "determiner",
+      "en": "a whole lot of",
+      "nl": "een heleboel"
+    },
+    {
+      "concept": "one-and-a-half",
+      "pos": "numeral",
+      "en": "one and a half",
+      "nl": "anderhalf"
+    },
+    {
+      "concept": "half",
+      "pos": "noun",
+      "en": "the half",
+      "nl": "de helft"
+    },
+    {
+      "concept": "half-adjective",
+      "pos": "adjective",
+      "en": "half",
+      "nl": "half"
+    },
+    {
+      "concept": "cent",
+      "pos": "noun",
+      "en": "the cent",
+      "nl": "de cent"
+    },
+    {
+      "concept": "per-cent",
+      "pos": "noun",
+      "en": "the per cent",
+      "nl": "het procent"
+    },
+    {
+      "concept": "gram",
+      "pos": "noun",
+      "en": "the gram",
+      "nl": "het gram"
+    },
+    {
+      "concept": "pound",
+      "pos": "noun",
+      "en": "the pound (500 grams)",
+      "nl": "het pond"
+    },
+    {
+      "concept": "litre",
+      "pos": "noun",
+      "en": "the litre",
+      "nl": "de liter"
+    },
+    {
+      "concept": "metre",
+      "pos": "noun",
+      "en": "the metre",
+      "nl": "de meter"
+    },
+    {
+      "concept": "count",
+      "pos": "verb",
+      "en": "to count",
+      "nl": "tellen"
+    },
+    {
+      "concept": "free",
+      "pos": "adjective",
+      "en": "free (of charge)",
+      "nl": "gratis"
+    },
+    {
+      "concept": "cheap",
+      "pos": "adjective",
+      "en": "cheap",
+      "nl": "goedkoop"
+    },
+    {
+      "concept": "less-than",
+      "pos": "adverb",
+      "en": "less than",
+      "nl": "minder dan"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "The coffee is free {of charge} today."
+      ],
+      "nl": [
+        "De koffie is vandaag gratis.",
+        "Vandaag is de koffie gratis.",
+        "De koffie is gratis vandaag."
+      ]
+    },
+    {
+      "id": "s2",
+      "en": [
+        "This bag [costs|is] forty-five euros."
+      ],
+      "nl": [
+        "Deze tas [kost|is] vijfenveertig euro."
+      ],
+      "tips": {
+        "en-nl": "Dutch says the small number first: “vijfenveertig” is “five and forty”. It is one word."
+      }
+    },
+    {
+      "id": "s3",
+      "en": [
+        "[A|One] litre of milk [costs|is] ninety-eight cents."
+      ],
+      "nl": [
+        "Een liter melk [kost|is] achtennegentig cent."
+      ],
+      "tips": {
+        "en-nl": "After a number, “cent”, “euro”, “gram”, “liter” and “meter” have no plural ending."
+      }
+    },
+    {
+      "id": "s4",
+      "en": [
+        "[Can you|Are you able to] count from forty {up} to [a|one] hundred?"
+      ],
+      "nl": [
+        "[Kun je|Kun jij|Kan je|Kan jij|Kunt u] van veertig tot honderd tellen?",
+        "[Kun je|Kun jij|Kan je|Kan jij|Kunt u] tellen van veertig tot honderd?"
+      ]
+    },
+    {
+      "id": "s5",
+      "en": [
+        "I [would like|want|will have] [a|one] pound of coffee and fifty grams of tea{, please}."
+      ],
+      "nl": [
+        "Ik wil {graag} een pond koffie en vijftig gram thee.",
+        "Ik zou graag een pond koffie en vijftig gram thee willen.",
+        "Ik wil {graag} een pond koffie en vijftig gram thee, [alstublieft|alsjeblieft]."
+      ],
+      "tips": {
+        "en-nl": "Dutch has no word for “of” after an amount: “een pond koffie”. A Dutch “pond” is 500 grams."
+      }
+    },
+    {
+      "id": "s6",
+      "en": [
+        "The table is [one and a half metres|a metre and a half|one point five metres|one metre fifty] long."
+      ],
+      "nl": [
+        "De tafel is [anderhalve meter|een meter vijftig] lang."
+      ],
+      "tips": {
+        "en-nl": "“Anderhalf” is one word for “one and a half”. It gets an -e before a “de” word, and that word stays singular: “anderhalve meter”."
+      }
+    },
+    {
+      "id": "s7",
+      "en": [
+        "This [house|home] [costs|is] [half a|a half] million euros."
+      ],
+      "nl": [
+        "Dit huis [kost|is] een half miljoen euro.",
+        "Deze woning [kost|is] een half miljoen euro."
+      ]
+    },
+    {
+      "id": "s8",
+      "en": [
+        "There are seventy-eight chairs in the restaurant.",
+        "The restaurant [has|has got] seventy-eight chairs."
+      ],
+      "nl": [
+        "Er [staan|zijn] achtenzeventig stoelen in het restaurant.",
+        "In het restaurant [staan|zijn] {er} achtenzeventig stoelen.",
+        "Het restaurant heeft achtenzeventig stoelen."
+      ]
+    },
+    {
+      "id": "s9",
+      "en": [
+        "This [bike|bicycle] [costs|is] [less than|under] [a|one] thousand euros [online|on the internet]."
+      ],
+      "nl": [
+        "Deze fiets [kost|is] [op internet|op het internet|online] [minder dan|onder de] duizend euro.",
+        "[Op internet|Op het internet|Online] [kost|is] deze fiets [minder dan|onder de] duizend euro.",
+        "Deze fiets [kost|is] [minder dan|onder de] duizend euro [op internet|op het internet|online]."
+      ]
+    },
+    {
+      "id": "s10",
+      "en": [
+        "The [food|meal] [costs|is] fifty-two euros, and we [each pay|both pay|are each paying|are both paying|will each pay|will both pay] half."
+      ],
+      "nl": [
+        "Het eten [kost|is] tweeënvijftig euro en [we|wij] betalen [allebei|ieder|elk|beiden] de helft.",
+        "De maaltijd [kost|is] tweeënvijftig euro en [we|wij] betalen [allebei|ieder|elk|beiden] de helft."
+      ],
+      "tips": {
+        "en-nl": "The two dots in “tweeënvijftig” show that a new syllable starts: twee-en-vijftig."
+      }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Good afternoon, sir! Are you looking for a coat? We have a whole lot of cheap coats today. That grey coat costs ninety euros and that brown one costs seventy euros. This black coat normally costs eighty euros. Today you pay sixty per cent of the price. That is only forty-eight euros! And you get this hat for free.",
+      "nl": "Goedemiddag, meneer! Zoekt u een jas? We hebben vandaag een heleboel goedkope jassen. Die grijze jas kost negentig euro en die bruine kost zeventig euro. Deze zwarte jas kost normaal tachtig euro. Vandaag betaalt u zestig procent van de prijs. Dat is maar achtenveertig euro! En deze muts krijgt u gratis."
+    },
+    "question": {
+      "en": "How much does the black coat cost today?",
+      "nl": "Hoeveel kost de zwarte jas vandaag?"
+    },
+    "options": {
+      "en": [
+        "Forty-eight euros",
+        "Eighty-four euros",
+        "Eighty euros"
+      ],
+      "nl": [
+        "Achtenveertig euro",
+        "Vierentachtig euro",
+        "Tachtig euro"
+      ]
+    }
+  }
+}

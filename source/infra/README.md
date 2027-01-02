@@ -66,8 +66,9 @@ GitHub puts the numbers of the owner and the repository in the OIDC subject of a
 ## What the site needs from the files
 
 - `404.html` at the root of the bucket is the page of a missing file. Without it the status is still 404, with S3's own short text.
-- CloudFront sets the `Cache-Control` that a browser sees. Files under `packs/` are kept for one year. A browser checks every other file each time.
-- CloudFront also keeps a file under `packs/` for one year. A file with the same name and new content does not show.
+- CloudFront sets the `Cache-Control` that a browser sees. Files under `packs/` and `large/` are kept for one year. A browser checks every other file each time.
+- CloudFront also keeps a file under `packs/` and `large/` for one year. A file with the same name and new content does not show.
+- CloudFront answers a part of a file (`Range`), so a download that was cut goes on. It packs no file over 10 MB, so the large files that gain from it are on the site packed with gzip, and the app unpacks them.
 
 ## The visit counts
 
@@ -126,6 +127,6 @@ A function's reserved runs come out of the account's limit in the region, and AW
 
 ## Settings
 
-- `lib/settings.mjs` holds the names, the regions, the tags and `PREVIEW`. Set `PREVIEW` to `false` when search engines can list the site.
-- `lib/headers.mjs` holds the content security policy. When a partner goes live, its origin goes in `frame-ancestors`.
+- `lib/settings.mjs` holds the names, the regions, the tags and `PREVIEW`. Set `PREVIEW` to `false` when search engines can list the site. The header, the `noindex` mark of each page and `robots.txt` then change together, and the 404 page and the stats page stay hidden.
+- `lib/headers.mjs` holds the content security policy. `'wasm-unsafe-eval'` is there for the speech model, and `worker-src 'self'` lets its worker start from our own address alone. When a partner goes live, its origin goes in `frame-ancestors`.
 - The stacks read each other's outputs with `Fn::GetStackOutput`. The CDK execution role needs `cloudformation:DescribeStacks` for that.

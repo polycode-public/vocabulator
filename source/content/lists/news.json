@@ -1,0 +1,303 @@
+{
+  "id": "news",
+  "kind": "full",
+  "level": "A2",
+  "topic": "society",
+  "channel": "news",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "In the newspaper",
+    "nl": "In de krant"
+  },
+  "can": {
+    "en": "I can read a short news item and say what it is about.",
+    "nl": "Ik kan een kort nieuwsbericht lezen en zeggen waar het over gaat."
+  },
+  "words": [
+    {
+      "concept": "newspaper",
+      "pos": "noun",
+      "en": "the newspaper",
+      "nl": "de krant"
+    },
+    {
+      "concept": "message",
+      "pos": "noun",
+      "en": "the message, the news item",
+      "nl": "het bericht"
+    },
+    {
+      "concept": "population",
+      "pos": "noun",
+      "en": "the population",
+      "nl": "de bevolking"
+    },
+    {
+      "concept": "number-noun",
+      "pos": "noun",
+      "en": "the number (of)",
+      "nl": "het aantal"
+    },
+    {
+      "concept": "fire",
+      "pos": "noun",
+      "en": "the fire",
+      "nl": "de brand"
+    },
+    {
+      "concept": "case",
+      "pos": "noun",
+      "en": "the case",
+      "nl": "het geval"
+    },
+    {
+      "concept": "period",
+      "pos": "noun",
+      "en": "the period",
+      "nl": "de periode"
+    },
+    {
+      "concept": "person-noun",
+      "pos": "noun",
+      "en": "the person",
+      "nl": "de persoon"
+    },
+    {
+      "concept": "world",
+      "pos": "noun",
+      "en": "the world",
+      "nl": "de wereld"
+    },
+    {
+      "concept": "burn-verb",
+      "pos": "verb",
+      "en": "to burn",
+      "nl": "branden"
+    },
+    {
+      "concept": "change",
+      "pos": "verb",
+      "en": "to change",
+      "nl": "veranderen"
+    },
+    {
+      "concept": "expect",
+      "pos": "verb",
+      "en": "to expect",
+      "nl": "verwachten"
+    },
+    {
+      "concept": "safe",
+      "pos": "adjective",
+      "en": "safe",
+      "nl": "veilig"
+    },
+    {
+      "concept": "dangerous",
+      "pos": "adjective",
+      "en": "dangerous",
+      "nl": "gevaarlijk"
+    },
+    {
+      "concept": "very-adverb",
+      "pos": "adverb",
+      "en": "very",
+      "nl": "zeer"
+    },
+    {
+      "concept": "because-of",
+      "pos": "preposition",
+      "en": "because of",
+      "nl": "vanwege"
+    },
+    {
+      "concept": "besides",
+      "pos": "adverb",
+      "en": "besides, moreover",
+      "nl": "bovendien"
+    },
+    {
+      "concept": "rightly",
+      "pos": "adjective",
+      "en": "rightly",
+      "nl": "terecht"
+    },
+    {
+      "concept": "total",
+      "pos": "adjective",
+      "en": "total",
+      "nl": "totaal"
+    },
+    {
+      "concept": "few",
+      "pos": "pronoun",
+      "en": "few, little",
+      "nl": "weinig"
+    },
+    {
+      "concept": "people",
+      "pos": "pronoun",
+      "en": "people, one",
+      "nl": "men"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "I have read the [news item|news report|news story|report|message|article|news article] in the [newspaper|paper].",
+        "I read the [news item|news report|news story|report|message|article|news article] in the [newspaper|paper]."
+      ],
+      "nl": [
+        "Ik heb het [bericht|nieuwsbericht|artikel|nieuwsartikel] in de krant gelezen.",
+        "Ik heb in de krant het [bericht|nieuwsbericht|artikel|nieuwsartikel] gelezen."
+      ],
+      "tips": {
+        "en-nl": "Dutch uses the perfect tense, “heb gelezen”, for one finished event. News often opens with it, and then gives the details in the past tense: “was”, “brandde”."
+      }
+    },
+    {
+      "id": "s2",
+      "en": [
+        "This [news item|news report|news story|report|message|article|news article] is about a [fire|blaze]."
+      ],
+      "nl": [
+        "Dit [bericht|nieuwsbericht|artikel|nieuwsartikel] gaat over een brand."
+      ],
+      "tips": {
+        "en-nl": "Dutch says that a text “goes over” something: “gaat over”. English says “is about”."
+      }
+    },
+    {
+      "id": "s3",
+      "en": [
+        "The house [burned|burnt|was burning|has burned|has been burning|was on fire] [all night|all night long|the whole night|the entire night]."
+      ],
+      "nl": [
+        "Het huis brandde de hele nacht.",
+        "Het huis heeft de hele nacht gebrand.",
+        "De hele nacht heeft het huis gebrand.",
+        "De hele nacht brandde het huis.",
+        "Het huis stond de hele nacht in brand.",
+        "Het huis heeft de hele nacht in brand gestaan."
+      ]
+    },
+    {
+      "id": "s4",
+      "en": [
+        "The oldest woman in the world [has died|died|has passed away|passed away].",
+        "The world's oldest woman [has died|died|has passed away|passed away]."
+      ],
+      "nl": [
+        "De oudste vrouw [van de|ter|op de] wereld is [gestorven|overleden].",
+        "'s Werelds oudste vrouw is [gestorven|overleden]."
+      ]
+    },
+    {
+      "id": "s5",
+      "en": [
+        "[Because of|Due to|Owing to|On account of] the storm, the bridge was [not safe|unsafe]."
+      ],
+      "nl": [
+        "[Vanwege|Door|Wegens] de storm was de brug [niet veilig|onveilig].",
+        "De brug was [vanwege|door|wegens] de storm [niet veilig|onveilig].",
+        "De brug was [niet veilig|onveilig] [vanwege|door|wegens] de storm."
+      ],
+      "tips": {
+        "en-nl": "The verb is the second part of the sentence. So “was” comes straight after “Vanwege de storm”, and before “de brug”."
+      }
+    },
+    {
+      "id": "s6",
+      "en": [
+        "The total number of cases was [low|small]."
+      ],
+      "nl": [
+        "Het [totale|totaal] aantal gevallen was [laag|klein]."
+      ]
+    },
+    {
+      "id": "s7",
+      "en": [
+        "The road was narrow and[, moreover,|, besides,|, furthermore,|, in addition,|, what is more,| also| on top of that] [very|extremely] dangerous."
+      ],
+      "nl": [
+        "De weg was smal en [bovendien|daarnaast|ook|ook nog] [zeer|heel|erg] gevaarlijk."
+      ]
+    },
+    {
+      "id": "s8",
+      "en": [
+        "The population of the village has [changed little|changed very little|not changed much|hardly changed|barely changed|scarcely changed].",
+        "The population of the village [changed little|changed very little|did not change much|hardly changed|barely changed|scarcely changed].",
+        "The village's population has [changed little|changed very little|not changed much|hardly changed|barely changed|scarcely changed].",
+        "The village's population [changed little|changed very little|did not change much|hardly changed|barely changed|scarcely changed]."
+      ],
+      "nl": [
+        "De bevolking van het dorp is [weinig|heel weinig|niet veel|nauwelijks|amper] veranderd."
+      ],
+      "tips": {
+        "en-nl": "“Veranderen” makes its perfect tense with “zijn”, because something becomes different: “is veranderd”. English has “has changed”."
+      }
+    },
+    {
+      "id": "s9",
+      "en": [
+        "[People|They] [expected|were expecting] a [period|time|spell] [with little|of little|with not much|without much] work.",
+        "A [period|time|spell] [with little|of little|with not much|without much] work was expected."
+      ],
+      "nl": [
+        "Men verwachtte een [periode|tijd] met [weinig|niet veel] werk.",
+        "[De mensen|Ze|Zij] verwachtten een [periode|tijd] met [weinig|niet veel] werk.",
+        "[Men heeft|De mensen hebben|Ze hebben|Zij hebben] een [periode|tijd] met [weinig|niet veel] werk verwacht.",
+        "[Men heeft|De mensen hebben|Ze hebben|Zij hebben] een [periode|tijd] verwacht met [weinig|niet veel] werk.",
+        "Er werd een [periode|tijd] met [weinig|niet veel] werk verwacht.",
+        "Er werd een [periode|tijd] verwacht met [weinig|niet veel] werk.",
+        "Een [periode|tijd] met [weinig|niet veel] werk werd verwacht."
+      ],
+      "tips": {
+        "en-nl": "“Men” means people in general, and you meet it mostly in writing. Its verb is singular: “men verwachtte”. You can also say “de mensen”, with the article and a plural verb: “de mensen verwachtten”."
+      }
+    },
+    {
+      "id": "s10",
+      "en": [
+        "The judge [rightly|rightfully|justly|correctly] punished the thief.",
+        "The judge has [rightly|rightfully|justly|correctly] punished the thief.",
+        "The judge was right to punish the thief."
+      ],
+      "nl": [
+        "De rechter heeft de dief terecht gestraft.",
+        "De rechter strafte de dief terecht.",
+        "De rechter heeft terecht de dief gestraft.",
+        "Terecht heeft de rechter de dief gestraft."
+      ]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "There was a big fire in an old hotel in Utrecht last night. There were forty people in the building. A guest saw flames in the kitchen and called for help straight away. Everyone got outside in time and nobody was injured. The street reopened this morning. The hotel will stay closed for another month, because the roof is not safe.",
+      "nl": "In een oud hotel in Utrecht is vannacht een grote brand geweest. In het gebouw waren veertig personen. Een gast zag vlammen in de keuken en belde meteen om hulp. Iedereen kwam op tijd naar buiten en niemand raakte gewond. De straat is vanmorgen weer geopend. Het hotel blijft nog een maand dicht, want het dak is niet veilig."
+    },
+    "question": {
+      "en": "Why is the hotel staying closed?",
+      "nl": "Waarom blijft het hotel dicht?"
+    },
+    "options": {
+      "en": [
+        "The roof is not safe",
+        "The street is closed",
+        "Many guests are injured"
+      ],
+      "nl": [
+        "Het dak is niet veilig",
+        "De straat is dicht",
+        "Veel gasten zijn gewond"
+      ]
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "id": "monastery",
+  "kind": "full",
+  "level": "A2",
+  "topic": "tales",
+  "channel": "stories",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": { "en": "Life in the monastery", "nl": "Het leven in het klooster" },
+  "can": {
+    "en": "I can read about monks and nuns long ago and say what they did.",
+    "nl": "Ik kan lezen over monniken en nonnen van vroeger en zeggen wat ze deden."
+  },
+  "words": [
+    { "concept": "monastery", "pos": "noun", "en": "the monastery, the convent", "nl": "het klooster" },
+    { "concept": "monk", "pos": "noun", "en": "the monk", "nl": "de monnik" },
+    { "concept": "nun", "pos": "noun", "en": "the nun", "nl": "de non" },
+    { "concept": "middle-ages", "pos": "noun", "en": "the Middle Ages", "nl": "de middeleeuwen" },
+    { "concept": "century", "pos": "noun", "en": "the century", "nl": "de eeuw" },
+    { "concept": "inn", "pos": "noun", "en": "the inn", "nl": "de herberg" },
+    { "concept": "beggar", "pos": "noun", "en": "the beggar", "nl": "de bedelaar" },
+    { "concept": "possession", "pos": "noun", "en": "the possession", "nl": "de bezitting" },
+    { "concept": "misery", "pos": "noun", "en": "the misery", "nl": "de ellende" },
+    { "concept": "whisper", "pos": "verb", "en": "to whisper", "nl": "fluisteren" },
+    { "concept": "make-up-verb", "pos": "verb", "en": "to make up", "nl": "verzinnen" },
+    { "concept": "poor", "pos": "adjective", "en": "poor, shabby", "nl": "armoedig" },
+    { "concept": "mysterious", "pos": "adjective", "en": "mysterious", "nl": "geheimzinnig" },
+    { "concept": "because-of-that", "pos": "adverb", "en": "because of that", "nl": "daardoor" },
+    { "concept": "that-adverb", "pos": "adverb", "en": "to that, about that", "nl": "daaraan" },
+    { "concept": "after-conjunction", "pos": "conjunction", "en": "after", "nl": "nadat" },
+    { "concept": "people-noun", "pos": "noun", "en": "the people", "nl": "het volk" },
+    { "concept": "stone", "pos": "adjective", "en": "stone", "nl": "stenen" },
+    { "concept": "servant-noun", "pos": "noun", "en": "the servant", "nl": "de bediende" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["The monks [worked|used to work|would work] in the garden [every|each] day."],
+      "nl": [
+        "De monniken werkten [elke|iedere] dag in de tuin.",
+        "[Elke|Iedere] dag werkten de monniken in de tuin."
+      ],
+      "tips": { "en-nl": "A regular verb gets “-te” in the past after k, p, t, f, s or ch: “werkte”. Other verbs get “-de”: “woonde”. For more than one person, add “-n”." }
+    },
+    {
+      "id": "s2",
+      "en": ["The nun whispered something [in|into] my ear."],
+      "nl": ["De non fluisterde iets in mijn oor.", "De non fluisterde [me|mij] iets in het oor."]
+    },
+    {
+      "id": "s3",
+      "en": ["The servant [lived|was living] in a [shabby|poor] room."],
+      "nl": ["De bediende [woonde|leefde] in een [armoedige kamer|armoedig kamertje]."]
+    },
+    {
+      "id": "s4",
+      "en": ["Eight centuries ago, forty nuns lived here."],
+      "nl": [
+        "Acht eeuwen geleden [woonden|leefden] hier veertig nonnen.",
+        "Acht eeuwen geleden [woonden|leefden] er hier veertig nonnen.",
+        "Hier [woonden|leefden] acht eeuwen geleden veertig nonnen.",
+        "Er [woonden|leefden] hier acht eeuwen geleden veertig nonnen."
+      ]
+    },
+    {
+      "id": "s5",
+      "en": ["The monks built a stone wall [around|round] the garden."],
+      "nl": [
+        "De monniken bouwden een stenen muur [om|rond|rondom] de tuin.",
+        "De monniken bouwden een stenen muur om de tuin heen.",
+        "De monniken bouwden een muur van steen [om|rond|rondom] de tuin."
+      ]
+    },
+    {
+      "id": "s6",
+      "en": ["In the Middle Ages, the {common|ordinary} people lived in misery."],
+      "nl": [
+        "In de middeleeuwen [leefde het volk|leefden de mensen] in ellende.",
+        "[Het volk leefde|De mensen leefden] in de middeleeuwen in ellende."
+      ]
+    },
+    {
+      "id": "s7",
+      "en": [
+        "The inn was full, and [because of that|as a result|so|therefore|that's why] the beggar slept [outside|outdoors].",
+        "The inn was full, so the beggar slept [outside|outdoors].",
+        "The inn was full, and the beggar slept [outside|outdoors] [because of that|as a result]."
+      ],
+      "nl": [
+        "De herberg [was|zat] vol en [daardoor|daarom|hierdoor|dus] sliep de bedelaar buiten.",
+        "De herberg [was|zat] vol en de bedelaar sliep [daardoor|daarom|hierdoor|dus] buiten.",
+        "De herberg [was|zat] vol, dus [de bedelaar sliep|sliep de bedelaar] buiten.",
+        "De herberg [was|zat] vol, waardoor de bedelaar buiten sliep."
+      ],
+      "tips": { "en-nl": "When “daardoor” comes first, the verb comes next and the person after it: “daardoor sliep de bedelaar”." }
+    },
+    {
+      "id": "s8",
+      "en": [
+        "The mysterious guest [quickly had to|had to quickly] [make up|invent|think up|think of|come up with] a name.",
+        "The mysterious guest had to [make up|invent|think up|think of|come up with] a name [quickly|fast]."
+      ],
+      "nl": ["De [geheimzinnige|mysterieuze] gast moest [snel|vlug|gauw] een naam [verzinnen|bedenken]."]
+    },
+    {
+      "id": "s9",
+      "en": ["The monk had to [keep|be|stay|remain] [silent|quiet], and {he} [stuck|kept] to [that|it]."],
+      "nl": ["De monnik moest [zwijgen|stil zijn|stil blijven] en {hij} hield zich [daaraan|eraan]."],
+      "tips": { "en-nl": "“Zich houden aan” is “to stick to”. Dutch does not say “aan dat” for a thing. It makes one word: “daaraan”." }
+    },
+    {
+      "id": "s10",
+      "en": ["After the count [died|had died|passed away|had passed away], the countess gave her [possessions|belongings] to the [monastery|convent]."],
+      "nl": [
+        "Nadat de graaf [stierf|overleed|was gestorven|gestorven was|was overleden|overleden was], gaf de gravin haar [bezittingen|spullen] aan het klooster.",
+        "De gravin gaf haar [bezittingen|spullen] aan het klooster nadat de graaf [stierf|overleed|was gestorven|gestorven was|was overleden|overleden was]."
+      ],
+      "tips": { "en-nl": "“Nadat” sends its verb to the end. The next part of the sentence then starts with its own verb: “gaf de gravin”." }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Long ago, Sister Roos lived in a convent by the sea. Every day she cooked soup for the beggars. One evening, a mysterious man knocked on the door. He was wet and hungry. Roos gave him soup and a cup of warm milk. The man thanked her and whispered: “I will not forget this.” The next morning he was gone. In his cup, Roos found a gold ring.",
+      "nl": "Lang geleden woonde zuster Roos in een klooster aan zee. Elke dag kookte ze soep voor de bedelaars. Op een avond klopte een geheimzinnige man op de deur. Hij was nat en had honger. Roos gaf hem soep en een beker warme melk. De man bedankte haar en fluisterde: “Ik zal dit niet vergeten.” De ochtend daarna was hij weg. In zijn beker vond Roos een gouden ring."
+    },
+    "question": { "en": "What did Roos find in the man's cup?", "nl": "Wat vond Roos in de beker van de man?" },
+    "options": {
+      "en": ["A gold ring", "A silver coin", "A small key"],
+      "nl": ["Een gouden ring", "Een zilveren munt", "Een kleine sleutel"]
+    }
+  }
+}

@@ -1,0 +1,900 @@
+{
+ "list": "faces",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "meeting",
+  "channel": "speech",
+  "title": {
+   "en": "A face in the crowd",
+   "nl": "Een gezicht in de menigte"
+  },
+  "can": {
+   "en": "I can describe a face and say whom it looks like.",
+   "nl": "Ik kan een gezicht beschrijven en zeggen op wie iemand lijkt."
+  },
+  "grammar": "Two adjectives before a noun, and “een man met een baard”.",
+  "words": [
+   {
+    "concept": "face",
+    "pos": "noun",
+    "en": "the face",
+    "nl": "het gezicht"
+   },
+   {
+    "concept": "nose",
+    "pos": "noun",
+    "en": "the nose",
+    "nl": "de neus"
+   },
+   {
+    "concept": "ear",
+    "pos": "noun",
+    "en": "the ear",
+    "nl": "het oor"
+   },
+   {
+    "concept": "mouth",
+    "pos": "noun",
+    "en": "the mouth",
+    "nl": "de mond"
+   },
+   {
+    "concept": "lip",
+    "pos": "noun",
+    "en": "the lip",
+    "nl": "de lip"
+   },
+   {
+    "concept": "chin",
+    "pos": "noun",
+    "en": "the chin",
+    "nl": "de kin"
+   },
+   {
+    "concept": "cheek",
+    "pos": "noun",
+    "en": "the cheek",
+    "nl": "de wang"
+   },
+   {
+    "concept": "forehead",
+    "pos": "noun",
+    "en": "the forehead",
+    "nl": "het voorhoofd"
+   },
+   {
+    "concept": "beard",
+    "pos": "noun",
+    "en": "the beard",
+    "nl": "de baard"
+   },
+   {
+    "concept": "neck",
+    "pos": "noun",
+    "en": "the neck, the throat",
+    "nl": "de hals"
+   },
+   {
+    "concept": "plait",
+    "pos": "noun",
+    "en": "the plait",
+    "nl": "de vlecht"
+   },
+   {
+    "concept": "scar",
+    "pos": "noun",
+    "en": "the scar",
+    "nl": "het litteken"
+   },
+   {
+    "concept": "gentleman",
+    "pos": "noun",
+    "en": "the gentleman",
+    "nl": "de heer"
+   },
+   {
+    "concept": "lady",
+    "pos": "noun",
+    "en": "the lady",
+    "nl": "de dame"
+   },
+   {
+    "concept": "recognise",
+    "pos": "verb",
+    "en": "to recognise",
+    "nl": "herkennen"
+   },
+   {
+    "concept": "bald",
+    "pos": "adjective",
+    "en": "bald",
+    "nl": "kaal"
+   },
+   {
+    "concept": "pale",
+    "pos": "adjective",
+    "en": "pale",
+    "nl": "bleek"
+   },
+   {
+    "concept": "thin",
+    "pos": "adjective",
+    "en": "thin",
+    "nl": "dun"
+   },
+   {
+    "concept": "round",
+    "pos": "adjective",
+    "en": "round",
+    "nl": "rond"
+   },
+   {
+    "concept": "strange-adjective",
+    "pos": "adjective",
+    "en": "strange, odd",
+    "nl": "raar"
+   },
+   {
+    "concept": "nowhere",
+    "pos": "adverb",
+    "en": "nowhere",
+    "nl": "nergens"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "opus",
+  "judge": "sonnet"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "opus",
+   "tokens": 96327,
+   "seconds": 75,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 50539,
+   "seconds": 50,
+   "prompt": 4,
+   "with": [
+    "newhome",
+    "schoolletter",
+    "lost",
+    "theft",
+    "weather",
+    "dinner",
+    "jobsearch",
+    "myself",
+    "doctor"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 50235,
+   "seconds": 46,
+   "prompt": 4,
+   "with": [
+    "newhome",
+    "schoolletter",
+    "lost",
+    "theft",
+    "weather",
+    "dinner",
+    "jobsearch",
+    "myself",
+    "doctor"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 17425,
+   "seconds": 9,
+   "prompt": 4,
+   "with": [
+    "newhome",
+    "schoolletter",
+    "lost",
+    "jobsearch",
+    "weather",
+    "dinner"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 17555,
+   "seconds": 10,
+   "prompt": 4,
+   "with": [
+    "newhome",
+    "schoolletter",
+    "lost",
+    "jobsearch",
+    "weather",
+    "dinner"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 12736,
+   "seconds": 5,
+   "prompt": 4,
+   "with": [
+    "dinner",
+    "newhome",
+    "lost",
+    "weather"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 12845,
+   "seconds": 6,
+   "prompt": 4,
+   "with": [
+    "dinner",
+    "newhome",
+    "lost",
+    "weather"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 2811,
+   "seconds": 3,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "castle",
+    "because",
+    "dinner",
+    "love",
+    "tears",
+    "marsh",
+    "hallway",
+    "visit",
+    "yesterday",
+    "backhome",
+    "myself",
+    "jobsearch",
+    "schoolletter",
+    "newhome",
+    "farm",
+    "zoo",
+    "body",
+    "character",
+    "trouble",
+    "caliph"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 2722,
+   "seconds": 2,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "castle",
+    "because",
+    "dinner",
+    "love",
+    "tears",
+    "marsh",
+    "hallway",
+    "visit",
+    "yesterday",
+    "backhome",
+    "myself",
+    "jobsearch",
+    "schoolletter",
+    "newhome",
+    "farm",
+    "zoo",
+    "body",
+    "character",
+    "trouble",
+    "caliph"
+   ]
+  }
+ ],
+ "items": {
+  "w:face": {
+   "tries": [
+    {
+     "hash": "cbd5e9ee603b4227",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:nose": {
+   "tries": [
+    {
+     "hash": "8fb4245951aa5a59",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:ear": {
+   "tries": [
+    {
+     "hash": "ed0aa04d342e33a3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:mouth": {
+   "tries": [
+    {
+     "hash": "03e3e97ea0e31195",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:lip": {
+   "tries": [
+    {
+     "hash": "c05752e5a2ed191f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:chin": {
+   "tries": [
+    {
+     "hash": "02cd677f5a1be1b2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:cheek": {
+   "tries": [
+    {
+     "hash": "4d0b63c3ecd1e177",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:forehead": {
+   "tries": [
+    {
+     "hash": "d218b0ded5cfbc05",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:beard": {
+   "tries": [
+    {
+     "hash": "7189068e70051b85",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:neck": {
+   "tries": [
+    {
+     "hash": "13147479d91f7c33",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yynyn",
+       "reason": "“the throat” is misleading for “de hals”: the throat is “de keel”. The English must be “the neck”."
+      },
+      "b": {
+       "marks": "yynyn",
+       "reason": "“the throat” is wrong or misleading for “de hals”: the throat is “de keel”; it should be “the neck”."
+      }
+     }
+    },
+    {
+     "hash": "7f7d10e4a4343d2c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:plait": {
+   "tries": [
+    {
+     "hash": "56f5d794e81160a9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:scar": {
+   "tries": [
+    {
+     "hash": "3cf490c910ad6716",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:gentleman": {
+   "tries": [
+    {
+     "hash": "0b4b631854309e0d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:lady": {
+   "tries": [
+    {
+     "hash": "eaaa1f4cffa87028",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:recognise": {
+   "tries": [
+    {
+     "hash": "a704af22da76f91d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:bald": {
+   "tries": [
+    {
+     "hash": "c139630ac82fffed",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:pale": {
+   "tries": [
+    {
+     "hash": "3603c97491e52056",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:thin": {
+   "tries": [
+    {
+     "hash": "7ff89ea291d7ec9f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:round": {
+   "tries": [
+    {
+     "hash": "c9f300a6a36f39ae",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:strange-adjective": {
+   "tries": [
+    {
+     "hash": "2086477471180c42",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:nowhere": {
+   "tries": [
+    {
+     "hash": "eb8e26b79f622e32",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "9d194890efe7681a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "db41f064c86b3c36",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "cbb5e67d4fbca137",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "1ffd4eb9c274e062",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "nyyyy",
+       "reason": "The tip “With two adjectives before a noun, both take -e” is false as a rule (“een klein rond litteken”); it must be limited to de-words, plurals and definite nouns."
+      }
+     }
+    },
+    {
+     "hash": "795749d3f176eb06",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The English accepts “man”, but the Dutch lacks “De kale man heeft een grote rode neus”, which many natives would give first."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "English accepts “man” as well as “gentleman”, but Dutch accepts only “heer|meneer”; “De kale man heeft een grote rode neus” is missing."
+      }
+     }
+    },
+    {
+     "hash": "e47c1f8736882122",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The English accepts only “gentleman”, but “The bald man has a big red nose” must also be accepted: it is what many natives would give first, above all for “meneer”."
+      }
+     }
+    },
+    {
+     "hash": "fc34d6fee542a9be",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "49a782afd60f0972",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "4014c0ad41425fd1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "9ca0b7fe5e354819",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "40eccbfcb28c2a7f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "f7bfca629db2742d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "5f2caf34cd252765",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "0090d01ed8d10d36",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "s4",
+   "life": 1,
+   "text": "A sentence pair. Level A2, channel speech.\nDutch:\n  - De kale [heer|meneer] heeft een grote rode neus.\nEnglish:\n  - The bald [gentleman|man] [has|has got] a [big|large] red nose.\nTip for the learner: Before a “de” word, both adjectives take -e: “een grote rode neus”. “Kaal” loses an “a” in “kale”, but the sound stays long.",
+   "reasons": [
+    "The English accepts “man”, but the Dutch lacks “De kale man heeft een grote rode neus”, which many natives would give first.",
+    "English accepts “man” as well as “gentleman”, but Dutch accepts only “heer|meneer”; “De kale man heeft een grote rode neus” is missing."
+   ]
+  }
+ ]
+}

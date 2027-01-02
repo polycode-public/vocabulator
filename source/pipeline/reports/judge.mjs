@@ -25,9 +25,9 @@ export function prompt() {
 export const mayJudge = (all, version, model = MODEL) => (all.filter(s => s.role === 'reports' && s.prompt === version && s.model === model).at(-1)?.share ?? 0) >= NEEDED;
 
 /** Writes one file for each agent, with at most 30 groups. `groups` is a Map from a name to what the judge gets. */
-export function makeTasks(groups, dir) {
+export function makeTasks(groups, dir, seed = '') {
   mkdirSync(dir, { recursive: true, mode: 0o700 }); chmodSync(dir, 0o700);
-  const { text, version } = prompt(), names = mixed([...groups.keys()], `v${version}`), tasks = [];
+  const { text, version } = prompt(), names = mixed([...groups.keys()], `v${version}${seed}`), tasks = [];
   for (let i = 0; i < names.length; i += MOST) {
     const own = names.slice(i, i + MOST), name = `task-${hashOf([version, ...own]).slice(0, 10)}`, file = join(dir, `${name}.md`), out = join(dir, `${name}-verdicts.json`), write = (f, s) => writeFileSync(f, s, { mode: 0o600 });
     rmSync(out, { force: true });
@@ -55,12 +55,12 @@ export function readVerdicts(text, names) {
   return new Map(names.map((n, i) => [n, got.get(ids[i])]));
 }
 // → the verdicts of a task, or null while its agent is at work.
-function take(dir, task, again) {
+export function take(dir, task, again) {
   const file = join(dir, `${task.name}.md`), out = join(dir, `${task.name}-verdicts.json`);
   if (!existsSync(out)) { if (again) say(file); else console.log(`AT WORK: the judge of ${task.groups.length} groups, ${task.name}. If it stopped with no answer, start it again with --again.`); return null; }
   try { return readVerdicts(readFileSync(out, 'utf8'), task.groups); } catch (error) { rmSync(out); console.log(`${task.name}: ${error.message}. Its file is gone, so that judge starts again.`); say(file); return null; }
 }
-const say = file => console.log(`START an agent: judge of reports, model ${MODEL}, with a clean context. Its whole prompt: “Read ${file} and do what it says.”`);
+export const say = file => console.log(`START an agent: judge of reports, model ${MODEL}, with a clean context. Its whole prompt: “Read ${file} and do what it says.”`);
 
 export function next({ queue = QUEUE, again = false } = {}) {
   const dir = join(queue, 'tasks'), judge = join(queue, 'judge'), { version } = prompt();

@@ -21,7 +21,8 @@ export function parse(text) { let i = 0; const bad = m => { throw SyntaxError(`$
   function argument() { const arg = word(); if (text[i] === '}') { i++; return { arg }; } take(','); const type = word(); if (type !== 'plural' && type !== 'select') bad(`"${type}" is not a type that the app knows`); take(','); const forms = {}; space();
     while (i < text.length && text[i] !== '}') { const k = word(); take('{'); forms[k] = parts(type === 'plural' ? arg : null, true); take('}'); space(); } take('}'); if (!forms.other) bad('the form "other" is missing'); return { arg, type, forms }; }
   return parts(null, false); }
-const write = (parts, v, tag) => parts.map(p => { if (typeof p === 'string') return p; if (p.hash) return new Intl.NumberFormat(tag).format(v[p.hash]); const x = v[p.arg]; if (!p.type) return x ?? `{${p.arg}}`;
-  return write(p.forms[p.type === 'plural' ? `=${x}` : x] ?? (p.type === 'plural' ? p.forms[new Intl.PluralRules(tag).select(x)] : undefined) ?? p.forms.other, v, tag); }).join('');
+const tools = new Map(), tool = (what, tag) => { const k = `${what} ${tag}`; if (!tools.has(k)) tools.set(k, new Intl[what](tag)); return tools.get(k); }; // one of these takes longer to make than a text to write
+const write = (parts, v, tag) => parts.map(p => { if (typeof p === 'string') return p; if (p.hash) return tool('NumberFormat', tag).format(v[p.hash]); const x = v[p.arg]; if (!p.type) return x ?? `{${p.arg}}`;
+  return write(p.forms[p.type === 'plural' ? `=${x}` : x] ?? (p.type === 'plural' ? p.forms[tool('PluralRules', tag).select(x)] : undefined) ?? p.forms.other, v, tag); }).join('');
 const read = {}; // the texts that were asked for, parsed
 export const make = l => (k, v = {}) => { const from = files[l]?.text[k] !== undefined ? l : 'en', s = files[from].text[k]; if (s === undefined) return k; return write(read[`${from} ${k}`] ??= parse(s), v, files[from].tag); };

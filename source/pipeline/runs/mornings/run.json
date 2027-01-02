@@ -1,0 +1,729 @@
+{
+ "list": "mornings",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "housing",
+  "channel": "speech",
+  "title": {
+   "en": "A busy morning",
+   "nl": "Een drukke ochtend"
+  },
+  "can": {
+   "en": "I can say what I do before I leave the house, step by step.",
+   "nl": "Ik kan stap voor stap zeggen wat ik doe voordat ik de deur uit ga."
+  },
+  "grammar": "Verbs with a part that splits: “Ik sta op”, “ik moet opstaan”, “ik ben opgestaan”.",
+  "words": [
+   {
+    "concept": "breakfast",
+    "pos": "noun",
+    "en": "the breakfast",
+    "nl": "het ontbijt"
+   },
+   {
+    "concept": "have-breakfast",
+    "pos": "verb",
+    "en": "to have breakfast",
+    "nl": "ontbijten"
+   },
+   {
+    "concept": "tooth",
+    "pos": "noun",
+    "en": "the tooth",
+    "nl": "de tand"
+   },
+   {
+    "concept": "key",
+    "pos": "noun",
+    "en": "the key",
+    "nl": "de sleutel"
+   },
+   {
+    "concept": "clock",
+    "pos": "noun",
+    "en": "the clock",
+    "nl": "de klok"
+   },
+   {
+    "concept": "quarter-of-an-hour",
+    "pos": "noun",
+    "en": "the quarter of an hour",
+    "nl": "het kwartier"
+   },
+   {
+    "concept": "half-hour",
+    "pos": "noun",
+    "en": "the half hour",
+    "nl": "het halfuur"
+   },
+   {
+    "concept": "working-day",
+    "pos": "noun",
+    "en": "the working day",
+    "nl": "de werkdag"
+   },
+   {
+    "concept": "dress-verb",
+    "pos": "verb",
+    "en": "to dress, to get dressed",
+    "nl": "aankleden"
+   },
+   {
+    "concept": "get-ready",
+    "pos": "verb",
+    "en": "to get ready, to prepare",
+    "nl": "klaarmaken"
+   },
+   {
+    "concept": "eat-up",
+    "pos": "verb",
+    "en": "to eat up",
+    "nl": "opeten"
+   },
+   {
+    "concept": "take-with-you",
+    "pos": "verb",
+    "en": "to take with you",
+    "nl": "meenemen"
+   },
+   {
+    "concept": "hurry-up",
+    "pos": "verb",
+    "en": "to hurry up",
+    "nl": "opschieten"
+   },
+   {
+    "concept": "open-verb",
+    "pos": "verb",
+    "en": "to open",
+    "nl": "opendoen"
+   },
+   {
+    "concept": "in-the-morning-adverb",
+    "pos": "adverb",
+    "en": "in the morning",
+    "nl": "’s ochtends"
+   },
+   {
+    "concept": "tomorrow-morning",
+    "pos": "adverb",
+    "en": "tomorrow morning",
+    "nl": "morgenochtend"
+   },
+   {
+    "concept": "again-adverb",
+    "pos": "adverb",
+    "en": "again, already",
+    "nl": "alweer"
+   },
+   {
+    "concept": "before",
+    "pos": "conjunction",
+    "en": "before",
+    "nl": "voordat"
+   },
+   {
+    "concept": "before-that",
+    "pos": "adverb",
+    "en": "before that",
+    "nl": "daarvoor"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "opus",
+  "judge": "sonnet"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "opus",
+   "tokens": 103291,
+   "seconds": 100,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29247,
+   "seconds": 21,
+   "prompt": 4,
+   "with": [
+    "because",
+    "myself"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 30420,
+   "seconds": 24,
+   "prompt": 4,
+   "with": [
+    "because",
+    "myself"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 2668,
+   "seconds": 2,
+   "prompt": 4,
+   "with": [
+    "kitchen",
+    "doctor",
+    "worktask",
+    "myself",
+    "because"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 2620,
+   "seconds": 2,
+   "prompt": 4,
+   "with": [
+    "kitchen",
+    "doctor",
+    "worktask",
+    "myself",
+    "because"
+   ]
+  }
+ ],
+ "items": {
+  "w:breakfast": {
+   "tries": [
+    {
+     "hash": "6801e562e0d4a769",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:have-breakfast": {
+   "tries": [
+    {
+     "hash": "2cdb88adacca5b54",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:tooth": {
+   "tries": [
+    {
+     "hash": "45d065dabaf0a4c2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:key": {
+   "tries": [
+    {
+     "hash": "66709afe79bc78a5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:clock": {
+   "tries": [
+    {
+     "hash": "5dadfcabcbb8bcb5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:quarter-of-an-hour": {
+   "tries": [
+    {
+     "hash": "ab7f5ed4ff8a6513",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:half-hour": {
+   "tries": [
+    {
+     "hash": "410359fa756e8cc1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:working-day": {
+   "tries": [
+    {
+     "hash": "ca47d42836c63a32",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:dress-verb": {
+   "tries": [
+    {
+     "hash": "fcb95c48451e4880",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:get-ready": {
+   "tries": [
+    {
+     "hash": "cca26e4a1ec59d41",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:eat-up": {
+   "tries": [
+    {
+     "hash": "2e8b014778eadb55",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:take-with-you": {
+   "tries": [
+    {
+     "hash": "c8f1159fecf5a498",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:hurry-up": {
+   "tries": [
+    {
+     "hash": "19e53d39adb33cdb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:open-verb": {
+   "tries": [
+    {
+     "hash": "365b824e013cbb0e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:in-the-morning-adverb": {
+   "tries": [
+    {
+     "hash": "4d4a5c79363d487c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:tomorrow-morning": {
+   "tries": [
+    {
+     "hash": "d19f720f412605e6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:again-adverb": {
+   "tries": [
+    {
+     "hash": "b6ad74479761ce04",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:before": {
+   "tries": [
+    {
+     "hash": "687121424822cda2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:before-that": {
+   "tries": [
+    {
+     "hash": "669aba186b8db37f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "66fa1691c87b8f2b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The accepted “we're too late” is wrong after “Hurry up”, because in English it means the chance is gone; only “we're late” or “we're running late” fit."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "27ec902088d749ba",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "c1336c0a819c2f52",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "043276fe67b25014",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "Dutch accepts “Ik ga eerst het raam opendoen”, but the English lacks “I'm going to open”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "5abee75339eb051b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "57869a1012444195",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "Dutch accepts “Ik ga … meenemen”, but the English lacks “I'm going to take” and “I'm going to bring”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "35291fcba708dfb1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "209a692b17492d0f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "647761afe55c8943",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "033881018918392b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "4d0b2df0007655b3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "1bc0bf48f95a35f7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "2ae00b20b2b63d7c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "92ac500720310416",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

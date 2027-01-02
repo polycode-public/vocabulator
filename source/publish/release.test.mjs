@@ -35,7 +35,7 @@ const live = async root => Object.fromEntries(await Promise.all((await filesIn(r
 
 test('packs go first, then the other files, then the catalogue, then the copy for the way back', async () => {
   const store = watched(await folder()), from = await site(1, ['one', 'two']);
-  assert.deepEqual(await publish(store, from, A), { added: 2, files: 5 });
+  assert.deepEqual(await publish(store, from, A), { added: 2, files: 5, large: 0 });
   const names = store.calls.map(c => c[0] === 'copy' ? c[2] : c[1]), files = ['app.js', 'index.html', 'partners/index.html', 'zoo.css', 'catalogue.json'];
   assert.ok(names.slice(0, 2).every(n => n.startsWith('packs/')));
   assert.deepEqual(names.slice(2), [...files, ...files.map(f => `releases/${A}/${f}`), `releases/${A}/files.json`, files]);
@@ -181,7 +181,8 @@ test('only a release that is there can be recorded as good', async () => {
 });
 
 test('the three programs publish, record and restore a folder', async () => {
-  const root = await folder(), node = (file, args, SITE_DIR) => promisify(execFile)(process.execPath, [fileURLToPath(new URL(file, import.meta.url)), ...args], { env: { ...process.env, STORE_DIR: root, SITE_DIR } });
+  const root = await folder(), LARGE_MANIFEST = join(await folder(), 'manifest.json'), node = (file, args, SITE_DIR) => promisify(execFile)(process.execPath, [fileURLToPath(new URL(file, import.meta.url)), ...args], { env: { ...process.env, STORE_DIR: root, SITE_DIR, LARGE_MANIFEST } });
+  await writeFile(LARGE_MANIFEST, '[]');
   await node('publish.mjs', [A], await site(1, ['one'])); await node('good.mjs', [A]);
   const before = await live(root);
   await node('publish.mjs', [B], await site(2, ['two']));
