@@ -21,6 +21,7 @@ test('each page names its language, leads to the other three, and a translation 
     assert.ok(html.includes(`<html lang="${PAGES[l].tag}">`), l);
     assert.deepEqual([...html.matchAll(/hreflang="([^"]+)"/g)].map(m => m[1]), UI.filter(x => x !== l).map(x => PAGES[x].tag));
     assert.equal(html.includes('id="counts"'), l !== 'en', `${page} ${l}`);
+    assert.ok(html.includes(`<span class="preview">${make(l)('preview')}</span>`), `${page} ${l}: the mark of the preview is that of the app`);
     assert.equal(html.includes(`<title>${html.slice(html.indexOf('<h1>') + 4, html.indexOf('</h1>'))}: Polycode Vocabulator</title>`), true, `${page} ${l}`); }
 });
 test('the privacy page names the buttons and the pages of the app as the app does, in each language', () => {

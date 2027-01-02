@@ -107,6 +107,11 @@ test('Storage shows the sound and removes it, and a lesson that waited for it go
   await page.locator('#pl').waitFor();
   await view(page, 'storage');
   assert.match(await page.locator('.parts').innerText(), new RegExp(`${en('st_audio')}: \\d+ kB`));
+  const kilobytes = text => [...text.matchAll(/(\d+) kB/g)].map(m => +m[1]), list = await page.locator('#kept .li').filter({ has: page.locator('[data-d=hello]') }).innerText(), [text, sound] = kilobytes(list);
+  const files = JSON.parse(readFileSync(join(s.folder, 'catalogue.json'), 'utf8')).hasPart.find(l => l.identifier === 'hello').encoding, size = of => Math.round(of.reduce((n, e) => n + e.contentSize, 0) / 1e3), isText = e => /^lexicon-(en-GB|nl-NL)|^items-en-GB-nl-NL/.test(e.name);
+  assert.equal(text, size(files.filter(isText)), 'the size of a list is that of its text'); assert.equal(sound, size(files.filter(e => e.name.startsWith('audio')))); assert.ok(list.includes(`${en('st_audio')} ${sound} kB`), list);
+  assert.equal(await page.locator('#kept .li').filter({ hasText: en('st_audio') }).count(), 1, 'the sound stands there one time');
+  const [whole] = (await page.locator('h1').innerText()).match(/[\d.]+ [kM]B/), parts = kilobytes((await page.locator('.parts').innerText())); assert.ok(Math.abs(parts.reduce((a, n) => a + n, 0) - (whole.endsWith('MB') ? parseFloat(whole) * 1e3 : parseFloat(whole))) <= (whole.endsWith('MB') ? 51 : 2), `${whole} and ${parts}`);
   await page.locator('[data-d="-audio"]').click();
   await page.locator('[data-d="-audio"]').waitFor({ state: 'detached' });
   await view(page, 'learn');

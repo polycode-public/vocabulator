@@ -160,7 +160,7 @@ export function mark(answer, patterns, { side, lang, words = [] }) {
   const known = new Set([...words.map(w => strip(norm(w))), ...F.small, ...F.hard, ...F.persons.keys(), ...F.pointers.keys(), ...F.real]);
   let best = null;
   all.forEach((x, i) => { for (const t of [g, mend(ws, want[i], lang, known)]) if (t) { const r = align(t, want[i]); if (!best || r.cost < best.cost) best = { ...r, best: x }; } });
-  const off = best.pairs.filter(p => !same(p)), out = (res, why) => ({ res, why, best: best.best, pairs: shown(best.pairs) });
+  const off = best.pairs.filter(p => !same(p)), out = (res, why, x = best.best) => ({ res, why, best: lang === 'fr' ? x : x.replace(/ (?=[.,;:!?])/g, ''), pairs: shown(best.pairs) });
 
   if (side === 'h') {
     const slip = (a, b) => a.k === b.k || (!a.hard && !b.hard && dist(a.k, b.k) <= (b.k.length >= 7 ? 2 : b.k.length >= 4 ? 1 : 0)), apart = new Set(F.idioms.map(p => p[1]).filter(b => new RegExp(`[,.;:!?]\\s*${b}(?!\\p{L})`, 'iu').test(answer))); let fits = false; // "thanks you" is a slip of "thank you", and "thanks, you" is not
@@ -169,7 +169,7 @@ export function mark(answer, patterns, { side, lang, words = [] }) {
       for (const t of [tokens(typed, lang, true), mend(typed, e, lang, known)]) { if (!t) continue; const a = article(t, e, F), G = meaning(a, F, apart), left = [...G.words];
         const every = E.words.every(w => { const i = left.findIndex(v => slip(v, w)); return i >= 0 && left.splice(i, 1); });
         const inOrder = G.words.length === E.words.length && G.words.every((w, i) => slip(w, E.words[i]));
-        if (every && !left.length && need.every(n => has(a.map(t => t.k), n, F)) && (E.words.length || equal(a, e)) && samePersons(G.persons, E.persons, inOrder, F.verbs.size > 0)) return { ...out('ok', 'meaning'), best: x };
+        if (every && !left.length && need.every(n => has(a.map(t => t.k), n, F)) && (E.words.length || equal(a, e)) && samePersons(G.persons, E.persons, inOrder, F.verbs.size > 0)) return out('ok', 'meaning', x);
         fits ||= restFits(G, E, slip, F.verbs.size > 0); }
     }
     // "firm" is for whoever may turn a no into a yes: a number, a negation or a question word differs, whatever the reason that the learner reads.

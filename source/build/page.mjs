@@ -20,5 +20,5 @@ export const shell = ({ title, body, description = '', url = '', up = '', css = 
 ${body}
 </main></body></html>
 `;
-const TABLES = '.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-top:1px solid var(--line)}code{overflow-wrap:anywhere}';
+const TABLES = '.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-top:1px solid var(--line)}code{overflow-wrap:anywhere}@media(max-width:30em){th,td{hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:8 3 3}}';
 export const page = md => shell({ title: md.match(/^# (.+)$/m)[1], body: blocks(md), css: TABLES });

@@ -36,6 +36,6 @@ export const test = base.extend({
 export async function checkPage(page) {
   const text = `${await page.title()}\n${await page.locator('body').innerText()}`;
   expect(text, `text of ${page.url()}`).not.toMatch(/\bundefined\b/);
-  if (!PROTOTYPE) await expect(page.getByText(/\bPreview\b/).filter({ visible: true }).first(), `"Preview" mark on ${page.url()}`).toBeVisible();
+  if (!PROTOTYPE) await expect(page.getByText(/\b(Preview|Versión preliminar|Préversion)\b/).filter({ visible: true }).first(), `"Preview" mark on ${page.url()}`).toBeVisible();
 }
 export { expect };

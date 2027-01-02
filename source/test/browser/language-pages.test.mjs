@@ -62,3 +62,11 @@ test('Share has no heading for a code when there is no code, and its other ways 
   await first.getByRole('heading', { name: en('sh_qrh'), exact: true }).waitFor();
   assert.equal(await first.locator('.wayqr .qr').count(), 1);
 });
+
+test('at 320 pixels the tables of the pages fit in each language, with hyphens in long words', async t => {
+  const { page } = await device(t, s, { width: 320 });
+  for (const name of ['privacy', 'accessibility']) for (const l of UI) {
+    await page.goto(`${s.url}${l === 'en' ? name : `${name}.${l}`}.html`);
+    assert.deepEqual(await page.locator('.scroll').evaluateAll(all => all.map(d => d.scrollWidth - d.clientWidth).filter(Boolean)), [], `${name} ${l}`);
+  }
+});
