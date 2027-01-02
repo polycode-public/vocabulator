@@ -18,5 +18,7 @@ export function labelled(fixes = corrections()) {
     const many = c.reports.length >= COMMON;
     out.push({ id: c.id, outcome: 'accept', of, question: many ? base : { ...base, [side]: [...base[side], c.answer] }, answer: c.answer, ...(many ? { key: { kind: 'a common answer that is missing', marks: [5] } } : {}) });
   }
-  return out;
+  // Two courses can share a question, such as English to Dutch and Dutch to English. A judge reads both languages at once, so it is one case.
+  const same = x => JSON.stringify([x.outcome, x.question, x.key]);
+  return out.filter((x, i) => out.findIndex(y => same(y) === same(x)) === i);
 }

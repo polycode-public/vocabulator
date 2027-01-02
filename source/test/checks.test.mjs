@@ -1,11 +1,13 @@
 // The checks by code: each one passes the lists that are there, and one planted fault of its kind fails it with a message that names the place.
 import { test } from 'node:test'; import assert from 'node:assert/strict'; import { execFileSync } from 'node:child_process'; import { readFileSync } from 'node:fs'; import { fileURLToPath } from 'node:url';
-import { CHECKS, checkOne, context, lemmas } from '../pipeline/checks.mjs'; import { shapeOf } from '../pipeline/shape.mjs'; import { lists } from '../build/content.mjs'; import { itemsOf } from '../build/qti.mjs';
+import { CHECKS, checkOne, context, lemmas } from '../pipeline/checks.mjs'; import { shapeOf } from '../pipeline/shape.mjs'; import { lists } from '../build/content.mjs'; import { itemsOf } from '../build/qti.mjs'; import { expand } from '../app/core.js';
 const c = context(), of = id => structuredClone(lists.find(l => l.id === id)), json = p => JSON.parse(readFileSync(new URL('../' + p, import.meta.url), 'utf8'));
 const seed = (check, id, f, want, others = lists) => { const l = of(id); f(l); const out = checkOne(l, others.map(o => o.id === id ? l : o), c, [check]).map(x => x.message); assert.ok(out.some(m => m.startsWith(`${id}.json: `) && want.every(w => m.includes(w))), `${check} wants ${want.join(' + ')}\n  got ${out.join('\n  ') || 'nothing'}`); };
 
 test('each list passes each check', () => { for (const l of lists) assert.deepEqual(checkOne(l, lists, c).map(f => f.message), []); });
 test('each exception has its reason, and each one of a published list is still needed', () => { const e = json('content/exceptions.json'); for (const group of Object.values(e)) for (const [k, why] of Object.entries(group)) assert.ok(why.length > 5, k); const open = { ...c, except: { ...c.except, published: {} } }, now = new Set(lists.flatMap(l => checkOne(l, lists, open).map(f => `${l.id} ${f.check} ${f.place}`))); for (const k of Object.keys(e.published)) assert.ok(now.has(k), `${k} is no fault any more`); for (const k of now) assert.ok(e.published[k], k); });
+
+test('an accepted answer that stays with a fault is still accepted', () => { assert.ok(json('content/exceptions.json').answers['client s3']); assert.ok(of('client').sents.find(s => s.id === 's3').t.nl.flatMap(expand).includes('Dank u wel voor je antwoord')); });
 
 test('QTI: an item with a shape that the official schema has not accepted, or with wrong XML, is a fault', () => { const bare = { ...c, shapes: new Set() }; assert.match(checkOne(of('market'), lists, bare, ['qti'])[0].message, /market\.json: market-s1-write\.xml \(en-nl\) has a shape that the official QTI 3\.0 schema has not checked/);
   seed('qti', 'market', l => { l.sents[0].id = 's 1'; }, ['market-s 1-write.xml', 'is no right QTI', 'identifier="market-s 1-write"']); seed('qti', 'market', l => { l.sents[1].t.nl = ['Ik wil\u0007 brood']; }, ['market-s2', 'a character that XML does not have']);

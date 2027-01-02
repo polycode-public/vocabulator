@@ -5,6 +5,7 @@ import { chromium } from 'playwright';
 import { contrast } from '../../app/brand.js';
 import { make as language, UI } from '../../app/strings.js';
 import { serve } from '../../smoke/server.mjs';
+import { settled } from './helper.mjs';
 
 const en = language('en');
 let server, browser;
@@ -20,6 +21,7 @@ async function visit(t, { path = '', init, colorScheme = 'light' } = {}) {
   if (init) await context.addInitScript(init);
   await page.goto(server.url + path);
   await page.locator('main h1').waitFor();
+  await settled(page);
   return page;
 }
 const heading = (page, name) => page.getByRole('heading', { name, exact: true });

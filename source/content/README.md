@@ -122,9 +122,27 @@ A published lesson file never changes, so a correction is a record of its own. T
 | `direction` | `read` for a read step, `passage` for the passage, and `write` for every other step. It says which question changes. The steps build, write, speak and listen of a sentence share one question |
 | `kind` | `accept`: one more answer is right, for the question. `withdraw`: the question no longer counts. `none`: we read the report, and nothing changes |
 | `answer` | For `accept` alone: the answer, in plain words with no pattern |
-| `reports` | The ids of the reports. The device makes the `id` of a report: 16 characters of URL-safe base64. `isReportId` in `../signal/reports.mjs` is the one place of its form. Each report has one outcome |
+| `foundBy` | Who found the fault, when no learner reported it: `maintainer`, or `claude`. It is needed when `reports` is empty, and it stays when a report of a learner joins later |
+| `reports` | The ids of the reports, or `[]` for a fault that we found ourselves. A `none` needs a report, because it is the outcome of one. The device makes the `id` of a report: 16 characters of URL-safe base64. `isReportId` in `../signal/reports.mjs` is the one place of its form. Each report has one outcome |
 
 There is no field for anything else that a learner wrote.
+
+A fault that we found ourselves looks the same, with an empty list:
+
+```json
+{
+  "list": "firstday",
+  "step": "s2-read",
+  "course": "en-GB-nl-NL",
+  "direction": "read",
+  "kind": "accept",
+  "answer": "I work at this office",
+  "reports": [],
+  "foundBy": "claude"
+}
+```
+
+A record that `claude` found needs two judges that agree with it. [The way of such a record](../pipeline/reports/README.md#a-fault-that-we-found-ourselves) says how, and `npm test` fails without them. A course is a record of its own, so a fault in six courses is six records.
 
 ### The public file
 
@@ -145,5 +163,6 @@ The build writes one file, `packs/corrections.<hash>.json`. The catalogue names 
 ```
 
 - `changes` has each `accept` and each `withdraw`, in the order of the ids. A `withdraw` has no `answer`.
+- A change for a fault that we found ourselves stands in `changes`, and no report names it. The public file does not say who found it.
 - `reports` has each report by its id, so a device finds the outcome of a report that it sent. `outcome` is `accept`, `withdraw` or `none`. `none` has no `change`.
 - `format` is 1. A reader that meets another number leaves the file alone.

@@ -151,6 +151,7 @@ With judges for one list at a time it would be 12.3 million. A question that is 
 | `runs/<id>/run.json` | The plan, each verdict of each judge, the questions that were dropped, the models, the versions of the prompts, the tokens and the seconds. Judges that read for several lists count for each one by its share of the questions, and `with` names the others |
 | `runs/<trial>/trial.json` | A trial of the judges: the questions and the key |
 | `runs/<trial>/reports.json` | A trial of the judge of the reports, by kind |
+| `runs/corrections.json` | The verdicts on the corrections that Claude found |
 | `runs/scores.json` | What each judge scored in each trial |
 
 The files that an agent reads are made in a folder outside the repository, `vocabulator-pipeline` in the folder for temporary files. `VOCABULATOR_WORK` names another one. A judge's file holds the prompt and the questions. Each question has a number that means nothing, its level and its channel. The questions of the lists are mixed, in an order that differs for each judge, and no list is named. `next` takes the verdicts back to the record of each list.

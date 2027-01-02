@@ -1,0 +1,10 @@
+{
+  "list": "firstday",
+  "step": "s2-read",
+  "course": "en-GB-es-ES",
+  "direction": "read",
+  "kind": "accept",
+  "answer": "I work at this office",
+  "reports": [],
+  "foundBy": "claude"
+}

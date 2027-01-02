@@ -120,6 +120,38 @@ for (const [engine, absent] of ENGINES) test(`${engine}: a report made with no c
   assert.equal(net.got.length, sent, 'nothing went after the answer came');
 });
 
+/** Ours alone: nobody reported these faults. The first stands in this release, and the second is one that a release could hold. */
+test('a fault that we found: the old answer is right on the next day, a withdrawn passage is asked no more and keeps its place, and two devices agree', { timeout: 90_000 }, async t => {
+  const own = C.changesIn(JSON.parse(readFileSync(new URL(JSON.parse(readFileSync(new URL('catalogue.json', dist), 'utf8')).encoding.find(e => e.name === 'corrections').contentUrl, dist), 'utf8'))), gone = { id: 'late-passage', kind: 'withdraw', list: 'late', step: 'passage-passage', course: COURSE, direction: 'passage' };
+  assert.ok(own.some(c => c.list === 'firstday' && c.course === COURSE && c.step === 's2-read'));
+  const steps = id => lists.find(l => l.id === id).steps, before = id => steps(id).slice(0, steps(id).indexOf(id === 'late' ? 'passage-passage' : 's2-read')).map(x => [`${id}-${x}`, 'ok']);
+  const net = await address(t, release()), { page, context } = await device(t, net, { log: answers(...before('firstday'), ...before('late')), setup: c => c.clock.setFixedTime(TODAY) });
+  await page.waitForFunction(async () => (await navigator.serviceWorker.getRegistration())?.active?.state === 'activated');
+  await page.locator('.book[data-l=firstday]').click(); await page.locator('#go').click();
+  assert.equal(await page.locator('.say').innerText(), 'Ik werk op dit kantoor');
+  await page.locator('#ans').fill('I work at this office'); await page.locator('#ok').click(); await page.locator('.fb.no').waitFor(); await page.locator('#nx').click(); await page.locator('#stop').click();
+  // The step after the last answer of `late` is the passage, and this release still asks it.
+  const first = async p => { await view(p, 'learn'); await p.locator('.book[data-l=late]').click(); await p.locator('#go').click(); await p.locator('.lesson #act').waitFor(); const passage = await p.locator('.opts').count(); await p.locator('#stop').click(); return passage; };
+  assert.equal(await first(page), 1);
+  await view(page, 'share'); const old = (await page.locator('#lk').innerText()).split('#')[1], was = await page.locator('#fp').innerText();
+  const { page: other, context: otherContext } = await device(t, net, { path: `#${old}`, setup: c => c.clock.setFixedTime(TODAY) });
+  await other.locator('#ad').click(); await other.locator('.toast').waitFor(); assert.equal(await number(other), was);
+
+  net.root = release([...own, gone]);
+  const open = async (c, p, at) => { await c.clock.setFixedTime(at); await p.goto(net.url); await p.locator('.book').first().waitFor(); };
+  const marks = p => p.evaluate(() => new Promise(ok => { const r = indexedDB.open('vocabulator'); r.onsuccess = () => { const q = r.result.transaction('log').objectStore('log').getAll(); q.onsuccess = () => { r.result.close(); ok(q.result.length); }; }; })), count = await marks(page);
+  for (const [c, p] of [[context, page], [otherContext, other]]) { await open(c, p, TODAY); await p.locator('#fresh button').click(); await until(() => p.evaluate(n => new Promise(ok => { const r = indexedDB.open('vocabulator'); r.onsuccess = () => { const q = r.result.transaction('kv').objectStore('kv').get('fixes'); q.onsuccess = () => { r.result.close(); ok(q.result?.changes?.length === n); }; }; }), own.length + 1).catch(() => false), 'the corrections are here'); }
+  assert.equal(await marks(page), count, 'the answer of today waits');
+  for (const [c, p] of [[context, page], [otherContext, other]]) await open(c, p, TODAY + DAY);
+  await until(async () => (await marks(page)) === count + 2, 'the old mark is taken back, and the answer is marked right');
+  await page.reload(); await page.locator('.book').first().waitFor();
+  await view(page, 'progress'); assert.match(await page.locator('.nums').innerText(), /100%/);
+  for (const p of [page, other]) assert.equal(await first(p), 0);
+  await view(page, 'share'); const news = (await page.locator('#lk').innerText()).split('#')[1], now = await page.locator('#fp').innerText(); assert.notEqual(now, was);
+  await view(other, 'share'); await other.locator('#pa').fill(news); await other.locator('#ad').click(); await until(async () => (await other.locator('#fp').innerText()) === now, 'both devices show the same number');
+  const log = C.append([], '0a1b2c3d', C.answered({ item: `${COURSE}/late-passage-passage/1`, res: 'ok', why: 'exact' }), TODAY).log, L = C.withdraw(structuredClone(lists), [gone]); assert.equal(C.fold(log, L).total, 0); assert.deepEqual(L.find(l => l.id === 'late').steps, steps('late'));
+});
+
 test('the learner sees each field before it goes, can leave the answer out, and picks one of three reasons', async t => {
   const net = await address(t), { page } = await device(t, net);
   await toWrite(page);

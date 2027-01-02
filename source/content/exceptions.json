@@ -49,6 +49,9 @@
     "returns used words (broken)": "This list is published, so it stays as it is. No sentence has the word “kapot”. The full course teaches it again.",
     "late used words (wait)": "This list is published, so it stays as it is. No sentence has the word “wachten”. The full course teaches it again."
   },
+  "answers": {
+    "client s3": "“Dank u wel voor je antwoord” mixes the polite form and the plain one, and it is accepted. This list is published, so it stays as it is, and a correction takes no answer away. The learner is not taught it: the answer that the app shows is “Dank u wel voor uw antwoord”."
+  },
   "judges": {
     "market": "This list of the preview is older than the judges. Its published files never change.",
     "groceries": "This list of the preview is older than the judges. Its published files never change.",
