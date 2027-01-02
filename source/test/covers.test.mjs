@@ -31,6 +31,13 @@ test('the topics of the second level have a picture and a colour of their own, a
   // In a partner's look each topic has one of its two colours.
   assert.deepEqual([...new Set(all.map(t => colours(of(t), true)[0]))].sort(), ['var(--pink)', 'var(--plum)']);
 });
+/** The crosses of a drawing that are red: a closed shape of twelve sides with right angles. */
+const redCrosses = svg => [...svg.matchAll(/<path\b[^>]*>/g)].map(m => m[0]).filter(p => { const fill = p.match(/fill="#([0-9a-f]{6})"/)?.[1], [r, g, b] = [0, 2, 4].map(i => parseInt(fill?.slice(i, i + 2), 16)); return r > 150 && g < 100 && b < 100 && p.match(/ d="([^"]+)"/)[1].split(/(?=M)/).some(s => /^M[\d .-]+(?:[hv][\d.-]+){11,12}z?$/i.test(s)); });
+test('no picture has a red cross, because that is the emblem of the Red Cross', () => {
+  for (const id of ['market', 'groceries', 'firstday', 'client', 'returns', 'late']) assert.deepEqual(redCrosses(picture({ id, topic: 'shopping' })), [], id);
+  for (const t of Object.keys(COLOURS)) assert.deepEqual(redCrosses(picture(of(t))), [], t);
+  assert.equal(redCrosses(picture(of('health')).replaceAll('fill="#fff"', 'fill="#e0341d"')).length, 1, 'the check knows a red cross');
+});
 test('the text on each cover has a contrast of 4.5 or more', () => {
   for (const [topic, [c, k]] of [...Object.entries(COLOURS), ['none', colours(of('none'))]]) assert.ok(contrast(c, k) >= 4.5, `${topic}: ${contrast(c, k).toFixed(2)}`);
   assert.ok(contrast('#fff', '#000') > 20.9);
