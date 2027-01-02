@@ -81,8 +81,9 @@ test('no text that a learner sees is written in the program', () => {
   for (const [fault, seen] of [["main.innerHTML = `<p>Hello ${x}</p>`;", ['Hello']], ["a = b ? '<b>Well done</b>' : '';", ['Well done']], ['e.innerHTML = `<i aria-label="Close it">${t("x")}</i>`;', ['Close it']], ["toast('Saved');", ["toast('Saved'"]]]) assert.deepEqual(written(`${code}\n${fault}`), seen);
 });
 test('the page before the program starts has only texts of the English file', () => {
-  const html = app('index.html').replace(/<svg.*?<\/svg>/gs, ''), known = new Set([...Object.values(english.text), 'Polycode Vocabulator']);
-  const seen = [...html.split(/<(?:script|style|title)\b.*?<\/(?:script|style|title)>/s).join(' ').matchAll(/>([^<>]*\p{L}{2}[^<>]*)</gu), ...html.matchAll(/aria-label="([^"]+)"/g)].map(m => m[1].trim());
+  const html = app('index.html').replace(/<svg.*?<\/svg>/gs, ''), known = new Set([...Object.values(english.text), 'Polycode Vocabulator']), unseen = ['title', 'style', 'script'];
+  const shown = [...html.matchAll(/<(\/?[\w-]+)[^<>]*>([^<>]*\p{L}{2}[^<>]*)(?=<)/gu)].filter(([, tag]) => !unseen.includes(tag)).map(m => m[2]);
+  const seen = [...shown, ...[...html.matchAll(/aria-label="([^"]+)"/g)].map(m => m[1])].map(x => x.trim());
   assert.ok(seen.length >= 3);
   for (const s of seen) assert.ok(known.has(s), s);
 });
