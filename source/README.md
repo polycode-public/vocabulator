@@ -12,9 +12,12 @@ The product. Nothing here writes outside this folder.
 | `levels/` | The levels of Dutch words, from NT2Lex. CC BY-NC-SA 4.0, for non-commercial use only |
 | `mcp/` | The MCP server for AI assistants |
 | `pipeline/` | The open sources: one command fetches them, checks them and makes our files. [Its README](pipeline/README.md) says how |
+| `privacy/` | The privacy page of the site, and two records that set the app beside the rules |
 | `signal/` | The server functions for the visit counts, the reports and the language requests, and the program that prints the totals |
 | `stats/` | The private stats page |
+| `studio/` | The studio, a page on your own computer to review lists and reports. It is not on the site |
 | `test/` | Tests for marking, progress formats, branding, episodes, counting, the site and the MCP server |
+| `text/` | The tools for the texts of the app: export, import and a pretended language. The texts are in `app/text/`. [Its README](text/README.md) says how |
 
 Git ignores `dist/` and the files that the build makes in `app/`, `mcp/` and `signal/`.
 
