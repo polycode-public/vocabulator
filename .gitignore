@@ -10,5 +10,6 @@ source/mcp/data/
 source/mcp/core.js
 source/mcp/fsrs.js
 source/mcp/LICENSES.md
+source/mcp/out/
 source/signal/count.js
 *.mcpb

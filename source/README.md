@@ -77,7 +77,7 @@ npm run test:browser
 ## Other commands
 
 - `npm run build` makes the lesson files in `app/` and the copies in `mcp/` and `signal/`.
-- `npm run bundle` makes `vocabulator.mcpb`, which installs in Claude Desktop.
+- `npm run bundle` makes the release of the MCP server in `mcp/out/`: the npm package, and `vocabulator.mcpb`, which installs in Claude Desktop. Run `npm --prefix mcp ci` before it. A person starts `.github/workflows/release.yml` to publish both.
 - `node build/stats-sample.mjs` makes the sample figures that a test reads, in `test/fixtures/`.
 
 ## Progress: the code, the link and the file

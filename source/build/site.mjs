@@ -1,7 +1,7 @@
 // Writes dist/: everything that the address serves, and nothing else. Run the build first.
 // For the tests alone: node build/site.mjs --drafts --out <folder> writes a site with the drafts of lists.json in it, and --data <folder> adds the lists of a data folder,
 // as build.mjs does. Without a folder for the site it stops, so dist/ never holds a draft or a list of a test.
-import { createHash } from 'node:crypto'; import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'; import { execFileSync } from 'node:child_process'; import { resolve } from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url'; import { parseArgs } from 'node:util'; import { page } from './page.mjs'; import { PAGES, fileOf, inLanguage } from '../privacy/languages.mjs';
+import { createHash } from 'node:crypto'; import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'; import { execFileSync } from 'node:child_process'; import { resolve } from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url'; import { parseArgs } from 'node:util'; import { page } from './page.mjs'; import { PAGES, fileOf, inLanguage } from '../privacy/languages.mjs'; import { assistantPage } from '../mcp/install/page.mjs';
 const { values: arg } = parseArgs({ options: { out: { type: 'string' }, drafts: { type: 'boolean' }, data: { type: 'string' } } });
 if (arg.drafts && !arg.out) throw Error('--drafts needs --out <folder>: a draft never goes into dist/');
 if (arg.data && !arg.out) throw Error('--data needs --out <folder>: a list of a test never goes into dist/');
@@ -17,7 +17,7 @@ const OWN = new Set(readdirSync(here('stats')));
 for (const f of OWN) cpSync(here('stats/' + f), to(f));
 writeFileSync(to('LICENSES.html'), page(readFileSync(here('../LICENSES.md'), 'utf8')));
 const text = p => readFileSync(here(p), 'utf8');
-for (const l of Object.keys(PAGES)) { writeFileSync(to(fileOf('privacy', l)), inLanguage(text('privacy/privacy.html'), 'privacy', l, l === 'en' ? undefined : text(`privacy/privacy.${l}.html`))); writeFileSync(to(fileOf('accessibility', l)), inLanguage(page(text(l === 'en' ? 'accessibility/statement.md' : `accessibility/statement.${l}.md`)), 'accessibility', l)); }
+for (const l of Object.keys(PAGES)) { writeFileSync(to(fileOf('privacy', l)), inLanguage(text('privacy/privacy.html'), 'privacy', l, l === 'en' ? undefined : text(`privacy/privacy.${l}.html`))); writeFileSync(to(fileOf('assistant', l)), assistantPage(l)); writeFileSync(to(fileOf('accessibility', l)), inLanguage(page(text(l === 'en' ? 'accessibility/statement.md' : `accessibility/statement.${l}.md`)), 'accessibility', l)); }
 // The service worker stores the app by this list. The lesson files are not in it: the page stores those that the learner opens.
 const names = readdirSync(dist, { recursive: true, withFileTypes: true }).filter(f => f.isFile()).map(f => `${f.parentPath}/${f.name}`.slice(fileURLToPath(dist).length).replace(/^\/+/, '')), hash = b => createHash('sha256').update(b).digest('hex');
 const files = Object.fromEntries(names.filter(f => !f.startsWith('packs/') && f !== 'sw.js' && !OWN.has(f) && !f.endsWith('-OFL.txt')).sort().map(f => [f, hash(readFileSync(to(f)))]));

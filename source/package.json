@@ -12,7 +12,7 @@
     "site": "npm run build && node build/site.mjs",
     "test": "npm run site && node --test test/*.test.mjs",
     "test:browser": "npm run site && node --test --test-timeout=600000 test/browser/*.test.mjs",
-    "bundle": "npm run build && cd mcp && npx -y @anthropic-ai/mcpb@2.1.2 pack . ../vocabulator.mcpb"
+    "bundle": "npm run build && node mcp/pack.mjs"
   },
   "devDependencies": {
     "axe-core": "4.14.1",

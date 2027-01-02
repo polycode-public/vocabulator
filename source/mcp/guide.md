@@ -31,4 +31,4 @@ If the learner speaks, treat the transcript like a typed answer. Ignore capitals
 
 ## Credit
 
-End the lesson with the credits that `get_lesson` returns, with their links. If you quote a definition, name its source next to it. The word levels and the word lists 7 to 34 may be used for non-commercial purposes only, so do not use them in paid teaching.
+End the lesson with the credits that `get_lesson` and `progress` return, with their links. If you quote a definition, name its source next to it. The word levels and the word lists {{numbers}} may be used for non-commercial purposes only, so do not use them in paid teaching.

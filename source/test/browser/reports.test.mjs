@@ -51,7 +51,11 @@ async function address(t, root = release()) {
   t.after(() => { server.close(); server.closeAllConnections(); });
   return Object.assign(net, { url: `http://localhost:${server.address().port}/`, browsers: s.browsers });
 }
-const until = async (check, what) => { for (let i = 0; i < 160; i++) { if (await check()) return; await new Promise(ok => setTimeout(ok, 50)); } assert.fail(what); };
+/** Waits until the device has the app of this release. A device without it takes the next release at once, and then it is never told of a new one. */
+const holds = page => page.waitForFunction(async () => (await navigator.serviceWorker.getRegistration())?.active?.state === 'activated', null, { timeout: 30_000 });
+const until = async (check, what, most = 8000) => { for (const end = Date.now() + most; Date.now() < end;) { if (await check()) return; await new Promise(ok => setTimeout(ok, 50)); } assert.fail(what); };
+/** Brings a device to the next release. The learner presses the button, or the browser changes by itself when the last page of the old release has closed. */
+const renew = (page, here, what) => until(async () => { const b = page.locator('#fresh button'); if (await b.count()) await b.click({ timeout: 1000 }).catch(() => {}); return here(); }, what, 30_000);
 const next = async page => { await page.locator('#nx').click(); await page.locator('#nx').waitFor({ state: 'detached' }); await page.locator('.lesson #act').waitFor(); };
 /** Goes to the step "Write this in Dutch: How much does this cost?" of a new device. */
 async function toWrite(page) { await page.locator('.book[data-l=market]').click(); await page.locator('#go').click(); for (let i = 0; i < 2; i++) { await page.locator('#sk').click(); await next(page); } assert.match(await page.locator('.say').innerText(), /How much does this cost/); }
@@ -62,7 +66,7 @@ const fix = (kind, more = {}) => ({ id: 'market-price', kind, list: 'market', st
 for (const [engine, absent] of ENGINES) test(`${engine}: a report made with no connection arrives one time, gets its outcome in the next release, and the old answer counts as right on both devices`, { skip: absent, timeout: 90_000 }, async t => {
   const net = await address(t), { page, context } = await device(t, net, { engine, setup: c => c.clock.setFixedTime(TODAY - 2 * DAY) });
   // A file that is not the one of the release keeps the service worker from ever being ready.
-  await page.waitForFunction(async () => (await navigator.serviceWorker.getRegistration())?.active?.state === 'activated');
+  await holds(page);
   await toWrite(page);
   await page.locator('#ans').fill('Wat is de prijs?');
   await page.locator('#ok').click();
@@ -99,8 +103,9 @@ for (const [engine, absent] of ENGINES) test(`${engine}: a report made with no c
   assert.equal(await number(other), before);
   const sent = net.got.length;
 
+  await holds(other);
   net.root = release([fix('accept')], { [message.id]: { outcome: 'accept', change: 'market-price' } });
-  for (const [c, p] of [[context, again], [otherContext, other]]) { await c.clock.setFixedTime(TODAY); await p.goto(net.url); await p.locator('.book').first().waitFor(); await p.locator('#fresh button').click(); await until(() => p.evaluate(sha => new Promise(ok => { const r = indexedDB.open('vocabulator'); r.onsuccess = () => { const q = r.result.transaction('kv').objectStore('kv').get('fixes'); q.onsuccess = () => { r.result.close(); ok(q.result?.changes?.length === 1); }; }; })).catch(() => false), 'the corrections are here'); }
+  for (const [c, p] of [[context, again], [otherContext, other]]) { await c.clock.setFixedTime(TODAY); await p.goto(net.url); await p.locator('.book').first().waitFor(); await renew(p, () => p.evaluate(sha => new Promise(ok => { const r = indexedDB.open('vocabulator'); r.onsuccess = () => { const q = r.result.transaction('kv').objectStore('kv').get('fixes'); q.onsuccess = () => { r.result.close(); ok(q.result?.changes?.length === 1); }; }; })).catch(() => false), 'the corrections are here'); }
   await until(async () => (await again.locator('#news').count()) > 0, 'the notice');
   assert.ok((await again.locator('#news').innerText()).includes(en('oc_accept')));
   await view(again, 'progress');
@@ -127,7 +132,7 @@ test('a fault that we found: the old answer is right on the next day, a withdraw
   assert.ok(own.some(c => c.list === 'firstday' && c.course === COURSE && c.step === 's2-read'));
   const steps = id => lists.find(l => l.id === id).steps, before = id => steps(id).slice(0, steps(id).indexOf(id === 'late' ? 'passage-passage' : 's2-read')).map(x => [`${id}-${x}`, 'ok']);
   const net = await address(t, release()), { page, context } = await device(t, net, { log: answers(...before('firstday'), ...before('late')), setup: c => c.clock.setFixedTime(TODAY) });
-  await page.waitForFunction(async () => (await navigator.serviceWorker.getRegistration())?.active?.state === 'activated');
+  await holds(page);
   await page.locator('.book[data-l=firstday]').click(); await page.locator('#go').click();
   assert.equal(await page.locator('.say').innerText(), 'Ik werk op dit kantoor');
   await page.locator('#ans').fill('I work at this office'); await page.locator('#ok').click(); await page.locator('.fb.no').waitFor(); await page.locator('#nx').click(); await page.locator('#stop').click();
@@ -138,10 +143,11 @@ test('a fault that we found: the old answer is right on the next day, a withdraw
   const { page: other, context: otherContext } = await device(t, net, { path: `#${old}`, setup: c => c.clock.setFixedTime(TODAY) });
   await other.locator('#ad').click(); await other.locator('.toast').waitFor(); assert.equal(await number(other), was);
 
+  await holds(other);
   net.root = release([...own, gone]);
   const open = async (c, p, at) => { await c.clock.setFixedTime(at); await p.goto(net.url); await p.locator('.book').first().waitFor(); };
   const marks = p => p.evaluate(() => new Promise(ok => { const r = indexedDB.open('vocabulator'); r.onsuccess = () => { const q = r.result.transaction('log').objectStore('log').getAll(); q.onsuccess = () => { r.result.close(); ok(q.result.length); }; }; })), count = await marks(page);
-  for (const [c, p] of [[context, page], [otherContext, other]]) { await open(c, p, TODAY); await p.locator('#fresh button').click(); await until(() => p.evaluate(n => new Promise(ok => { const r = indexedDB.open('vocabulator'); r.onsuccess = () => { const q = r.result.transaction('kv').objectStore('kv').get('fixes'); q.onsuccess = () => { r.result.close(); ok(q.result?.changes?.length === n); }; }; }), own.length + 1).catch(() => false), 'the corrections are here'); }
+  for (const [c, p] of [[context, page], [otherContext, other]]) { await open(c, p, TODAY); await renew(p, () => p.evaluate(n => new Promise(ok => { const r = indexedDB.open('vocabulator'); r.onsuccess = () => { const q = r.result.transaction('kv').objectStore('kv').get('fixes'); q.onsuccess = () => { r.result.close(); ok(q.result?.changes?.length === n); }; }; }), own.length + 1).catch(() => false), 'the corrections are here'); }
   assert.equal(await marks(page), count, 'the answer of today waits');
   for (const [c, p] of [[context, page], [otherContext, other]]) await open(c, p, TODAY + DAY);
   await until(async () => (await marks(page)) === count + 2, 'the old mark is taken back, and the answer is marked right');

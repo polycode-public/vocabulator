@@ -1,0 +1,26 @@
+<h1>Des leçons avec un assistant IA</h1>
+<p>Un assistant IA, comme Claude, peut donner nos leçons de néerlandais dans une conversation. Un petit programme gratuit que nous avons fait lui donne les leçons, les règles de correction et les sources.</p>
+<p class="lede"><b>En bref :</b> votre conversation va à l’entreprise de votre assistant, et pas à nous. Notre programme n’envoie rien de ce que vous écrivez.</p>
+<section id="waits">
+<h2>Pas encore prêt</h2>
+<p>Le programme n’est pas encore publié. Dès qu’il le sera, cette page dira comment l’ajouter.</p>
+</section>
+<section id="install">
+<h2>Comment l’ajouter</h2>
+<h3>Claude Desktop</h3>
+<ol><li>Téléchargez <a href="https://github.com/polycode-public/vocabulator/releases/download/mcp-v{{version}}/vocabulator.mcpb">vocabulator.mcpb</a>.</li><li>Ouvrez le fichier avec Claude Desktop et acceptez l’installation.</li><li>Demandez : « Apprends-moi le néerlandais avec Vocabulator. »</li></ol>
+<h3>Un autre assistant, avec npm</h3>
+<p>L’assistant doit connaître MCP, et votre ordinateur a besoin de Node.js 22 ou plus récent. Mettez ceci dans les réglages de l’assistant pour les serveurs MCP :</p>
+<pre dir="ltr"><code>{ &quot;mcpServers&quot;: { &quot;vocabulator&quot;: { &quot;command&quot;: &quot;npx&quot;, &quot;args&quot;: [&quot;-y&quot;, &quot;vocabulator-mcp&quot;] } } }</code></pre>
+<p>Dans Claude Code, tapez cette commande :</p>
+<pre dir="ltr"><code>claude mcp add vocabulator -- npx -y vocabulator-mcp</code></pre>
+<p>Demandez : « Apprends-moi le néerlandais avec Vocabulator. »</p>
+</section>
+<h2>Qu’est-ce qui va où</h2>
+<ul><li><b>Votre conversation</b> va à l’entreprise de votre assistant IA. Nous ne la voyons pas. Les règles de cette entreprise disent ce qu’elle garde.</li><li><b>Notre programme</b> tourne sur votre propre ordinateur. Les leçons sont dedans, donc il fonctionne sans connexion avec nous.</li><li><b>Les leçons les plus récentes</b> viennent de ce site, seulement si vous l’activez. Le programme nous demande alors des fichiers, comme votre navigateur pour cette page. Il n’envoie ni réponse ni progrès.</li><li><b>Vos progrès</b> reviennent sous la forme d’un lien à la fin de la leçon. Ouvrez-le, et l’application sait ce que vous avez appris. Le lien ne contient ni nom ni rien de ce que vous avez tapé.</li></ul>
+<h2>Ce que vous pouvez en faire</h2>
+<p>Vous pouvez l’utiliser gratuitement pour apprendre. Vous pouvez partager les exercices et les définitions si vous nommez la source.</p>
+<p>Les niveaux des mots et les listes de mots du cours sont réservés à un usage non commercial. Personne ne peut donc les utiliser dans des cours payants.</p>
+<p>L’assistant montre les sources à la fin de chaque leçon. <a href="LICENSES.html">Toutes les sources et licences</a></p>
+<h2>C’est une préversion</h2>
+<p>Une IA a écrit et vérifié le néerlandais des leçons, et aucun natif ne l’a relu. Les bonnes réponses viennent de nous. Les explications viennent de l’assistant, et elles peuvent être fausses.</p>

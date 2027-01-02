@@ -1,1 +1,15 @@
-{ "name": "vocabulator-mcp", "version": "0.1.0", "description": "Dutch lessons for any MCP client, with marking, open definitions and progress links. The word levels (data/packs/levels-*) and the word lists 7 to 34 (data/packs/lexicon-* of these lists) are CC-BY-NC-SA-4.0, for non-commercial use only.", "license": "AGPL-3.0-only AND CC-BY-SA-4.0 AND CC-BY-NC-SA-4.0 AND MIT", "type": "module", "bin": { "vocabulator-mcp": "server.mjs" }, "files": ["server.mjs", "core.js", "fsrs.js", "data", "guide.md", "LICENSES.md"], "engines": { "node": ">=20" }, "dependencies": { "@modelcontextprotocol/sdk": "^1.32.3", "zod": "4.6.7" } }
+{
+  "name": "vocabulator-mcp",
+  "version": "0.1.0",
+  "description": "Dutch lessons for an AI assistant: {{course}}, with marking, open definitions and progress links. The word levels (data/packs/levels-*) and the word lists {{numbers}} (data/packs/lexicon-* of these lists) are CC-BY-NC-SA-4.0, for non-commercial use only.",
+  "keywords": ["mcp", "mcp-server", "dutch", "language-learning"],
+  "homepage": "https://vocabulator.polycode.co.uk/assistant.html",
+  "repository": { "type": "git", "url": "git+https://github.com/polycode-public/vocabulator.git", "directory": "source/mcp" },
+  "bugs": "https://github.com/polycode-public/vocabulator/issues",
+  "license": "AGPL-3.0-only AND CC-BY-SA-4.0 AND CC-BY-NC-SA-4.0 AND MIT",
+  "type": "module",
+  "bin": { "vocabulator-mcp": "server.mjs" },
+  "files": ["server.mjs", "store.mjs", "texts.mjs", "core.js", "fsrs.js", "data", "guide.md", "LICENSES.md", "LICENSE-CONTENT"],
+  "engines": { "node": ">=22" },
+  "dependencies": { "@modelcontextprotocol/sdk": "1.32.3", "zod": "4.6.7" }
+}

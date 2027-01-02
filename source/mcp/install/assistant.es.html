@@ -1,0 +1,26 @@
+<h1>Lecciones con un asistente de IA</h1>
+<p>Un asistente de IA, como Claude, puede dar nuestras lecciones de neerlandés en un chat. Un pequeño programa gratuito nuestro le da las lecciones, las reglas para corregir y las fuentes.</p>
+<p class="lede"><b>En resumen:</b> tu chat va a la empresa de tu asistente, y no a nosotros. Nuestro programa no envía nada de lo que escribes.</p>
+<section id="waits">
+<h2>Todavía no está listo</h2>
+<p>El programa aún no se ha publicado. Cuando lo esté, esta página dirá cómo añadirlo.</p>
+</section>
+<section id="install">
+<h2>Cómo se añade</h2>
+<h3>Claude Desktop</h3>
+<ol><li>Descarga <a href="https://github.com/polycode-public/vocabulator/releases/download/mcp-v{{version}}/vocabulator.mcpb">vocabulator.mcpb</a>.</li><li>Abre el archivo con Claude Desktop y acepta la instalación.</li><li>Pide: «Enséñame neerlandés con Vocabulator.»</li></ol>
+<h3>Otro asistente, con npm</h3>
+<p>El asistente debe conocer MCP, y tu ordenador necesita Node.js 22 o posterior. Pon esto en los ajustes del asistente para servidores MCP:</p>
+<pre dir="ltr"><code>{ &quot;mcpServers&quot;: { &quot;vocabulator&quot;: { &quot;command&quot;: &quot;npx&quot;, &quot;args&quot;: [&quot;-y&quot;, &quot;vocabulator-mcp&quot;] } } }</code></pre>
+<p>En Claude Code, escribe este comando:</p>
+<pre dir="ltr"><code>claude mcp add vocabulator -- npx -y vocabulator-mcp</code></pre>
+<p>Pide: «Enséñame neerlandés con Vocabulator.»</p>
+</section>
+<h2>Qué va a dónde</h2>
+<ul><li><b>Tu chat</b> va a la empresa de tu asistente de IA. Nosotros no lo vemos. Las normas de esa empresa dicen qué guarda.</li><li><b>Nuestro programa</b> funciona en tu propio ordenador. Las lecciones vienen con él, así que funciona sin conexión con nosotros.</li><li><b>Las lecciones más nuevas</b> vienen de este sitio web, solo si lo activas. El programa nos pide entonces archivos, como hace tu navegador con esta página. No envía ninguna respuesta ni ningún progreso.</li><li><b>Tu progreso</b> vuelve como un enlace al final de la lección. Ábrelo, y la aplicación sabrá lo que has aprendido. El enlace no contiene ningún nombre ni nada de lo que escribiste.</li></ul>
+<h2>Qué puedes hacer con él</h2>
+<p>Puedes usarlo gratis para aprender. Puedes compartir los ejercicios y las definiciones si nombras la fuente.</p>
+<p>Los niveles de las palabras y las listas de palabras del curso son solo para uso no comercial. Por eso nadie puede usarlos en clases de pago.</p>
+<p>El asistente muestra las fuentes al final de cada lección. <a href="LICENSES.html">Todas las fuentes y licencias</a></p>
+<h2>Es una versión preliminar</h2>
+<p>Una IA escribió y revisó el neerlandés de las lecciones, y ningún nativo lo ha leído. Las respuestas correctas son nuestras. Lo que explica el asistente es del asistente, y puede estar mal.</p>

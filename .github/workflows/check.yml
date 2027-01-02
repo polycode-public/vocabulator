@@ -82,6 +82,8 @@ jobs:
         with:
           node-version: 24
       - run: npm --prefix source ci
+      # A browser test opens the link that a lesson of the MCP server ends with.
+      - run: npm --prefix source/mcp ci
       - run: npm --prefix source exec -- playwright install --with-deps chromium firefox webkit
       # The built files are not in git, and the suite can need them.
       - run: npm --prefix source run site --if-present
