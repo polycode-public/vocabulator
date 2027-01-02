@@ -25,7 +25,7 @@ Polycode Vocabulator is a free, non-commercial language course that runs in the 
 
 1. **No learner data.** Progress stays on the device and moves only in a link, a QR code or a file that the learner sends. No progress goes to a server, and no server log holds a visitor's address.
 2. **No third-party scripts.** The YouTube player loads only after a tap that says so.
-3. **Licences stay apart.** Definitions are CC BY-SA 4.0. Word levels are CC BY-NC-SA 4.0, for non-commercial use only, in files of their own. No file holds both, and the app works with no level file.
+3. **Licences stay apart.** Definitions are CC BY-SA 4.0. Word levels and the word lists 7 to 34 are CC BY-NC-SA 4.0, for non-commercial use only, in files of their own. No file holds both, and the app works with no level file.
 4. **A list is permanent.** Its number, its steps and their order never change after it is published, because links and QR codes hold them.
 5. **A published lesson file never changes.** Its name carries its hash.
 6. **Numbers and negation always count in marking.**
