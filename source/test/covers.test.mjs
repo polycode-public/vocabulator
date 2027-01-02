@@ -19,6 +19,17 @@ test('each topic has a picture and a colour of its own, and a new topic gets the
   assert.equal(new Set([ground, ...topics.map(t => colours(of(t)))].map(([c]) => c)).size, topics.length + 1);
   for (const odd of ['constructor', 'toString']) assert.equal(picture({ id: odd, topic: odd }), plain);
 });
+test('the topics of the second level have a picture and a colour of their own, and no colour is near another one', () => {
+  const plain = of('volcanoes'), all = Object.keys(COLOURS), rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), far = (a, b) => Math.hypot(...rgb(a).map((v, i) => v - rgb(b)[i]));
+  for (const t of ['work', 'feelings', 'society', 'nature', 'tales']) {
+    assert.ok(all.includes(t) && picture(of(t)) !== picture(plain), t);
+    assert.doesNotMatch(picture(of(t)), /<text|<image|href/, `${t}: a picture holds no word`);
+    for (const o of [...all.filter(o => o !== t).map(o => [o, COLOURS[o][0]]), ['none', colours(plain)[0]]]) assert.ok(far(COLOURS[t][0], o[1]) > 45, `${t} and ${o[0]}: ${far(COLOURS[t][0], o[1]).toFixed()}`);
+  }
+  assert.equal(new Set(all.map(t => picture(of(t)))).size, all.length);
+  // In a partner's look each topic has one of its two colours.
+  assert.deepEqual([...new Set(all.map(t => colours(of(t), true)[0]))].sort(), ['var(--pink)', 'var(--plum)']);
+});
 test('the text on each cover has a contrast of 4.5 or more', () => {
   for (const [topic, [c, k]] of [...Object.entries(COLOURS), ['none', colours(of('none'))]]) assert.ok(contrast(c, k) >= 4.5, `${topic}: ${contrast(c, k).toFixed(2)}`);
   assert.ok(contrast('#fff', '#000') > 20.9);
