@@ -13,6 +13,18 @@ const number = async page => { await view(page, 'share'); return page.locator('#
 const erase = async page => { await view(page, 'storage'); await page.locator('#er').click(); await page.locator('#er').click(); await page.locator('#er:not([data-a])').waitFor(); };
 const old = () => answers(['late-s1-read', 'ok'], ['late-s1-write', 'no', 'word']);
 
+test('a store that is full says so, and the lesson goes on with the next question', async t => {
+  const { page } = await device(t, s, { init: () => { const { put } = IDBObjectStore.prototype; IDBObjectStore.prototype.put = function (...a) { if (self.full && ['log', 'text', 'kv'].includes(this.name)) throw new DOMException('no room', 'QuotaExceededError'); return put.apply(this, a); }; } });
+  await start(page);
+  await page.evaluate(() => { self.full = true; });
+  await answer(page);
+  await page.locator('#nx').click(); await page.locator('#sk').waitFor();
+  assert.equal(await page.locator('.lesson .bar').getAttribute('aria-valuenow'), '1');
+  await page.evaluate(() => { self.full = false; });
+  await page.locator('#sk').click(); await page.locator('#nx').waitFor();
+  assert.equal((await stored(page)).log, 2);
+});
+
 test('a second tap on a slow phone is no second answer, and no question is left out', async t => {
   const { page } = await device(t, s, { init: () => { const { put } = IDBObjectStore.prototype; IDBObjectStore.prototype.put = function (v, k) { const r = put.call(this, v, k); if (this.name === 'log') { const end = performance.now() + 50, more = () => { if (performance.now() < end) this.get(k).onsuccess = more; }; more(); } return r; }; } });
   await start(page);

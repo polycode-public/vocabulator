@@ -36,6 +36,7 @@
   "dl_wait": "Waiting for the connection. The download goes on by itself.",
   "dl_nofit": "This needs {a}, and the browser has {b} free. Nothing was downloaded. You can open lists one by one.",
   "dl_full": "The browser has no more room, so the download stopped. What came is on this device.",
+  "st_full": "The browser has no more room, so your last answers are not stored. Save your progress in a file, and remove some lists.",
   "dl_bad": "{n, plural, one {# file did not arrive whole} other {# files did not arrive whole}}. The app tries again the next time it opens.",
   "st_audio": "Audio",
   "st_model": "Models for speech and help",

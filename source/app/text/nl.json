@@ -36,6 +36,7 @@
   "dl_wait": "Wacht op de verbinding. De download gaat vanzelf verder.",
   "dl_nofit": "Dit vraagt {a}, en de browser heeft {b} vrij. Er is niets gedownload. Je kunt lijsten één voor één openen.",
   "dl_full": "De browser heeft geen ruimte meer, dus de download is gestopt. Wat er al was, staat op dit apparaat.",
+  "st_full": "De browser heeft geen ruimte meer, dus je laatste antwoorden zijn niet opgeslagen. Bewaar je voortgang in een bestand en verwijder een paar lijsten.",
   "dl_bad": "{n, plural, one {# bestand kwam niet heel aan} other {# bestanden kwamen niet heel aan}}. De app probeert het opnieuw als je hem weer opent.",
   "st_audio": "Audio",
   "st_model": "Modellen voor spraak en uitleg",

@@ -36,6 +36,7 @@
   "dl_wait": "Esperando la conexión. La descarga sigue sola.",
   "dl_nofit": "Hacen falta {a} y el navegador tiene {b} libres. No se ha descargado nada. Puedes abrir las listas una a una.",
   "dl_full": "El navegador no tiene más espacio y la descarga se ha detenido. Lo que llegó está en este dispositivo.",
+  "st_full": "El navegador no tiene más espacio y tus últimas respuestas no se han guardado. Guarda tu progreso en un archivo y quita algunas listas.",
   "dl_bad": "{n, plural, one {# archivo no llegó entero} other {# archivos no llegaron enteros}}. La aplicación lo intentará otra vez cuando se abra.",
   "st_audio": "Audio",
   "st_model": "Modelos de voz y ayuda",

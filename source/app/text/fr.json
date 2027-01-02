@@ -36,6 +36,7 @@
   "dl_wait": "En attente de la connexion. Le téléchargement reprend tout seul.",
   "dl_nofit": "Il faut {a}, et le navigateur a {b} de libre. Rien n’a été téléchargé. Vous pouvez ouvrir les listes une à une.",
   "dl_full": "Le navigateur n’a plus de place, et le téléchargement s’est arrêté. Ce qui est arrivé reste sur cet appareil.",
+  "st_full": "Le navigateur n’a plus de place, et vos dernières réponses ne sont pas enregistrées. Enregistrez vos progrès dans un fichier et supprimez quelques listes.",
   "dl_bad": "{n, plural, one {# fichier est arrivé incomplet} other {# fichiers sont arrivés incomplets}}. L’application réessaiera à la prochaine ouverture.",
   "st_audio": "Audio",
   "st_model": "Modèles pour la parole et l’aide",
