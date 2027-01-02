@@ -71,7 +71,7 @@ test('a learner who has finished everything sees how many reviews wait in all, a
 
 test('Words finds a word by typing it, in both languages, with no accents, and says which lists are not here', async t => {
   const all = course(), { page } = await device(t, big);
-  await fetched(page, [...all.slice(0, 12), all[40]]);
+  await fetched(page, [...all.slice(0, 12), all.at(-1), { encoding: catalogue().encoding.filter(e => e.name.startsWith('definitions')) }]);
   await page.reload();
   await view(page, 'words');
   const count = async n => { await page.locator('#wn').getByText(en('wd_hits', { n })).waitFor(); return page.locator('.hit').evaluateAll(all => all.map(x => [...x.children].map(c => c.innerText))); };
@@ -79,8 +79,8 @@ test('Words finds a word by typing it, in both languages, with no accents, and s
   assert.deepEqual((await count(1)).map(x => x.slice(0, 2)), [['morgen', 'tomorrow']]);
   await page.locator('#fw').fill('CAFE');
   const cafe = await page.locator('.hit').filter({ hasText: 'café' }).first(); await cafe.waitFor();
-  await page.locator('#fw').fill(`table ${all[40].position}-`);
-  await count(20);
+  await page.locator('#fw').fill(`table ${all.at(-1).position}-`);
+  await count(all.at(-1).numberOfWords);
   assert.equal(await page.locator('#wa').innerText(), en('wd_away', { n: catalogue().hasPart.length - 13 }));
   await page.locator('#fw').fill('qqq');
   await count(0);

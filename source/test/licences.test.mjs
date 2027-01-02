@@ -4,7 +4,7 @@ const at = p => new URL('../' + p, import.meta.url), json = p => JSON.parse(read
 const LEVEL = /^(cw:(level|list)|frac:.+|perMillion|level|frequency)$/, holdsLevels = x => !!x && typeof x === 'object' && Object.entries(x).some(([k, v]) => k !== '@context' && ((!Array.isArray(x) && LEVEL.test(k)) || holdsLevels(v)));
 const inside = d => d.license ?? d['dct:license']?.['@id'];
 import { readAllotment } from '../build/allotment.mjs'; import { build, dataFolder } from './invented.mjs';
-const plan = readAllotment(), ALLOTTED = plan.lists.map(l => l.id);
+const plan = readAllotment(), ALLOTTED = ['A1', 'A2'].flatMap(level => readAllotment(level).lists).map(l => l.id);
 // Takes the built files as { path: parsed JSON } and gives back every fault, so that a test can seed one.
 function faults(files, allotted = ALLOTTED) { const out = [], cat = files['catalogue.json'], entry = Object.fromEntries([cat, ...cat.hasPart].flatMap(p => p.encoding).map(m => [m.contentUrl, m]));
   for (const [f, d] of Object.entries(files)) { const said = f === 'catalogue.json' ? [inside(d)] : [inside(d), entry[f]?.license], levels = holdsLevels(d), chosen = allotted.some(id => new RegExp(`^packs/lexicon-[\\w-]+-${id}\\.`).test(f));
@@ -15,7 +15,7 @@ function faults(files, allotted = ALLOTTED) { const out = [], cat = files['catal
   return out; }
 const built = d => Object.fromEntries(tree(d).filter(f => f === 'catalogue.json' || f.startsWith('packs/')).map(f => [f, json(`${d}/${f}`)]));
 const site = built('dist'), name = p => Object.keys(site).find(f => f.startsWith('packs/' + p)), seed = f => { const x = structuredClone(site); f(x); return faults(x); }, entryOf = (x, f) => [x['catalogue.json'], ...x['catalogue.json'].hasPart].flatMap(p => p.encoding).find(m => m.contentUrl === f);
-test('every lesson file on the site and in the MCP server states its licence, and level data stays in its own files', () => { for (const d of ['dist', 'mcp/data']) { const x = built(d); assert.equal(Object.keys(x).length, 189); assert.deepEqual(faults(x), []); } assert.equal(Object.values(site).filter(holdsLevels).length, 4); });
+test('every lesson file on the site and in the MCP server states its licence, and level data stays in its own files', () => { for (const d of ['dist', 'mcp/data']) { const x = built(d); assert.equal(Object.keys(x).length, 1 + [x['catalogue.json'], ...x['catalogue.json'].hasPart].flatMap(p => p.encoding).length); assert.deepEqual(faults(x), []); } assert.equal(Object.values(site).filter(holdsLevels).length, 5); });
 test('no other data file on the site holds level data', () => { for (const f of tree('dist').filter(f => /\.json(ld)?$/.test(f) && !site[f])) assert.ok(!holdsLevels(json('dist/' + f)), f); });
 test('a grouped file never mixes level data with other lessons', () => { for (const f of tree('app/preview')) { const g = json('app/preview/' + f), n = Object.values(g).map(x => holdsLevels(JSON.parse(x))); assert.equal(new Set(n).size, 1, f); } });
 test('a file with no licence is a fault, inside the file or in the catalogue', () => { const f = name('items-en-GB-nl-NL-market'); assert.deepEqual(seed(x => delete x[f].license), [`${f}: no licence`]); assert.deepEqual(seed(x => delete entryOf(x, f).license), [`${f}: no licence`]); });

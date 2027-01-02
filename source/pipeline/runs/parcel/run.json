@@ -1,0 +1,747 @@
+{
+ "list": "parcel",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "shopping",
+  "channel": "email",
+  "title": {
+   "en": "Where is my parcel?",
+   "nl": "Waar blijft mijn pakket?"
+  },
+  "can": {
+   "en": "I can write to a shop about a parcel that has not come.",
+   "nl": "Ik kan een winkel schrijven over een pakket dat niet is gekomen."
+  },
+  "grammar": "“Zou” and “kunt u” for a polite question, and the perfect tense.",
+  "words": [
+   {
+    "concept": "parcel",
+    "pos": "noun",
+    "en": "the parcel, the suit",
+    "nl": "het pak"
+   },
+   {
+    "concept": "envelope",
+    "pos": "noun",
+    "en": "the envelope",
+    "nl": "de envelop"
+   },
+   {
+    "concept": "stuff",
+    "pos": "noun",
+    "en": "the stuff",
+    "nl": "het spul"
+   },
+   {
+    "concept": "size",
+    "pos": "noun",
+    "en": "the size",
+    "nl": "de maat"
+   },
+   {
+    "concept": "receive",
+    "pos": "verb",
+    "en": "to receive",
+    "nl": "ontvangen"
+   },
+   {
+    "concept": "open-openmaken",
+    "pos": "verb",
+    "en": "to open (a parcel)",
+    "nl": "openmaken"
+   },
+   {
+    "concept": "disappoint",
+    "pos": "verb",
+    "en": "to disappoint",
+    "nl": "teleurstellen"
+   },
+   {
+    "concept": "last-adjective",
+    "pos": "adjective",
+    "en": "last, previous",
+    "nl": "vorig"
+   },
+   {
+    "concept": "all-right",
+    "pos": "adjective",
+    "en": "all right, in order",
+    "nl": "in orde"
+   },
+   {
+    "concept": "instead-of",
+    "pos": "preposition",
+    "en": "instead of",
+    "nl": "in plaats van"
+   },
+   {
+    "concept": "at-the-same-time",
+    "pos": "adverb",
+    "en": "at the same time",
+    "nl": "tegelijk"
+   },
+   {
+    "concept": "appear",
+    "pos": "verb",
+    "en": "to appear",
+    "nl": "verschijnen"
+   },
+   {
+    "concept": "with-that",
+    "pos": "adverb",
+    "en": "with that, in addition",
+    "nl": "daarbij"
+   },
+   {
+    "concept": "in-that",
+    "pos": "adverb",
+    "en": "in that",
+    "nl": "daarin"
+   },
+   {
+    "concept": "with-that-adverb",
+    "pos": "adverb",
+    "en": "with that",
+    "nl": "daarmee"
+   },
+   {
+    "concept": "turn-out",
+    "pos": "verb",
+    "en": "to turn out",
+    "nl": "blijken"
+   },
+   {
+    "concept": "full",
+    "pos": "adjective",
+    "en": "full",
+    "nl": "vol"
+   },
+   {
+    "concept": "only",
+    "pos": "adjective",
+    "en": "only, single",
+    "nl": "enkel"
+   },
+   {
+    "concept": "end",
+    "pos": "noun",
+    "en": "the end",
+    "nl": "het einde"
+   },
+   {
+    "concept": "write-down",
+    "pos": "verb",
+    "en": "to write down",
+    "nl": "opschrijven"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 102991,
+   "seconds": 274,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28793,
+   "seconds": 118,
+   "prompt": 4,
+   "with": [
+    "pharmacy",
+    "forest"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28701,
+   "seconds": 121,
+   "prompt": 4,
+   "with": [
+    "pharmacy",
+    "forest"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 93170,
+   "seconds": 425,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 7578,
+   "seconds": 64,
+   "prompt": 4,
+   "with": [
+    "chat",
+    "forest",
+    "townhall",
+    "pharmacy",
+    "studies"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 7592,
+   "seconds": 65,
+   "prompt": 4,
+   "with": [
+    "chat",
+    "forest",
+    "townhall",
+    "pharmacy",
+    "studies"
+   ]
+  }
+ ],
+ "items": {
+  "w:parcel": {
+   "tries": [
+    {
+     "hash": "12d2fad56221fc7e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:envelope": {
+   "tries": [
+    {
+     "hash": "86afb3a03e7f6874",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:stuff": {
+   "tries": [
+    {
+     "hash": "7fff911f4859f58d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:size": {
+   "tries": [
+    {
+     "hash": "76fe16fea970a07c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:receive": {
+   "tries": [
+    {
+     "hash": "30e15c017b37111b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:open-openmaken": {
+   "tries": [
+    {
+     "hash": "797cfe2247810420",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:disappoint": {
+   "tries": [
+    {
+     "hash": "878afc161fc57a38",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:last-adjective": {
+   "tries": [
+    {
+     "hash": "836cc1ef33d2ff60",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:all-right": {
+   "tries": [
+    {
+     "hash": "782d11116212011c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:instead-of": {
+   "tries": [
+    {
+     "hash": "449820b9ad42c815",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:at-the-same-time": {
+   "tries": [
+    {
+     "hash": "14c0f6c07e1eb794",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:appear": {
+   "tries": [
+    {
+     "hash": "eb88679d4d3270da",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:with-that": {
+   "tries": [
+    {
+     "hash": "957d2f26bab72f94",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:in-that": {
+   "tries": [
+    {
+     "hash": "8b24ff2aa7551275",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:with-that-adverb": {
+   "tries": [
+    {
+     "hash": "b02337c4c2b859e3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:turn-out": {
+   "tries": [
+    {
+     "hash": "e9b0addffc9918aa",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:full": {
+   "tries": [
+    {
+     "hash": "0970dc9b4b483763",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:only": {
+   "tries": [
+    {
+     "hash": "2d89840d3b5910c4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:end": {
+   "tries": [
+    {
+     "hash": "81bd5a083b1d2929",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:write-down": {
+   "tries": [
+    {
+     "hash": "00e5de723dde7113",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "caf76ce64fca1bf0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "3aad983facec3e5d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "d2483cd28eec14fc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "5397777f297424e1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "8227a816e8016949",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "f6d0802ca204e43d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“Kan je mij een grotere maat sturen?” and “Kunnen jullie mij een grotere maat sturen?” are very common answers and are missing."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "e2a68418d79944c5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "ed50f2cd819f392a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "a4ba8ae60217cf54",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "8282248487039073",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "052220af64958d20",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“Kan je de spullen … sturen?” and “Kunnen jullie de spullen voor het einde van de week sturen?” are common answers and are missing."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "English lacks “by the end of the week”, which many would give first for “voor het einde van de week”. Dutch also lacks the common “Kan je …”."
+      }
+     }
+    },
+    {
+     "hash": "452607fe07c51698",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "f0621428b591ede2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

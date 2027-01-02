@@ -1,0 +1,776 @@
+{
+ "list": "religion",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "society",
+  "channel": "speech",
+  "title": {
+   "en": "Faith and church",
+   "nl": "Geloof en kerk"
+  },
+  "can": {
+   "en": "I can talk about religion in the Netherlands with respect.",
+   "nl": "Ik kan met respect over geloof in Nederland praten."
+  },
+  "grammar": "“Geloven in”, “bidden voor”: what a verb takes with it.",
+  "words": [
+   {
+    "concept": "faith",
+    "pos": "noun",
+    "en": "the faith, the belief",
+    "nl": "het geloof"
+   },
+   {
+    "concept": "bible",
+    "pos": "noun",
+    "en": "the Bible",
+    "nl": "de bijbel"
+   },
+   {
+    "concept": "heaven",
+    "pos": "noun",
+    "en": "the heaven, the sky",
+    "nl": "de hemel"
+   },
+   {
+    "concept": "angel",
+    "pos": "noun",
+    "en": "the angel",
+    "nl": "de engel"
+   },
+   {
+    "concept": "devil",
+    "pos": "noun",
+    "en": "the devil",
+    "nl": "de duivel"
+   },
+   {
+    "concept": "priest",
+    "pos": "noun",
+    "en": "the priest",
+    "nl": "de priester"
+   },
+   {
+    "concept": "parish-priest",
+    "pos": "noun",
+    "en": "the parish priest",
+    "nl": "de pastoor"
+   },
+   {
+    "concept": "bishop",
+    "pos": "noun",
+    "en": "the bishop",
+    "nl": "de bisschop"
+   },
+   {
+    "concept": "muslim",
+    "pos": "noun",
+    "en": "the Muslim",
+    "nl": "de moslim"
+   },
+   {
+    "concept": "soul",
+    "pos": "noun",
+    "en": "the soul",
+    "nl": "de ziel"
+   },
+   {
+    "concept": "paradise",
+    "pos": "noun",
+    "en": "the paradise",
+    "nl": "het paradijs"
+   },
+   {
+    "concept": "cross-noun",
+    "pos": "noun",
+    "en": "the cross",
+    "nl": "het kruis"
+   },
+   {
+    "concept": "miracle",
+    "pos": "noun",
+    "en": "the miracle",
+    "nl": "het wonder"
+   },
+   {
+    "concept": "pray",
+    "pos": "verb",
+    "en": "to pray",
+    "nl": "bidden"
+   },
+   {
+    "concept": "kneel",
+    "pos": "verb",
+    "en": "to kneel",
+    "nl": "knielen"
+   },
+   {
+    "concept": "catholic",
+    "pos": "adjective",
+    "en": "Catholic",
+    "nl": "katholiek"
+   },
+   {
+    "concept": "christian",
+    "pos": "adjective",
+    "en": "Christian",
+    "nl": "christelijk"
+   },
+   {
+    "concept": "holy",
+    "pos": "adjective",
+    "en": "holy",
+    "nl": "heilig"
+   },
+   {
+    "concept": "sin",
+    "pos": "noun",
+    "en": "the sin",
+    "nl": "de zonde"
+   },
+   {
+    "concept": "latin",
+    "pos": "adjective",
+    "en": "Latin",
+    "nl": "latijns"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 101678,
+   "seconds": 389,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29159,
+   "seconds": 158,
+   "prompt": 4,
+   "with": [
+    "love",
+    "birds"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 30370,
+   "seconds": 166,
+   "prompt": 4,
+   "with": [
+    "love",
+    "birds"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 94442,
+   "seconds": 550,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 15927,
+   "seconds": 127,
+   "prompt": 4,
+   "with": [
+    "trouble",
+    "pool",
+    "love",
+    "castle",
+    "money",
+    "newyear",
+    "birds"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 15998,
+   "seconds": 127,
+   "prompt": 4,
+   "with": [
+    "trouble",
+    "pool",
+    "love",
+    "castle",
+    "money",
+    "newyear",
+    "birds"
+   ]
+  }
+ ],
+ "items": {
+  "w:faith": {
+   "tries": [
+    {
+     "hash": "59d51ae08aaef099",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:bible": {
+   "tries": [
+    {
+     "hash": "a40bc508c7b4bf8a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "nyyyy",
+       "reason": "“de bijbel” for the holy scripture (“the Bible”) must be “de Bijbel”; lower case means a physical copy."
+      }
+     }
+    },
+    {
+     "hash": "26df9eaf29510425",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:heaven": {
+   "tries": [
+    {
+     "hash": "c6a22bf28aa4234c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "nyyyy",
+       "reason": "“the heaven” is not correct English for this meaning; it must be “heaven” (with “the sky”)."
+      }
+     }
+    },
+    {
+     "hash": "4f47d3af7476c1db",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:angel": {
+   "tries": [
+    {
+     "hash": "d11c5ad8b22b2f3d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:devil": {
+   "tries": [
+    {
+     "hash": "eab4398d07758fa4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:priest": {
+   "tries": [
+    {
+     "hash": "8d7bc2d0dc5ce396",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:parish-priest": {
+   "tries": [
+    {
+     "hash": "2eaca33cd5804085",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:bishop": {
+   "tries": [
+    {
+     "hash": "4d7bdf963fef6199",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:muslim": {
+   "tries": [
+    {
+     "hash": "5d907fc6e8e4f338",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:soul": {
+   "tries": [
+    {
+     "hash": "9d06bb9485f77c1e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:paradise": {
+   "tries": [
+    {
+     "hash": "ff0297f9112cf6f7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "3a89d5cd978881aa",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:cross-noun": {
+   "tries": [
+    {
+     "hash": "64f3f317902a2644",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:miracle": {
+   "tries": [
+    {
+     "hash": "a9fb7e9dd0612c06",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:pray": {
+   "tries": [
+    {
+     "hash": "f87d75b478b96779",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:kneel": {
+   "tries": [
+    {
+     "hash": "2307c74ed75f1a8e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:catholic": {
+   "tries": [
+    {
+     "hash": "39f23c4d08eda2c1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:christian": {
+   "tries": [
+    {
+     "hash": "6f48ad51f26e317c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:holy": {
+   "tries": [
+    {
+     "hash": "4d59bd70780a2633",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sin": {
+   "tries": [
+    {
+     "hash": "0a7c361e54a63e5d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:latin": {
+   "tries": [
+    {
+     "hash": "1a2d1591a6e14ec8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "1d840e5ecc5010a4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "1bfc1408d78a91b9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "e82e5e6b0c259606",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "5f9500d375482fea",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The “jullie” forms accept only “jullie geloof”; “jullie godsdienst” and “jullie religie” are missing, although the other forms of address accept them."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The English accepts “May|Can|Could I”, but the Dutch has only “Mag ik”; “Kan ik je iets vragen over je geloof?” is missing."
+      }
+     }
+    },
+    {
+     "hash": "e76f65cbe772ef30",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "3ed78070c08807b4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "3934725b8db1ba81",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "a5a6936e0c98f727",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "293f865f6d91eaef",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "82df1cccba9ac0f2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "ac77902ba31ae903",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "e17ff0311ba5d0ad",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

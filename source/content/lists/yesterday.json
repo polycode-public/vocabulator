@@ -1,0 +1,310 @@
+{
+  "id": "yesterday",
+  "kind": "full",
+  "level": "A2",
+  "topic": "time",
+  "channel": "texting",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "What I did yesterday",
+    "nl": "Wat ik gisteren heb gedaan"
+  },
+  "can": {
+    "en": "I can write what I did yesterday and today.",
+    "nl": "Ik kan schrijven wat ik gisteren en vandaag heb gedaan."
+  },
+  "words": [
+    {
+      "concept": "yesterday",
+      "pos": "adverb",
+      "en": "yesterday",
+      "nl": "gisteren"
+    },
+    {
+      "concept": "this-morning",
+      "pos": "adverb",
+      "en": "this morning",
+      "nl": "vanmorgen"
+    },
+    {
+      "concept": "this-afternoon",
+      "pos": "adverb",
+      "en": "this afternoon",
+      "nl": "vanmiddag"
+    },
+    {
+      "concept": "this-evening",
+      "pos": "adverb",
+      "en": "this evening, tonight",
+      "nl": "vanavond"
+    },
+    {
+      "concept": "last-night",
+      "pos": "adverb",
+      "en": "last night, tonight",
+      "nl": "vannacht"
+    },
+    {
+      "concept": "afternoon",
+      "pos": "noun",
+      "en": "the afternoon",
+      "nl": "de middag"
+    },
+    {
+      "concept": "night",
+      "pos": "noun",
+      "en": "the night",
+      "nl": "de nacht"
+    },
+    {
+      "concept": "film",
+      "pos": "noun",
+      "en": "the film",
+      "nl": "de film"
+    },
+    {
+      "concept": "museum",
+      "pos": "noun",
+      "en": "the museum",
+      "nl": "het museum"
+    },
+    {
+      "concept": "supermarket",
+      "pos": "noun",
+      "en": "the supermarket",
+      "nl": "de supermarkt"
+    },
+    {
+      "concept": "dinner",
+      "pos": "noun",
+      "en": "the dinner, the evening meal",
+      "nl": "het avondeten"
+    },
+    {
+      "concept": "cook",
+      "pos": "verb",
+      "en": "to cook",
+      "nl": "koken"
+    },
+    {
+      "concept": "have-lunch",
+      "pos": "verb",
+      "en": "to have lunch",
+      "nl": "lunchen"
+    },
+    {
+      "concept": "go-shopping",
+      "pos": "verb",
+      "en": "to go shopping",
+      "nl": "winkelen"
+    },
+    {
+      "concept": "go-for-a-walk",
+      "pos": "verb",
+      "en": "to go for a walk",
+      "nl": "wandelen"
+    },
+    {
+      "concept": "do-sport",
+      "pos": "verb",
+      "en": "to do sport",
+      "nl": "sporten"
+    },
+    {
+      "concept": "miss",
+      "pos": "verb",
+      "en": "to miss",
+      "nl": "missen"
+    },
+    {
+      "concept": "just",
+      "pos": "adverb",
+      "en": "just",
+      "nl": "net"
+    },
+    {
+      "concept": "for-a-moment",
+      "pos": "adverb",
+      "en": "for a moment",
+      "nl": "even"
+    },
+    {
+      "concept": "busy",
+      "pos": "adjective",
+      "en": "busy",
+      "nl": "druk"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "What did you do yesterday?",
+        "What did you get up to yesterday?",
+        "What were you [doing|up to] yesterday?"
+      ],
+      "nl": [
+        "Wat [heb je|heb jij|heeft u|hebben jullie] gisteren gedaan?",
+        "Wat [deed je|deed jij|deed u|deden jullie] gisteren?"
+      ]
+    },
+    {
+      "id": "s2",
+      "en": [
+        "I have just had lunch.",
+        "I just [had|ate] lunch.",
+        "I have just eaten lunch."
+      ],
+      "nl": [
+        "Ik heb [net|zojuist|zonet] geluncht."
+      ],
+      "tips": {
+        "en-nl": "Dutch has one verb for “to have lunch”: “lunchen”. With “heb” it becomes “geluncht”."
+      }
+    },
+    {
+      "id": "s3",
+      "en": [
+        "Do you want to [do sport|do sports|do some sport|play sport|exercise|do some exercise|work out] [this evening|tonight]?",
+        "Would you like to [do sport|do some sport|play sport|exercise|do some exercise|work out] [this evening|tonight]?"
+      ],
+      "nl": [
+        "[Wil je|Wil jij|Wilt u|Willen jullie] vanavond {gaan} sporten?"
+      ]
+    },
+    {
+      "id": "s4",
+      "en": [
+        "Yesterday I [went for a walk|went walking|walked|had a walk|took a walk|went for a stroll] in the park."
+      ],
+      "nl": [
+        "Gisteren heb ik in het park gewandeld.",
+        "Ik heb gisteren in het park gewandeld.",
+        "Gisteren heb ik gewandeld in het park.",
+        "Ik heb gisteren gewandeld in het park.",
+        "Gisteren ben ik in het park gaan wandelen.",
+        "Gisteren ging ik in het park wandelen.",
+        "Gisteren wandelde ik in het park.",
+        "Gisteren heb ik een wandeling in het park gemaakt.",
+        "Ik heb gisteren een wandeling in het park gemaakt.",
+        "Gisteren heb ik in het park een wandeling gemaakt.",
+        "Ik heb gisteren in het park een wandeling gemaakt.",
+        "Ik ben gisteren in het park gaan wandelen.",
+        "Ik ging gisteren in het park wandelen.",
+        "Ik wandelde gisteren in het park."
+      ],
+      "tips": {
+        "en-nl": "For the past, Dutch uses “hebben” with a second verb. “Heb” is in second place, and “gewandeld” goes to the end."
+      }
+    },
+    {
+      "id": "s5",
+      "en": [
+        "It is [busy|crowded] [in|at] the supermarket.",
+        "The supermarket is [busy|crowded]."
+      ],
+      "nl": [
+        "Het is druk [in|bij] de supermarkt.",
+        "In de supermarkt is het druk."
+      ]
+    },
+    {
+      "id": "s6",
+      "en": [
+        "[Can|Could] you [just|quickly|] help me {out}?",
+        "[Can|Could] you help me {out} for a [moment|minute|second|sec|bit]?",
+        "[Can|Could] you [give|lend] me a {quick} hand?",
+        "[Can|Could] you [give|lend] me a hand for a [moment|minute|second|sec]?"
+      ],
+      "nl": [
+        "[Kun je|Kan je|Kun jij|Kan jij|Kunt u|Kunnen jullie] [me|mij] [even|eventjes] helpen?"
+      ],
+      "tips": {
+        "en-nl": "“Even” makes a request small and friendly. English often uses “just”, “quickly” or “for a moment” for this, or no word at all."
+      }
+    },
+    {
+      "id": "s7",
+      "en": [
+        "The baby [cried|has cried|was crying|has been crying] [all|the whole|the entire] night.",
+        "The baby [cried|was crying] all night long."
+      ],
+      "nl": [
+        "De baby heeft de [hele|gehele] nacht gehuild.",
+        "De baby huilde de hele nacht.",
+        "De baby heeft de hele nacht door gehuild."
+      ]
+    },
+    {
+      "id": "s8",
+      "en": [
+        "I [saw|have seen] your brother [at|in] the museum this morning."
+      ],
+      "nl": [
+        "Ik heb [vanmorgen|vanochtend] [je|jouw|uw|jullie] broer in het museum gezien.",
+        "[Vanmorgen|Vanochtend] heb ik [je|jouw|uw|jullie] broer in het museum gezien.",
+        "Ik heb [je|jouw|uw|jullie] broer [vanmorgen|vanochtend] in het museum gezien.",
+        "Ik zag [vanmorgen|vanochtend] [je|jouw] broer in het museum.",
+        "Ik zag [je|jouw] broer [vanmorgen|vanochtend] in het museum.",
+        "[Vanmorgen|Vanochtend] zag ik [je|jouw] broer in het museum."
+      ]
+    },
+    {
+      "id": "s9",
+      "en": [
+        "I [slept|have slept] [badly|poorly] last night.",
+        "I [did not sleep|have not slept] well last night.",
+        "I had a bad night’s sleep last night."
+      ],
+      "nl": [
+        "Ik heb vannacht slecht geslapen.",
+        "Vannacht heb ik slecht geslapen.",
+        "Ik heb [vannacht|afgelopen nacht] niet goed geslapen.",
+        "[Vannacht|Afgelopen nacht] heb ik niet goed geslapen.",
+        "Ik heb afgelopen nacht slecht geslapen.",
+        "Afgelopen nacht heb ik slecht geslapen.",
+        "Ik sliep vannacht slecht."
+      ],
+      "tips": {
+        "en-nl": "“Vannacht” is the night next to today. With the past it is “last night”, and with the present it is “tonight”."
+      }
+    },
+    {
+      "id": "s10",
+      "en": [
+        "Tom [cooked|has cooked], but I [missed|have missed] [dinner|the evening meal|tea|supper]."
+      ],
+      "nl": [
+        "Tom heeft gekookt, maar ik heb het [avondeten|eten|diner] gemist.",
+        "Tom kookte, maar ik heb het [avondeten|diner] gemist.",
+        "Tom heeft gekookt, maar ik miste het [avondeten|diner]."
+      ]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Hi Ravi! Yesterday I went shopping all afternoon. After that I watched a film with Kofi. This afternoon I worked at home, and now I am tired. What did you do today? Leyla",
+      "nl": "Hoi Ravi! Gisteren heb ik de hele middag gewinkeld. Daarna heb ik met Kofi een film gekeken. Vanmiddag heb ik thuis gewerkt en nu ben ik moe. Wat heb jij vandaag gedaan? Leyla"
+    },
+    "question": {
+      "en": "What did Leyla do with Kofi?",
+      "nl": "Wat heeft Leyla met Kofi gedaan?"
+    },
+    "options": {
+      "en": [
+        "Watched a film",
+        "Walked in the park",
+        "Cooked dinner"
+      ],
+      "nl": [
+        "Een film gekeken",
+        "In het park gewandeld",
+        "Het avondeten gekookt"
+      ]
+    }
+  }
+}

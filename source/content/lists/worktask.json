@@ -1,0 +1,268 @@
+{
+  "id": "worktask",
+  "kind": "full",
+  "level": "A2",
+  "topic": "corporate",
+  "channel": "email",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "A problem at work",
+    "nl": "Een probleem op het werk"
+  },
+  "can": {
+    "en": "I can write about a problem at work and suggest what to do.",
+    "nl": "Ik kan schrijven over een probleem op het werk en zeggen wat we kunnen doen."
+  },
+  "words": [
+    {
+      "concept": "department",
+      "pos": "noun",
+      "en": "the department",
+      "nl": "de afdeling"
+    },
+    {
+      "concept": "task",
+      "pos": "noun",
+      "en": "the task, the assignment",
+      "nl": "de opdracht"
+    },
+    {
+      "concept": "solution",
+      "pos": "noun",
+      "en": "the solution",
+      "nl": "de oplossing"
+    },
+    {
+      "concept": "decision",
+      "pos": "noun",
+      "en": "the decision",
+      "nl": "het besluit"
+    },
+    {
+      "concept": "complaint",
+      "pos": "noun",
+      "en": "the complaint",
+      "nl": "de klacht"
+    },
+    {
+      "concept": "customer",
+      "pos": "noun",
+      "en": "the customer, the client",
+      "nl": "de klant"
+    },
+    {
+      "concept": "subject-noun",
+      "pos": "noun",
+      "en": "the subject, the topic",
+      "nl": "het onderwerp"
+    },
+    {
+      "concept": "attention",
+      "pos": "noun",
+      "en": "the attention",
+      "nl": "de aandacht"
+    },
+    {
+      "concept": "discuss",
+      "pos": "verb",
+      "en": "to discuss",
+      "nl": "bespreken"
+    },
+    {
+      "concept": "arrange",
+      "pos": "verb",
+      "en": "to arrange",
+      "nl": "regelen"
+    },
+    {
+      "concept": "check",
+      "pos": "verb",
+      "en": "to check",
+      "nl": "controleren"
+    },
+    {
+      "concept": "organise",
+      "pos": "verb",
+      "en": "to organise",
+      "nl": "organiseren"
+    },
+    {
+      "concept": "decide",
+      "pos": "verb",
+      "en": "to decide",
+      "nl": "beslissen"
+    },
+    {
+      "concept": "try",
+      "pos": "verb",
+      "en": "to try",
+      "nl": "proberen"
+    },
+    {
+      "concept": "difficult-adjective",
+      "pos": "adjective",
+      "en": "difficult, awkward",
+      "nl": "lastig"
+    },
+    {
+      "concept": "immediately",
+      "pos": "adjective",
+      "en": "immediately, direct",
+      "nl": "direct"
+    },
+    {
+      "concept": "of-that",
+      "pos": "adverb",
+      "en": "of that",
+      "nl": "daarvan"
+    },
+    {
+      "concept": "because-adverb",
+      "pos": "adverb",
+      "en": "because, you see",
+      "nl": "namelijk"
+    },
+    {
+      "concept": "such-a",
+      "pos": "determiner",
+      "en": "such a",
+      "nl": "zo'n"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "This is [a difficult|an awkward|a tricky|a hard|a tough] [task|assignment|job]."
+      ],
+      "nl": [
+        "Dit is een [lastige|moeilijke] [opdracht|taak|klus]."
+      ]
+    },
+    {
+      "id": "s2",
+      "en": [
+        "What do you [think of|think about|make of] [that|it]?"
+      ],
+      "nl": [
+        "Wat [vind je|vind jij|vindt u|vinden jullie] [daarvan|ervan]?",
+        "Wat [denk je|denk jij|denkt u|denken jullie] [daarvan|ervan]?"
+      ],
+      "tips": {
+        "en-nl": "Dutch does not say “van dat” here. It makes one word of the two: “daarvan”."
+      }
+    },
+    {
+      "id": "s3",
+      "en": [
+        "The department [is trying|tries] to help the [customer|client]."
+      ],
+      "nl": [
+        "De afdeling probeert {om} de klant te helpen."
+      ]
+    },
+    {
+      "id": "s4",
+      "en": [
+        "[Can|Could] you check the [invoice|bill] [immediately|right away|straight away|at once|directly]?"
+      ],
+      "nl": [
+        "[Kun je|Kun jij|Kan je|Kunt u|Kunnen jullie] de factuur [direct|meteen|onmiddellijk] [controleren|nakijken]?"
+      ]
+    },
+    {
+      "id": "s5",
+      "en": [
+        "[Shall|Should] we [discuss|talk about] this [subject|topic] tomorrow?"
+      ],
+      "nl": [
+        "Zullen [we|wij] [dit onderwerp morgen|morgen dit onderwerp] bespreken?",
+        "Zullen [we|wij] morgen over dit onderwerp praten?",
+        "Zullen [we|wij] het morgen over dit onderwerp hebben?"
+      ]
+    },
+    {
+      "id": "s6",
+      "en": [
+        "I [have no|don't have|don't have any|have got no|haven't got|haven't got any] time to [arrange|organise|sort out] the transport."
+      ],
+      "nl": [
+        "Ik heb geen tijd om het vervoer te [regelen|organiseren]."
+      ],
+      "tips": {
+        "en-nl": "“Om te” with a verb says what something is for. “Om” comes first, and “te” stands at the end with the verb."
+      }
+    },
+    {
+      "id": "s7",
+      "en": [
+        "I think {that} we [have to|must|need to|should] [decide|make a decision|take a decision] [quickly|soon]."
+      ],
+      "nl": [
+        "Ik [denk|vind] dat [we|wij] snel [moeten beslissen|een besluit moeten nemen|een beslissing moeten nemen].",
+        "Volgens mij moeten [we|wij] snel [beslissen|een besluit nemen|een beslissing nemen]."
+      ],
+      "tips": {
+        "en-nl": "After “dat” the verbs go to the end: “moeten beslissen”. English can leave out “that”, but Dutch always needs “dat”."
+      }
+    },
+    {
+      "id": "s8",
+      "en": [
+        "[Such a complaint|A complaint like that|A complaint like this] deserves our attention."
+      ],
+      "nl": [
+        "[Zo'n klacht|Een dergelijke klacht|Een klacht als deze|Een klacht zoals deze|Een klacht als die|Een klacht zoals die] verdient onze aandacht."
+      ],
+      "tips": {
+        "en-nl": "“Zo'n” is short for “zo een”. It stands before one thing, like “such a”."
+      }
+    },
+    {
+      "id": "s9",
+      "en": [
+        "I [hope|am hoping] {that} the [boss|manager] [will make|makes|is going to make|will take|takes] a decision today.",
+        "I [hope|am hoping] {that} the [boss|manager] [will decide|decides|is going to decide] today."
+      ],
+      "nl": [
+        "Ik hoop dat de [baas|manager|chef] vandaag [een besluit|een beslissing] [neemt|zal nemen|gaat nemen].",
+        "Ik hoop dat de [baas|manager|chef] vandaag [beslist|zal beslissen|gaat beslissen]."
+      ]
+    },
+    {
+      "id": "s10",
+      "en": [
+        "It is a good idea to [organise|arrange|hold|have|set up|plan] a meeting."
+      ],
+      "nl": [
+        "Het is een goed idee om een [vergadering|bijeenkomst|meeting] te [organiseren|regelen|plannen|houden]."
+      ]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Dear Hamza, We have received a complaint from a customer. The delivery was late, because our factory was closed for two days. The customer is angry and wants his money back. I think that it is important to find a solution quickly. Arranging a new delivery is work for your department. Do you have time to discuss the complaint tomorrow at ten o’clock? Regards, Ingrid",
+      "nl": "Beste Hamza, We hebben een klacht van een klant gekregen. De levering was te laat. Onze fabriek was namelijk twee dagen dicht. De klant is boos en wil zijn geld terug. Ik denk dat het belangrijk is om snel een oplossing te vinden. Een nieuwe levering regelen is werk voor jouw afdeling. Heb je morgen om tien uur tijd om de klacht te bespreken? Groeten, Ingrid"
+    },
+    "question": {
+      "en": "Why was the delivery late?",
+      "nl": "Waarom was de levering te laat?"
+    },
+    "options": {
+      "en": [
+        "The factory was closed",
+        "The address was wrong",
+        "There was a traffic jam"
+      ],
+      "nl": [
+        "De fabriek was dicht",
+        "Het adres was verkeerd",
+        "Er was een file"
+      ]
+    }
+  }
+}

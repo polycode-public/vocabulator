@@ -1,0 +1,798 @@
+{
+ "list": "backhome",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "travel",
+  "channel": "texting",
+  "title": {
+   "en": "Back home again",
+   "nl": "Weer terug naar huis"
+  },
+  "can": {
+   "en": "I can write where I went and how I got home.",
+   "nl": "Ik kan schrijven waar ik ben geweest en hoe ik thuis ben gekomen."
+  },
+  "grammar": "The perfect tense with “zijn” for going and changing: “Ik ben gegaan.” It is “ik heb gereisd”.",
+  "words": [
+   {
+    "concept": "hotel",
+    "pos": "noun",
+    "en": "the hotel",
+    "nl": "het hotel"
+   },
+   {
+    "concept": "suitcase",
+    "pos": "noun",
+    "en": "the suitcase",
+    "nl": "de koffer"
+   },
+   {
+    "concept": "foreign-countries",
+    "pos": "noun",
+    "en": "the foreign countries",
+    "nl": "het buitenland"
+   },
+   {
+    "concept": "flight",
+    "pos": "noun",
+    "en": "the flight",
+    "nl": "de vlucht"
+   },
+   {
+    "concept": "reason",
+    "pos": "noun",
+    "en": "the reason",
+    "nl": "de reden"
+   },
+   {
+    "concept": "arrive",
+    "pos": "verb",
+    "en": "to arrive",
+    "nl": "aankomen"
+   },
+   {
+    "concept": "come-home",
+    "pos": "verb",
+    "en": "to come home",
+    "nl": "thuiskomen"
+   },
+   {
+    "concept": "come-back",
+    "pos": "verb",
+    "en": "to come back",
+    "nl": "terugkomen"
+   },
+   {
+    "concept": "go-back",
+    "pos": "verb",
+    "en": "to go back",
+    "nl": "teruggaan"
+   },
+   {
+    "concept": "get-off",
+    "pos": "verb",
+    "en": "to get off, to get out",
+    "nl": "uitstappen"
+   },
+   {
+    "concept": "get-up",
+    "pos": "verb",
+    "en": "to get up",
+    "nl": "opstaan"
+   },
+   {
+    "concept": "happen",
+    "pos": "verb",
+    "en": "to happen",
+    "nl": "gebeuren"
+   },
+   {
+    "concept": "fly",
+    "pos": "verb",
+    "en": "to fly",
+    "nl": "vliegen"
+   },
+   {
+    "concept": "travel",
+    "pos": "verb",
+    "en": "to travel",
+    "nl": "reizen"
+   },
+   {
+    "concept": "forget",
+    "pos": "verb",
+    "en": "to forget",
+    "nl": "vergeten"
+   },
+   {
+    "concept": "on-time",
+    "pos": "adverb",
+    "en": "on time",
+    "nl": "op tijd"
+   },
+   {
+    "concept": "on-the-way",
+    "pos": "adverb",
+    "en": "on the way",
+    "nl": "onderweg"
+   },
+   {
+    "concept": "by-now",
+    "pos": "adverb",
+    "en": "by now",
+    "nl": "inmiddels"
+   },
+   {
+    "concept": "soon-adverb",
+    "pos": "adverb",
+    "en": "soon",
+    "nl": "gauw"
+   },
+   {
+    "concept": "dead-tired",
+    "pos": "adjective",
+    "en": "dead tired",
+    "nl": "doodmoe"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "opus",
+  "judge": "sonnet"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "opus",
+   "tokens": 100515,
+   "seconds": 96,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 31304,
+   "seconds": 21,
+   "prompt": 4,
+   "with": [
+    "visit",
+    "yesterday"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 30622,
+   "seconds": 23,
+   "prompt": 4,
+   "with": [
+    "visit",
+    "yesterday"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 5370,
+   "seconds": 3,
+   "prompt": 4,
+   "with": [
+    "visit",
+    "colours",
+    "yesterday",
+    "seasons",
+    "bignumbers"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 5432,
+   "seconds": 4,
+   "prompt": 4,
+   "with": [
+    "visit",
+    "colours",
+    "yesterday",
+    "seasons",
+    "bignumbers"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 2811,
+   "seconds": 3,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "castle",
+    "because",
+    "dinner",
+    "love",
+    "tears",
+    "marsh",
+    "hallway",
+    "visit",
+    "yesterday",
+    "myself",
+    "jobsearch",
+    "schoolletter",
+    "newhome",
+    "faces",
+    "farm",
+    "zoo",
+    "body",
+    "character",
+    "trouble",
+    "caliph"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 2722,
+   "seconds": 2,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "castle",
+    "because",
+    "dinner",
+    "love",
+    "tears",
+    "marsh",
+    "hallway",
+    "visit",
+    "yesterday",
+    "myself",
+    "jobsearch",
+    "schoolletter",
+    "newhome",
+    "faces",
+    "farm",
+    "zoo",
+    "body",
+    "character",
+    "trouble",
+    "caliph"
+   ]
+  }
+ ],
+ "items": {
+  "w:hotel": {
+   "tries": [
+    {
+     "hash": "12127200986ff17c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:suitcase": {
+   "tries": [
+    {
+     "hash": "ac5ef605855b20dd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:foreign-countries": {
+   "tries": [
+    {
+     "hash": "9eebdb5f38eb333b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yynyn",
+       "reason": "“the foreign countries” is misleading for “het buitenland”; the meaning needed is “abroad” (or “foreign countries”)."
+      },
+      "b": {
+       "marks": "yynyn",
+       "reason": "“Het buitenland” is not “the foreign countries”; the English must be “abroad” (or “foreign countries”), the meaning nearly everybody gives first."
+      }
+     }
+    },
+    {
+     "hash": "ae8a743f80897021",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:flight": {
+   "tries": [
+    {
+     "hash": "942df1131d11fcce",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:reason": {
+   "tries": [
+    {
+     "hash": "027be9c6b5fb98f9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:arrive": {
+   "tries": [
+    {
+     "hash": "a1ec4b7aa2303f13",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:come-home": {
+   "tries": [
+    {
+     "hash": "605bf25bafa01ecb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:come-back": {
+   "tries": [
+    {
+     "hash": "a572e98e9c8e55bb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:go-back": {
+   "tries": [
+    {
+     "hash": "1e75d594510c8f29",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:get-off": {
+   "tries": [
+    {
+     "hash": "b03332e510b140b1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:get-up": {
+   "tries": [
+    {
+     "hash": "e82a0e5b15519493",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:happen": {
+   "tries": [
+    {
+     "hash": "1689549a749ba008",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:fly": {
+   "tries": [
+    {
+     "hash": "d3291bfa31dc2a4d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:travel": {
+   "tries": [
+    {
+     "hash": "545f8a76cf8fe6d8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:forget": {
+   "tries": [
+    {
+     "hash": "70c79865fabc9cdd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:on-time": {
+   "tries": [
+    {
+     "hash": "9fe46b147cc395a1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:on-the-way": {
+   "tries": [
+    {
+     "hash": "cfad620c97dc0f22",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:by-now": {
+   "tries": [
+    {
+     "hash": "0f4c1bb89340e985",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:soon-adverb": {
+   "tries": [
+    {
+     "hash": "555817f7d3932f7e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:dead-tired": {
+   "tries": [
+    {
+     "hash": "3df80eddc611cb72",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "ed32af10092240c5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "95387519d683fd1b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "25bb81f74be4b977",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "87ec090fa6a2c270",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "e852ad331014b101",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "37cab3fcc807c68a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "ac831893d8015627",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "4ff2f741d4242305",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "dc12c1549154f39e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "fd45778b2b9093d7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "83f8ed963648d1bb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "a325dc173aa9224c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

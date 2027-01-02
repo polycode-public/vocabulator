@@ -1,0 +1,303 @@
+{
+  "id": "war",
+  "kind": "full",
+  "level": "A2",
+  "topic": "society",
+  "channel": "stories",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "A time of war",
+    "nl": "Een tijd van oorlog"
+  },
+  "can": {
+    "en": "I can read about war and freedom and say why people remember them.",
+    "nl": "Ik kan lezen over oorlog en vrijheid en zeggen waarom mensen eraan terugdenken."
+  },
+  "words": [
+    {
+      "concept": "war",
+      "pos": "noun",
+      "en": "the war",
+      "nl": "de oorlog"
+    },
+    {
+      "concept": "peace",
+      "pos": "noun",
+      "en": "the peace",
+      "nl": "de vrede"
+    },
+    {
+      "concept": "army",
+      "pos": "noun",
+      "en": "the army",
+      "nl": "het leger"
+    },
+    {
+      "concept": "weapon",
+      "pos": "noun",
+      "en": "the weapon",
+      "nl": "het wapen"
+    },
+    {
+      "concept": "gun",
+      "pos": "noun",
+      "en": "the gun",
+      "nl": "het geweer"
+    },
+    {
+      "concept": "struggle",
+      "pos": "noun",
+      "en": "the struggle",
+      "nl": "de strijd"
+    },
+    {
+      "concept": "fighter",
+      "pos": "noun",
+      "en": "the fighter",
+      "nl": "de strijder"
+    },
+    {
+      "concept": "army-commander",
+      "pos": "noun",
+      "en": "the army commander",
+      "nl": "de legerleider"
+    },
+    {
+      "concept": "traitor",
+      "pos": "noun",
+      "en": "the traitor",
+      "nl": "de verrader"
+    },
+    {
+      "concept": "flag",
+      "pos": "noun",
+      "en": "the flag",
+      "nl": "de vlag"
+    },
+    {
+      "concept": "attack",
+      "pos": "verb",
+      "en": "to attack",
+      "nl": "aanvallen"
+    },
+    {
+      "concept": "struggle-verb",
+      "pos": "verb",
+      "en": "to struggle, to fight",
+      "nl": "strijden"
+    },
+    {
+      "concept": "conquer",
+      "pos": "verb",
+      "en": "to conquer",
+      "nl": "veroveren"
+    },
+    {
+      "concept": "destroy",
+      "pos": "verb",
+      "en": "to destroy",
+      "nl": "verwoesten"
+    },
+    {
+      "concept": "liberate",
+      "pos": "verb",
+      "en": "to liberate, to free",
+      "nl": "bevrijden"
+    },
+    {
+      "concept": "flee",
+      "pos": "verb",
+      "en": "to flee",
+      "nl": "vluchten"
+    },
+    {
+      "concept": "survive",
+      "pos": "verb",
+      "en": "to survive",
+      "nl": "overleven"
+    },
+    {
+      "concept": "protect",
+      "pos": "verb",
+      "en": "to protect",
+      "nl": "beschermen"
+    },
+    {
+      "concept": "betray",
+      "pos": "verb",
+      "en": "to betray",
+      "nl": "verraden"
+    },
+    {
+      "concept": "blind",
+      "pos": "adjective",
+      "en": "blind",
+      "nl": "blind"
+    },
+    {
+      "concept": "hollow",
+      "pos": "adjective",
+      "en": "hollow",
+      "nl": "hol"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "The army [protected|was protecting] the [city|town]."
+      ],
+      "nl": [
+        "Het leger beschermde de stad.",
+        "Het leger heeft de stad beschermd."
+      ]
+    },
+    {
+      "id": "s2",
+      "en": [
+        "The young soldier had an old [gun|rifle]."
+      ],
+      "nl": [
+        "De jonge soldaat had een oud geweer."
+      ]
+    },
+    {
+      "id": "s3",
+      "en": [
+        "After the war, he was blind.",
+        "He was blind after the war."
+      ],
+      "nl": [
+        "Na de oorlog was hij blind.",
+        "Hij was blind na de oorlog.",
+        "Hij was na de oorlog blind."
+      ]
+    },
+    {
+      "id": "s4",
+      "en": [
+        "When peace came, Tom [hung up|hung out|put up|put out] the flag.",
+        "Tom [hung up|hung out|put up|put out] the flag when peace came."
+      ],
+      "nl": [
+        "Toen [de vrede kwam|er vrede kwam|het vrede werd], hing Tom de vlag [op|uit|buiten].",
+        "Toen [de vrede kwam|er vrede kwam|het vrede werd], stak Tom de vlag uit.",
+        "Toen [de vrede kwam|er vrede kwam|het vrede werd], heeft Tom de vlag [opgehangen|uitgehangen|buiten gehangen|uitgestoken].",
+        "Tom hing de vlag [op|uit|buiten] toen [de vrede kwam|er vrede kwam|het vrede werd].",
+        "Tom stak de vlag uit toen [de vrede kwam|er vrede kwam|het vrede werd].",
+        "Tom heeft de vlag [opgehangen|uitgehangen|buiten gehangen|uitgestoken] toen [de vrede kwam|er vrede kwam|het vrede werd]."
+      ]
+    },
+    {
+      "id": "s5",
+      "en": [
+        "When the army attacked, we [fled|escaped|ran away] [to|into] the [forest|woods].",
+        "We [fled|escaped|ran away] [to|into] the [forest|woods] when the army attacked."
+      ],
+      "nl": [
+        "Toen het leger aanviel, vluchtten [we|wij] [naar het bos|het bos in].",
+        "[We|Wij] vluchtten [naar het bos|het bos in] toen het leger aanviel.",
+        "Toen het leger aanviel, zijn [we|wij] [naar het bos|het bos in] gevlucht.",
+        "[We|Wij] zijn [naar het bos|het bos in] gevlucht toen het leger aanviel."
+      ],
+      "tips": {
+        "en-nl": "“Toen” is “when” for one time in the past. Its verb goes to the end, and the next part starts with a verb: “vluchtten we”."
+      }
+    },
+    {
+      "id": "s6",
+      "en": [
+        "He [hid|concealed] his weapon in a hollow tree."
+      ],
+      "nl": [
+        "Hij [verstopte|verborg] zijn wapen in een holle boom.",
+        "Hij heeft zijn wapen in een holle boom [verstopt|verborgen]."
+      ],
+      "tips": {
+        "en-nl": "“Hol” becomes “holle” before “boom”. The double l keeps the o short."
+      }
+    },
+    {
+      "id": "s7",
+      "en": [
+        "The fighters [fled|escaped|ran away] after the traitor [had betrayed|betrayed] them.",
+        "After the traitor [had betrayed|betrayed] them, the fighters [fled|escaped|ran away]."
+      ],
+      "nl": [
+        "De strijders vluchtten nadat de verrader [hen|ze] [had verraden|verraden had].",
+        "Nadat de verrader [hen|ze] [had verraden|verraden had], vluchtten de strijders.",
+        "De strijders zijn gevlucht nadat de verrader [hen|ze] [had verraden|verraden had].",
+        "Nadat de verrader [hen|ze] [had verraden|verraden had], zijn de strijders gevlucht."
+      ],
+      "tips": {
+        "en-nl": "“Nadat” is “after” before a whole sentence part. It takes “had” or “was” with a second verb, and both go to the end."
+      }
+    },
+    {
+      "id": "s8",
+      "en": [
+        "After the army [commander|leader] [had conquered|conquered|had captured|captured] the [city|town], he destroyed the bridge."
+      ],
+      "nl": [
+        "Nadat de legerleider de stad [had veroverd|veroverd had|had ingenomen|ingenomen had], [verwoestte|vernietigde|vernielde] hij de brug.",
+        "Nadat de legerleider de stad [had veroverd|veroverd had], heeft hij de brug [verwoest|vernietigd|vernield]."
+      ]
+    },
+    {
+      "id": "s9",
+      "en": [
+        "When the [city|town] was [liberated|freed], [everyone|everybody] danced in the [street|streets].",
+        "[Everyone|Everybody] danced in the [street|streets] when the [city|town] was [liberated|freed]."
+      ],
+      "nl": [
+        "Toen de stad [werd bevrijd|bevrijd werd|was bevrijd|bevrijd was], danste iedereen [op straat|in de straten].",
+        "Toen de stad [werd bevrijd|bevrijd werd|was bevrijd|bevrijd was], heeft iedereen [op straat|in de straten] gedanst.",
+        "Iedereen danste [op straat|in de straten] toen de stad [werd bevrijd|bevrijd werd|was bevrijd|bevrijd was].",
+        "Iedereen heeft [op straat|in de straten] gedanst toen de stad [werd bevrijd|bevrijd werd|was bevrijd|bevrijd was]."
+      ],
+      "tips": {
+        "en-nl": "“In the street” is “op straat”: Dutch uses “op” here, with no article."
+      }
+    },
+    {
+      "id": "s10",
+      "en": [
+        "The soldiers [fought|were fighting|struggled|were struggling|battled|were battling] for our [freedom|liberty]."
+      ],
+      "nl": [
+        "De soldaten [streden|vochten] voor onze vrijheid.",
+        "De soldaten hebben voor onze vrijheid [gestreden|gevochten].",
+        "De soldaten hebben [gestreden|gevochten] voor onze vrijheid."
+      ],
+      "tips": {
+        "en-nl": "“Streden” is the past of “strijden”. The “ij” becomes “e”: “streed” for one person, “streden” for more."
+      }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "When the war began, my grandma was nine. An army attacked her village and destroyed the bridge. After her father had disappeared, Grandma looked after the animals. The struggle lasted three years, but the whole family survived. When her father came back, Grandma hung a yellow dress out of the window, because she had no flag. Every year on that day, she hangs the dress outside again.",
+      "nl": "Toen de oorlog begon, was mijn oma negen jaar. Een leger viel haar dorp aan en verwoestte de brug. Nadat haar vader was verdwenen, zorgde oma voor de dieren. De strijd duurde drie jaar, maar de hele familie overleefde. Toen haar vader terugkwam, hing oma een gele jurk uit het raam, want ze had geen vlag. Elk jaar op die dag hangt ze de jurk weer buiten."
+    },
+    "question": {
+      "en": "Why did Grandma hang a dress out of the window?",
+      "nl": "Waarom hing oma een jurk uit het raam?"
+    },
+    "options": {
+      "en": [
+        "She had no flag",
+        "The dress was wet",
+        "She wanted to sell the dress"
+      ],
+      "nl": [
+        "Ze had geen vlag",
+        "De jurk was nat",
+        "Ze wilde de jurk verkopen"
+      ]
+    }
+  }
+}

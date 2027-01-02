@@ -1,0 +1,793 @@
+{
+ "list": "match",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "leisure",
+  "channel": "texting",
+  "title": {
+   "en": "A day of sport",
+   "nl": "Een dag vol sport"
+  },
+  "can": {
+   "en": "I can write about a match and say who won.",
+   "nl": "Ik kan over een wedstrijd schrijven en zeggen wie er heeft gewonnen."
+  },
+  "grammar": "Strong verbs in the past: “won”, “verloor”, “sprong”, “liep”.",
+  "words": [
+   {
+    "concept": "club",
+    "pos": "noun",
+    "en": "the club",
+    "nl": "de club"
+   },
+   {
+    "concept": "match",
+    "pos": "noun",
+    "en": "the match, the party (politics)",
+    "nl": "de partij"
+   },
+   {
+    "concept": "strength",
+    "pos": "noun",
+    "en": "the strength",
+    "nl": "de kracht"
+   },
+   {
+    "concept": "jump",
+    "pos": "noun",
+    "en": "the jump",
+    "nl": "de sprong"
+   },
+   {
+    "concept": "opponent",
+    "pos": "noun",
+    "en": "the opponent",
+    "nl": "de tegenstander"
+   },
+   {
+    "concept": "win",
+    "pos": "verb",
+    "en": "to win",
+    "nl": "winnen"
+   },
+   {
+    "concept": "lose",
+    "pos": "verb",
+    "en": "to lose",
+    "nl": "verliezen"
+   },
+   {
+    "concept": "train-verb",
+    "pos": "verb",
+    "en": "to train",
+    "nl": "trainen"
+   },
+   {
+    "concept": "join-in",
+    "pos": "verb",
+    "en": "to join in, to take part",
+    "nl": "meedoen"
+   },
+   {
+    "concept": "skate",
+    "pos": "verb",
+    "en": "to skate",
+    "nl": "schaatsen"
+   },
+   {
+    "concept": "beat",
+    "pos": "verb",
+    "en": "to beat",
+    "nl": "verslaan"
+   },
+   {
+    "concept": "cheer",
+    "pos": "verb",
+    "en": "to cheer",
+    "nl": "juichen"
+   },
+   {
+    "concept": "overtake",
+    "pos": "verb",
+    "en": "to overtake, to catch up",
+    "nl": "inhalen"
+   },
+   {
+    "concept": "pant",
+    "pos": "verb",
+    "en": "to pant",
+    "nl": "hijgen"
+   },
+   {
+    "concept": "hit",
+    "pos": "verb",
+    "en": "to hit, to touch",
+    "nl": "raken"
+   },
+   {
+    "concept": "firm-adjective",
+    "pos": "adjective",
+    "en": "firm, a good deal",
+    "nl": "flink"
+   },
+   {
+    "concept": "other-day",
+    "pos": "adverb",
+    "en": "the other day, last",
+    "nl": "laatst"
+   },
+   {
+    "concept": "wrong-adjective",
+    "pos": "adjective",
+    "en": "wrong, missed",
+    "nl": "mis"
+   },
+   {
+    "concept": "terrible",
+    "pos": "adjective",
+    "en": "terrible",
+    "nl": "verschrikkelijk"
+   },
+   {
+    "concept": "in-front",
+    "pos": "adverb",
+    "en": "in front",
+    "nl": "voorop"
+   },
+   {
+    "concept": "stop-interjection",
+    "pos": "interjection",
+    "en": "stop, whoa",
+    "nl": "ho"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 103982,
+   "seconds": 630,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29065,
+   "seconds": 262,
+   "prompt": 4,
+   "with": [
+    "farm",
+    "worries"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29076,
+   "seconds": 266,
+   "prompt": 4,
+   "with": [
+    "farm",
+    "worries"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 94200,
+   "seconds": 807,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 9417,
+   "seconds": 104,
+   "prompt": 4,
+   "with": [
+    "goodnews",
+    "worries",
+    "chat",
+    "townhall",
+    "repairs",
+    "trip",
+    "accident",
+    "pharmacy",
+    "trades",
+    "farm"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 9424,
+   "seconds": 104,
+   "prompt": 4,
+   "with": [
+    "goodnews",
+    "worries",
+    "chat",
+    "townhall",
+    "repairs",
+    "trip",
+    "accident",
+    "pharmacy",
+    "trades",
+    "farm"
+   ]
+  }
+ ],
+ "items": {
+  "w:club": {
+   "tries": [
+    {
+     "hash": "99eaf3cc88a1578b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:match": {
+   "tries": [
+    {
+     "hash": "06e23ea5d15d683a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:strength": {
+   "tries": [
+    {
+     "hash": "7d0deb83484914f9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:jump": {
+   "tries": [
+    {
+     "hash": "e455305f7d8bd94e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:opponent": {
+   "tries": [
+    {
+     "hash": "987ea4b296731bd3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:win": {
+   "tries": [
+    {
+     "hash": "5e2bf45a92197f3a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:lose": {
+   "tries": [
+    {
+     "hash": "038fdc4ecca8bf0b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:train-verb": {
+   "tries": [
+    {
+     "hash": "e061bf2364a6759b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:join-in": {
+   "tries": [
+    {
+     "hash": "0cab9a43f5e70aa1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:skate": {
+   "tries": [
+    {
+     "hash": "253d681e0d0bdc8a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:beat": {
+   "tries": [
+    {
+     "hash": "01b5adc3caefd715",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:cheer": {
+   "tries": [
+    {
+     "hash": "ec76b60117ca22b9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:overtake": {
+   "tries": [
+    {
+     "hash": "e95f025e72790010",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:pant": {
+   "tries": [
+    {
+     "hash": "3dcd4dbfa01dba6d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:hit": {
+   "tries": [
+    {
+     "hash": "82a5fe2348be1d95",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:firm-adjective": {
+   "tries": [
+    {
+     "hash": "2b4fb05dccd00332",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“firm” is a misleading meaning of “flink”; the learner needs “big, considerable” (adverb “a lot, hard”)."
+      },
+      "b": {
+       "marks": "yynyn",
+       "reason": "“firm, a good deal” misleads for “flink”; a learner first needs “considerable, big; hard, a lot” (also “brave”)."
+      }
+     }
+    },
+    {
+     "hash": "aa8a17f6bb628044",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:other-day": {
+   "tries": [
+    {
+     "hash": "9cff4d13aa763705",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:wrong-adjective": {
+   "tries": [
+    {
+     "hash": "63c6915290ef7dd9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:terrible": {
+   "tries": [
+    {
+     "hash": "522c16bfa1c585df",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:in-front": {
+   "tries": [
+    {
+     "hash": "a98040da5ad7dc1b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:stop-interjection": {
+   "tries": [
+    {
+     "hash": "2b38bf92eb4ab9c3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "ec6df5de9c7f6c62",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "e0d6066c405ea14e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "5daac08df144e1d8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "nyyyn",
+       "reason": "“Our club has won yesterday” is wrong in British English: the present perfect cannot go with “yesterday”; only “won” may be accepted."
+      },
+      "b": {
+       "marks": "nyyyn",
+       "reason": "“Our club has won yesterday” is wrong English: with “yesterday” it must be “Our club won”, so “has won” must go from that pattern."
+      }
+     }
+    },
+    {
+     "hash": "3a68aee549cce775",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "d03d29fe04f6fb0a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "edf1e7eb628702c6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "30d784625eefe4ee",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "ynyyn",
+       "reason": "“a match of tennis” is not natural British English; it must be “a tennis match” or “a game of tennis”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "1639283f14b3423b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "e8a1a943c4e4f096",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "eb5aa259b0f9905a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "e98deb6a628d992b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "fd15e770c82bf799",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "62ba5cf6272742d7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

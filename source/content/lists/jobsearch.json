@@ -1,0 +1,300 @@
+{
+  "id": "jobsearch",
+  "kind": "full",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "level": "A2",
+  "topic": "work",
+  "channel": "email",
+  "title": {
+    "en": "Looking for a job",
+    "nl": "Op zoek naar een baan"
+  },
+  "can": {
+    "en": "I can write to a company about a job and say what I can do.",
+    "nl": "Ik kan een bedrijf schrijven over een baan en zeggen wat ik kan."
+  },
+  "words": [
+    {
+      "concept": "job-noun",
+      "pos": "noun",
+      "en": "the job",
+      "nl": "de baan"
+    },
+    {
+      "concept": "company",
+      "pos": "noun",
+      "en": "the company",
+      "nl": "het bedrijf"
+    },
+    {
+      "concept": "experience-noun",
+      "pos": "noun",
+      "en": "the experience",
+      "nl": "de ervaring"
+    },
+    {
+      "concept": "training",
+      "pos": "noun",
+      "en": "the training, the education",
+      "nl": "de opleiding"
+    },
+    {
+      "concept": "course",
+      "pos": "noun",
+      "en": "the course",
+      "nl": "de cursus"
+    },
+    {
+      "concept": "contact",
+      "pos": "noun",
+      "en": "the contact",
+      "nl": "het contact"
+    },
+    {
+      "concept": "email",
+      "pos": "noun",
+      "en": "the email",
+      "nl": "de mail"
+    },
+    {
+      "concept": "staff",
+      "pos": "noun",
+      "en": "the staff",
+      "nl": "het personeel"
+    },
+    {
+      "concept": "employee",
+      "pos": "noun",
+      "en": "the employee",
+      "nl": "de medewerker"
+    },
+    {
+      "concept": "chance",
+      "pos": "noun",
+      "en": "the chance",
+      "nl": "de kans"
+    },
+    {
+      "concept": "future",
+      "pos": "noun",
+      "en": "the future",
+      "nl": "de toekomst"
+    },
+    {
+      "concept": "looking",
+      "pos": "adverb",
+      "en": "looking (for)",
+      "nl": "op zoek"
+    },
+    {
+      "concept": "earn",
+      "pos": "verb",
+      "en": "to earn",
+      "nl": "verdienen"
+    },
+    {
+      "concept": "reply-verb",
+      "pos": "verb",
+      "en": "to reply, to react",
+      "nl": "reageren"
+    },
+    {
+      "concept": "register",
+      "pos": "verb",
+      "en": "to register, to sign up",
+      "nl": "inschrijven"
+    },
+    {
+      "concept": "take-care",
+      "pos": "verb",
+      "en": "to take care, to make sure",
+      "nl": "zorgen"
+    },
+    {
+      "concept": "suitable",
+      "pos": "adjective",
+      "en": "suitable",
+      "nl": "geschikt"
+    },
+    {
+      "concept": "active",
+      "pos": "adjective",
+      "en": "active",
+      "nl": "actief"
+    },
+    {
+      "concept": "enthusiastic",
+      "pos": "adjective",
+      "en": "enthusiastic",
+      "nl": "enthousiast"
+    },
+    {
+      "concept": "soon-binnenkort",
+      "pos": "adverb",
+      "en": "soon, shortly",
+      "nl": "binnenkort"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "I'm [looking|searching|hunting] for a job.",
+        "I'm job hunting."
+      ],
+      "nl": [
+        "Ik ben op zoek naar een [baan|baantje].",
+        "Ik zoek een [baan|baantje].",
+        "Ik ben een [baan|baantje] aan het zoeken.",
+        "Ik ben aan het zoeken naar een [baan|baantje]."
+      ]
+    },
+    {
+      "id": "s2",
+      "en": [
+        "Is your [company|firm|business] still [looking for|searching for|seeking] [staff|employees|personnel]?"
+      ],
+      "nl": [
+        "Zoekt [uw|jullie|je|jouw] bedrijf nog {steeds} [personeel|medewerkers]?",
+        "Is [uw|jullie|je|jouw] bedrijf nog {steeds} op zoek naar [personeel|medewerkers]?",
+        "Zoekt [uw|jullie|je|jouw] bedrijf nog {steeds} werknemers?"
+      ],
+      "tips": {
+        "en-nl": "“Uw” is the polite “your”. Use it when you write to a company that you don't know."
+      }
+    },
+    {
+      "id": "s3",
+      "en": [
+        "I [have no|don't have any|haven't got any|have got no|don't have|haven't got] experience, but I [learn quickly|learn fast|am a quick learner|am a fast learner]."
+      ],
+      "nl": [
+        "Ik heb geen ervaring, maar {ik} leer [snel|vlug].",
+        "Ik heb geen ervaring, maar ik kan [snel|vlug] leren."
+      ]
+    },
+    {
+      "id": "s4",
+      "en": [
+        "I [worked|have worked] [in|at] a [shop|store] for three years."
+      ],
+      "nl": [
+        "Ik heb drie jaar {lang} [in|bij] een winkel gewerkt.",
+        "Ik heb drie jaar {lang} gewerkt [in|bij] een winkel.",
+        "Drie jaar {lang} heb ik [in|bij] een winkel gewerkt.",
+        "Ik werkte drie jaar {lang} [in|bij] een winkel."
+      ],
+      "tips": {
+        "en-nl": "For a job that is over, Dutch says “ik heb gewerkt” where English says “I worked”. “Gewerkt” goes to the end of the sentence."
+      }
+    },
+    {
+      "id": "s5",
+      "en": [
+        "I [did|took|completed|attended] [an English course|a course in English] last year."
+      ],
+      "nl": [
+        "Ik heb [vorig|verleden] jaar een cursus Engels [gedaan|gevolgd].",
+        "[Vorig|Verleden] jaar heb ik een cursus Engels [gedaan|gevolgd].",
+        "Ik [deed|volgde] [vorig|verleden] jaar een cursus Engels.",
+        "[Vorig|Verleden] jaar [deed|volgde] ik een cursus Engels."
+      ],
+      "tips": {
+        "en-nl": "Dutch names the course first and then the subject: “een cursus Engels”."
+      }
+    },
+    {
+      "id": "s6",
+      "en": [
+        "How much does [an employee|a member of staff|a staff member] [earn|make] [at|in] your company?",
+        "How much does an employee [earn|make] [at|in] your [firm|business]?",
+        "What does [an employee|a member of staff|a staff member] [earn|make] at your [company|firm|business]?"
+      ],
+      "nl": [
+        "[Hoeveel|Wat] verdient een [medewerker|werknemer] [bij|in] [uw|jullie|je|jouw] bedrijf?"
+      ]
+    },
+    {
+      "id": "s7",
+      "en": [
+        "I'm enthusiastic and {I} can take good care of [customers|clients].",
+        "I'm enthusiastic and {I} can [look after|take care of|care for] [customers|clients] well.",
+        "I'm enthusiastic and {I'm} good at [looking after|taking care of|caring for] [customers|clients]."
+      ],
+      "nl": [
+        "Ik ben enthousiast en {ik} kan goed voor {de} klanten zorgen.",
+        "Ik ben enthousiast en {ik} kan goed zorgen voor {de} klanten."
+      ],
+      "tips": {
+        "en-nl": "“Zorgen” goes with “voor”: “voor klanten zorgen” is “to take care of customers”."
+      }
+    },
+    {
+      "id": "s8",
+      "en": [
+        "[Can|Could] you [reply|respond] to my [email|mail]?",
+        "[Can|Could] you answer my [email|mail]?"
+      ],
+      "nl": [
+        "[Kunt u|Kun je|Kun jij|Kan je|Kan jij|Kunnen jullie] op mijn [mail|e-mail] [reageren|antwoorden]?",
+        "[Kunt u|Kun je|Kun jij|Kan je|Kan jij|Kunnen jullie] [reageren|antwoorden] op mijn [mail|e-mail]?",
+        "[Kunt u|Kun je|Kun jij|Kan je|Kan jij|Kunnen jullie] mijn [mail|e-mail] beantwoorden?"
+      ],
+      "tips": {
+        "en-nl": "“Reageren” goes with “op”: you reply “on” a mail. At work, Dutch people often say “mail” for “email”."
+      }
+    },
+    {
+      "id": "s9",
+      "en": [
+        "I think {that} I'm [suitable|right|suited] for the [job|position].",
+        "I think {that} I'm a good fit for the [job|position]."
+      ],
+      "nl": [
+        "Ik [denk|geloof|vind] dat ik geschikt ben voor de [baan|functie].",
+        "Ik [denk|geloof|vind] dat ik voor de [baan|functie] geschikt ben.",
+        "Volgens mij ben ik geschikt voor de [baan|functie]."
+      ],
+      "tips": {
+        "en-nl": "English can leave out “that” after “I think”. Dutch always keeps “dat”, and “ben” comes later in the sentence."
+      }
+    },
+    {
+      "id": "s10",
+      "en": [
+        "I [have signed up|have registered|have enrolled|signed up|registered|enrolled] for a [training course|training programme|course].",
+        "I [have enrolled|enrolled] [on|in] a [training course|training programme|course]."
+      ],
+      "nl": [
+        "Ik heb [me|mij] [ingeschreven|aangemeld|opgegeven] voor een [opleiding|cursus|training].",
+        "Ik heb me voor een [opleiding|cursus|training] [ingeschreven|aangemeld|opgegeven]."
+      ]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Dear Ms Visser, I read on your website that your company is looking for staff. I worked in a hotel for two years. After that I did a training course. I'm active and I learn quickly. In the future I'd like to work with customers. I hope that you'll give me a chance and that we'll be in contact soon. Kind regards, Ibrahim Bakker",
+      "nl": "Beste mevrouw Visser, Ik heb op uw website gelezen dat uw bedrijf personeel zoekt. Ik heb twee jaar in een hotel gewerkt. Daarna heb ik een opleiding gedaan. Ik ben actief en ik leer snel. In de toekomst wil ik graag met klanten werken. Ik hoop dat u mij een kans geeft en dat we binnenkort contact hebben. Met vriendelijke groet, Ibrahim Bakker"
+    },
+    "question": {
+      "en": "Where did Ibrahim work for two years?",
+      "nl": "Waar heeft Ibrahim twee jaar gewerkt?"
+    },
+    "options": {
+      "en": [
+        "In a hotel",
+        "In a school",
+        "In a factory"
+      ],
+      "nl": [
+        "In een hotel",
+        "In een school",
+        "In een fabriek"
+      ]
+    }
+  }
+}

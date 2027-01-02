@@ -1,0 +1,305 @@
+{
+  "id": "love",
+  "kind": "full",
+  "level": "A2",
+  "topic": "feelings",
+  "channel": "texting",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "In love",
+    "nl": "Verliefd"
+  },
+  "can": {
+    "en": "I can write about love and say what I like about somebody.",
+    "nl": "Ik kan over liefde schrijven en zeggen wat ik leuk vind aan iemand."
+  },
+  "words": [
+    {
+      "concept": "love",
+      "pos": "noun",
+      "en": "the love",
+      "nl": "de liefde"
+    },
+    {
+      "concept": "kiss-noun",
+      "pos": "noun",
+      "en": "the kiss",
+      "nl": "de zoen"
+    },
+    {
+      "concept": "darling",
+      "pos": "noun",
+      "en": "the darling",
+      "nl": "de lieverd"
+    },
+    {
+      "concept": "couple",
+      "pos": "noun",
+      "en": "the couple",
+      "nl": "het stel"
+    },
+    {
+      "concept": "rose",
+      "pos": "noun",
+      "en": "the rose",
+      "nl": "de roos"
+    },
+    {
+      "concept": "poem",
+      "pos": "noun",
+      "en": "the poem",
+      "nl": "het gedicht"
+    },
+    {
+      "concept": "kiss-verb",
+      "pos": "verb",
+      "en": "to kiss",
+      "nl": "zoenen"
+    },
+    {
+      "concept": "long-verb",
+      "pos": "verb",
+      "en": "to long (for)",
+      "nl": "verlangen"
+    },
+    {
+      "concept": "trust",
+      "pos": "verb",
+      "en": "to trust",
+      "nl": "vertrouwen"
+    },
+    {
+      "concept": "split-up",
+      "pos": "verb",
+      "en": "to split up, to divorce",
+      "nl": "scheiden"
+    },
+    {
+      "concept": "caress",
+      "pos": "verb",
+      "en": "to caress",
+      "nl": "strelen"
+    },
+    {
+      "concept": "in-love",
+      "pos": "adjective",
+      "en": "in love",
+      "nl": "verliefd"
+    },
+    {
+      "concept": "faithful",
+      "pos": "adjective",
+      "en": "faithful",
+      "nl": "trouw"
+    },
+    {
+      "concept": "shy",
+      "pos": "adjective",
+      "en": "shy",
+      "nl": "verlegen"
+    },
+    {
+      "concept": "crazy-adjective",
+      "pos": "adjective",
+      "en": "crazy (about), mad",
+      "nl": "dol"
+    },
+    {
+      "concept": "surely",
+      "pos": "adverb",
+      "en": "surely, probably",
+      "nl": "vast"
+    },
+    {
+      "concept": "who-knows",
+      "pos": "adverb",
+      "en": "who knows",
+      "nl": "wie weet"
+    },
+    {
+      "concept": "by-chance",
+      "pos": "adjective",
+      "en": "by chance",
+      "nl": "toevallig"
+    },
+    {
+      "concept": "as-soon-as",
+      "pos": "conjunction",
+      "en": "as soon as",
+      "nl": "zodra"
+    },
+    {
+      "concept": "got-hold-of",
+      "pos": "adverb",
+      "en": "got hold of",
+      "nl": "te pakken"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "I'm in love with you."
+      ],
+      "nl": [
+        "Ik ben verliefd op [jou|je].",
+        "Ik ben op [jou|je] verliefd."
+      ],
+      "tips": {
+        "en-nl": "In Dutch you are in love “on” somebody: “verliefd op”."
+      }
+    },
+    {
+      "id": "s2",
+      "en": [
+        "I love you [too|as well], [darling|love|sweetheart|dear|honey|sweetie|babe]!",
+        "I also love you, [darling|love|sweetheart|dear|honey]!"
+      ],
+      "nl": [
+        "Ik [hou|houd] ook van [jou|je], [lieverd|schat|liefje|schatje]!",
+        "[Lieverd|Schat|Liefje|Schatje], ik [hou|houd] ook van [jou|je]!"
+      ],
+      "tips": {
+        "en-nl": "“To love somebody” is “van iemand houden”. “Ook” stands before “van jou”, but “too” comes after “you”."
+      }
+    },
+    {
+      "id": "s3",
+      "en": [
+        "I'm [crazy|mad|wild|nuts] about you and {about} your poems!",
+        "I [love|adore|really love|absolutely love] you and your poems!",
+        "I'm [very fond of|really fond of|fond of|very keen on] you and your poems!"
+      ],
+      "nl": [
+        "Ik ben [dol|gek|stapelgek|helemaal gek|verzot] op jou en {op} [je|jouw] gedichten!",
+        "Ik ben [weg|helemaal weg] van jou en {van} [je|jouw] gedichten!"
+      ]
+    },
+    {
+      "id": "s4",
+      "en": [
+        "Ingrid and Jeroen will [surely|certainly|definitely|no doubt] [become|be] a couple!",
+        "Ingrid and Jeroen are [sure|bound|certain] to [become|be] a couple!",
+        "I'm sure {that} Ingrid and Jeroen [will|are going to] [become|be] a couple!",
+        "Ingrid and Jeroen are [surely|certainly|definitely] [going to become|going to be|becoming] a couple!"
+      ],
+      "nl": [
+        "Ingrid en Jeroen worden [vast|zeker|vast en zeker] een [stel|stelletje|paar|koppel]!",
+        "Ingrid en Jeroen zullen [vast|zeker|vast en zeker] een [stel|stelletje|paar|koppel] worden!",
+        "Ingrid en Jeroen gaan [vast|zeker] een [stel|paar] worden!"
+      ],
+      "tips": {
+        "en-nl": "Dutch often uses the present tense for the future. “Vast” shows that you are quite sure."
+      }
+    },
+    {
+      "id": "s5",
+      "en": [
+        "Who knows, [maybe|perhaps] Marc is in love [too|as well].",
+        "Who knows, [maybe|perhaps] Marc is also in love.",
+        "Who knows, Marc [might|may|could] be in love [too|as well].",
+        "Who knows, Marc [might|may|could] also be in love."
+      ],
+      "nl": [
+        "Wie weet is Marc ook verliefd.",
+        "Wie weet, misschien is Marc ook verliefd.",
+        "Wie weet, Marc is misschien ook verliefd.",
+        "Misschien is Marc ook verliefd, wie weet.",
+        "Marc is misschien ook verliefd, wie weet.",
+        "Wie weet is ook Marc verliefd."
+      ],
+      "tips": {
+        "en-nl": "“Wie weet” can mean “maybe”. Then the verb comes straight after it: “Wie weet is Marc…”"
+      }
+    },
+    {
+      "id": "s6",
+      "en": [
+        "Lisa [gave|has given] me a rose and a kiss."
+      ],
+      "nl": [
+        "Lisa heeft [me|mij] een [roos|roosje] en een [zoen|kus|zoentje|kusje] gegeven.",
+        "Lisa gaf [me|mij] een [roos|roosje] en een [zoen|kus|zoentje|kusje].",
+        "Lisa heeft een roos en een [zoen|kus] aan mij gegeven."
+      ]
+    },
+    {
+      "id": "s7",
+      "en": [
+        "I love Thijs [because|as|since] he's [faithful|loyal] and [sweet|kind|nice|lovely]."
+      ],
+      "nl": [
+        "Ik [hou|houd] van Thijs omdat hij [trouw|loyaal] en lief is.",
+        "Ik [hou|houd] van Thijs, want hij is [trouw|loyaal] en lief.",
+        "Omdat hij [trouw|loyaal] en lief is, [hou|houd] ik van Thijs."
+      ]
+    },
+    {
+      "id": "s8",
+      "en": [
+        "I've finally [got hold of|got|managed to get] Sara's {phone} number!",
+        "I finally [got hold of|got|have|managed to get] Sara's {phone} number!",
+        "At last I've got {hold of} Sara's {phone} number!"
+      ],
+      "nl": [
+        "Ik heb eindelijk [het nummer van Sara|het telefoonnummer van Sara|Sara's nummer|Sara's telefoonnummer] [te pakken|te pakken gekregen|gekregen]!",
+        "Eindelijk heb ik [het nummer van Sara|het telefoonnummer van Sara|Sara's nummer|Sara's telefoonnummer] [te pakken|te pakken gekregen|gekregen]!",
+        "Ik heb [het nummer van Sara|Sara's nummer] eindelijk [te pakken|te pakken gekregen|gekregen]!"
+      ]
+    },
+    {
+      "id": "s9",
+      "en": [
+        "My parents are [divorced|separated], but they still trust [each other|one another].",
+        "My parents [have|have got|got] divorced, but they still trust [each other|one another].",
+        "My parents {have} [split up|separated], but they still trust [each other|one another]."
+      ],
+      "nl": [
+        "Mijn ouders zijn gescheiden, maar [ze|zij] vertrouwen elkaar [nog steeds|nog|nog altijd].",
+        "Mijn ouders zijn gescheiden, maar vertrouwen elkaar [nog steeds|nog|nog altijd]."
+      ]
+    },
+    {
+      "id": "s10",
+      "en": [
+        "[What|The thing] I like about Bart is that he's so shy.",
+        "[What|The thing] I like about Bart is how shy he is."
+      ],
+      "nl": [
+        "Wat ik [leuk|fijn] vind aan Bart, is dat hij zo verlegen is.",
+        "Wat ik aan Bart [leuk|fijn] vind, is dat hij zo verlegen is.",
+        "Wat ik [leuk|fijn] aan Bart vind, is dat hij zo verlegen is.",
+        "Ik vind het [leuk|fijn] aan Bart dat hij zo verlegen is."
+      ],
+      "tips": {
+        "en-nl": "What you like “about” somebody is what you find nice “aan” somebody: “leuk vinden aan”."
+      }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Hello Ana! I'm in love with Peter from work! Yesterday I ran into him by chance on the train. We had a long talk. He caressed my hand and then we kissed! Now he's back in Utrecht, and I'm already longing for him. Is this love? And does he love me too? I'll call you as soon as I'm home. Emma",
+      "nl": "Hallo Ana! Ik ben verliefd op Peter van mijn werk! Gisteren kwam ik hem toevallig tegen in de trein. We hadden een lang gesprek. Hij streelde mijn hand en toen hebben we gezoend! Nu is hij weer in Utrecht en ik verlang al naar hem. Is dit liefde? En houdt hij ook van mij? Ik bel je zodra ik thuis ben. Emma"
+    },
+    "question": {
+      "en": "What will Emma do as soon as she's home?",
+      "nl": "Wat doet Emma zodra ze thuis is?"
+    },
+    "options": {
+      "en": [
+        "She'll call Ana",
+        "She'll write a poem",
+        "She'll go to Peter"
+      ],
+      "nl": [
+        "Ze belt Ana",
+        "Ze schrijft een gedicht",
+        "Ze gaat naar Peter"
+      ]
+    }
+  }
+}

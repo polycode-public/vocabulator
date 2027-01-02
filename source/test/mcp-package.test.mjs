@@ -24,9 +24,9 @@ test('the package holds the server, each lesson file that it reads, and the lice
   assert.equal(own.repository.url, 'git+https://github.com/polycode-public/vocabulator.git', 'npm compares this with the repository that publishes');
   assert.equal(JSON.parse(text(bundleFiles(), 'manifest.json')).version, own.version);
 });
-test('the texts count the lists of the catalogue, also when a second level joins', () => {
-  const course = cat.hasPart.filter(l => l.isPartOf), more = { ...cat, hasPart: [...cat.hasPart, ...Array.from({ length: 72 }, (_, i) => ({ isPartOf: {}, educationalLevel: 'A2', position: cat.hasPart.length + 1 + i }))] };
-  assert.deepEqual(facts(more), { course: `${course.length} lists at level A1 and 72 lists at level A2`, short: '6', numbers: `7 to ${cat.hasPart.length + 72}` });
+test('the texts count the lists of the catalogue, also when another level joins', () => {
+  const more = { ...cat, hasPart: [...cat.hasPart, ...Array.from({ length: 60 }, (_, i) => ({ isPartOf: {}, educationalLevel: 'B1', position: cat.hasPart.length + 1 + i }))] };
+  assert.deepEqual(facts(more), { course: '28 lists at level A1, 72 lists at level A2 and 60 lists at level B1', short: '6', numbers: `7 to ${cat.hasPart.length + 60}` });
   assert.throws(() => fill('{{nothing}}', cat), /no fact is called/);
   for (const f of ['README.md', 'package.json', 'manifest.json']) { const t = text(bundleFiles(), f); assert.ok(t.includes(facts(cat).course) && t.includes(facts(cat).numbers) && !t.includes('{{'), f); }
 });

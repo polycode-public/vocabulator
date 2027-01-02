@@ -1,0 +1,277 @@
+{
+  "id": "knights",
+  "kind": "full",
+  "level": "A2",
+  "topic": "tales",
+  "channel": "stories",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "The brave knight",
+    "nl": "De dappere ridder"
+  },
+  "can": {
+    "en": "I can follow a story about a knight and tell it again.",
+    "nl": "Ik kan een verhaal over een ridder volgen en het navertellen."
+  },
+  "words": [
+    {
+      "concept": "knight",
+      "pos": "noun",
+      "en": "the knight",
+      "nl": "de ridder"
+    },
+    {
+      "concept": "sword",
+      "pos": "noun",
+      "en": "the sword",
+      "nl": "het zwaard"
+    },
+    {
+      "concept": "shield",
+      "pos": "noun",
+      "en": "the shield",
+      "nl": "het schild"
+    },
+    {
+      "concept": "helmet",
+      "pos": "noun",
+      "en": "the helmet",
+      "nl": "de helm"
+    },
+    {
+      "concept": "armour",
+      "pos": "noun",
+      "en": "the armour",
+      "nl": "het harnas"
+    },
+    {
+      "concept": "lance",
+      "pos": "noun",
+      "en": "the lance",
+      "nl": "de lans"
+    },
+    {
+      "concept": "saddle",
+      "pos": "noun",
+      "en": "the saddle",
+      "nl": "het zadel"
+    },
+    {
+      "concept": "enemy",
+      "pos": "noun",
+      "en": "the enemy",
+      "nl": "de vijand"
+    },
+    {
+      "concept": "fight",
+      "pos": "noun",
+      "en": "the fight",
+      "nl": "het gevecht"
+    },
+    {
+      "concept": "servant",
+      "pos": "noun",
+      "en": "the servant, the farmhand",
+      "nl": "de knecht"
+    },
+    {
+      "concept": "robber",
+      "pos": "noun",
+      "en": "the robber",
+      "nl": "de rover"
+    },
+    {
+      "concept": "fight-verb",
+      "pos": "verb",
+      "en": "to fight",
+      "nl": "vechten"
+    },
+    {
+      "concept": "defend",
+      "pos": "verb",
+      "en": "to defend",
+      "nl": "verdedigen"
+    },
+    {
+      "concept": "hit-verb",
+      "pos": "verb",
+      "en": "to hit",
+      "nl": "slaan"
+    },
+    {
+      "concept": "bump",
+      "pos": "verb",
+      "en": "to bump, to push",
+      "nl": "stoten"
+    },
+    {
+      "concept": "save-verb",
+      "pos": "verb",
+      "en": "to save, to rescue",
+      "nl": "redden"
+    },
+    {
+      "concept": "down",
+      "pos": "adverb",
+      "en": "down",
+      "nl": "neer"
+    },
+    {
+      "concept": "upright-adverb",
+      "pos": "adverb",
+      "en": "upright",
+      "nl": "overeind"
+    },
+    {
+      "concept": "sharp",
+      "pos": "adjective",
+      "en": "sharp",
+      "nl": "scherp"
+    },
+    {
+      "concept": "into-view",
+      "pos": "adverb",
+      "en": "into view, out",
+      "nl": "tevoorschijn"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "The knight rode to the castle."
+      ],
+      "nl": [
+        "De ridder reed naar [het kasteel|de burcht|het slot]."
+      ]
+    },
+    {
+      "id": "s2",
+      "en": [
+        "The knight fought with a sword and a lance."
+      ],
+      "nl": [
+        "De ridder vocht met een zwaard en een lans.",
+        "De ridder vocht met zwaard en lans."
+      ],
+      "tips": {
+        "en-nl": "“Vocht” is the past of “vechten”. A strong verb changes its vowel and gets no “-de” or “-te”: “reed”, “sloeg”, “viel”."
+      }
+    },
+    {
+      "id": "s3",
+      "en": [
+        "The [servant|farmhand] [put|placed|laid] the saddle on the horse."
+      ],
+      "nl": [
+        "De knecht [legde|deed] het zadel op het paard."
+      ]
+    },
+    {
+      "id": "s4",
+      "en": [
+        "The enemy [hit|struck] the knight on [his|the] helmet."
+      ],
+      "nl": [
+        "De vijand [sloeg|raakte] de ridder op [zijn|de] helm."
+      ]
+    },
+    {
+      "id": "s5",
+      "en": [
+        "The [story|tale] is about a knight [who|that] [saved|rescued] a village."
+      ],
+      "nl": [
+        "Het verhaal gaat over een ridder die een dorp [redde|heeft gered|gered heeft]."
+      ]
+    },
+    {
+      "id": "s6",
+      "en": [
+        "The enemy [pushed|knocked|bumped] the knight [out of|off|from] the saddle."
+      ],
+      "nl": [
+        "De vijand [stootte|duwde] de ridder uit het zadel."
+      ]
+    },
+    {
+      "id": "s7",
+      "en": [
+        "The knight fell, but {he} [got up again|got back up|stood up again|got to his feet again] [straight away|right away|immediately|at once]."
+      ],
+      "nl": [
+        "De ridder viel, maar {hij} kwam [meteen|direct|onmiddellijk|gelijk] weer overeind.",
+        "De ridder viel, maar {hij} stond [meteen|direct|onmiddellijk|gelijk] weer op."
+      ],
+      "tips": {
+        "en-nl": "“Overeind” means “upright”. With “komen” it means “to get up”, and it goes to the end."
+      }
+    },
+    {
+      "id": "s8",
+      "en": [
+        "After the [fight|battle], the knight [put|laid|set] his shield down."
+      ],
+      "nl": [
+        "Na [het gevecht|de strijd] [legde|zette] de ridder zijn schild neer.",
+        "De ridder [legde|zette] na [het gevecht|de strijd] zijn schild neer.",
+        "De ridder [legde|zette] zijn schild neer na [het gevecht|de strijd]."
+      ],
+      "tips": {
+        "en-nl": "After “na het gevecht” the verb comes first, and then “de ridder”. “Neer” waits until the end."
+      }
+    },
+    {
+      "id": "s9",
+      "en": [
+        "[Suddenly|All of a sudden], the robber [pulled out|took out|got out|drew|produced] a sharp knife."
+      ],
+      "nl": [
+        "[Ineens|Plotseling|Opeens] [haalde|trok] de rover een scherp mes tevoorschijn.",
+        "De rover [haalde|trok] [ineens|plotseling|opeens] een scherp mes tevoorschijn.",
+        "[Ineens|Plotseling|Opeens] trok de rover een scherp mes.",
+        "De rover trok [ineens|plotseling|opeens] een scherp mes."
+      ]
+    },
+    {
+      "id": "s10",
+      "en": [
+        "Without his [armour|suit of armour], the knight [could not|was unable to|was not able to] defend himself."
+      ],
+      "nl": [
+        "Zonder zijn harnas kon de ridder zich niet verdedigen.",
+        "De ridder kon zich zonder zijn harnas niet verdedigen.",
+        "De ridder kon zich niet verdedigen zonder zijn harnas."
+      ],
+      "tips": {
+        "en-nl": "“Zich verdedigen” is “to defend oneself”. “Zich” comes early, and “verdedigen” stands at the end of its part."
+      }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Once upon a time there was a young knight. One evening he rode through the forest with his servant. Suddenly three robbers appeared. The servant fell off his horse and called for help. The knight fought bravely, but he lost his sword. Then the servant grabbed a thick branch and hit the robbers on their helmets. They ran away. And so the servant saved his master.",
+      "nl": "Er was eens een jonge ridder. Op een avond reed hij met zijn knecht door het bos. Ineens kwamen er drie rovers tevoorschijn. De knecht viel van zijn paard en riep om hulp. De ridder vocht dapper, maar hij verloor zijn zwaard. Toen pakte de knecht een dikke tak en sloeg de rovers op hun helm. Ze renden weg. Zo redde de knecht zijn heer."
+    },
+    "question": {
+      "en": "What did the servant hit the robbers with?",
+      "nl": "Waarmee sloeg de knecht de rovers?"
+    },
+    "options": {
+      "en": [
+        "With a branch",
+        "With a sword",
+        "With a lance"
+      ],
+      "nl": [
+        "Met een tak",
+        "Met een zwaard",
+        "Met een lans"
+      ]
+    }
+  }
+}

@@ -1,0 +1,784 @@
+{
+ "list": "vampire",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "tales",
+  "channel": "stories",
+  "title": {
+   "en": "A night of horror",
+   "nl": "Een griezelige nacht"
+  },
+  "can": {
+   "en": "I can read a scary story and say when I was afraid.",
+   "nl": "Ik kan een eng verhaal lezen en zeggen wanneer ik bang was."
+  },
+  "grammar": "The past of sounds and feelings: “ik hoorde iemand lopen”.",
+  "words": [
+   {
+    "concept": "vampire",
+    "pos": "noun",
+    "en": "the vampire",
+    "nl": "de vampier"
+   },
+   {
+    "concept": "burial-vault",
+    "pos": "noun",
+    "en": "the burial vault",
+    "nl": "de grafkelder"
+   },
+   {
+    "concept": "coffin",
+    "pos": "noun",
+    "en": "the coffin",
+    "nl": "de doodskist"
+   },
+   {
+    "concept": "corpse",
+    "pos": "noun",
+    "en": "the corpse",
+    "nl": "het lijk"
+   },
+   {
+    "concept": "bier",
+    "pos": "noun",
+    "en": "the bier",
+    "nl": "de lijkbaar"
+   },
+   {
+    "concept": "shadow",
+    "pos": "noun",
+    "en": "the shadow",
+    "nl": "de schaduw"
+   },
+   {
+    "concept": "moonlight",
+    "pos": "noun",
+    "en": "the moonlight",
+    "nl": "het maanlicht"
+   },
+   {
+    "concept": "scream-noun",
+    "pos": "noun",
+    "en": "the scream",
+    "nl": "de gil"
+   },
+   {
+    "concept": "breath",
+    "pos": "noun",
+    "en": "the breath",
+    "nl": "de adem"
+   },
+   {
+    "concept": "spirit",
+    "pos": "noun",
+    "en": "the spirit, the ghost",
+    "nl": "de geest"
+   },
+   {
+    "concept": "dagger",
+    "pos": "noun",
+    "en": "the dagger",
+    "nl": "de dolk"
+   },
+   {
+    "concept": "door-knocker",
+    "pos": "noun",
+    "en": "the door knocker",
+    "nl": "de klopper"
+   },
+   {
+    "concept": "shake-verb",
+    "pos": "verb",
+    "en": "to shake",
+    "nl": "beven"
+   },
+   {
+    "concept": "sneak",
+    "pos": "verb",
+    "en": "to sneak",
+    "nl": "sluipen"
+   },
+   {
+    "concept": "bite-off",
+    "pos": "verb",
+    "en": "to bite off",
+    "nl": "afbijten"
+   },
+   {
+    "concept": "lick",
+    "pos": "verb",
+    "en": "to lick",
+    "nl": "likken"
+   },
+   {
+    "concept": "hiss",
+    "pos": "verb",
+    "en": "to hiss",
+    "nl": "sissen"
+   },
+   {
+    "concept": "tug",
+    "pos": "verb",
+    "en": "to tug",
+    "nl": "rukken"
+   },
+   {
+    "concept": "unconscious",
+    "pos": "adjective",
+    "en": "unconscious",
+    "nl": "bewusteloos"
+   },
+   {
+    "concept": "nasty",
+    "pos": "adjective",
+    "en": "nasty",
+    "nl": "akelig"
+   },
+   {
+    "concept": "behead",
+    "pos": "verb",
+    "en": "to behead",
+    "nl": "onthoofden"
+   },
+   {
+    "concept": "forward",
+    "pos": "adverb",
+    "en": "forward",
+    "nl": "naar voren"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 104845,
+   "seconds": 868,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28426,
+   "seconds": 321,
+   "prompt": 4,
+   "with": [
+    "marsh",
+    "caliph"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29122,
+   "seconds": 321,
+   "prompt": 4,
+   "with": [
+    "marsh",
+    "caliph"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 92835,
+   "seconds": 992,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 5566,
+   "seconds": 91,
+   "prompt": 4,
+   "with": [
+    "caliph",
+    "sadnews",
+    "relatives",
+    "carriage",
+    "tears",
+    "dream",
+    "war",
+    "marsh"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 5724,
+   "seconds": 92,
+   "prompt": 4,
+   "with": [
+    "caliph",
+    "sadnews",
+    "relatives",
+    "carriage",
+    "tears",
+    "dream",
+    "war",
+    "marsh"
+   ]
+  }
+ ],
+ "items": {
+  "w:vampire": {
+   "tries": [
+    {
+     "hash": "ca640770c5699cc8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:burial-vault": {
+   "tries": [
+    {
+     "hash": "e1347f8a7f786916",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:coffin": {
+   "tries": [
+    {
+     "hash": "cc61432e68e0d1e3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:corpse": {
+   "tries": [
+    {
+     "hash": "f6482225c466c13e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:bier": {
+   "tries": [
+    {
+     "hash": "acd2cb7c030e96b4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:shadow": {
+   "tries": [
+    {
+     "hash": "c6d88ea69296c7da",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:moonlight": {
+   "tries": [
+    {
+     "hash": "f0add71ddfaa84b9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:scream-noun": {
+   "tries": [
+    {
+     "hash": "cae2d8d5c4624e17",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:breath": {
+   "tries": [
+    {
+     "hash": "2de289214624517e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:spirit": {
+   "tries": [
+    {
+     "hash": "1c797a63488323f5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:dagger": {
+   "tries": [
+    {
+     "hash": "632edbfb16c02ed3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:door-knocker": {
+   "tries": [
+    {
+     "hash": "389db825eb08e2a7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:shake-verb": {
+   "tries": [
+    {
+     "hash": "f1d8b2d5127e5321",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sneak": {
+   "tries": [
+    {
+     "hash": "a171d5d8f963367a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:bite-off": {
+   "tries": [
+    {
+     "hash": "56f5347b45a30825",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:lick": {
+   "tries": [
+    {
+     "hash": "76656f3fa7ddc448",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:hiss": {
+   "tries": [
+    {
+     "hash": "6ea92e42d4ba716d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:tug": {
+   "tries": [
+    {
+     "hash": "4a053cc5ecb87a71",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:unconscious": {
+   "tries": [
+    {
+     "hash": "ff68532358752ee0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:nasty": {
+   "tries": [
+    {
+     "hash": "88c390f944337c8c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:behead": {
+   "tries": [
+    {
+     "hash": "c524f151313aca1e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:forward": {
+   "tries": [
+    {
+     "hash": "65238969f28145e3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "1b31ab6dd2ab14e7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "1fba9ac9a7d49b27",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "5357946e6789aacb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "5d642978ad698dc6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "56ae906be5ffa2a4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "2311c6869d625571",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "3f4a0bca0c0454e5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "507de5ac6dd64973",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“van de dolk {af} gelikt” accepts “af gelikt” but not “afgelikt”: the participle of “aflikken” is one word, “afgelikt”."
+      },
+      "b": {
+       "marks": "nyyyn",
+       "reason": "“heeft het bloed van de dolk af gelikt” must be “heeft het bloed van de dolk afgelikt”; the correct one-word participle is not among the accepted answers."
+      }
+     }
+    },
+    {
+     "hash": "e88326040a2a9533",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "d9782d8bc8a63706",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "4a9787cbbd6eb839",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "477494d2dece8c9c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

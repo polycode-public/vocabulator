@@ -1,0 +1,826 @@
+{
+ "list": "pool",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "leisure",
+  "channel": "notices",
+  "title": {
+   "en": "Rules at the pool",
+   "nl": "Regels in het zwembad"
+  },
+  "can": {
+   "en": "I can read rules and say what I may and may not do.",
+   "nl": "Ik kan regels lezen en zeggen wat ik wel en niet mag doen."
+  },
+  "grammar": "“Het is verboden”, “niet rennen”, and “zonder te” with a verb.",
+  "words": [
+   {
+    "concept": "bath",
+    "pos": "noun",
+    "en": "the bath",
+    "nl": "het bad"
+   },
+   {
+    "concept": "swimming-pool-pass",
+    "pos": "noun",
+    "en": "the swimming pool pass",
+    "nl": "de zwembadpas"
+   },
+   {
+    "concept": "toilet-noun",
+    "pos": "noun",
+    "en": "the toilet",
+    "nl": "de wc"
+   },
+   {
+    "concept": "safety",
+    "pos": "noun",
+    "en": "the safety",
+    "nl": "de veiligheid"
+   },
+   {
+    "concept": "second",
+    "pos": "noun",
+    "en": "the second",
+    "nl": "de seconde"
+   },
+   {
+    "concept": "gesture",
+    "pos": "verb",
+    "en": "to gesture",
+    "nl": "gebaren"
+   },
+   {
+    "concept": "pay-attention",
+    "pos": "verb",
+    "en": "to pay attention",
+    "nl": "letten"
+   },
+   {
+    "concept": "smoke-verb",
+    "pos": "verb",
+    "en": "to smoke",
+    "nl": "roken"
+   },
+   {
+    "concept": "slide",
+    "pos": "verb",
+    "en": "to slide",
+    "nl": "glijden"
+   },
+   {
+    "concept": "float-verb",
+    "pos": "verb",
+    "en": "to float",
+    "nl": "drijven"
+   },
+   {
+    "concept": "warn",
+    "pos": "verb",
+    "en": "to warn",
+    "nl": "waarschuwen"
+   },
+   {
+    "concept": "hold",
+    "pos": "verb",
+    "en": "to hold (on to)",
+    "nl": "vasthouden"
+   },
+   {
+    "concept": "leave-verb",
+    "pos": "verb",
+    "en": "to leave",
+    "nl": "verlaten"
+   },
+   {
+    "concept": "go-on",
+    "pos": "verb",
+    "en": "to go on",
+    "nl": "doorgaan"
+   },
+   {
+    "concept": "slippery",
+    "pos": "adjective",
+    "en": "slippery, smooth",
+    "nl": "glad"
+   },
+   {
+    "concept": "mobile",
+    "pos": "adjective",
+    "en": "mobile",
+    "nl": "mobiel"
+   },
+   {
+    "concept": "come-in",
+    "pos": "verb",
+    "en": "to come in",
+    "nl": "binnenkomen"
+   },
+   {
+    "concept": "at-least-tenminste",
+    "pos": "adverb",
+    "en": "at least",
+    "nl": "tenminste"
+   },
+   {
+    "concept": "such",
+    "pos": "determiner",
+    "en": "such",
+    "nl": "zulk"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 103281,
+   "seconds": 303,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 27407,
+   "seconds": 138,
+   "prompt": 4,
+   "with": [
+    "trouble",
+    "knights"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 27662,
+   "seconds": 139,
+   "prompt": 4,
+   "with": [
+    "trouble",
+    "knights"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 98860,
+   "seconds": 546,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 11946,
+   "seconds": 95,
+   "prompt": 4,
+   "with": [
+    "trouble",
+    "religion",
+    "love",
+    "castle",
+    "money",
+    "newyear",
+    "birds"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 11999,
+   "seconds": 95,
+   "prompt": 4,
+   "with": [
+    "trouble",
+    "religion",
+    "love",
+    "castle",
+    "money",
+    "newyear",
+    "birds"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 87499,
+   "seconds": 706,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 7993,
+   "seconds": 86,
+   "prompt": 4,
+   "with": [
+    "relatives",
+    "sewing",
+    "hallway",
+    "trouble",
+    "ship",
+    "treasure"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 8009,
+   "seconds": 86,
+   "prompt": 4,
+   "with": [
+    "relatives",
+    "sewing",
+    "hallway",
+    "trouble",
+    "ship",
+    "treasure"
+   ]
+  }
+ ],
+ "items": {
+  "w:bath": {
+   "tries": [
+    {
+     "hash": "b58c63f7bfd9ce9f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:swimming-pool-pass": {
+   "tries": [
+    {
+     "hash": "7f45c3d534af9b76",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:toilet-noun": {
+   "tries": [
+    {
+     "hash": "aa7ec09412e0dec8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:safety": {
+   "tries": [
+    {
+     "hash": "91f15c44852d08c2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:second": {
+   "tries": [
+    {
+     "hash": "bd81074b1a3cdc36",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:gesture": {
+   "tries": [
+    {
+     "hash": "c90352557d897f19",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:pay-attention": {
+   "tries": [
+    {
+     "hash": "eab8fa6328de81c6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:smoke-verb": {
+   "tries": [
+    {
+     "hash": "85362391c07a374e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:slide": {
+   "tries": [
+    {
+     "hash": "42863a921a56e2de",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:float-verb": {
+   "tries": [
+    {
+     "hash": "0c6af11dc693ac83",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:warn": {
+   "tries": [
+    {
+     "hash": "35f89a7d17cf214e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:hold": {
+   "tries": [
+    {
+     "hash": "833ba230da2ab970",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:leave-verb": {
+   "tries": [
+    {
+     "hash": "49a26e6ce79d7361",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:go-on": {
+   "tries": [
+    {
+     "hash": "d151f32fadac3d40",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:slippery": {
+   "tries": [
+    {
+     "hash": "e3fb4ef531caac04",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:mobile": {
+   "tries": [
+    {
+     "hash": "ab542c374697d70a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:come-in": {
+   "tries": [
+    {
+     "hash": "21ea0c8c01a3e6fd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:at-least-tenminste": {
+   "tries": [
+    {
+     "hash": "8f0efbab11cea358",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:such": {
+   "tries": [
+    {
+     "hash": "1080d78d4c02b229",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "ee873e26558d1eaf",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "d1d703f7131a4b4c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "24ddae0051c30c06",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“No smoking in the [toilet|toilets|loo]” is missing, the first English many would give for a notice; the Dutch “Niet roken [op|in] de wc” is missing too."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“Je mag … niet roken” is accepted but “U mag … niet roken”, a very common form on a notice, is missing."
+      }
+     }
+    },
+    {
+     "hash": "adb9ddf6b168bcc4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "nyyyn",
+       "reason": "The accepted English “It is not allowed to smoke in the toilet” is not idiomatic English; it must be “Smoking is not allowed” or “You are not allowed to smoke”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“Het is niet toegestaan om op de wc te roken” is missing, although “niet toegestaan” is accepted after “Roken …” and the English accepts “not allowed”. The very natural order “Je mag niet op de wc roken” is missing too."
+      }
+     }
+    },
+    {
+     "hash": "de1990a70d21debb",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "d7927e5e5417b812",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "ab2e87a2bf06802b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "fc0ad7f2bf63dc27",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "6ae1db288a610241",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "346d34e5cd54fbaa",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The “Get out of the pool …” pattern accepts only “if”; “Get out of the pool straight away when we warn you” is a common answer and is missing, although the “Leave” pattern accepts “if” and “when”."
+      }
+     }
+    },
+    {
+     "hash": "334420458a890f37",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "e6a90b4c3facf4b4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "ynyyy",
+       "reason": "“Tenminste als” (“at least if”) is a spoken afterthought that a notice would not use; it must be plain “als” / “if” (or “alleen als” / “only if”)."
+      }
+     }
+    },
+    {
+     "hash": "c1df83a237cf84fb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "nyyyn",
+       "reason": "In the sense “at least/minimum” the spelling must be “ten minste” in two words; “tenminste” (meaning “anyway, that is”), shown first and accepted, is wrong. The third pattern also lacks “tien jaar oud”."
+      },
+      "b": {
+       "marks": "nyyyn",
+       "reason": "“tenminste tien jaar” must be “ten minste tien jaar”: in the sense “minimum” it is two words, and “tenminste” means “at any rate”. The accepted form “tenminste” is wrong."
+      }
+     }
+    },
+    {
+     "hash": "4c0b1d5cc4b5d352",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "0465b74126e3869e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "e2a7b02b972330ac",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "s3",
+   "life": 1,
+   "text": "A sentence pair. Level A2, channel notices.\nDutch:\n  - Het is verboden {om} [op de wc|in de wc|op het toilet|in het toilet] te roken.\n  - {Het is} verboden te roken [op de wc|in de wc|op het toilet|in het toilet].\n  - Het is verboden om te roken [op de wc|in de wc|op het toilet|in het toilet].\n  - Niet roken [op de wc|in de wc|op het toilet|in het toilet].\n  - Rook niet [op de wc|in de wc|op het toilet|in het toilet].\n  - Roken [op de wc|in de wc|op het toilet|in het toilet] is [verboden|niet toegestaan].\n  - [Je|U] mag niet roken [op de wc|in de wc|op het toilet|in het toilet].\n  - [Je|U] mag [op de wc|in de wc|op het toilet|in het toilet] niet roken.\n  - [Op de wc|In de wc|Op het toilet|In het toilet] mag [je|u] niet roken.\nEnglish:\n  - It is [forbidden|prohibited|not allowed] to smoke in the [toilet|toilets|loo].\n  - No smoking in the [toilet|toilets|loo].\n  - Do not smoke in the [toilet|toilets|loo].\n  - Smoking in the [toilet|toilets|loo] is [forbidden|prohibited|not allowed|not permitted|banned].\n  - You [are not allowed to|may not|must not|cannot] smoke in the [toilet|toilets|loo].\nTip for the learner: After “het is verboden” comes “te” with the whole verb at the end. Dutch people say “op de wc”, where English has “in”.",
+   "reasons": [
+    "The accepted English “It is not allowed to smoke in the toilet” is not idiomatic English; it must be “Smoking is not allowed” or “You are not allowed to smoke”.",
+    "“Het is niet toegestaan om op de wc te roken” is missing, although “niet toegestaan” is accepted after “Roken …” and the English accepts “not allowed”. The very natural order “Je mag niet op de wc roken” is missing too."
+   ]
+  },
+  {
+   "item": "s9",
+   "life": 1,
+   "text": "A sentence pair. Level A2, channel notices.\nDutch:\n  - Voor een zwembadpas moet [je|jij|u] [tenminste|ten minste|minstens|minimaal] tien jaar {oud} zijn.\n  - [Je|Jij|U] moet [tenminste|ten minste|minstens|minimaal] tien jaar {oud} zijn voor een zwembadpas.\n  - [Je|U] moet [tenminste|ten minste|minstens|minimaal] tien jaar zijn om een zwembadpas te krijgen.\nEnglish:\n  - You [must|have to|need to] be [at least ten years old|at least ten|ten or over] for a [swimming pool|pool|swimming] pass.\n  - For a [swimming pool|pool|swimming] pass you [must|have to|need to] be [at least ten years old|at least ten|ten or over].\n  - You must be [at least ten years old|at least ten] to get a [swimming pool|pool|swimming] pass.",
+   "reasons": [
+    "In the sense “at least/minimum” the spelling must be “ten minste” in two words; “tenminste” (meaning “anyway, that is”), shown first and accepted, is wrong. The third pattern also lacks “tien jaar oud”.",
+    "“tenminste tien jaar” must be “ten minste tien jaar”: in the sense “minimum” it is two words, and “tenminste” means “at any rate”. The accepted form “tenminste” is wrong."
+   ]
+  }
+ ]
+}

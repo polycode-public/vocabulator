@@ -1,6 +1,6 @@
 # Source
 
-The product. The course is Dutch from English: the whole of level A1 in the lists 7 to 34, and the six short lists 1 to 6. It is still a preview. Nothing here writes outside this folder.
+The product. The course is Dutch from English: the whole of level A1 in the lists 7 to 34 and of level A2 in the lists 35 to 106, and the six short lists 1 to 6. It is still a preview. Nothing here writes outside this folder.
 
 | Folder | What it holds |
 |---|---|
@@ -99,8 +99,8 @@ Sizes, measured with `node test/sizes.mjs` on a made-up learner who finishes the
 |---|---|---|---|---|---|
 | A1, 28 lists | 12 | 1,298 | 63 | 1,391 | 0.9 MB |
 | A1, 28 lists | 28 | 3,978 | 63 | 3,251 | 2.9 MB |
-| A1 and A2, 104 lists | 12 | 7,378 | 63 | 5,213 | 5.3 MB |
-| A1 and A2, 104 lists | 28 | 23,224 | 63 | 13,122 | 16.8 MB |
+| A1 and A2, 100 lists | 12 | 6,972 | 63 | 5,010 | 5.0 MB |
+| A1 and A2, 100 lists | 28 | 22,117 | 63 | 12,483 | 16.0 MB |
 | A1 to C1, 233 lists | 12 | 22,087 | 63 | 12,478 | 16.0 MB |
 | A1 to C1, 233 lists | 28 | 74,275 | 63 | 31,690 | 53.8 MB |
 

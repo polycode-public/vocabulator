@@ -1,0 +1,292 @@
+{
+  "id": "repairs",
+  "kind": "full",
+  "level": "A2",
+  "topic": "housing",
+  "channel": "speech",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "Doing up the house",
+    "nl": "Het huis opknappen"
+  },
+  "can": {
+    "en": "I can say what is broken at home and what I need to repair it.",
+    "nl": "Ik kan zeggen wat er thuis kapot is en wat ik nodig heb om het te maken."
+  },
+  "words": [
+    {
+      "concept": "wall",
+      "pos": "noun",
+      "en": "the wall",
+      "nl": "de muur"
+    },
+    {
+      "concept": "ceiling",
+      "pos": "noun",
+      "en": "the ceiling",
+      "nl": "het plafond"
+    },
+    {
+      "concept": "shelf",
+      "pos": "noun",
+      "en": "the shelf, the plank",
+      "nl": "de plank"
+    },
+    {
+      "concept": "paint",
+      "pos": "noun",
+      "en": "the paint",
+      "nl": "de verf"
+    },
+    {
+      "concept": "stairs",
+      "pos": "noun",
+      "en": "the stairs, the ladder",
+      "nl": "de trap"
+    },
+    {
+      "concept": "bucket",
+      "pos": "noun",
+      "en": "the bucket",
+      "nl": "de emmer"
+    },
+    {
+      "concept": "cloth",
+      "pos": "noun",
+      "en": "the cloth",
+      "nl": "de doek"
+    },
+    {
+      "concept": "hook",
+      "pos": "noun",
+      "en": "the hook",
+      "nl": "de haak"
+    },
+    {
+      "concept": "rope",
+      "pos": "noun",
+      "en": "the rope",
+      "nl": "het touw"
+    },
+    {
+      "concept": "wood-noun",
+      "pos": "noun",
+      "en": "the wood",
+      "nl": "het hout"
+    },
+    {
+      "concept": "lamp",
+      "pos": "noun",
+      "en": "the lamp",
+      "nl": "de lamp"
+    },
+    {
+      "concept": "curtain",
+      "pos": "noun",
+      "en": "the curtain",
+      "nl": "het gordijn"
+    },
+    {
+      "concept": "hang-up",
+      "pos": "verb",
+      "en": "to hang up",
+      "nl": "ophangen"
+    },
+    {
+      "concept": "fasten",
+      "pos": "verb",
+      "en": "to fasten",
+      "nl": "vastmaken"
+    },
+    {
+      "concept": "paint-verb",
+      "pos": "verb",
+      "en": "to paint",
+      "nl": "schilderen"
+    },
+    {
+      "concept": "broken",
+      "pos": "adjective",
+      "en": "broken",
+      "nl": "kapot"
+    },
+    {
+      "concept": "loose",
+      "pos": "adjective",
+      "en": "loose",
+      "nl": "los"
+    },
+    {
+      "concept": "straight",
+      "pos": "adjective",
+      "en": "straight",
+      "nl": "recht"
+    },
+    {
+      "concept": "firm",
+      "pos": "adjective",
+      "en": "firm, sturdy",
+      "nl": "stevig"
+    },
+    {
+      "concept": "with-it-adverb",
+      "pos": "adverb",
+      "en": "with it",
+      "nl": "ermee"
+    },
+    {
+      "concept": "on-it",
+      "pos": "adverb",
+      "en": "on it",
+      "nl": "erop"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "The [lamp|light] in the kitchen [is broken|is bust|doesn’t work|isn’t working].",
+        "The kitchen [lamp|light] [is broken|is bust|doesn’t work|isn’t working]."
+      ],
+      "nl": [
+        "De lamp in de keuken [is kapot|is stuk|doet het niet].",
+        "De keukenlamp [is kapot|is stuk|doet het niet]."
+      ]
+    },
+    {
+      "id": "s2",
+      "en": [
+        "The curtain [isn’t hanging|doesn’t hang|isn’t] straight."
+      ],
+      "nl": [
+        "Het gordijn [hangt|is] niet recht."
+      ],
+      "tips": {
+        "en-nl": "Dutch says how a thing is placed: a curtain “hangt”, where English often just says “is”."
+      }
+    },
+    {
+      "id": "s3",
+      "en": [
+        "I need {some} wood to [repair|fix|mend] the old door.",
+        "To [repair|fix|mend] the old door, I need {some} wood."
+      ],
+      "nl": [
+        "Ik heb {wat} hout nodig om de oude deur te [maken|repareren|herstellen].",
+        "Om de oude deur te [maken|repareren|herstellen], heb ik {wat} hout nodig.",
+        "Om de oude deur te [maken|repareren|herstellen] heb ik {wat} hout nodig."
+      ]
+    },
+    {
+      "id": "s4",
+      "en": [
+        "The [stairs aren’t|staircase isn’t|ladder isn’t|stepladder isn’t] [sturdy|stable|steady|firm|solid|strong]."
+      ],
+      "nl": [
+        "De trap is niet [stevig|sterk|stabiel]."
+      ]
+    },
+    {
+      "id": "s5",
+      "en": [
+        "Is the shelf [sturdy|firm|strong|solid] enough? I want to [put|stand|place] the lamp on it."
+      ],
+      "nl": [
+        "Is de plank [stevig|sterk] genoeg? Ik wil [de lamp erop|er de lamp op] [zetten|plaatsen]."
+      ],
+      "tips": {
+        "en-nl": "For a thing, Dutch does not say “op het”. “Op” and “het” become one word: “erop”."
+      }
+    },
+    {
+      "id": "s6",
+      "en": [
+        "[Get|Take|Grab|Fetch|Pick up] a cloth and [clean the wall|clean the wall down|wipe the wall clean] with it."
+      ],
+      "nl": [
+        "[Pak|Neem|Haal] een doek en maak [de muur ermee|er de muur mee|daarmee de muur] schoon."
+      ],
+      "tips": {
+        "en-nl": "“With it” is “ermee”. “Met” changes to “mee” after “er”."
+      }
+    },
+    {
+      "id": "s7",
+      "en": [
+        "The hook is loose, so don’t hang anything [on|from|off] it.",
+        "The hook is loose, so hang nothing [on|from] it."
+      ],
+      "nl": [
+        "De haak [zit|is] los, dus hang er [niets|niks] aan.",
+        "De haak [zit|is] los, hang er dus [niets|niks] aan."
+      ],
+      "tips": {
+        "en-nl": "“Eraan” can split in two. “Er” comes early in the sentence, and “aan” goes to the end."
+      }
+    },
+    {
+      "id": "s8",
+      "en": [
+        "[We need|We’ll need] [another|one more] bucket of paint for the ceiling.",
+        "For the ceiling, [we need|we’ll need] [another|one more] bucket of paint."
+      ],
+      "nl": [
+        "[We|Wij] hebben nog [een|één] emmer verf nodig voor het plafond.",
+        "[We|Wij] hebben voor het plafond nog [een|één] emmer verf nodig.",
+        "[We|Wij] hebben nog [een|één] emmer verf voor het plafond nodig.",
+        "Voor het plafond hebben [we|wij] nog [een|één] emmer verf nodig."
+      ]
+    },
+    {
+      "id": "s9",
+      "en": [
+        "[I’ve|I] painted the wall and {I’ve} [hung up|hung|put up] the curtains."
+      ],
+      "nl": [
+        "Ik heb de muur [geschilderd|geverfd] en {ik heb} de gordijnen opgehangen."
+      ]
+    },
+    {
+      "id": "s10",
+      "en": [
+        "[I’m fastening|I fasten|I’ll fasten|I’m securing|I secure|I’ll secure] the door with a rope [because|as|since] the lock is broken.",
+        "[I’m tying|I tie|I’ll tie] the door [shut|closed] with a rope [because|as|since] the lock is broken."
+      ],
+      "nl": [
+        "Ik [maak|bind|zet] de deur vast met een touw, want het slot is [kapot|stuk].",
+        "Ik [maak|bind|zet] de deur met een touw vast, want het slot is [kapot|stuk].",
+        "Ik [maak|bind|zet] de deur [vast met een touw|met een touw vast], omdat het slot [kapot|stuk] is.",
+        "Ik [maak|bind|zet] de deur [vast met een touw|met een touw vast] omdat het slot [kapot|stuk] is."
+      ],
+      "tips": {
+        "en-nl": "“Vastmaken” splits: “maak” comes second, and “vast” goes towards the end."
+      }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Hello Jan, can you help me this afternoon? A shelf in the kitchen is broken, so I can’t put anything on it any more. Luckily, I still have good wood and a ladder. The paint is ready too, and I want to paint the wall with it. But I don’t have any hooks for the new shelf yet. Can you bring them? Then we’ll hang up the shelf together.",
+      "nl": "Hallo Jan, kun je me vanmiddag even helpen? Een plank in de keuken is kapot, dus ik kan er niets meer op zetten. Gelukkig heb ik nog goed hout en een trap. De verf staat ook al klaar, en ik wil de muur ermee schilderen. Maar ik heb nog geen haken voor de nieuwe plank. Kun jij die meenemen? Dan hangen we de plank samen op."
+    },
+    "question": {
+      "en": "What does Jan need to bring?",
+      "nl": "Wat moet Jan meenemen?"
+    },
+    "options": {
+      "en": [
+        "Hooks",
+        "Wood",
+        "Paint"
+      ],
+      "nl": [
+        "Haken",
+        "Hout",
+        "Verf"
+      ]
+    }
+  }
+}

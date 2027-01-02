@@ -110,7 +110,10 @@ if (!counting()) await forget();
 addEventListener('online', send);
 
 /* ---------- packs ---------- */
-const packsFor = (l, h = set.home, g = set.target) => [...cat.encoding.filter(e => e.name === 'definitions-' + TAG[g]), ...l.enc].filter(e => e.name.startsWith('definitions') || e.name === `lexicon-${TAG[g]}-${l.id}` || e.name === `lexicon-${TAG[h]}-${l.id}` || e.name === `items-${TAG[h]}-${TAG[g]}-${l.id}`);
+const CEFR = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+/** The files that lists share, of the kind "definitions" or "levels". A later level of the course has one of its own, "levels-nl-NL-A2", with the words that no earlier level has. So a list needs the first file and those up to its level. */
+const sharedBy = (kind, l, g = set.target) => { const first = `${kind}-${TAG[g]}`; return cat.encoding.filter(e => e.name === first || (l?.course && e.name.startsWith(first + '-') && CEFR.indexOf(e.name.slice(first.length + 1)) <= CEFR.indexOf(l.level))); };
+const packsFor = (l, h = set.home, g = set.target) => [...sharedBy('definitions', l, g), ...l.enc].filter(e => e.name.startsWith('definitions') || e.name === `lexicon-${TAG[g]}-${l.id}` || e.name === `lexicon-${TAG[h]}-${l.id}` || e.name === `items-${TAG[h]}-${TAG[g]}-${l.id}`);
 const isHere = l => packsFor(l).every(there), size = ps => ps.reduce((a, p) => a + p.contentSize, 0);
 // Review copy: packs arrive in groups. Without the meta tag each pack is fetched on its own.
 const grouped = !!$('meta[name=packs]'), group = {};
@@ -139,7 +142,7 @@ const fetchAudio = l => { if (!saver()) for (const p of audioFor(l)) if (!have.h
 let job = null, jobSays = '', jobTold = '';
 const UNREAD = new Set(['schemes']); // the app reads nothing of these files, so no download takes them along
 const scopeNow = () => `${set.home}-${set.target}`;
-function filesOf(scope) { let all; if (scope === 'all') all = [...listed.values()].filter(p => kindOf(p) !== 'model' && !UNREAD.has(p.name)); else { const [h, g] = scope.split('-'); all = [...cat.encoding.filter(p => [`levels-${TAG[g]}`, `posts-${course(h, g)}`, 'corrections'].includes(p.name)), ...inCourse(h, g).flatMap(l => [...packsFor(l, h, g), ...audioFor(l, g)])]; }
+function filesOf(scope) { let all; if (scope === 'all') all = [...listed.values()].filter(p => kindOf(p) !== 'model' && !UNREAD.has(p.name)); else { const [h, g] = scope.split('-'); all = [...cat.encoding.filter(p => p.name.startsWith(`levels-${TAG[g]}`) || [`posts-${course(h, g)}`, 'corrections'].includes(p.name)), ...inCourse(h, g).flatMap(l => [...packsFor(l, h, g), ...audioFor(l, g)])]; }
   return [...new Set(all)].filter(p => !have.has(p.contentUrl) && !(saver() && kindOf(p) === 'audio')); }
 async function download(scope, asked = true) { if (job) return; const files = filesOf(scope), stop = new AbortController(), me = job = { scope, stop, got: 0, total: size(files), state: 'run' }; jobSays = ''; drawJob(); let run = null;
   const room = await navigator.storage?.estimate?.().catch(() => null), free = room?.quota ? room.quota - (room.usage || 0) : Infinity;
@@ -154,8 +157,9 @@ function drawJob() { const now = job ? job.state === 'wait' ? t('dl_wait') : '' 
   $('#dx')?.addEventListener('click', () => job?.stop.abort()); $('#dl, #ev')?.addEventListener('click', () => download(scope)); }
 const jobBox = scope => `<div class="job" id="job" data-scope="${scope}"></div>`;
 /* levels come in their own file, under their own licence. Without it the app still works and shows no levels. */
-const CEFR = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'], LEV = {};
-async function levels() { const g = set.target; if (LEV[g]) return; const p = cat.encoding.find(e => e.name === 'levels-' + TAG[g]); try { if (!there(p)) await pull(p); const d = JSON.parse(await readPack(p)); LEV[g] = { list: d['cw:list'], src: d['dct:source']['rdfs:label'], w: Object.fromEntries(d['@graph'].map(w => [w['@id'].split('/').pop(), { level: w['cw:level'], f: w['frac:frequency'].map(x => x['rdf:value']) }])) }; } catch {} }
+const LEV = {};
+/** Reads the levels that this list needs, and with no list those of the first level. The ones of other lists that are on the device come too. Says whether something new came. */
+async function levels(l) { const g = set.target, need = sharedBy('levels', l, g); let news = false; for (const p of cat.encoding.filter(e => e.name.startsWith('levels-' + TAG[g]) && (need.includes(e) || there(e)))) { if (LEV[g]?.from.has(p.name)) continue; try { if (!there(p)) await pull(p); const d = JSON.parse(await readPack(p)), L = LEV[g] ??= { list: {}, w: {}, from: new Set() }; L.from.add(p.name); news = true; L.src ??= d['dct:source']['rdfs:label']; Object.assign(L.list, d['cw:list']); Object.assign(L.w, Object.fromEntries(d['@graph'].map(w => [w['@id'].split('/').pop(), { level: w['cw:level'], f: w['frac:frequency'].map(x => x['rdf:value']) }]))); } catch {} } return news; }
 const levelOf = l => l.level || LEV[set.target]?.list[l.id] || '';
 const cache = {};
 const labels = lx => Object.fromEntries(lx['lime:entry'].map(e => [e['ontolex:evokes']['@id'], { label: e['rdfs:label']['@value'], pos: e['lexinfo:partOfSpeech']['@id'].split(':')[1] }]));
@@ -176,7 +180,7 @@ const views = { learn, words, quirks, progress, share, storage, more, about, les
 const route = () => { const h = location.hash.slice(1); return views[h] && (h !== 'lesson' || lesson) ? h : 'learn'; };
 let playing = null;
 /* ---------- tap a word: the definition is stored here, the links go out ---------- */
-let DEF = null; async function defs() { if (DEF || set.target !== 'nl') return; const p = cat.encoding.find(e => e.name === 'definitions-nl-NL'); if (p && there(p)) { try { DEF = JSON.parse(await readPack(p)).words; } catch {} } }
+let DEF = null; const defined = new Set(); async function defs() { if (set.target !== 'nl') return; if (!DEF) defined.clear(); for (const p of cat.encoding.filter(e => e.name.startsWith('definitions-nl-NL'))) if (!defined.has(p.name) && there(p)) { try { const d = JSON.parse(await readPack(p)).words; DEF = { ...DEF, ...d }; defined.add(p.name); } catch {} } }
 const tap = x => set.target === 'nl' && DEF ? esc(x).replace(/[\p{L}][\p{L}’-]*/gu, w => DEF[w.toLowerCase()] ? `<button class="tw" data-w="${w.toLowerCase()}">${w}</button>` : w) : esc(x);
 /** A note or an article quotes Dutch inside another language, and nothing in the lesson files says which quotes are Dutch. So the dictionary on this
     device says it: more than half of the words are in it, or half when no other word is of the other language. `touch` makes the words open their meaning. */
@@ -248,7 +252,7 @@ async function learn() { const cur = openId && inCourse().find(l => l.id === ope
 async function openList(l) { if (!isHere(l) && set.offline) return toast(t('missing')); openId = l.id; const gone = () => openId !== l.id || route() !== 'learn'; if (!isHere(l)) try { await ensure(l); } catch { if (!gone()) { openId = null; toast(t('loadfail')); } return; }
   fetchAudio(l); await defs(); await soundOf(l); const m = await load(l); if (gone()) return; const q = queue(l).length, know = () => wordRows(m.words, levelOf(l), l), go = `<div class="row"><button class="btn go" id="go">${t('start')}</button><span id="qn">${t('lesson_n', { n: q })}</span></div>`; main.innerHTML = `<div><button class="btn sm" id="bk">${t('back')}</button></div><div class="row"><div class="grow"><h1 ${lg(set.target)}>${esc(l.title(set.target))}</h1>${l.can(set.ui) ? `<p class="lede" ${lg(l.lang(set.ui))}>${esc(l.can(set.ui))}</p>` : ''}<p>${esc(l.title(set.ui))}. ${levelOf(l) ? `${levelOf(l)}, ${kindText(l).toLowerCase()}` : kindText(l)}. ${place(l).mark ? stepText(place(l).mark, l) : t('itemsn', { n: live(l) })}.${reviewText(place(l)) ? ` ${reviewText(place(l))}.` : ''}</p></div></div>
   ${l.course ? go : ''}<section class="learnt">${m.words.map(w => `<div>${wordWithSound(l, w)}<span ${lg(set.home)}>${esc(w.h)}</span></div>`).join('')}</section>${l.course ? '' : go}<p class="note">${t('unread', { t: name(set.target) })}</p>
-  <details class="use"><summary>${t('usehead')}</summary><div id="uw">${know()}</div></details>`; if (!LEV[set.target]) levels().then(() => { if (openId === l.id && $('#uw')) $('#uw').innerHTML = know(); }); $('#bk').onclick = async () => { const y = from; openId = null; await draw(); window.scrollTo(0, y); }; $('#go').onclick = () => begin(l); window.scrollTo(0, 0); }
+  <details class="use"><summary>${t('usehead')}</summary><div id="uw">${know()}</div></details>`; levels(l).then(news => { if (news && openId === l.id && $('#uw')) $('#uw').innerHTML = know(); }); $('#bk').onclick = async () => { const y = from; openId = null; await draw(); window.scrollTo(0, y); }; $('#go').onclick = () => begin(l); window.scrollTo(0, 0); }
 const fmt = n => n ? n < 1 ? '<1' : Math.round(n).toLocaleString(TAG[set.ui]) : '0';
 const wordWithSound = (l, w) => `<span class="wt">${hearButton(l, 'w.' + w.c, w.t)}<b ${lg(set.target)}>${tap(w.t)}</b></span>`;
 function wordRows(ws, lv, l) { const L = LEV[set.target], rank = w => { const x = L?.w[w.c]?.level; return x ? CEFR.indexOf(x) * 1e6 - L.w[w.c].f[CEFR.indexOf(x)] : 9e9; }, li = CEFR.indexOf(lv), cov = L && li >= 0 ? ws.reduce((a, w) => a + (L.w[w.c]?.f[li] || 0), 0) / 1e4 : 0;
@@ -264,7 +268,7 @@ async function words() { const me = ++asking, all = inCourse(), long = isLong(),
   $$('.chips button').forEach(b => b.onclick = () => { filt[b.dataset.k] = b.dataset.v; words(); }); $('#tp')?.addEventListener('change', e => { filt.topic = e.target.value; words(); }); const box = $('#wl'); // another choice makes a box of its own
   const gone = () => !box.isConnected || me !== asking; let turn = 0, show = null; $('#fw').oninput = e => { wanted = e.target.value; show?.(); }; // what is typed while the first words still come counts too
   if (sel.length && !set.offline && !sel.some(l => isHere(l))) { try { for (const p of packsFor(sel[0])) await pull(p); await defs(); } catch {} if (route() !== 'words' || gone()) return; } // one list, so that a new device has words to show
-  const body = async l => isHere(l) ? (await soundOf(l), wordRows(await wordsOf(l), levelOf(l), l)) : `<p class="li">${set.offline ? t('missing') : ''} ${set.offline ? '' : `<button class="btn sm" data-g="${l.id}">${t('wd_show')}</button>`}</p>`, head = l => esc(l.title(set.ui)) + (levelOf(l) ? ', ' + levelOf(l) : '');
+  const body = async l => isHere(l) ? (await soundOf(l), await levels(l), wordRows(await wordsOf(l), levelOf(l), l)) : `<p class="li">${set.offline ? t('missing') : ''} ${set.offline ? '' : `<button class="btn sm" data-g="${l.id}">${t('wd_show')}</button>`}</p>`, head = l => esc(l.title(set.ui)) + (levelOf(l) ? ', ' + levelOf(l) : '');
   const wire = () => $$('[data-g]', box).forEach(b => b.onclick = async () => { try { await ensure(LISTS.find(l => l.id === b.dataset.g)); } catch { toast(t('loadfail')); } if (!gone()) { shown.add(b.dataset.g); words(); } });
   // A long course has too many words for one page, so each list opens by itself and is filled then. To open one is to ask for it, so its files come.
   const lists = async () => { const me = ++turn; if (!long) { let h = ''; for (const l of sel) h += `<section class="wl"><h2>${head(l)}</h2>${await body(l)}</section>`; if (gone() || me !== turn) return; box.innerHTML = h; return wire(); }
@@ -574,7 +578,7 @@ const pageFile = p => set.ui === 'en' ? `${p}.html` : `${p}.${set.ui}.html`; // 
 const countSwitch = () => K.COUNTS_ON ? `<section><h2>${t('ct_h')}</h2>${ASKED ? `<p>${t('ct_off')}</p>` : `<label class="sw" style="font-weight:400;display:flex;align-items:flex-start"><input type="checkbox" id="ck" ${counting() ? 'checked' : ''}><span style="max-width:66ch">${t('ct_t')}</span></label>`}<p><a href="${pageFile('privacy')}">${t('privacy')}</a></p></section>` : '';
 const wireCount = redraw => $('#ck')?.addEventListener('change', async e => { set.count = e.target.checked; await save(); if (set.count) await count(); else await forget(); redraw(); });
 let aboutFrom = 'learn'; document.addEventListener('click', e => { if (e.target.closest('a[href="#about"]')) aboutFrom = route(); });
-function about() { main.innerHTML = `<div><button class="btn sm" id="bk">${t('back')}</button></div><h1>${t('ab_h')}</h1><div class="body"><p>${t('ab_free')} ${isLong() ? t('ab_a1', { n: inCourse().filter(l => l.course).length }) : t('ab_n', { n: inCourse().length })}</p><p>${t('ab_ai', { t: name(set.target) })}</p><p>${t('ab_dev')}</p></div>
+function about() { main.innerHTML = `<div><button class="btn sm" id="bk">${t('back')}</button></div><h1>${t('ab_h')}</h1><div class="body"><p>${t('ab_free')} ${isLong() ? t('ab_a1', { l: new Intl.ListFormat(TAG[set.ui] || set.ui).format(stages().map(s => s.level).filter(Boolean)), n: inCourse().filter(l => l.course).length }) : t('ab_n', { n: inCourse().length })}</p><p>${t('ab_ai', { t: name(set.target) })}</p><p>${t('ab_dev')}</p></div>
   ${countSwitch()}${issueLink()}<p>${t('ab_by', { x: '<a href="https://polycode.co.uk/" target="_blank" rel="noopener">Polycode Limited</a>' })} <a href="LICENSES.html">${t('licences')}</a></p><p><a href="${pageFile('accessibility')}">${t('acc')}</a></p>${K.COUNTS_ON ? '' : `<p><a href="${pageFile('privacy')}">${t('privacy')}</a></p>`}`;
   $('#bk').onclick = () => { location.hash = aboutFrom; }; wireCount(about); wireIssue(); }
 

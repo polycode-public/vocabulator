@@ -1,0 +1,301 @@
+{
+  "id": "character",
+  "kind": "full",
+  "level": "A2",
+  "topic": "meeting",
+  "channel": "speech",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "What is he like?",
+    "nl": "Wat voor iemand is hij?"
+  },
+  "can": {
+    "en": "I can say what somebody is like and give an example.",
+    "nl": "Ik kan zeggen wat voor iemand hij is en een voorbeeld geven."
+  },
+  "words": [
+    {
+      "concept": "bloke",
+      "pos": "noun",
+      "en": "the bloke",
+      "nl": "de kerel"
+    },
+    {
+      "concept": "chap",
+      "pos": "noun",
+      "en": "the chap",
+      "nl": "de vent"
+    },
+    {
+      "concept": "girl-noun",
+      "pos": "noun",
+      "en": "the girl",
+      "nl": "de meid"
+    },
+    {
+      "concept": "way",
+      "pos": "noun",
+      "en": "the way, the manner",
+      "nl": "de manier"
+    },
+    {
+      "concept": "respect",
+      "pos": "noun",
+      "en": "the respect",
+      "nl": "het respect"
+    },
+    {
+      "concept": "mind",
+      "pos": "noun",
+      "en": "the mind, the sense",
+      "nl": "het verstand"
+    },
+    {
+      "concept": "joke",
+      "pos": "noun",
+      "en": "the joke",
+      "nl": "de grap"
+    },
+    {
+      "concept": "polite",
+      "pos": "adjective",
+      "en": "polite",
+      "nl": "beleefd"
+    },
+    {
+      "concept": "friendly-adjective",
+      "pos": "adjective",
+      "en": "friendly",
+      "nl": "vriendelijk"
+    },
+    {
+      "concept": "funny",
+      "pos": "adjective",
+      "en": "funny",
+      "nl": "grappig"
+    },
+    {
+      "concept": "sensible",
+      "pos": "adjective",
+      "en": "sensible",
+      "nl": "verstandig"
+    },
+    {
+      "concept": "stubborn",
+      "pos": "adjective",
+      "en": "stubborn, cocky",
+      "nl": "eigenwijs"
+    },
+    {
+      "concept": "impatient",
+      "pos": "adjective",
+      "en": "impatient",
+      "nl": "ongeduldig"
+    },
+    {
+      "concept": "boring",
+      "pos": "adjective",
+      "en": "boring",
+      "nl": "saai"
+    },
+    {
+      "concept": "stupid",
+      "pos": "adjective",
+      "en": "stupid",
+      "nl": "dom"
+    },
+    {
+      "concept": "crazy",
+      "pos": "adjective",
+      "en": "crazy, mad",
+      "nl": "gek"
+    },
+    {
+      "concept": "brave",
+      "pos": "adjective",
+      "en": "brave",
+      "nl": "dapper"
+    },
+    {
+      "concept": "wise",
+      "pos": "adjective",
+      "en": "wise",
+      "nl": "wijs"
+    },
+    {
+      "concept": "what-kind-of",
+      "pos": "determiner",
+      "en": "what kind of",
+      "nl": "wat voor"
+    },
+    {
+      "concept": "rather-adverb",
+      "pos": "adverb",
+      "en": "rather",
+      "nl": "nogal"
+    },
+    {
+      "concept": "repeat",
+      "pos": "verb",
+      "en": "to repeat",
+      "nl": "herhalen"
+    },
+    {
+      "concept": "shine-verb",
+      "pos": "verb",
+      "en": "to shine, to beam",
+      "nl": "stralen"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "Sara is [friendly|kind|nice] and polite."
+      ],
+      "nl": [
+        "Sara is [vriendelijk|aardig] en beleefd."
+      ]
+    },
+    {
+      "id": "s2",
+      "en": [
+        "What [kind|sort|type] of person is the new [boss|manager]?",
+        "What [kind|sort] of a person is the new [boss|manager]?",
+        "[What is|What's] the new [boss|manager] like {as a person}?"
+      ],
+      "nl": [
+        "Wat voor [iemand|persoon|mens|type] is de nieuwe [baas|manager|chef|leidinggevende]?",
+        "Wat voor [soort|een] [persoon|mens] is de nieuwe [baas|manager|chef|leidinggevende]?",
+        "Wat is de nieuwe [baas|manager|chef|leidinggevende] voor [iemand|persoon|mens|type]?",
+        "Hoe is de nieuwe [baas|manager|chef|leidinggevende] {als persoon}?",
+        "Hoe is de nieuwe [baas|manager|chef|leidinggevende] als mens?"
+      ],
+      "tips": {
+        "en-nl": "“Wat voor” asks what kind. “Wat voor iemand” is word for word “what for somebody”, and it means “what kind of person”."
+      }
+    },
+    {
+      "id": "s3",
+      "en": [
+        "Hans is a [nice|kind|friendly] [bloke|guy|chap|man], but [stubborn|cocky|headstrong].",
+        "Hans is a nice [bloke|guy|chap|man], but he is [stubborn|cocky|headstrong]."
+      ],
+      "nl": [
+        "Hans is een [aardige|leuke|vriendelijke] [kerel|vent|man], maar [eigenwijs|koppig].",
+        "Hans is een aardige [kerel|vent|man], maar hij is [eigenwijs|koppig]."
+      ],
+      "tips": {
+        "en-nl": "“Eigenwijs” is “eigen” and “wijs”: wise in your own way. It is for somebody who always knows better."
+      }
+    },
+    {
+      "id": "s4",
+      "en": [
+        "I don't find [a joke like that|such a joke|that kind of joke|that sort of joke|jokes like that] funny.",
+        "I don't think [a joke like that|such a joke|that kind of joke|that sort of joke] is funny.",
+        "I don't think jokes like that are funny."
+      ],
+      "nl": [
+        "Ik vind [zo'n grap|zo'n grapje|zo'n mop|zulke grappen|dat soort grappen] niet [grappig|leuk].",
+        "[Zo'n grap|Zo'n grapje|Zo'n mop|Zulke grappen|Dat soort grappen] vind ik niet [grappig|leuk]."
+      ]
+    },
+    {
+      "id": "s5",
+      "en": [
+        "Roy is the [kind|sort|type] of [chap|bloke|guy|man] who is always in a [hurry|rush].",
+        "Roy is one of those [chaps|blokes|guys|men] who are always in a [hurry|rush]."
+      ],
+      "nl": [
+        "Roy is zo'n [vent|kerel|man] die altijd [haast heeft|gehaast is].",
+        "Roy is het [soort|type] [vent|kerel|man] [die|dat] altijd haast heeft."
+      ],
+      "tips": {
+        "en-nl": "“Zo'n” is short for “zo een”. With “die” after the noun, it means “the kind of man who”."
+      }
+    },
+    {
+      "id": "s6",
+      "en": [
+        "Zofia is a [brave|courageous] [girl|young woman|lass] who always [tells|speaks] the truth."
+      ],
+      "nl": [
+        "Zofia is een [dappere|moedige] meid die altijd de waarheid [vertelt|zegt|spreekt].",
+        "Zofia is een [dapper|moedig] meisje dat altijd de waarheid [vertelt|zegt|spreekt]."
+      ],
+      "tips": {
+        "en-nl": "After “die”, the verb goes to the end: “die altijd de waarheid vertelt”. English keeps “tells” before “the truth”."
+      }
+    },
+    {
+      "id": "s7",
+      "en": [
+        "Emma [beams|glows|shines|lights up|is radiant] [when|whenever] she [talks|speaks|is talking] about her [children|kids]."
+      ],
+      "nl": [
+        "Emma straalt [als|wanneer] [ze|zij] over haar kinderen [praat|vertelt|spreekt].",
+        "Emma straalt [als|wanneer] [ze|zij] het over haar kinderen heeft.",
+        "[Als|Wanneer] Emma over haar kinderen [praat|vertelt|spreekt], straalt [ze|zij]."
+      ]
+    },
+    {
+      "id": "s8",
+      "en": [
+        "My [boss|manager] is [someone|somebody|a person] who [repeats|says] everything three times."
+      ],
+      "nl": [
+        "Mijn [baas|manager|chef] is iemand die alles [drie keer|driemaal] [herhaalt|zegt]."
+      ]
+    },
+    {
+      "id": "s9",
+      "en": [
+        "I [have respect for|respect] people who dare {to} ask for help.",
+        "I [have respect for|respect] people who [are not afraid|have the courage] to ask for help."
+      ],
+      "nl": [
+        "Ik heb respect voor [mensen|degenen] die {om} hulp durven {te} vragen.",
+        "Ik heb respect voor mensen die durven om hulp te vragen.",
+        "Ik respecteer mensen die {om} hulp durven {te} vragen."
+      ]
+    },
+    {
+      "id": "s10",
+      "en": [
+        "My brother is [rather|quite|pretty|fairly] impatient: for [example|instance], he never waits for me.",
+        "My brother is [rather|quite|pretty|fairly] impatient: he never waits for me, for [example|instance]."
+      ],
+      "nl": [
+        "Mijn [broer|broertje] is [nogal|best|vrij|tamelijk] ongeduldig: hij wacht bijvoorbeeld nooit op [mij|me].",
+        "Mijn broer is [nogal|best|vrij|tamelijk] ongeduldig: hij wacht nooit op [mij|me], bijvoorbeeld."
+      ]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "“What kind of person is your new boyfriend, Lisa?” “Marc is very sensible. He is the kind of man who saves money every month.” “Isn't that boring?” “No, in his own way he is actually quite crazy. Last week, for example, he swam in the ice-cold sea.” “But that's stupid!” “Well, I think it's brave. But my grandma is old and wise, and she says that he has lost his mind.”",
+      "nl": "“Wat voor iemand is je nieuwe vriend, Lisa?” “Marc is heel verstandig. Hij is zo'n man die elke maand geld spaart.” “Is dat niet saai?” “Nee hoor, op zijn eigen manier is hij juist best gek. Vorige week heeft hij bijvoorbeeld in de ijskoude zee gezwommen.” “Maar dat is toch dom!” “Nou, ik vind het dapper. Maar mijn oma is oud en wijs, en zij zegt dat hij zijn verstand heeft verloren.”"
+    },
+    "question": {
+      "en": "What did Marc do last week?",
+      "nl": "Wat heeft Marc vorige week gedaan?"
+    },
+    "options": {
+      "en": [
+        "He swam in the sea",
+        "He lost all his money",
+        "He bought a boat"
+      ],
+      "nl": [
+        "Hij heeft in zee gezwommen",
+        "Hij heeft al zijn geld verloren",
+        "Hij heeft een boot gekocht"
+      ]
+    }
+  }
+}

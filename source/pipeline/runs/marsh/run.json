@@ -1,0 +1,868 @@
+{
+ "list": "marsh",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "nature",
+  "channel": "stories",
+  "title": {
+   "en": "The hunt in the marsh",
+   "nl": "De jacht in het moeras"
+  },
+  "can": {
+   "en": "I can read a story about the wild and say what the animals do.",
+   "nl": "Ik kan een verhaal over de wildernis lezen en zeggen wat de dieren doen."
+  },
+  "grammar": "Strong verbs in the past: “schoot”, “stak”, “zwom”, “vloog”.",
+  "words": [
+   {
+    "concept": "hunt-noun",
+    "pos": "noun",
+    "en": "the hunt",
+    "nl": "de jacht"
+   },
+   {
+    "concept": "marsh",
+    "pos": "noun",
+    "en": "the marsh",
+    "nl": "het moeras"
+   },
+   {
+    "concept": "bow-noun",
+    "pos": "noun",
+    "en": "the bow, the arch",
+    "nl": "de boog"
+   },
+   {
+    "concept": "swine",
+    "pos": "noun",
+    "en": "the swine, the boar",
+    "nl": "het zwijn"
+   },
+   {
+    "concept": "goose",
+    "pos": "noun",
+    "en": "the goose",
+    "nl": "de gans"
+   },
+   {
+    "concept": "mosquito",
+    "pos": "noun",
+    "en": "the mosquito",
+    "nl": "de mug"
+   },
+   {
+    "concept": "mouth-noun",
+    "pos": "noun",
+    "en": "the mouth (of an animal), the beak",
+    "nl": "de bek"
+   },
+   {
+    "concept": "tree-trunk",
+    "pos": "noun",
+    "en": "the tree trunk",
+    "nl": "de boomstam"
+   },
+   {
+    "concept": "spring-bron",
+    "pos": "noun",
+    "en": "the spring, the source",
+    "nl": "de bron"
+   },
+   {
+    "concept": "stone-noun",
+    "pos": "noun",
+    "en": "the stone",
+    "nl": "de steen"
+   },
+   {
+    "concept": "fire-noun",
+    "pos": "noun",
+    "en": "the fire",
+    "nl": "het vuur"
+   },
+   {
+    "concept": "earth",
+    "pos": "noun",
+    "en": "the earth",
+    "nl": "de aarde"
+   },
+   {
+    "concept": "sting",
+    "pos": "noun",
+    "en": "the sting, the stab",
+    "nl": "de steek"
+   },
+   {
+    "concept": "shoot",
+    "pos": "verb",
+    "en": "to shoot",
+    "nl": "schieten"
+   },
+   {
+    "concept": "chop",
+    "pos": "verb",
+    "en": "to chop",
+    "nl": "hakken"
+   },
+   {
+    "concept": "flow",
+    "pos": "verb",
+    "en": "to flow, to stream",
+    "nl": "stromen"
+   },
+   {
+    "concept": "fish-verb",
+    "pos": "verb",
+    "en": "to fish",
+    "nl": "vissen"
+   },
+   {
+    "concept": "growl",
+    "pos": "verb",
+    "en": "to growl, to hum",
+    "nl": "brommen"
+   },
+   {
+    "concept": "peer",
+    "pos": "verb",
+    "en": "to peer",
+    "nl": "turen"
+   },
+   {
+    "concept": "kill-verb",
+    "pos": "verb",
+    "en": "to kill (everyday word)",
+    "nl": "doodmaken"
+   },
+   {
+    "concept": "wild-adjective",
+    "pos": "adjective",
+    "en": "wild",
+    "nl": "wild"
+   },
+   {
+    "concept": "deep",
+    "pos": "adjective",
+    "en": "deep",
+    "nl": "diep"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 101173,
+   "seconds": 822,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28426,
+   "seconds": 321,
+   "prompt": 4,
+   "with": [
+    "vampire",
+    "caliph"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29122,
+   "seconds": 321,
+   "prompt": 4,
+   "with": [
+    "vampire",
+    "caliph"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 93072,
+   "seconds": 994,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 5566,
+   "seconds": 91,
+   "prompt": 4,
+   "with": [
+    "caliph",
+    "sadnews",
+    "relatives",
+    "carriage",
+    "tears",
+    "dream",
+    "war",
+    "vampire"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 5724,
+   "seconds": 92,
+   "prompt": 4,
+   "with": [
+    "caliph",
+    "sadnews",
+    "relatives",
+    "carriage",
+    "tears",
+    "dream",
+    "war",
+    "vampire"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 5623,
+   "seconds": 5,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "castle",
+    "because",
+    "dinner",
+    "love",
+    "tears",
+    "hallway",
+    "visit",
+    "yesterday",
+    "backhome",
+    "myself",
+    "jobsearch",
+    "schoolletter",
+    "newhome",
+    "faces",
+    "farm",
+    "zoo",
+    "body",
+    "character",
+    "trouble",
+    "caliph"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 5444,
+   "seconds": 4,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "castle",
+    "because",
+    "dinner",
+    "love",
+    "tears",
+    "hallway",
+    "visit",
+    "yesterday",
+    "backhome",
+    "myself",
+    "jobsearch",
+    "schoolletter",
+    "newhome",
+    "faces",
+    "farm",
+    "zoo",
+    "body",
+    "character",
+    "trouble",
+    "caliph"
+   ]
+  }
+ ],
+ "items": {
+  "w:hunt-noun": {
+   "tries": [
+    {
+     "hash": "5de2e6907daba351",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:marsh": {
+   "tries": [
+    {
+     "hash": "7b4c3941c5db0ebc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:bow-noun": {
+   "tries": [
+    {
+     "hash": "e50cbc8d1932b0ad",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:swine": {
+   "tries": [
+    {
+     "hash": "2f6066ca271ec76b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:goose": {
+   "tries": [
+    {
+     "hash": "adf4aff4b7bcc7c5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:mosquito": {
+   "tries": [
+    {
+     "hash": "6037caa1955e2587",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:mouth-noun": {
+   "tries": [
+    {
+     "hash": "ade478db253a7682",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:tree-trunk": {
+   "tries": [
+    {
+     "hash": "14d2c58ea0fa051c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:spring-bron": {
+   "tries": [
+    {
+     "hash": "015dfb88f553ae0b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:stone-noun": {
+   "tries": [
+    {
+     "hash": "69cb80ec259271af",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:fire-noun": {
+   "tries": [
+    {
+     "hash": "b283ead339f6cc8c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:earth": {
+   "tries": [
+    {
+     "hash": "5cc302b3daa4bcda",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sting": {
+   "tries": [
+    {
+     "hash": "14e5083808bfa6e0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:shoot": {
+   "tries": [
+    {
+     "hash": "98e2b1b245da29fb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:chop": {
+   "tries": [
+    {
+     "hash": "59f16305c61f0646",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:flow": {
+   "tries": [
+    {
+     "hash": "632435e8dc3041a3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:fish-verb": {
+   "tries": [
+    {
+     "hash": "007b9d12ac650ad9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:growl": {
+   "tries": [
+    {
+     "hash": "3dfce8b9d9050fc3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:peer": {
+   "tries": [
+    {
+     "hash": "eb0a0be8e31659cb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:kill-verb": {
+   "tries": [
+    {
+     "hash": "3139a58e4749bf42",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:wild-adjective": {
+   "tries": [
+    {
+     "hash": "ecf62922a32e7322",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:deep": {
+   "tries": [
+    {
+     "hash": "d2a63985a306c3b5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "e707c24350cca15c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "f5c10c846af7808b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "e36360a39fa6de47",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "82eb36b515a0d439",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "5a340fa30c85567e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "cd4873a79e5cde6f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "840da21700342d14",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "22ea005b36254b05",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The pattern “{up} [into|to]” accepts “Tom cut the log up to pieces”, which is wrong English; with “up” only “into” is right."
+      },
+      "b": {
+       "marks": "nyyyn",
+       "reason": "The first pattern accepts “chopped the trunk up to pieces” and “cut the log up to bits”; after “up” it must be “into”."
+      }
+     }
+    },
+    {
+     "hash": "40004393ee1db5c3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "d0e6b13b6e7abaee",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "8eb005396bf700eb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "34036898b02c0124",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "b4f9eef39ed063cd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "77aafb51454e4a46",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

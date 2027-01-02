@@ -1,0 +1,109 @@
+{
+  "id": "religion",
+  "kind": "full",
+  "level": "A2",
+  "topic": "society",
+  "channel": "speech",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": { "en": "Faith and church", "nl": "Geloof en kerk" },
+  "can": { "en": "I can talk about religion in the Netherlands with respect.", "nl": "Ik kan met respect over geloof in Nederland praten." },
+  "words": [
+    { "concept": "faith", "pos": "noun", "en": "the faith, the belief", "nl": "het geloof" },
+    { "concept": "bible", "pos": "noun", "en": "the Bible", "nl": "de Bijbel" },
+    { "concept": "heaven", "pos": "noun", "en": "heaven, the sky", "nl": "de hemel" },
+    { "concept": "angel", "pos": "noun", "en": "the angel", "nl": "de engel" },
+    { "concept": "devil", "pos": "noun", "en": "the devil", "nl": "de duivel" },
+    { "concept": "priest", "pos": "noun", "en": "the priest", "nl": "de priester" },
+    { "concept": "parish-priest", "pos": "noun", "en": "the parish priest", "nl": "de pastoor" },
+    { "concept": "bishop", "pos": "noun", "en": "the bishop", "nl": "de bisschop" },
+    { "concept": "muslim", "pos": "noun", "en": "the Muslim", "nl": "de moslim" },
+    { "concept": "soul", "pos": "noun", "en": "the soul", "nl": "de ziel" },
+    { "concept": "paradise", "pos": "noun", "en": "paradise", "nl": "het paradijs" },
+    { "concept": "cross-noun", "pos": "noun", "en": "the cross", "nl": "het kruis" },
+    { "concept": "miracle", "pos": "noun", "en": "the miracle", "nl": "het wonder" },
+    { "concept": "pray", "pos": "verb", "en": "to pray", "nl": "bidden" },
+    { "concept": "kneel", "pos": "verb", "en": "to kneel", "nl": "knielen" },
+    { "concept": "catholic", "pos": "adjective", "en": "Catholic", "nl": "katholiek" },
+    { "concept": "christian", "pos": "adjective", "en": "Christian", "nl": "christelijk" },
+    { "concept": "holy", "pos": "adjective", "en": "holy", "nl": "heilig" },
+    { "concept": "sin", "pos": "noun", "en": "the sin", "nl": "de zonde" },
+    { "concept": "latin", "pos": "adjective", "en": "Latin", "nl": "Latijns" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["Do you believe in miracles?"],
+      "nl": ["Geloof [je|jij] in wonderen?", "Gelooft u in wonderen?", "Geloven jullie in wonderen?"]
+    },
+    {
+      "id": "s2",
+      "en": ["Sem is a Muslim and I'm [a Catholic|Catholic]."],
+      "nl": ["Sem is [moslim|een moslim|islamitisch] en ik ben katholiek."],
+      "tips": { "en-nl": "To say what somebody's religion is, Dutch needs no “een”: “Sem is moslim.” It is the same with a job." }
+    },
+    {
+      "id": "s3",
+      "en": ["I pray for my [grandmother|grandma|gran|granny|nan] every [evening|night]."],
+      "nl": ["Ik bid [elke|iedere] avond voor mijn [oma|grootmoeder].", "[Elke|Iedere] avond bid ik voor mijn [oma|grootmoeder]."]
+    },
+    {
+      "id": "s4",
+      "en": ["[I have|I've got|I have got] a question about your [faith|religion|belief|beliefs]."],
+      "nl": [
+        "Ik heb een vraag over [je|jouw|uw|jullie] [geloof|godsdienst|religie].",
+        "Over [je|jouw|uw|jullie] [geloof|godsdienst|religie] heb ik een vraag."
+      ]
+    },
+    {
+      "id": "s5",
+      "en": ["There are [many|a lot of|lots of] Christian schools in the Netherlands.", "The Netherlands has [many|a lot of|lots of] Christian schools."],
+      "nl": ["In Nederland zijn {er} veel christelijke scholen.", "Er zijn veel christelijke scholen in Nederland.", "Er zijn in Nederland veel christelijke scholen.", "Nederland heeft veel christelijke scholen."]
+    },
+    {
+      "id": "s6",
+      "en": ["This place is [holy|sacred] [to|for] Muslims.", "This is a [holy|sacred] place [for|to] Muslims."],
+      "nl": ["Deze [plek|plaats] is heilig voor moslims.", "Deze [plek|plaats] is voor moslims heilig.", "Voor moslims is deze [plek|plaats] heilig.", "Dit is een heilige [plek|plaats] voor moslims.", "Dit is voor moslims een heilige [plek|plaats].", "Voor moslims is dit een heilige [plek|plaats]."]
+    },
+    {
+      "id": "s7",
+      "en": ["I believe in angels, but not in the devil.", "I believe in angels, but I [don't|do not] believe in the devil."],
+      "nl": ["Ik geloof in engelen, maar niet in de duivel.", "Ik geloof in engelen, maar ik geloof niet in de duivel."],
+      "tips": { "en-nl": "“Geloven” takes “in”, and “bidden” takes “voor”. For “in it”, Dutch uses “erin”, and “niet” splits it: “Ik geloof er niet in.”" }
+    },
+    {
+      "id": "s8",
+      "en": ["The priest [is praying|prays] for my [grandfather's|grandad's|grandpa's] soul.", "The priest [is praying|prays] for the soul of my [grandfather|grandad|grandpa]."],
+      "nl": [
+        "De priester bidt voor de ziel van mijn [opa|grootvader].",
+        "De priester bidt voor mijn [opa's|grootvaders] ziel.",
+        "De priester is aan het bidden voor de ziel van mijn [opa|grootvader].",
+        "De priester is voor de ziel van mijn [opa|grootvader] aan het bidden."
+      ]
+    },
+    {
+      "id": "s9",
+      "en": ["Why [is the parish priest kneeling|does the parish priest kneel] {down} [before|in front of] the cross?", "Why [is the priest kneeling|does the priest kneel] {down} [before|in front of] the cross?"],
+      "nl": ["Waarom knielt de pastoor voor het kruis?"],
+      "tips": { "en-nl": "A “priester” is any priest. A “pastoor” is the Catholic priest who leads a parish." }
+    },
+    {
+      "id": "s10",
+      "en": ["According to the bishop, [lying|telling lies] is a sin."],
+      "nl": ["Volgens de bisschop is liegen een zonde.", "Liegen is volgens de bisschop een zonde.", "Liegen is een zonde volgens de bisschop."],
+      "tips": { "en-nl": "English says “lying is a sin”. Dutch uses the whole verb there, with no change: “liegen”." }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "On Sundays I go to church with my grandma. She is Catholic and she prays for the whole family. The parish priest reads from the Bible, and then we hear a Latin song. My grandma believes in heaven and she hopes that grandpa is in paradise. I don't believe in it, but I have a lot of respect for her faith.",
+      "nl": "Op zondag ga ik met mijn oma naar de kerk. Ze is katholiek en ze bidt voor de hele familie. De pastoor leest uit de Bijbel en daarna horen we een Latijns lied. Mijn oma gelooft in de hemel en ze hoopt dat opa in het paradijs is. Ik geloof er niet in, maar ik heb veel respect voor haar geloof."
+    },
+    "question": { "en": "Who does the grandma pray for?", "nl": "Voor wie bidt de oma?" },
+    "options": {
+      "en": ["For the whole family", "Only for the parish priest", "Only for herself"],
+      "nl": ["Voor de hele familie", "Alleen voor de pastoor", "Alleen voor zichzelf"]
+    }
+  }
+}

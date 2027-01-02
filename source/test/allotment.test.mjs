@@ -7,13 +7,28 @@ import { known, lists, shape, teaches } from '../build/content.mjs';
 import { checkCorrection, checkList } from '../build/records.mjs';
 import { build, dataFolder } from './invented.mjs';
 
-const a = readAllotment(), c = around(), K = known(), listOf = (x, id) => x.lists.find(l => l.id === id);
+const a = readAllotment(), a2 = readAllotment('A2'), c = around(), K = known(), listOf = (x, id) => x.lists.find(l => l.id === id);
 const seed = (change, text) => { const x = structuredClone(a); change(x); const faults = checkAllotment(x, c); assert.ok(faults.some(f => f.includes(text)), `${text}\n  got: ${faults.join('\n  ')}`); };
 
 test('each word at A1 is in one list, is there by its parts, or is left out with a reason', () => {
   assert.deepEqual(checkAllotment(a, c), []);
   const taught = a.lists.flatMap(l => l.words).length, n = Object.values(c.levels).filter(w => w.level === 'A1').length;
   assert.equal(taught + Object.keys(a.parts).length + Object.keys(a.out).length, n + Object.keys(a.added).length); assert.equal(n, 569); assert.ok(Object.keys(a.out).length < 15); assert.equal(a.lists.length, 28); assert.equal(a.lists[0].n, 7);
+});
+
+test('each word at A2 is in one list, or has its reason, and the sets that A1 left open come first', () => {
+  assert.deepEqual(checkAllotment(a2, c), []);
+  const size = o => Object.keys(o).length, n = Object.values(c.levels).filter(w => w.level === 'A2').length; assert.equal(n, 1525);
+  assert.equal(a2.lists.flatMap(l => l.words).length + size(a2.parts) + size(a2.earlier) + size(a2.out), n + size(a2.added)); assert.ok(size(a2.out) < 30); assert.equal(a2.lists[0].n, 35);
+  const first = new Set(a2.lists.slice(0, 4).flatMap(l => l.words).map(wordOf));
+  for (const w of ['januari', 'februari', 'maart', 'april', 'mei', 'juli', 'augustus', 'oktober', 'november', 'december', 'lente', 'herfst', 'groen', 'zwart', 'oranje', 'paars', 'roze', 'opa', 'jouw', 'onze']) assert.ok(first.has(w), w);
+  for (const l of a2.lists) assert.ok(l.grammar, l.id);
+});
+
+test('a fault in the allotment of A2 names a word or a title that an earlier level has', () => {
+  const wrong = (change, text) => { const x = structuredClone(a2); change(x); const faults = checkAllotment(x, c); assert.ok(faults.some(f => f.includes(text)), `${text}\n  got: ${faults.join('\n  ')}`); };
+  wrong(x => { listOf(x, 'colours').title.en = 'New clothes'; }, 'colours: has the title “New clothes”, which another list has'); wrong(x => { listOf(x, 'colours').title.en = listOf(x, 'visit').title.en; }, 'visit: has the title');
+  wrong(x => { x.added.nul = 'A reason.'; listOf(x, 'seasons').words[0].nl = 'nul'; }, '“nul” is in a list of an earlier level'); wrong(x => { x.earlier.januari = 'A reason.'; }, 'no list of an earlier level has “januari”'); wrong(x => { x.earlier.acht = ''; }, 'earlier: “acht” has no reason'); wrong(x => { delete x.earlier.acht; }, '“acht” is in no list, and nothing says why'); wrong(x => { x.parts['op tafel'] = ['op', 'stoeltje']; }, 'needs “stoeltje”');
 });
 
 test('the first lists give what each later sentence needs', () => {

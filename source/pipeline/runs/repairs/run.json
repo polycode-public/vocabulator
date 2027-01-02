@@ -1,0 +1,779 @@
+{
+ "list": "repairs",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "housing",
+  "channel": "speech",
+  "title": {
+   "en": "Doing up the house",
+   "nl": "Het huis opknappen"
+  },
+  "can": {
+   "en": "I can say what is broken at home and what I need to repair it.",
+   "nl": "Ik kan zeggen wat er thuis kapot is en wat ik nodig heb om het te maken."
+  },
+  "grammar": "“Het is kapot”, and “ermee”, “erop”, “eraan” for a thing.",
+  "words": [
+   {
+    "concept": "wall",
+    "pos": "noun",
+    "en": "the wall",
+    "nl": "de muur"
+   },
+   {
+    "concept": "ceiling",
+    "pos": "noun",
+    "en": "the ceiling",
+    "nl": "het plafond"
+   },
+   {
+    "concept": "shelf",
+    "pos": "noun",
+    "en": "the shelf, the plank",
+    "nl": "de plank"
+   },
+   {
+    "concept": "paint",
+    "pos": "noun",
+    "en": "the paint",
+    "nl": "de verf"
+   },
+   {
+    "concept": "stairs",
+    "pos": "noun",
+    "en": "the stairs, the ladder",
+    "nl": "de trap"
+   },
+   {
+    "concept": "bucket",
+    "pos": "noun",
+    "en": "the bucket",
+    "nl": "de emmer"
+   },
+   {
+    "concept": "cloth",
+    "pos": "noun",
+    "en": "the cloth",
+    "nl": "de doek"
+   },
+   {
+    "concept": "hook",
+    "pos": "noun",
+    "en": "the hook",
+    "nl": "de haak"
+   },
+   {
+    "concept": "rope",
+    "pos": "noun",
+    "en": "the rope",
+    "nl": "het touw"
+   },
+   {
+    "concept": "wood-noun",
+    "pos": "noun",
+    "en": "the wood",
+    "nl": "het hout"
+   },
+   {
+    "concept": "lamp",
+    "pos": "noun",
+    "en": "the lamp",
+    "nl": "de lamp"
+   },
+   {
+    "concept": "curtain",
+    "pos": "noun",
+    "en": "the curtain",
+    "nl": "het gordijn"
+   },
+   {
+    "concept": "hang-up",
+    "pos": "verb",
+    "en": "to hang up",
+    "nl": "ophangen"
+   },
+   {
+    "concept": "fasten",
+    "pos": "verb",
+    "en": "to fasten",
+    "nl": "vastmaken"
+   },
+   {
+    "concept": "paint-verb",
+    "pos": "verb",
+    "en": "to paint",
+    "nl": "schilderen"
+   },
+   {
+    "concept": "broken",
+    "pos": "adjective",
+    "en": "broken",
+    "nl": "kapot"
+   },
+   {
+    "concept": "loose",
+    "pos": "adjective",
+    "en": "loose",
+    "nl": "los"
+   },
+   {
+    "concept": "straight",
+    "pos": "adjective",
+    "en": "straight",
+    "nl": "recht"
+   },
+   {
+    "concept": "firm",
+    "pos": "adjective",
+    "en": "firm, sturdy",
+    "nl": "stevig"
+   },
+   {
+    "concept": "with-it-adverb",
+    "pos": "adverb",
+    "en": "with it",
+    "nl": "ermee"
+   },
+   {
+    "concept": "on-it",
+    "pos": "adverb",
+    "en": "on it",
+    "nl": "erop"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 101571,
+   "seconds": 448,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28901,
+   "seconds": 190,
+   "prompt": 4,
+   "with": [
+    "trip",
+    "goodnews"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28472,
+   "seconds": 191,
+   "prompt": 4,
+   "with": [
+    "trip",
+    "goodnews"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 80779,
+   "seconds": 653,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 6278,
+   "seconds": 69,
+   "prompt": 4,
+   "with": [
+    "goodnews",
+    "worries",
+    "match",
+    "chat",
+    "townhall",
+    "trip",
+    "accident",
+    "pharmacy",
+    "trades",
+    "farm"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 6283,
+   "seconds": 69,
+   "prompt": 4,
+   "with": [
+    "goodnews",
+    "worries",
+    "match",
+    "chat",
+    "townhall",
+    "trip",
+    "accident",
+    "pharmacy",
+    "trades",
+    "farm"
+   ]
+  }
+ ],
+ "items": {
+  "w:wall": {
+   "tries": [
+    {
+     "hash": "71bb8ea263339ab4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:ceiling": {
+   "tries": [
+    {
+     "hash": "509253358de856fc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:shelf": {
+   "tries": [
+    {
+     "hash": "0853bf5e72fe17cc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:paint": {
+   "tries": [
+    {
+     "hash": "1c62222bd8e32fa9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:stairs": {
+   "tries": [
+    {
+     "hash": "562438e02f4309ca",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:bucket": {
+   "tries": [
+    {
+     "hash": "630f5830360a1b80",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:cloth": {
+   "tries": [
+    {
+     "hash": "d0bf7554a5549aa7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:hook": {
+   "tries": [
+    {
+     "hash": "6e2c068439f43ec7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:rope": {
+   "tries": [
+    {
+     "hash": "1d1545136be849c9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:wood-noun": {
+   "tries": [
+    {
+     "hash": "8e1fecb939ae9d1a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:lamp": {
+   "tries": [
+    {
+     "hash": "f1d1d5423ba9aeed",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:curtain": {
+   "tries": [
+    {
+     "hash": "b32b2d275b0671bf",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:hang-up": {
+   "tries": [
+    {
+     "hash": "4b35328667de6439",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:fasten": {
+   "tries": [
+    {
+     "hash": "cdf8005d7e830971",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:paint-verb": {
+   "tries": [
+    {
+     "hash": "d8310e6932725383",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:broken": {
+   "tries": [
+    {
+     "hash": "63061dd34f24813f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:loose": {
+   "tries": [
+    {
+     "hash": "13d6ef3bbc5b3517",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:straight": {
+   "tries": [
+    {
+     "hash": "94d8005e6accf061",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:firm": {
+   "tries": [
+    {
+     "hash": "c0a7be581e58e7f0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:with-it-adverb": {
+   "tries": [
+    {
+     "hash": "b69c97698dc4affb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:on-it": {
+   "tries": [
+    {
+     "hash": "5de02dc0b2727dfd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "237180ebfa75b9eb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "c40eef9e0e29bb63",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "6c48a96f8aae96b9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "ceb7ce6f90227008",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The English lacks bare “Careful” (matching “Voorzichtig”), the most natural warning, and “stable” (matching “stabiel”), as in “the ladder isn’t stable”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The English lacks “stable” (and “steady”): “the ladder isn’t stable” must be accepted, as the Dutch accepts “niet stabiel”."
+      }
+     }
+    },
+    {
+     "hash": "376d8ec015a0bce6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "41391bc03210cacf",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "3441fd29e60b296c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "479b34efc4cd060b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "0f7474f35a6362e3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "dd3412098bbe9e06",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "ded683c30c469f31",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The English lacks “I’m tying the door shut with a rope”, which many would give first; “tying the door” without “shut” is incomplete."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "e2cafabf298041b4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "2a1eebf6762cecd8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

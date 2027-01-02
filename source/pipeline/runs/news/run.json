@@ -1,0 +1,848 @@
+{
+ "list": "news",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "society",
+  "channel": "news",
+  "title": {
+   "en": "In the newspaper",
+   "nl": "In de krant"
+  },
+  "can": {
+   "en": "I can read a short news item and say what it is about.",
+   "nl": "Ik kan een kort nieuwsbericht lezen en zeggen waar het over gaat."
+  },
+  "grammar": "The past tense and the perfect tense side by side in the news.",
+  "words": [
+   {
+    "concept": "newspaper",
+    "pos": "noun",
+    "en": "the newspaper",
+    "nl": "de krant"
+   },
+   {
+    "concept": "message",
+    "pos": "noun",
+    "en": "the message, the news item",
+    "nl": "het bericht"
+   },
+   {
+    "concept": "population",
+    "pos": "noun",
+    "en": "the population",
+    "nl": "de bevolking"
+   },
+   {
+    "concept": "number-noun",
+    "pos": "noun",
+    "en": "the number (of)",
+    "nl": "het aantal"
+   },
+   {
+    "concept": "fire",
+    "pos": "noun",
+    "en": "the fire",
+    "nl": "de brand"
+   },
+   {
+    "concept": "case",
+    "pos": "noun",
+    "en": "the case",
+    "nl": "het geval"
+   },
+   {
+    "concept": "period",
+    "pos": "noun",
+    "en": "the period",
+    "nl": "de periode"
+   },
+   {
+    "concept": "person-noun",
+    "pos": "noun",
+    "en": "the person",
+    "nl": "de persoon"
+   },
+   {
+    "concept": "world",
+    "pos": "noun",
+    "en": "the world",
+    "nl": "de wereld"
+   },
+   {
+    "concept": "burn-verb",
+    "pos": "verb",
+    "en": "to burn",
+    "nl": "branden"
+   },
+   {
+    "concept": "change",
+    "pos": "verb",
+    "en": "to change",
+    "nl": "veranderen"
+   },
+   {
+    "concept": "expect",
+    "pos": "verb",
+    "en": "to expect",
+    "nl": "verwachten"
+   },
+   {
+    "concept": "safe",
+    "pos": "adjective",
+    "en": "safe",
+    "nl": "veilig"
+   },
+   {
+    "concept": "dangerous",
+    "pos": "adjective",
+    "en": "dangerous",
+    "nl": "gevaarlijk"
+   },
+   {
+    "concept": "very-adverb",
+    "pos": "adverb",
+    "en": "very",
+    "nl": "zeer"
+   },
+   {
+    "concept": "because-of",
+    "pos": "preposition",
+    "en": "because of",
+    "nl": "vanwege"
+   },
+   {
+    "concept": "besides",
+    "pos": "adverb",
+    "en": "besides, moreover",
+    "nl": "bovendien"
+   },
+   {
+    "concept": "rightly",
+    "pos": "adjective",
+    "en": "rightly",
+    "nl": "terecht"
+   },
+   {
+    "concept": "total",
+    "pos": "adjective",
+    "en": "total",
+    "nl": "totaal"
+   },
+   {
+    "concept": "few",
+    "pos": "pronoun",
+    "en": "few, little",
+    "nl": "weinig"
+   },
+   {
+    "concept": "people",
+    "pos": "pronoun",
+    "en": "people, one",
+    "nl": "men"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 102579,
+   "seconds": 742,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 40757,
+   "seconds": 407,
+   "prompt": 4,
+   "with": [
+    "dutchfood"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 41459,
+   "seconds": 412,
+   "prompt": 4,
+   "with": [
+    "dutchfood"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 82256,
+   "seconds": 865,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 18880,
+   "seconds": 252,
+   "prompt": 4,
+   "with": [
+    "dutchfood",
+    "chat",
+    "goodnews",
+    "pharmacy",
+    "trip",
+    "worries"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 19831,
+   "seconds": 257,
+   "prompt": 4,
+   "with": [
+    "dutchfood",
+    "chat",
+    "goodnews",
+    "pharmacy",
+    "trip",
+    "worries"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 98200,
+   "seconds": 1159,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 10350,
+   "seconds": 174,
+   "prompt": 4,
+   "with": [
+    "dutchfood",
+    "chat",
+    "worries"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 10599,
+   "seconds": 176,
+   "prompt": 4,
+   "with": [
+    "dutchfood",
+    "chat",
+    "worries"
+   ]
+  }
+ ],
+ "items": {
+  "w:newspaper": {
+   "tries": [
+    {
+     "hash": "b91aa02491b8a015",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:message": {
+   "tries": [
+    {
+     "hash": "dcb7567d9c46df88",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:population": {
+   "tries": [
+    {
+     "hash": "805570a9b52489c7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:number-noun": {
+   "tries": [
+    {
+     "hash": "5a4e9f20a5c6864a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:fire": {
+   "tries": [
+    {
+     "hash": "638ea6a95279b7c8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:case": {
+   "tries": [
+    {
+     "hash": "ed61bb56558b06f1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:period": {
+   "tries": [
+    {
+     "hash": "967070fd170f3add",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:person-noun": {
+   "tries": [
+    {
+     "hash": "6338d3fa42dc5a35",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:world": {
+   "tries": [
+    {
+     "hash": "3e17d06040676772",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:burn-verb": {
+   "tries": [
+    {
+     "hash": "ad639c3cb84782e2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:change": {
+   "tries": [
+    {
+     "hash": "9596c3ec920093d7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:expect": {
+   "tries": [
+    {
+     "hash": "e5bc370c184f3f11",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:safe": {
+   "tries": [
+    {
+     "hash": "924bac4308f67918",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:dangerous": {
+   "tries": [
+    {
+     "hash": "34552c6628b9e9e4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:very-adverb": {
+   "tries": [
+    {
+     "hash": "90922d384d58af42",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:because-of": {
+   "tries": [
+    {
+     "hash": "46a64857a0c58216",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:besides": {
+   "tries": [
+    {
+     "hash": "61c81d830730aca8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:rightly": {
+   "tries": [
+    {
+     "hash": "456d617120b459be",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:total": {
+   "tries": [
+    {
+     "hash": "b44d992340235e9a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:few": {
+   "tries": [
+    {
+     "hash": "8b364117602dff86",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:people": {
+   "tries": [
+    {
+     "hash": "8fcb8b2e90407691",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "d7245bb03a27671e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The English accepts “article”, but the Dutch lacks the usual word: “Ik heb het artikel in de krant gelezen” must be accepted."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "369ad57d39853dc2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "c27d431e14bc4f1a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The English accepts “article”, but the Dutch lacks “Dit artikel gaat over een brand”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "3d7e2093c8330ef1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "d9107c618a34ba74",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "0b10a8152784683d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "9c85ae0b0506dfd4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "597512bb61808515",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "3523c7f6342445d4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "1a65895b9e281e79",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The English accepts “hardly changed” but lacks the equally common “barely changed”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "42437f219c08bb3e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "0fc2f3896fc250dd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "ynyyn",
+       "reason": "“One expected a period of little rain” is not natural English for a news item, and the common answer “A period of little rain was expected” is missing."
+      },
+      "b": {
+       "marks": "ynyyn",
+       "reason": "The accepted “One expected a period of little rain” is not natural English; no native would write it in a news item, so it must be removed (“People expected …”)."
+      }
+     }
+    },
+    {
+     "hash": "54a63aa7a4c2f337",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "ynyyn",
+       "reason": "“Mensen verwachtten een periode …” with a bare “Mensen” is not natural Dutch for this; accept only “De mensen verwachtten” (or “Men verwachtte”)."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "e2066e1eb395443d",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "b686f2d976067271",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "dab20f648a455488",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "s9",
+   "life": 1,
+   "text": "A sentence pair. Level A2, channel news.\nDutch:\n  - Men verwachtte een [periode|tijd] met [weinig|niet veel] regen.\n  - [Mensen|De mensen] verwachtten een [periode|tijd] met [weinig|niet veel] regen.\n  - Men heeft een [periode|tijd] met [weinig|niet veel] regen verwacht.\n  - Er werd een [periode|tijd] met [weinig|niet veel] regen verwacht.\n  - Een [periode|tijd] met [weinig|niet veel] regen werd verwacht.\nEnglish:\n  - [People|They] [expected|were expecting] a [period|time|spell] [with|of] [little|not much] rain.\n  - A [period|time|spell] [with|of] [little|not much] rain was expected.\nTip for the learner: “Men” means people in general, and you meet it mostly in writing. Its verb is singular: “men verwachtte”, but “mensen verwachtten”.",
+   "reasons": [
+    "“Mensen verwachtten een periode …” with a bare “Mensen” is not natural Dutch for this; accept only “De mensen verwachtten” (or “Men verwachtte”)."
+   ]
+  }
+ ]
+}

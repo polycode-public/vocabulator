@@ -1,0 +1,1173 @@
+{
+ "list": "chat",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "meeting",
+  "channel": "texting",
+  "title": {
+   "en": "Chatting on the phone",
+   "nl": "Kletsen aan de telefoon"
+  },
+  "can": {
+   "en": "I can keep a chat going and say what is new.",
+   "nl": "Ik kan een gesprek gaande houden en vertellen wat er nieuw is."
+  },
+  "grammar": "The little words “toch”, “even”, “nou” and “hoor”, and questions with no question word.",
+  "words": [
+   {
+    "concept": "talk-noun",
+    "pos": "noun",
+    "en": "the talk, the chat",
+    "nl": "de praat"
+   },
+   {
+    "concept": "fun-fact",
+    "pos": "noun",
+    "en": "the fun fact",
+    "nl": "het weetje"
+   },
+   {
+    "concept": "meeting-noun",
+    "pos": "noun",
+    "en": "the meeting",
+    "nl": "de ontmoeting"
+   },
+   {
+    "concept": "number",
+    "pos": "noun",
+    "en": "the number",
+    "nl": "het nummer"
+   },
+   {
+    "concept": "good-afternoon",
+    "pos": "interjection",
+    "en": "good afternoon",
+    "nl": "goedemiddag"
+   },
+   {
+    "concept": "good-morning",
+    "pos": "interjection",
+    "en": "good morning",
+    "nl": "goedemorgen"
+   },
+   {
+    "concept": "chat",
+    "pos": "verb",
+    "en": "to chat",
+    "nl": "kletsen"
+   },
+   {
+    "concept": "call-verb",
+    "pos": "verb",
+    "en": "to call, to shout",
+    "nl": "roepen"
+   },
+   {
+    "concept": "hear-verb",
+    "pos": "verb",
+    "en": "to hear, to understand (words)",
+    "nl": "verstaan"
+   },
+   {
+    "concept": "think-up",
+    "pos": "verb",
+    "en": "to think up, to realise",
+    "nl": "bedenken"
+   },
+   {
+    "concept": "hang",
+    "pos": "verb",
+    "en": "to hang",
+    "nl": "hangen"
+   },
+   {
+    "concept": "oh-interjection",
+    "pos": "interjection",
+    "en": "oh",
+    "nl": "ach"
+   },
+   {
+    "concept": "oh-yes",
+    "pos": "interjection",
+    "en": "oh yes, yes it is",
+    "nl": "jawel"
+   },
+   {
+    "concept": "er",
+    "pos": "interjection",
+    "en": "er, um",
+    "nl": "eh"
+   },
+   {
+    "concept": "oh-well",
+    "pos": "interjection",
+    "en": "oh well",
+    "nl": "och"
+   },
+   {
+    "concept": "nowadays",
+    "pos": "adjective",
+    "en": "nowadays",
+    "nl": "tegenwoordig"
+   },
+   {
+    "concept": "once-more",
+    "pos": "adverb",
+    "en": "once more",
+    "nl": "nog eens"
+   },
+   {
+    "concept": "in-the-meantime",
+    "pos": "adverb",
+    "en": "in the meantime",
+    "nl": "ondertussen"
+   },
+   {
+    "concept": "or-something",
+    "pos": "adverb",
+    "en": "or something",
+    "nl": "of zo"
+   },
+   {
+    "concept": "available",
+    "pos": "adjective",
+    "en": "available (to talk to)",
+    "nl": "te spreken"
+   },
+   {
+    "concept": "come-across",
+    "pos": "verb",
+    "en": "to come across",
+    "nl": "tegenkomen"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 104772,
+   "seconds": 385,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29698,
+   "seconds": 160,
+   "prompt": 4,
+   "with": [
+    "studies",
+    "townhall"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29796,
+   "seconds": 164,
+   "prompt": 4,
+   "with": [
+    "studies",
+    "townhall"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 103642,
+   "seconds": 604,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 18945,
+   "seconds": 160,
+   "prompt": 4,
+   "with": [
+    "forest",
+    "townhall",
+    "pharmacy",
+    "studies",
+    "parcel"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 18980,
+   "seconds": 162,
+   "prompt": 4,
+   "with": [
+    "forest",
+    "townhall",
+    "pharmacy",
+    "studies",
+    "parcel"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 88120,
+   "seconds": 797,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 6278,
+   "seconds": 69,
+   "prompt": 4,
+   "with": [
+    "goodnews",
+    "worries",
+    "match",
+    "townhall",
+    "repairs",
+    "trip",
+    "accident",
+    "pharmacy",
+    "trades",
+    "farm"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 6283,
+   "seconds": 69,
+   "prompt": 4,
+   "with": [
+    "goodnews",
+    "worries",
+    "match",
+    "townhall",
+    "repairs",
+    "trip",
+    "accident",
+    "pharmacy",
+    "trades",
+    "farm"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 82303,
+   "seconds": 969,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 9440,
+   "seconds": 126,
+   "prompt": 4,
+   "with": [
+    "dutchfood",
+    "news",
+    "goodnews",
+    "pharmacy",
+    "trip",
+    "worries"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 9915,
+   "seconds": 129,
+   "prompt": 4,
+   "with": [
+    "dutchfood",
+    "news",
+    "goodnews",
+    "pharmacy",
+    "trip",
+    "worries"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 92050,
+   "seconds": 1172,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 20699,
+   "seconds": 348,
+   "prompt": 4,
+   "with": [
+    "dutchfood",
+    "worries",
+    "news"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 21199,
+   "seconds": 351,
+   "prompt": 4,
+   "with": [
+    "dutchfood",
+    "worries",
+    "news"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 33915,
+   "seconds": 637,
+   "prompt": 4,
+   "with": [
+    "dutchfood"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 34626,
+   "seconds": 642,
+   "prompt": 4,
+   "with": [
+    "dutchfood"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 68113,
+   "seconds": 136,
+   "prompt": 4
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 68493,
+   "seconds": 138,
+   "prompt": 4
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 68048,
+   "seconds": 233,
+   "prompt": 4
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 69592,
+   "seconds": 243,
+   "prompt": 4
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 66736,
+   "seconds": 345,
+   "prompt": 4
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 67064,
+   "seconds": 347,
+   "prompt": 4
+  }
+ ],
+ "items": {
+  "w:talk-noun": {
+   "tries": [
+    {
+     "hash": "5086d39fe85f4ede",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:fun-fact": {
+   "tries": [
+    {
+     "hash": "010c8c15dd14659a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:meeting-noun": {
+   "tries": [
+    {
+     "hash": "9753ba28af708b9b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:number": {
+   "tries": [
+    {
+     "hash": "69685bcb1bd043cc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:good-afternoon": {
+   "tries": [
+    {
+     "hash": "fcf73b883d838694",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:good-morning": {
+   "tries": [
+    {
+     "hash": "e6c408a3e7870792",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:chat": {
+   "tries": [
+    {
+     "hash": "c0ea1c1d17e8a0e5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:call-verb": {
+   "tries": [
+    {
+     "hash": "4e7d75fa74e271b1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:hear-verb": {
+   "tries": [
+    {
+     "hash": "e954b96ffa425355",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:think-up": {
+   "tries": [
+    {
+     "hash": "5b8805d21f605d9e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:hang": {
+   "tries": [
+    {
+     "hash": "18b83f0aa3cf5790",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:oh-interjection": {
+   "tries": [
+    {
+     "hash": "651b6436b24e92bb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:oh-yes": {
+   "tries": [
+    {
+     "hash": "9b7c6113ef2d0a80",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:er": {
+   "tries": [
+    {
+     "hash": "e56d66d9fb62691f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:oh-well": {
+   "tries": [
+    {
+     "hash": "5eef43c2bf747f3d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:nowadays": {
+   "tries": [
+    {
+     "hash": "a5d56e63b964b028",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:once-more": {
+   "tries": [
+    {
+     "hash": "ec2484a31dbe1b6b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:in-the-meantime": {
+   "tries": [
+    {
+     "hash": "f06583d72c9d35ce",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:or-something": {
+   "tries": [
+    {
+     "hash": "a2bc7b69d2d10eca",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:available": {
+   "tries": [
+    {
+     "hash": "ef144dbd3b1db80c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:come-across": {
+   "tries": [
+    {
+     "hash": "15536f786077a468",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "1a965f168d0ef87c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "67fdc7dc2482aafd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "855100e5b85573dd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "73f781e459739b41",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "be9a944894eaa746",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The “vrij/beschikbaar om te praten” and “tijd” patterns take only je/jij; “Bent u vanavond beschikbaar om te praten?” and “Heeft u vanavond even tijd om te praten?” are missing."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "39af02e87dcfca36",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The Dutch accepts “heb je/heeft u vanavond {even} tijd om te praten”, but the English has only “are you free/available”. “Do you have time / have you got time to talk (or for a chat) this evening/tonight?” must be accepted."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The Dutch accepts “heb je vanavond tijd om te praten”, but the English lacks “do you have / have you got time to talk (chat) this evening”."
+      }
+     }
+    },
+    {
+     "hash": "85eaec63be436923",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“Goedemiddag, kan ik Emma even spreken?” is missing (also with “mag”); the pattern only allows “even” before “Emma”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "295c668f67e52917",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The Dutch has “even”, but the speak/talk English patterns do not accept “Can/Could I speak to Emma for a moment/minute?”, which many natives would give first (nor “is Emma available for a moment?”)."
+      }
+     }
+    },
+    {
+     "hash": "3fd4921c1f1397e1",
+     "life": 3,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "0a2f8e2ae7efd4b1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“Just a minute/second, …” is missing; after “Just a” only “moment” is accepted."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "fe0278e89207233a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "6b43ec5e82b9f84b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“Oh well, we'll think of something” is missing; only a bare “Oh” is accepted for “Ach/Och”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“Ach, we verzinnen/bedenken wel wat.” is missing; “wat” is as common here as “iets”."
+      }
+     }
+    },
+    {
+     "hash": "3ca510794e2828d8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "560e6fb2902c2093",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“Can/Could you ring (phone) me again?” is missing (ring/phone only with “Will”), and for “u” also “Kunt u me nog eens bellen?”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“Kan je {me} nog eens/een keer bellen?” is missing next to “Wil” and “Kun”, and many Dutch speakers would say it first."
+      }
+     }
+    },
+    {
+     "hash": "c0ea77e6c61012dd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The “hoor/horen” forms with “zal/ga” lack {hem}, so “Ik hoor Tom niet. Ik zal hem nog eens bellen.” is refused. The English “I'm ringing/calling/phoning” also lacks {him}, as in “I'm calling him again”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“Ik kan Tom niet horen / Ik hoor Tom niet. Ik zal hem nog een keer bellen” is not accepted (the “zal/ga” lines with “horen” lack “{hem}”), and the English “I'm ringing/calling {him} again” lacks “him”."
+      }
+     }
+    },
+    {
+     "hash": "2435a45b33d3c7b3",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“Call me back” / “Ring me back”, which many British speakers would give first for “Bel me nog een keer” when they cannot hear, is missing."
+      }
+     }
+    },
+    {
+     "hash": "bb93b7bbdcc0fc47",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The English accepts “Call me back”, but the Dutch lacks the very common “Bel me terug” / “Bel terug”."
+      }
+     }
+    },
+    {
+     "hash": "662e183232acfd80",
+     "life": 3,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The accepted “Ik luisterde [nog eens|…], maar ik [versta|hoor|kan … niet verstaan]” is unnatural in a message: a single recent action followed by a present result needs the perfect, “Ik heb … geluisterd”. The two “Ik luisterde” patterns should be removed."
+      }
+     }
+    },
+    {
+     "hash": "43c9ad7f9028bb6a",
+     "life": 3,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The accepted “I can't make Tom out” and “I can't make out Tom” are wrong or unnatural here: they read as not being able to figure Tom out or see him, not as not catching his words. Remove both and keep “make out what Tom is saying”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "5b699c9c4f43fb1e",
+     "life": 4,
+     "verdicts": {
+      "a": {
+       "marks": "ynyyn",
+       "reason": "Channel: “ik [versta|hoor] je niet” is said aloud in talk, not written in a text message, so the channel should be speech. Answers: the polite form takes only “Zegt u het”; “Zegt u dat [nog eens|nog een keer|opnieuw], ik [versta|hoor] u niet” is missing, although “het” and “dat” are both accepted elsewhere."
+      },
+      "b": {
+       "marks": "ynyyn",
+       "reason": "Channel: “ik versta/hoor je niet” (“I can't hear you”) belongs to talk or a phone call, not to a text message, so the channel should be speech. Answers: the polite “Zegt u het …” pattern lacks “dat” (“Zegt u dat nog eens, ik versta u niet”), although the other side accepts “it” and “that”."
+      }
+     }
+    },
+    {
+     "hash": "5c9ba745f374b93e",
+     "life": 4,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "7e54c1832857a3f6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "5317ffbdb19ae96e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "With “u” the usual form “Wilt u het horen?” is missing; only “Wil u” is accepted."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“Wilt u het horen?” is missing; the pattern only allows “Wil u het horen?”, which is the less usual form in the Netherlands."
+      }
+     }
+    },
+    {
+     "hash": "b0c558d425a3dced",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "6044f92c7b7f2b40",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "e3f47992c852be26",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "ynyyy",
+       "reason": "“Yesterday I had a nice meeting in the café” is not what a British speaker would text about a chance encounter, as “meeting” suggests an arranged or work meeting; it should be “Yesterday I met someone nice in the café”."
+      }
+     }
+    },
+    {
+     "hash": "48afcf4d934d920a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "s5",
+   "life": 1,
+   "text": "A sentence pair. Level A2, channel texting.\nDutch:\n  - Goedemiddag, ben [je|jij] vanavond {even|nog} te spreken?\n  - Goedemiddag, bent u vanavond {even|nog} te spreken?\n  - Goedemiddag, ben [je|jij] vanavond [beschikbaar|vrij] {om te praten|om te kletsen|voor een praatje}?\n  - Goedemiddag, bent u vanavond [beschikbaar|vrij] {om te praten|om te kletsen|voor een praatje}?\n  - Goedemiddag, heb [je|jij] vanavond {even} tijd [om te praten|om te kletsen|voor een praatje]?\n  - Goedemiddag, [heeft|hebt] u vanavond {even} tijd [om te praten|om te kletsen|voor een praatje]?\nEnglish:\n  - Good afternoon, [are you|will you be] [available|free] [to talk|to speak|to chat|for a chat|] [this evening|tonight]?",
+   "reasons": [
+    "The Dutch accepts “heb je/heeft u vanavond {even} tijd om te praten”, but the English has only “are you free/available”. “Do you have time / have you got time to talk (or for a chat) this evening/tonight?” must be accepted.",
+    "The Dutch accepts “heb je vanavond tijd om te praten”, but the English lacks “do you have / have you got time to talk (chat) this evening”."
+   ]
+  },
+  {
+   "item": "s8",
+   "life": 1,
+   "text": "A sentence pair. Level A2, channel texting.\nDutch:\n  - Ik [versta|hoor] Tom niet. Ik bel {hem} [nog eens|nog een keer|opnieuw].\n  - Ik kan Tom niet [verstaan|horen]. Ik bel {hem} [nog eens|nog een keer|opnieuw].\n  - Ik versta Tom niet. Ik [zal|ga] {hem} [nog eens|nog een keer|opnieuw] bellen.\n  - Ik kan Tom niet verstaan. Ik [zal|ga] {hem} [nog eens|nog een keer|opnieuw] bellen.\n  - Ik hoor Tom niet. Ik [zal|ga] [nog eens|nog een keer|opnieuw] bellen.\n  - Ik kan Tom niet horen. Ik [zal|ga] [nog eens|nog een keer|opnieuw] bellen.\nEnglish:\n  - I can't [hear|understand] Tom. I'll [ring|call|phone] {him} [once more|again|one more time].\n  - I can't [hear|understand] Tom. I'm [ringing|calling|phoning] [once more|again|one more time].\nTip for the learner: “Verstaan” is to hear the words that somebody says. “Begrijpen” is to understand what they mean.",
+   "reasons": [
+    "The “hoor/horen” forms with “zal/ga” lack {hem}, so “Ik hoor Tom niet. Ik zal hem nog eens bellen.” is refused. The English “I'm ringing/calling/phoning” also lacks {him}, as in “I'm calling him again”.",
+    "“Ik kan Tom niet horen / Ik hoor Tom niet. Ik zal hem nog een keer bellen” is not accepted (the “zal/ga” lines with “horen” lack “{hem}”), and the English “I'm ringing/calling {him} again” lacks “him”."
+   ]
+  },
+  {
+   "item": "s5",
+   "life": 2,
+   "text": "A sentence pair. Level A2, channel texting.\nDutch:\n  - Goedemiddag, is Emma {even} te spreken?\n  - Goedemiddag, is Emma {even} [beschikbaar|bereikbaar|vrij]?\n  - Goedemiddag, is Emma [beschikbaar|vrij] [om te praten|om te kletsen|voor een praatje]?\n  - Goedemiddag, [kan|mag] ik {even} {met} Emma spreken?\n  - Goedemiddag, [kan|mag] ik Emma even spreken?\n  - Goedemiddag, zou ik Emma {even} [kunnen|mogen] spreken?\n  - Goedemiddag, zou ik {even} met Emma [kunnen|mogen] [spreken|praten]?\n  - Goedemiddag, [kan|mag] ik {even} met Emma praten?\n  - Goedemiddag, heeft Emma {even} tijd {om te praten|om te kletsen|voor een praatje}?\nEnglish:\n  - Good afternoon, is Emma [available|free] {to talk|to speak|to chat|for a chat}?\n  - Good afternoon, [can|could|may] I [speak|talk] [to|with] Emma?\n  - Good afternoon, [can|could|may] I have a {quick} word with Emma?\n  - Good afternoon, does Emma have {any|some} time {to talk|to speak|to chat|for a chat}?\n  - Good afternoon, has Emma got {any|some} time {to talk|to speak|to chat|for a chat}?",
+   "reasons": [
+    "The Dutch has “even”, but the speak/talk English patterns do not accept “Can/Could I speak to Emma for a moment/minute?”, which many natives would give first (nor “is Emma available for a moment?”)."
+   ]
+  },
+  {
+   "item": "s8",
+   "life": 2,
+   "text": "A sentence pair. Level A2, channel texting.\nDutch:\n  - Bel me [nog eens|nog een keer|opnieuw]. Ik [versta|hoor] [je|jou|u] niet.\n  - Bel me [nog eens|nog een keer|opnieuw]. Ik kan [je|u] niet [verstaan|horen].\n  - Bel [nog eens|nog een keer|opnieuw]. Ik [versta|hoor] [je|u] niet.\n  - Bel [nog eens|nog een keer|opnieuw]. Ik kan [je|u] niet [verstaan|horen].\nEnglish:\n  - [Call|Ring|Phone] me [once more|again|one more time]. I can't [hear|understand] you.\n  - [Call|Ring|Phone] [once more|again|one more time]. I can't [hear|understand] you.\n  - [Call|Ring|Phone] {me} back. I can't [hear|understand] you.\n  - Give me another [call|ring]. I can't [hear|understand] you.\nTip for the learner: “Verstaan” is to hear the words that somebody says. “Begrijpen” is to understand what they mean.",
+   "reasons": [
+    "The English accepts “Call me back”, but the Dutch lacks the very common “Bel me terug” / “Bel terug”."
+   ]
+  },
+  {
+   "item": "s8",
+   "life": 3,
+   "text": "A sentence pair. Level A2, channel texting.\nDutch:\n  - Ik heb [nog eens|nog een keer|opnieuw|weer] geluisterd, maar ik [versta|hoor] Tom niet.\n  - Ik heb [nog eens|nog een keer|opnieuw|weer] geluisterd, maar ik kan Tom niet [verstaan|horen].\n  - Ik heb er [nog eens|nog een keer|opnieuw|weer] naar geluisterd, maar ik [versta|hoor] Tom niet.\n  - Ik heb er [nog eens|nog een keer|opnieuw|weer] naar geluisterd, maar ik kan Tom niet [verstaan|horen].\nEnglish:\n  - [I've listened|I listened] {to it} [once more|again|once again|one more time], but I [can't hear|can't understand|don't understand] Tom.\n  - I've listened {to it} [once more|again], but I can't [make Tom out|make out Tom|make out what Tom is saying].\nTip for the learner: “Verstaan” is to hear the words that somebody says. “Begrijpen” is to understand what they mean.",
+   "reasons": [
+    "The accepted “I can't make Tom out” and “I can't make out Tom” are wrong or unnatural here: they read as not being able to figure Tom out or see him, not as not catching his words. Remove both and keep “make out what Tom is saying”."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1031 @@
+{
+ "list": "relatives",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "family",
+  "channel": "letters",
+  "title": {
+   "en": "A letter to Pa",
+   "nl": "Een brief aan pa"
+  },
+  "can": {
+   "en": "I can write to somebody in the family whom I have not seen for a long time.",
+   "nl": "Ik kan schrijven aan iemand in de familie die ik lang niet heb gezien."
+  },
+  "grammar": "The perfect and the past in one letter, and “sinds” with the present.",
+  "words": [
+   {
+    "concept": "dad",
+    "pos": "noun",
+    "en": "the dad",
+    "nl": "de pa"
+   },
+   {
+    "concept": "granny",
+    "pos": "noun",
+    "en": "the granny",
+    "nl": "de opoe"
+   },
+   {
+    "concept": "stepfather",
+    "pos": "noun",
+    "en": "the stepfather",
+    "nl": "de stiefvader"
+   },
+   {
+    "concept": "maid",
+    "pos": "noun",
+    "en": "the maid",
+    "nl": "het dienstmeisje"
+   },
+   {
+    "concept": "spring-noun",
+    "pos": "noun",
+    "en": "the spring (early part of the year)",
+    "nl": "het voorjaar"
+   },
+   {
+    "concept": "lap",
+    "pos": "noun",
+    "en": "the lap",
+    "nl": "de schoot"
+   },
+   {
+    "concept": "tear-noun",
+    "pos": "noun",
+    "en": "the tear",
+    "nl": "de traan"
+   },
+   {
+    "concept": "laugh-noun",
+    "pos": "noun",
+    "en": "the laugh",
+    "nl": "de lach"
+   },
+   {
+    "concept": "nod",
+    "pos": "noun",
+    "en": "the nod",
+    "nl": "de knik"
+   },
+   {
+    "concept": "stay-behind",
+    "pos": "verb",
+    "en": "to stay behind",
+    "nl": "achterblijven"
+   },
+   {
+    "concept": "come-along-verb",
+    "pos": "verb",
+    "en": "to come along (with somebody)",
+    "nl": "meekomen"
+   },
+   {
+    "concept": "see-again",
+    "pos": "verb",
+    "en": "to see again",
+    "nl": "terugzien"
+   },
+   {
+    "concept": "greet",
+    "pos": "verb",
+    "en": "to greet",
+    "nl": "groeten"
+   },
+   {
+    "concept": "look-at-verb",
+    "pos": "verb",
+    "en": "to look at",
+    "nl": "aankijken"
+   },
+   {
+    "concept": "nod-verb",
+    "pos": "verb",
+    "en": "to nod",
+    "nl": "knikken"
+   },
+   {
+    "concept": "shake",
+    "pos": "verb",
+    "en": "to shake",
+    "nl": "schudden"
+   },
+   {
+    "concept": "bloom",
+    "pos": "verb",
+    "en": "to bloom",
+    "nl": "bloeien"
+   },
+   {
+    "concept": "continue",
+    "pos": "verb",
+    "en": "to continue",
+    "nl": "vervolgen"
+   },
+   {
+    "concept": "irish",
+    "pos": "adjective",
+    "en": "Irish",
+    "nl": "iers"
+   },
+   {
+    "concept": "warm-adjective",
+    "pos": "adjective",
+    "en": "warm, hearty",
+    "nl": "hartelijk"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 107674,
+   "seconds": 559,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29017,
+   "seconds": 225,
+   "prompt": 4,
+   "with": [
+    "ship",
+    "hallway"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29659,
+   "seconds": 228,
+   "prompt": 4,
+   "with": [
+    "ship",
+    "hallway"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 99984,
+   "seconds": 778,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 31973,
+   "seconds": 342,
+   "prompt": 4,
+   "with": [
+    "sewing",
+    "hallway",
+    "pool",
+    "trouble",
+    "ship",
+    "treasure"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 32034,
+   "seconds": 344,
+   "prompt": 4,
+   "with": [
+    "sewing",
+    "hallway",
+    "pool",
+    "trouble",
+    "ship",
+    "treasure"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 83495,
+   "seconds": 933,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 7067,
+   "seconds": 90,
+   "prompt": 4,
+   "with": [
+    "sadnews",
+    "dream",
+    "carriage",
+    "war",
+    "monastery",
+    "hallway",
+    "trouble",
+    "tears"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 7146,
+   "seconds": 91,
+   "prompt": 4,
+   "with": [
+    "sadnews",
+    "dream",
+    "carriage",
+    "war",
+    "monastery",
+    "hallway",
+    "trouble",
+    "tears"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 82249,
+   "seconds": 1131,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 11133,
+   "seconds": 182,
+   "prompt": 4,
+   "with": [
+    "caliph",
+    "sadnews",
+    "carriage",
+    "tears",
+    "dream",
+    "war",
+    "marsh",
+    "vampire"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 11447,
+   "seconds": 184,
+   "prompt": 4,
+   "with": [
+    "caliph",
+    "sadnews",
+    "carriage",
+    "tears",
+    "dream",
+    "war",
+    "marsh",
+    "vampire"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 94619,
+   "seconds": 1236,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 34232,
+   "seconds": 640,
+   "prompt": 4,
+   "with": [
+    "tears"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 34270,
+   "seconds": 641,
+   "prompt": 4,
+   "with": [
+    "tears"
+   ]
+  }
+ ],
+ "items": {
+  "w:dad": {
+   "tries": [
+    {
+     "hash": "44e9c1e639ec25b6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:granny": {
+   "tries": [
+    {
+     "hash": "699910c06ac708b7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "ynyny",
+       "reason": "“Opoe” is an old-fashioned word for a letter and for an A2 learner; the plain current word is “oma”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "38842d8db26134ad",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:stepfather": {
+   "tries": [
+    {
+     "hash": "d2332a7d24ec84bb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:maid": {
+   "tries": [
+    {
+     "hash": "5b5f734537403222",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:spring-noun": {
+   "tries": [
+    {
+     "hash": "d5ce2f204714632d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:lap": {
+   "tries": [
+    {
+     "hash": "a5adb4025735d349",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:tear-noun": {
+   "tries": [
+    {
+     "hash": "ae061339871762c6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:laugh-noun": {
+   "tries": [
+    {
+     "hash": "04758ec0e21bc88b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:nod": {
+   "tries": [
+    {
+     "hash": "0ad2efd79e9f2576",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:stay-behind": {
+   "tries": [
+    {
+     "hash": "5f932b708cb12756",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:come-along-verb": {
+   "tries": [
+    {
+     "hash": "2bdda60b9e4f0917",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:see-again": {
+   "tries": [
+    {
+     "hash": "e5810b99d3df229a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:greet": {
+   "tries": [
+    {
+     "hash": "570486208f1f4c45",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:look-at-verb": {
+   "tries": [
+    {
+     "hash": "57074446c386b0db",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:nod-verb": {
+   "tries": [
+    {
+     "hash": "7cb4ddd6b6e874c0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:shake": {
+   "tries": [
+    {
+     "hash": "9e204d9247d65937",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:bloom": {
+   "tries": [
+    {
+     "hash": "58c8c3ec86bb5c89",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:continue": {
+   "tries": [
+    {
+     "hash": "2899c79a2e5dd84a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:irish": {
+   "tries": [
+    {
+     "hash": "2dedbfc554267883",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:warm-adjective": {
+   "tries": [
+    {
+     "hash": "5ec9a897e114359c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "63980d0668a7ba9f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“Lieve papa” (and “Lieve pap”) is what many natives would write first for “Dear Dad”, and only “pa” and “vader” are accepted."
+      }
+     }
+    },
+    {
+     "hash": "b696ccbec4046f44",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The very common polite “hoe is het met u?” is missing, although “gaat het met u” and “is het met je/jou” are accepted."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "0a13ba4b6c1c86d5",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "ynyyn",
+       "reason": "The shown form “mijn pa” (also “pap”) is too familiar for a polite letter; “mijn vader” must come first. The English also lacks “This letter is meant/intended for my father” for “bestemd voor”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "60340d30f58a0ef1",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "fb266cb1e325eddd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "English accepts “smile” as well as “laugh”, but Dutch lacks “Ik mis je glimlach”."
+      }
+     }
+    },
+    {
+     "hash": "bb447c9fe5db45c6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "a2ba3490109dfef2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The accepted English “your hearty letter” is not natural English; “hearty” must be dropped (“warm” or “kind letter”)."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The accepted “your hearty letter” is not natural English; remove “hearty” (“warm” or “kind” is right)."
+      }
+     }
+    },
+    {
+     "hash": "9b552e518fffc061",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "85d13b72412b907c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "ed23f9764d1ec8f4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "ynyny",
+       "reason": "The shown form uses the old-fashioned “Opoe”; it must be “Oma”, the plain current word."
+      },
+      "b": {
+       "marks": "ynyyy",
+       "reason": "“Opoe”, the form shown, is a dated word in a message; it should be “Oma”."
+      }
+     }
+    },
+    {
+     "hash": "b92dad3812814fe6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "777584ff268ef896",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "Dutch accepts “meegegaan” and “ging mee”, but English lacks “went along” and “went with us/me”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "Dutch accepts “ging mee / is meegegaan”, but English lacks “went along too”."
+      }
+     }
+    },
+    {
+     "hash": "7088845557748d11",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "1810f08df1bfa1ea",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "e0624c659ad958bd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "dc2e07d2091f2003",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "010e107eb226dc64",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The accepted “At/During the goodbye” (and “During the parting”) is not natural English; it should be “When we said goodbye” or “During the goodbyes”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "8d26325d76af6058",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "0a626680a5edfb1e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "ynyny",
+       "reason": "“Opoe” (twice) is an old-fashioned word for a letter and for A2; it should be “oma”."
+      },
+      "b": {
+       "marks": "ynyyy",
+       "reason": "“opoe” is a dated word for a present-day family letter; it should be “oma” (“bij oma”, “Oma heeft al een kamer”)."
+      }
+     }
+    },
+    {
+     "hash": "9fa8667d45642c92",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyny",
+       "reason": "“Daarna vervolgde hij zijn wandeling” uses a formal, bookish verb at A2; a plain “Daarna liep hij verder” says the same."
+      }
+     }
+    },
+    {
+     "hash": "840061b5a4ff0502",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyny",
+       "reason": "“Na de koffie vervolgden we onze reis” uses a formal word too hard for A2; it must be plain, such as “reden we verder”."
+      },
+      "b": {
+       "marks": "yyyny",
+       "reason": "“vervolgden we onze reis” is a formal expression at A2, in a letter to a father; the plain “gingen we verder” or “reden we verder” says the same."
+      }
+     }
+    },
+    {
+     "hash": "b6bd248bc3da7fdd",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyny",
+       "reason": "“vervolgde hij” is a formal, bookish verb above A2; use a plain one such as “zei hij” (English “he said”)."
+      }
+     }
+    },
+    {
+     "hash": "feb7c36d755a503c",
+     "life": 3,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "s1",
+   "life": 1,
+   "text": "A sentence pair. Level A2, channel letters.\nDutch:\n  - [Lieve|Beste] [pa|papa|pap|vader], hoe gaat het {met je}?\n  - [Lieve|Beste] [pa|papa|pap|vader], hoe [gaat het met jou|gaat het met u|is het met je|is het met jou|is het]?\nEnglish:\n  - Dear [Dad|Pa|Papa|Father|Daddy], how are [you|things|things with you|you doing]?\n  - Dear [Dad|Pa|Papa|Father|Daddy], how is it going?",
+   "reasons": [
+    "The very common polite “hoe is het met u?” is missing, although “gaat het met u” and “is het met je/jou” are accepted."
+   ]
+  },
+  {
+   "item": "passage",
+   "life": 1,
+   "text": "A passage. Level A2, channel letters.\nDutch text:\n  > Lieve pa, Sinds mei woon ik bij oma in het dorp. De buren noemen haar nog opoe. De rozen in haar tuin bloeien al. Vorige week heb ik je oude vriend Mohammed gezien. Hij groette me met een knik, maar hij herkende me niet. Toen ik mijn naam zei, schudde hij mijn hand en begon hij te lachen. Ik heb hem veel over jou verteld. Daarna vervolgde hij zijn wandeling. Ik heb je lang niet gezien en ik wil je graag terugzien. Kom je in augustus bij ons logeren? Oma heeft al een kamer voor je klaargemaakt. Een kus van Eva\nDutch question: Wat deed Mohammed toen hij de naam van Eva hoorde?\nDutch answers: right: “Hij schudde haar hand”; wrong: “Hij begon te huilen”; wrong: “Hij belde haar vader”\nEnglish text:\n  > Dear Dad, I have been living with Granny in the village since May. The neighbours still call her “Opoe”. The roses in her garden are already blooming. Last week I saw your old friend Mohammed. He greeted me with a nod, but he did not recognise me. When I said my name, he shook my hand and started to laugh. I told him a lot about you. Then he continued his walk. I have not seen you for a long time and I would like to see you again. Will you stay with us in August? Granny has already got a room ready for you. A kiss from Eva\nEnglish question: What did Mohammed do when he heard Eva's name?\nEnglish answers: right: “He shook her hand”; wrong: “He started to cry”; wrong: “He called her father”",
+   "reasons": [
+    "“Daarna vervolgde hij zijn wandeling” uses a formal, bookish verb at A2; a plain “Daarna liep hij verder” says the same."
+   ]
+  },
+  {
+   "item": "passage",
+   "life": 2,
+   "text": "A passage. Level A2, channel letters.\nDutch text:\n  > Lieve pa, Sinds mei woon ik bij oma. De buren noemen haar nog opoe. De rozen in haar tuin bloeien al. Vorige week zijn we met de auto naar de kust gereden. Onderweg zagen we in een café je oude vriend Mohammed. Hij groette ons met een knik, maar hij herkende me niet. Toen ik mijn naam zei, schudde hij mijn hand. “Eva!” zei hij. “Je lijkt op je vader”, vervolgde hij. Na de koffie reden we verder. Ik heb je lang niet gezien en ik wil je graag terugzien. Kom je in augustus bij ons logeren? Oma heeft al een kamer voor je klaargemaakt. Een kus van Eva\nDutch question: Wat deed Mohammed toen hij de naam van Eva hoorde?\nDutch answers: right: “Hij schudde haar hand”; wrong: “Hij begon te huilen”; wrong: “Hij belde haar vader”\nEnglish text:\n  > Dear Dad, I've been living with Granny since May. The neighbours still call her “Opoe”. The roses in her garden are already blooming. Last week we drove to the coast. On the way we saw your old friend Mohammed in a café. He greeted us with a nod, but he didn't recognise me. When I said my name, he shook my hand. “Eva!” he said. “You look like your father,” he continued. After coffee we drove on. I haven't seen you for a long time and I'd like to see you again. Will you stay with us in August? Granny already has a room ready for you. Love from Eva\nEnglish question: What did Mohammed do when he heard Eva's name?\nEnglish answers: right: “He shook her hand”; wrong: “He started to cry”; wrong: “He called her father”",
+   "reasons": [
+    "“vervolgde hij” is a formal, bookish verb above A2; use a plain one such as “zei hij” (English “he said”)."
+   ]
+  }
+ ],
+ "code": 1
+}

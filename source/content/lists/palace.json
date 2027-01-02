@@ -1,0 +1,106 @@
+{
+  "id": "palace",
+  "kind": "full",
+  "level": "A2",
+  "topic": "tales",
+  "channel": "stories",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": { "en": "The king and the queen", "nl": "De koning en de koningin" },
+  "can": {
+    "en": "I can read a tale about a king and say what he wanted.",
+    "nl": "Ik kan een verhaal over een koning lezen en zeggen wat hij wilde."
+  },
+  "words": [
+    { "concept": "king", "pos": "noun", "en": "the king", "nl": "de koning" },
+    { "concept": "queen", "pos": "noun", "en": "the queen", "nl": "de koningin" },
+    { "concept": "prince", "pos": "noun", "en": "the prince", "nl": "de prins" },
+    { "concept": "princess", "pos": "noun", "en": "the princess", "nl": "de prinses" },
+    { "concept": "ruler", "pos": "noun", "en": "the ruler, the frost", "nl": "de vorst" },
+    { "concept": "order-noun", "pos": "noun", "en": "the order, the command", "nl": "het bevel" },
+    { "concept": "messenger", "pos": "noun", "en": "the messenger", "nl": "de boodschapper" },
+    { "concept": "bride", "pos": "noun", "en": "the bride", "nl": "de bruid" },
+    { "concept": "bridegroom", "pos": "noun", "en": "the bridegroom, the groom", "nl": "de bruidegom" },
+    { "concept": "wedding-dress", "pos": "noun", "en": "the wedding dress", "nl": "de bruidsjurk" },
+    { "concept": "marriage", "pos": "noun", "en": "the marriage", "nl": "het huwelijk" },
+    { "concept": "honeymoon", "pos": "noun", "en": "the honeymoon", "nl": "de huwelijksreis" },
+    { "concept": "bow", "pos": "noun", "en": "the bow (for a king)", "nl": "de buiging" },
+    { "concept": "minstrel", "pos": "noun", "en": "the minstrel", "nl": "de minstreel" },
+    { "concept": "noble-noun", "pos": "noun", "en": "the noble", "nl": "de edele" },
+    { "concept": "bow-verb", "pos": "verb", "en": "to bow, to bend", "nl": "buigen" },
+    { "concept": "swear", "pos": "verb", "en": "to swear (an oath)", "nl": "zweren" },
+    { "concept": "promise", "pos": "verb", "en": "to promise", "nl": "beloven" },
+    { "concept": "promise-noun", "pos": "noun", "en": "the promise", "nl": "de belofte" },
+    { "concept": "rich", "pos": "adjective", "en": "rich", "nl": "rijk" },
+    { "concept": "proud", "pos": "adjective", "en": "proud", "nl": "trots" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["The prince was [rich|wealthy] and proud."],
+      "nl": ["De prins was rijk en trots."]
+    },
+    {
+      "id": "s2",
+      "en": ["The minstrel [made|took|gave] a [deep|low] bow.", "The minstrel bowed [deeply|low]."],
+      "nl": ["De minstreel maakte een diepe buiging.", "De minstreel boog diep.", "De minstreel heeft een diepe buiging gemaakt.", "De minstreel heeft diep gebogen."]
+    },
+    {
+      "id": "s3",
+      "en": ["[Every|Each] [noble|nobleman] bowed [to|before] the queen.", "All {of} the [nobles|noblemen] bowed [to|before] the queen."],
+      "nl": ["[Iedere|Elke] [edele|edelman] boog voor de koningin.", "[Iedere|Elke] [edele|edelman] maakte een buiging voor de koningin.", "[Iedere|Elke] [edele|edelman] heeft voor de koningin gebogen.", "Alle [edelen|edellieden] bogen voor de koningin."],
+      "tips": { "en-nl": "“Buigen” is a strong verb: “ik buig”, “ik boog”, “wij bogen”. You bow “voor” somebody." }
+    },
+    {
+      "id": "s4",
+      "en": ["The king [sent for|summoned|called for] a messenger.", "The king had a messenger [come|brought]."],
+      "nl": ["De koning liet een [boodschapper|bode] [komen|halen|roepen].", "De koning heeft een [boodschapper|bode] laten [komen|halen|roepen]."],
+      "tips": { "en-nl": "“Liet” is the past of “laten”. With a second verb at the end, it says that the king made somebody do it." }
+    },
+    {
+      "id": "s5",
+      "en": ["The princess [had|got] a [wedding dress|wedding gown|bridal gown|bridal dress] made."],
+      "nl": ["De prinses liet een [bruidsjurk|trouwjurk] maken.", "De prinses heeft een [bruidsjurk|trouwjurk] laten maken."],
+      "tips": { "en-nl": "The princess did not make the dress herself. English says “had it made”, and Dutch says “liet” with the whole verb: “maken”." }
+    },
+    {
+      "id": "s6",
+      "en": ["The [bridegroom|groom] promised the bride a honeymoon.", "The [bridegroom|groom] promised a honeymoon to the bride."],
+      "nl": ["De [bruidegom|bruigom] beloofde de bruid een huwelijksreis.", "De [bruidegom|bruigom] beloofde een huwelijksreis aan de bruid.", "De [bruidegom|bruigom] heeft de bruid een huwelijksreis beloofd."]
+    },
+    {
+      "id": "s7",
+      "en": ["The king wanted to [have|get] a new palace built.", "The king wanted a new palace built."],
+      "nl": ["De koning [wilde|wou] een nieuw paleis laten bouwen."],
+      "tips": { "en-nl": "After “wilde”, both verbs go to the end, and “laten” comes first: “laten bouwen”." }
+    },
+    {
+      "id": "s8",
+      "en": ["The minstrel swore {that} he knew nothing.", "The minstrel swore {that} he [didn't|did not] know anything."],
+      "nl": ["De minstreel zwoer dat hij [niets|niks] wist.", "De minstreel zwoer [niets|niks] te weten.", "De minstreel heeft gezworen dat hij [niets|niks] wist."]
+    },
+    {
+      "id": "s9",
+      "en": ["The king gave [the order|the command|an order|a command|orders] to open the door.", "The king gave [the order|the command|an order|a command|orders] for the door to be opened.", "The king [ordered|commanded] the door to be opened.", "The king [ordered|commanded] that the door {should} be opened."],
+      "nl": ["De koning gaf {het} bevel {om} de deur te openen.", "De koning gaf {het} bevel {om} de deur open te [doen|maken].", "De koning gaf {de} opdracht {om} de deur te openen.", "De koning gaf {de} opdracht {om} de deur open te [doen|maken].", "De koning beval {om} de deur te openen.", "De koning beval {om} de deur open te [doen|maken].", "De koning heeft {het} bevel gegeven {om} de deur te openen.", "De koning heeft {het} bevel gegeven {om} de deur open te [doen|maken].", "De koning heeft {de} opdracht gegeven {om} de deur te openen.", "De koning heeft {de} opdracht gegeven {om} de deur open te [doen|maken].", "De koning heeft bevolen {om} de deur te openen.", "De koning heeft bevolen {om} de deur open te [doen|maken]."]
+    },
+    {
+      "id": "s10",
+      "en": ["The queen kept her [promise|word] and let the soldier [go|leave].", "The queen kept her [promise|word] and [released|freed] the soldier."],
+      "nl": ["De koningin hield [haar belofte|zich aan haar belofte|haar woord] en liet de soldaat [gaan|vertrekken|vrij].", "De koningin kwam haar belofte na en liet de soldaat [gaan|vertrekken|vrij].", "De koningin heeft haar belofte gehouden en {heeft} de soldaat laten gaan."],
+      "tips": { "en-nl": "“Liet” can also be “let”: the soldier wanted to go, and the queen said yes. The rest of the sentence shows which one it is." }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Once upon a time there was a proud ruler with one daughter. He wanted a good marriage for her. So he sent for a rich prince. But the princess loved a poor minstrel. “I have promised to marry him,” she said. The ruler was furious and had the minstrel locked up. That night the queen secretly had the door opened. The princess and the minstrel left together and never came back.",
+      "nl": "Er was eens een trotse vorst met één dochter. Hij wilde een goed huwelijk voor haar. Daarom liet hij een rijke prins komen. Maar de prinses hield van een arme minstreel. “Ik heb beloofd om met hem te trouwen”, zei ze. De vorst was woedend en liet de minstreel opsluiten. Die nacht liet de koningin stiekem de deur openen. De prinses en de minstreel vertrokken samen en kwamen nooit meer terug."
+    },
+    "question": { "en": "What did the ruler want for his daughter?", "nl": "Wat wilde de vorst voor zijn dochter?" },
+    "options": {
+      "en": ["A marriage to a prince", "A marriage to the minstrel", "A long journey with her mother"],
+      "nl": ["Een huwelijk met een prins", "Een huwelijk met de minstreel", "Een lange reis met haar moeder"]
+    }
+  }
+}

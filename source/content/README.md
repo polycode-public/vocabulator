@@ -70,7 +70,7 @@ The records that the lessons are built from. People and agents write them, and a
 
 ## The words of the next lists
 
-`../levels/allotment/a1.json` says which list teaches which word, for the whole of A1 in Dutch. It has the number, the title, the can-do line, the topic, the channel and the words of each of the lists 7 to 34. A writer starts from it.
+`../levels/allotment/a1.json` and `a2.json` say which list teaches which word, for the whole of A1 and A2 in Dutch. They have the number, the title, the can-do line, the topic, the channel and the words of each of the lists 7 to 106. A list of A2 also has `grammar`: what its sentences show. A writer starts from it.
 
 - **Where the words came from.** They are the 569 words that `../levels/nl-NL.json` puts at A1. Those levels are our adaptation of NT2Lex 1.0. The English, the titles, the can-do lines, the order and the 12 words under `added` are ours.
 - **The licence.** The choice of words comes from NT2Lex. So the file is under CC BY-NC-SA 4.0, for non-commercial use only, and it is not in this folder.
@@ -79,7 +79,7 @@ The records that the lessons are built from. People and agents write them, and a
 - **Phrases.** A phrase that means the sum of its words is in `parts`: “drie uur” is “drie” and “uur”. Any other phrase is a word of a list: “half vijf”.
 - **`from`** is the form in the level data, when the list teaches another form: “tot ziens” from “ziens”.
 
-`node build/allotment.mjs` checks the file, and compares each list that is written with its allotment. With `table` after it, the command prints the lists as a table.
+`node build/allotment.mjs` checks the files, and compares each list that is written with its allotment. With `table` after it, the command prints the lists as a table.
 
 ### The licence of a list
 

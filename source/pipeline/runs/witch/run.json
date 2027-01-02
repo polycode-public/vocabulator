@@ -1,0 +1,661 @@
+{
+ "list": "witch",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "tales",
+  "channel": "stories",
+  "title": {
+   "en": "The witch in the tower",
+   "nl": "De heks in de toren"
+  },
+  "can": {
+   "en": "I can read a fairy tale and say who is good and who is bad.",
+   "nl": "Ik kan een sprookje lezen en zeggen wie goed is en wie slecht."
+  },
+  "grammar": "The start of a tale: “Er was eens”, and the past tense after it.",
+  "words": [
+   {
+    "concept": "fairy-tale",
+    "pos": "noun",
+    "en": "the fairy tale",
+    "nl": "het sprookje"
+   },
+   {
+    "concept": "witch",
+    "pos": "noun",
+    "en": "the witch",
+    "nl": "de heks"
+   },
+   {
+    "concept": "gnome",
+    "pos": "noun",
+    "en": "the gnome",
+    "nl": "de kabouter"
+   },
+   {
+    "concept": "giant",
+    "pos": "noun",
+    "en": "the giant",
+    "nl": "de reus"
+   },
+   {
+    "concept": "ghost",
+    "pos": "noun",
+    "en": "the ghost",
+    "nl": "het spook"
+   },
+   {
+    "concept": "monster",
+    "pos": "noun",
+    "en": "the monster",
+    "nl": "het monster"
+   },
+   {
+    "concept": "ball",
+    "pos": "noun",
+    "en": "the ball, the globe",
+    "nl": "de bol"
+   },
+   {
+    "concept": "cat-noun",
+    "pos": "noun",
+    "en": "the (female) cat",
+    "nl": "de poes"
+   },
+   {
+    "concept": "rabbit-hole",
+    "pos": "noun",
+    "en": "the rabbit hole",
+    "nl": "het konijnenhol"
+   },
+   {
+    "concept": "veil",
+    "pos": "noun",
+    "en": "the veil",
+    "nl": "de sluier"
+   },
+   {
+    "concept": "float",
+    "pos": "verb",
+    "en": "to float (in the air)",
+    "nl": "zweven"
+   },
+   {
+    "concept": "touch",
+    "pos": "verb",
+    "en": "to touch",
+    "nl": "aanraken"
+   },
+   {
+    "concept": "revenge",
+    "pos": "noun",
+    "en": "the revenge",
+    "nl": "de wraak"
+   },
+   {
+    "concept": "once",
+    "pos": "adverb",
+    "en": "once",
+    "nl": "eens"
+   },
+   {
+    "concept": "wide-adjective",
+    "pos": "adjective",
+    "en": "wide",
+    "nl": "wijd"
+   },
+   {
+    "concept": "sleep-noun",
+    "pos": "noun",
+    "en": "the sleep",
+    "nl": "de slaap"
+   },
+   {
+    "concept": "ugly",
+    "pos": "adjective",
+    "en": "ugly",
+    "nl": "lelijk"
+   },
+   {
+    "concept": "creepy",
+    "pos": "adjective",
+    "en": "creepy",
+    "nl": "griezelig"
+   },
+   {
+    "concept": "around-him",
+    "pos": "adverb",
+    "en": "around him, around her",
+    "nl": "om zich heen"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 99695,
+   "seconds": 541,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 27466,
+   "seconds": 214,
+   "prompt": 4,
+   "with": [
+    "trades",
+    "accident"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 27983,
+   "seconds": 218,
+   "prompt": 4,
+   "with": [
+    "trades",
+    "accident"
+   ]
+  }
+ ],
+ "items": {
+  "w:fairy-tale": {
+   "tries": [
+    {
+     "hash": "7ea40388ea08a4b0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:witch": {
+   "tries": [
+    {
+     "hash": "7194bd76b9fd1126",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:gnome": {
+   "tries": [
+    {
+     "hash": "254453022c56ed1b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:giant": {
+   "tries": [
+    {
+     "hash": "aa04930349218362",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:ghost": {
+   "tries": [
+    {
+     "hash": "50788cbc822ff002",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:monster": {
+   "tries": [
+    {
+     "hash": "b085559030e818f1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:ball": {
+   "tries": [
+    {
+     "hash": "90d2e8087acd504b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:cat-noun": {
+   "tries": [
+    {
+     "hash": "c6e0ad4fda893672",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:rabbit-hole": {
+   "tries": [
+    {
+     "hash": "4af5a35c8e40c3be",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:veil": {
+   "tries": [
+    {
+     "hash": "18451e8e3cd7d6c5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:float": {
+   "tries": [
+    {
+     "hash": "59087898b859f8be",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:touch": {
+   "tries": [
+    {
+     "hash": "219a315684956102",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:revenge": {
+   "tries": [
+    {
+     "hash": "2d138cb8dbe69013",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:once": {
+   "tries": [
+    {
+     "hash": "11e6b5238e24e1c6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:wide-adjective": {
+   "tries": [
+    {
+     "hash": "61b93dfb5d33d6b4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sleep-noun": {
+   "tries": [
+    {
+     "hash": "cf9bcfbad08f744b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:ugly": {
+   "tries": [
+    {
+     "hash": "d096a708d13ab06d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:creepy": {
+   "tries": [
+    {
+     "hash": "d9a18d2573da52b8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:around-him": {
+   "tries": [
+    {
+     "hash": "d9150f06337a1093",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "f92c556b606b3869",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "4fd7f5e84d9cd9e6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "53e1837330c8975d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "d5c072007e71b3f3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "b698adc515a07c39",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "5c24b73c444f6a27",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "47d6e33b8f258775",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "b369e440178282a8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "f922c95b19387c39",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "a412523bb1408095",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "05ad00f9654ba989",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

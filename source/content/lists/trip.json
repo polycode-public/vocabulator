@@ -1,0 +1,301 @@
+{
+  "id": "trip",
+  "kind": "full",
+  "level": "A2",
+  "topic": "travel",
+  "channel": "email",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "A trip through the country",
+    "nl": "Een reis door het land"
+  },
+  "can": {
+    "en": "I can write a plan for a trip and say what there is to see.",
+    "nl": "Ik kan een plan voor een reis schrijven en zeggen wat er te zien is."
+  },
+  "words": [
+    {
+      "concept": "capital",
+      "pos": "noun",
+      "en": "the capital, the capital city",
+      "nl": "de hoofdstad"
+    },
+    {
+      "concept": "canal",
+      "pos": "noun",
+      "en": "the canal",
+      "nl": "de gracht"
+    },
+    {
+      "concept": "bridge",
+      "pos": "noun",
+      "en": "the bridge",
+      "nl": "de brug"
+    },
+    {
+      "concept": "river",
+      "pos": "noun",
+      "en": "the river",
+      "nl": "de rivier"
+    },
+    {
+      "concept": "mountain",
+      "pos": "noun",
+      "en": "the mountain",
+      "nl": "de berg"
+    },
+    {
+      "concept": "dyke",
+      "pos": "noun",
+      "en": "the dyke",
+      "nl": "de dijk"
+    },
+    {
+      "concept": "tower",
+      "pos": "noun",
+      "en": "the tower",
+      "nl": "de toren"
+    },
+    {
+      "concept": "market",
+      "pos": "noun",
+      "en": "the market",
+      "nl": "de markt"
+    },
+    {
+      "concept": "castle",
+      "pos": "noun",
+      "en": "the castle",
+      "nl": "het kasteel"
+    },
+    {
+      "concept": "church",
+      "pos": "noun",
+      "en": "the church",
+      "nl": "de kerk"
+    },
+    {
+      "concept": "trip",
+      "pos": "noun",
+      "en": "the trip, the tour",
+      "nl": "de tocht"
+    },
+    {
+      "concept": "region",
+      "pos": "noun",
+      "en": "the region",
+      "nl": "de streek"
+    },
+    {
+      "concept": "holiday-park",
+      "pos": "noun",
+      "en": "the holiday park",
+      "nl": "het vakantiepark"
+    },
+    {
+      "concept": "end-noun",
+      "pos": "noun",
+      "en": "the end, the distance",
+      "nl": "het eind"
+    },
+    {
+      "concept": "beginning",
+      "pos": "noun",
+      "en": "the beginning, the start",
+      "nl": "het begin"
+    },
+    {
+      "concept": "reach",
+      "pos": "verb",
+      "en": "to reach",
+      "nl": "bereiken"
+    },
+    {
+      "concept": "walk-on",
+      "pos": "verb",
+      "en": "to walk on",
+      "nl": "doorlopen"
+    },
+    {
+      "concept": "french",
+      "pos": "adjective",
+      "en": "French",
+      "nl": "Frans"
+    },
+    {
+      "concept": "spanish",
+      "pos": "adjective",
+      "en": "Spanish",
+      "nl": "Spaans"
+    },
+    {
+      "concept": "popular",
+      "pos": "adjective",
+      "en": "popular",
+      "nl": "populair"
+    },
+    {
+      "concept": "in-which",
+      "pos": "adverb",
+      "en": "in which",
+      "nl": "waarin"
+    },
+    {
+      "concept": "therefore-adverb",
+      "pos": "adverb",
+      "en": "therefore, indeed",
+      "nl": "dan ook"
+    },
+    {
+      "concept": "ahead",
+      "pos": "adverb",
+      "en": "ahead, forward",
+      "nl": "vooruit"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "There is [a lot|lots|much|plenty|a great deal] to see in the capital {city}.",
+        "There are [many|lots of|a lot of] things to see in the capital {city}."
+      ],
+      "nl": [
+        "Er [is|valt] [veel|heel veel|een heleboel|een hoop] te zien in de hoofdstad.",
+        "In de hoofdstad [is|valt] {er} [veel|heel veel|een heleboel|een hoop] te zien.",
+        "Er [is|valt] in de hoofdstad veel te zien."
+      ],
+      "tips": {
+        "en-nl": "“Te zien” is “to see”. When the place comes first, “te zien” still stands at the end: “In de hoofdstad is veel te zien.”"
+      }
+    },
+    {
+      "id": "s2",
+      "en": [
+        "The market is at the [beginning|start] of the canal."
+      ],
+      "nl": [
+        "De markt [is|ligt|staat] [aan|bij] het begin van [de gracht|het kanaal]."
+      ]
+    },
+    {
+      "id": "s3",
+      "en": [
+        "We [are staying|stay|will stay|will be staying] [at|in|on] a holiday park [by|near] the river.",
+        "We are staying at a holiday park on the river."
+      ],
+      "nl": [
+        "[We|Wij] [logeren|verblijven|zitten] [in|op] een vakantiepark [bij|aan] de rivier."
+      ]
+    },
+    {
+      "id": "s4",
+      "en": [
+        "The church [that|which|] we [are visiting|visit|will visit|are going to visit|will be visiting] has a [high|tall] tower."
+      ],
+      "nl": [
+        "De kerk die [we|wij] [bezoeken|gaan bezoeken|zullen bezoeken|bezichtigen], heeft een hoge toren."
+      ],
+      "tips": {
+        "en-nl": "“Die” points back to a word with “de”, and “dat” to a word with “het”. The verb then goes to the end. English can leave out “that”, but Dutch always needs “die” or “dat”."
+      }
+    },
+    {
+      "id": "s5",
+      "en": [
+        "I am [looking|searching] for a castle [that is|which is|] open [on Sunday|on Sundays|Sunday]."
+      ],
+      "nl": [
+        "[Ik zoek|Ik ben op zoek naar] een kasteel dat [op zondag|zondag|'s zondags] [open is|geopend is|is geopend]."
+      ]
+    },
+    {
+      "id": "s6",
+      "en": [
+        "Is there [anything|something] to do in this [region|area]?"
+      ],
+      "nl": [
+        "[Is|Valt] er [iets|wat] te doen in [deze streek|deze regio|dit gebied|deze omgeving|deze buurt]?",
+        "[Is|Valt] er in [deze streek|deze regio|dit gebied|deze omgeving|deze buurt] [iets|wat] te doen?"
+      ]
+    },
+    {
+      "id": "s7",
+      "en": [
+        "At the end of the bridge, we [walk on|keep walking|continue walking|carry on walking|continue|carry on|go on|will walk on|are walking on] to the [dyke|dike]."
+      ],
+      "nl": [
+        "Aan het [eind|einde] van de brug lopen [we|wij] [door|verder] naar de dijk.",
+        "[We|Wij] lopen aan het [eind|einde] van de brug [door|verder] naar de dijk."
+      ]
+    },
+    {
+      "id": "s8",
+      "en": [
+        "The house [in which|where] the French painter [lived|used to live] is now a museum.",
+        "The house [that|which|] the French painter [lived|used to live] in is now a museum."
+      ],
+      "nl": [
+        "Het huis [waarin|waar] de Franse [schilder|schilderes] [woonde|heeft gewoond|gewoond heeft], is nu een museum.",
+        "Het huis waar de Franse [schilder|schilderes] in [woonde|heeft gewoond], is nu een museum."
+      ],
+      "tips": {
+        "en-nl": "For a thing, Dutch joins “waar” and “in” into one word: “waarin”. “Woonde” goes to the end of its part of the sentence."
+      }
+    },
+    {
+      "id": "s9",
+      "en": [
+        "We want to [reach|get to] the top of the mountain before [twelve o'clock|twelve|noon|midday]."
+      ],
+      "nl": [
+        "[We|Wij] willen de [top van de berg|bergtop] voor twaalf uur bereiken.",
+        "[We|Wij] willen voor twaalf uur de [top van de berg|bergtop] bereiken."
+      ]
+    },
+    {
+      "id": "s10",
+      "en": [
+        "The [tour|trip|journey] is interesting and [therefore|so|consequently] popular.",
+        "The [tour|trip|journey] is interesting and is [therefore|consequently] popular.",
+        "The [tour|trip|journey] is interesting, {and} [so|therefore|consequently|that is why] it is popular.",
+        "The [tour|trip|journey] is interesting and it is [therefore|consequently] popular."
+      ],
+      "nl": [
+        "De [tocht|tour|rondleiding] is interessant en {is} [dan ook|daarom|daardoor|dus] populair.",
+        "De [tocht|tour|rondleiding] is interessant, dus [hij is|is hij] populair.",
+        "De [tocht|tour|rondleiding] is interessant, {en} [daarom|daardoor] is hij populair.",
+        "De [tocht|tour|rondleiding] is interessant en hij is [dan ook|daarom|daardoor|dus] populair."
+      ],
+      "tips": {
+        "en-nl": "“Dan ook” gives the result of what came before, like “therefore”. It never stands first in the sentence."
+      }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Dear Mrs Meijer, Here is the plan for Saturday. We start at nine o'clock in the capital. Your Spanish guide, Lucía, will be waiting for you by the church. There is a lot to see in the centre, such as the canals and a tower that is very old. After that, we walk along the river to the castle. That is quite a distance, so the bus drives ahead with the bags. There is nothing to eat at the castle, so please bring some bread. Kind regards, Peter Smit",
+      "nl": "Beste mevrouw Meijer, Hier is het plan voor zaterdag. We beginnen om negen uur in de hoofdstad. Uw Spaanse gids, Lucía, wacht bij de kerk op u. In het centrum is veel te zien, zoals de grachten en een toren die heel oud is. Daarna lopen we langs de rivier naar het kasteel. Dat is een heel eind, dus de bus rijdt met de tassen vooruit. Bij het kasteel is niets te eten, dus neem brood mee. Met vriendelijke groet, Peter Smit"
+    },
+    "question": {
+      "en": "How do the bags get to the castle?",
+      "nl": "Hoe komen de tassen bij het kasteel?"
+    },
+    "options": {
+      "en": [
+        "By bus",
+        "With the guide",
+        "By boat"
+      ],
+      "nl": [
+        "Met de bus",
+        "Met de gids",
+        "Met de boot"
+      ]
+    }
+  }
+}

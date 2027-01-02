@@ -1,0 +1,144 @@
+{
+  "id": "accident",
+  "kind": "full",
+  "level": "A2",
+  "topic": "health",
+  "channel": "speech",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": { "en": "A small accident", "nl": "Een ongelukje" },
+  "can": {
+    "en": "I can say what happened and help somebody who is hurt.",
+    "nl": "Ik kan zeggen wat er is gebeurd en iemand helpen die gewond is."
+  },
+  "words": [
+    { "concept": "accident", "pos": "noun", "en": "the accident", "nl": "het ongeluk" },
+    { "concept": "hand", "pos": "noun", "en": "the hand", "nl": "de hand" },
+    { "concept": "finger", "pos": "noun", "en": "the finger", "nl": "de vinger" },
+    { "concept": "toe", "pos": "noun", "en": "the toe", "nl": "de teen" },
+    { "concept": "shoulder", "pos": "noun", "en": "the shoulder", "nl": "de schouder" },
+    { "concept": "neck-noun", "pos": "noun", "en": "the neck", "nl": "de nek" },
+    { "concept": "bone", "pos": "noun", "en": "the bone", "nl": "het bot" },
+    { "concept": "blood", "pos": "noun", "en": "the blood", "nl": "het bloed" },
+    { "concept": "wound", "pos": "noun", "en": "the wound", "nl": "de wond" },
+    { "concept": "doctor-noun", "pos": "noun", "en": "the doctor, the physician", "nl": "de arts" },
+    { "concept": "nurse", "pos": "noun", "en": "the sister, the nurse", "nl": "de zuster" },
+    { "concept": "bleed", "pos": "verb", "en": "to bleed", "nl": "bloeden" },
+    { "concept": "break", "pos": "verb", "en": "to break", "nl": "breken" },
+    { "concept": "treat", "pos": "verb", "en": "to treat", "nl": "behandelen" },
+    { "concept": "care-for", "pos": "verb", "en": "to care for, to look after", "nl": "verzorgen" },
+    { "concept": "injured", "pos": "adjective", "en": "injured, hurt", "nl": "gewond" },
+    { "concept": "careful", "pos": "adjective", "en": "careful", "nl": "voorzichtig" },
+    { "concept": "immediately-adjective", "pos": "adjective", "en": "immediately", "nl": "onmiddellijk" },
+    { "concept": "suddenly-adverb", "pos": "adverb", "en": "suddenly", "nl": "ineens" },
+    { "concept": "nothing-pronoun", "pos": "pronoun", "en": "nothing", "nl": "niks" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["What [happened|has happened] to your toe?"],
+      "nl": ["Wat is er met [je|jouw|uw] teen gebeurd?", "Wat is er gebeurd met [je|jouw|uw] teen?", "Wat gebeurde er met [je|jouw|uw] teen?"],
+      "tips": { "en-nl": "Dutch puts “er” in this question. English has no word for it." }
+    },
+    {
+      "id": "s2",
+      "en": ["My finger [is bleeding|bleeds]."],
+      "nl": ["Mijn vinger bloedt.", "Mijn vinger is aan het bloeden."]
+    },
+    {
+      "id": "s3",
+      "en": [
+        "Does your neck hurt?",
+        "Is your neck [hurting|sore|painful]?",
+        "[Do you have|Have you got] [a sore neck|neck pain|a pain in your neck|pain in your neck]?"
+      ],
+      "nl": [
+        "Doet [je|jouw|uw] nek [pijn|zeer]?",
+        "Doet [je|uw] hals pijn?",
+        "Heb [je|jij] [pijn in je nek|pijn aan je nek|last van je nek|nekpijn]?",
+        "Heeft u [pijn in uw nek|pijn aan uw nek|last van uw nek|nekpijn]?"
+      ]
+    },
+    {
+      "id": "s4",
+      "en": [
+        "Is [anyone|anybody|someone|somebody] [injured|hurt|wounded]?",
+        "Has [anyone|anybody|someone|somebody] been [injured|hurt|wounded]?",
+        "Did [anyone|anybody] get [hurt|injured]?"
+      ],
+      "nl": ["Is {er} iemand gewond {geraakt}?", "Zijn er gewonden?"]
+    },
+    {
+      "id": "s5",
+      "en": ["I [fell|have fallen] [on|onto] my shoulder."],
+      "nl": ["Ik ben op mijn schouder gevallen.", "Ik viel op mijn schouder."],
+      "tips": { "en-nl": "To fall is to change place, so Dutch uses “zijn” and not “hebben”: “ik ben gevallen”. It means both “I fell” and “I have fallen”." }
+    },
+    {
+      "id": "s6",
+      "en": ["Give me your hand. [I'll|I will|I can|I'm going to|I am going to] help you."],
+      "nl": [
+        "Geef [me|mij] [je|jouw] hand. Ik [help je|help jou|zal je helpen|zal jou helpen|kan je helpen|kan jou helpen|ga je helpen|ga jou helpen].",
+        "[Geef|Geeft u] [me|mij] uw hand. Ik [help u|zal u helpen|kan u helpen|ga u helpen]."
+      ],
+      "tips": { "en-nl": "For an offer, Dutch often uses the present tense: “Ik help je” means “I’ll help you”." }
+    },
+    {
+      "id": "s7",
+      "en": [
+        "The car [suddenly stopped|has suddenly stopped|stopped all of a sudden|has stopped all of a sudden].",
+        "The car suddenly came to a [stop|halt]."
+      ],
+      "nl": [
+        "De [auto|wagen] is [ineens|opeens|plotseling|plots] gestopt.",
+        "De [auto|wagen] stopte [ineens|opeens|plotseling|plots].",
+        "[Ineens|Opeens|Plotseling|Plots] [is de auto gestopt|stopte de auto]."
+      ]
+    },
+    {
+      "id": "s8",
+      "en": ["[Luckily|Fortunately|Thankfully], nothing [happened|has happened]."],
+      "nl": [
+        "Gelukkig is er [niks|niets] gebeurd.",
+        "Er is gelukkig [niks|niets] gebeurd.",
+        "Gelukkig gebeurde er [niks|niets].",
+        "Er gebeurde gelukkig [niks|niets]."
+      ],
+      "tips": { "en-nl": "“Niks” is the everyday spoken form of “niets”. Both mean “nothing”." }
+    },
+    {
+      "id": "s9",
+      "en": [
+        "[Be careful|Careful], the bone [may|might|could] be broken.",
+        "[Be careful|Careful], [maybe|perhaps] the bone is broken.",
+        "[Be careful|Careful], the bone is [maybe|perhaps|possibly] broken."
+      ],
+      "nl": [
+        "[Wees voorzichtig|Voorzichtig|Doe voorzichtig|Pas op|Weest u voorzichtig], [het bot is misschien gebroken|misschien is het bot gebroken|het bot kan gebroken zijn|het bot zou gebroken kunnen zijn|het bot is mogelijk gebroken]."
+      ]
+    },
+    {
+      "id": "s10",
+      "en": [
+        "The [doctor|physician] [must|has to|needs to|has got to] treat the wound [immediately|straight away|right away|at once].",
+        "The doctor [must|has to|needs to] treat the injury immediately."
+      ],
+      "nl": [
+        "De [arts|dokter] moet de wond [onmiddellijk|meteen|direct|gelijk] behandelen.",
+        "De [arts|dokter] moet [onmiddellijk|meteen|direct|gelijk] de wond behandelen."
+      ]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Hello Tom, it's Sanne. I'm in hospital, but it isn't serious. I've had a small accident. A heavy pan fell on my foot in the kitchen. There was a lot of blood, and my toe is broken. My neighbour came immediately and took me to the hospital. A nurse looked after me well. I can go home again later today.",
+      "nl": "Hallo Tom, met Sanne. Ik ben in het ziekenhuis, maar het is niet ernstig. Ik heb een klein ongeluk gehad. In de keuken is een zware pan op mijn voet gevallen. Er was veel bloed en mijn teen is gebroken. Mijn buurman is onmiddellijk gekomen en heeft me naar het ziekenhuis gebracht. Een zuster heeft me goed verzorgd. Ik mag straks weer naar huis."
+    },
+    "question": { "en": "Who took Sanne to the hospital?", "nl": "Wie heeft Sanne naar het ziekenhuis gebracht?" },
+    "options": {
+      "en": ["Her neighbour", "A nurse", "Tom"],
+      "nl": ["Haar buurman", "Een zuster", "Tom"]
+    }
+  }
+}

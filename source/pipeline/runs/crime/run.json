@@ -1,0 +1,705 @@
+{
+ "list": "crime",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "society",
+  "channel": "news",
+  "title": {
+   "en": "A case for the judge",
+   "nl": "Een zaak voor de rechter"
+  },
+  "can": {
+   "en": "I can read about a crime and a trial and say what happened.",
+   "nl": "Ik kan over een misdaad en een proces lezen en zeggen wat er is gebeurd."
+  },
+  "grammar": "The passive: “is gearresteerd”, “werd gestraft”, “door”.",
+  "words": [
+   {
+    "concept": "crime",
+    "pos": "noun",
+    "en": "the crime",
+    "nl": "de misdaad"
+   },
+   {
+    "concept": "murder",
+    "pos": "noun",
+    "en": "the murder",
+    "nl": "de moord"
+   },
+   {
+    "concept": "murderer",
+    "pos": "noun",
+    "en": "the murderer",
+    "nl": "de moordenaar"
+   },
+   {
+    "concept": "case-noun",
+    "pos": "noun",
+    "en": "the case, the business",
+    "nl": "de zaak"
+   },
+   {
+    "concept": "judge",
+    "pos": "noun",
+    "en": "the judge",
+    "nl": "de rechter"
+   },
+   {
+    "concept": "trial",
+    "pos": "noun",
+    "en": "the trial, the process",
+    "nl": "het proces"
+   },
+   {
+    "concept": "prison",
+    "pos": "noun",
+    "en": "the prison",
+    "nl": "de gevangenis"
+   },
+   {
+    "concept": "arrest-noun",
+    "pos": "noun",
+    "en": "the arrest",
+    "nl": "de arrestatie"
+   },
+   {
+    "concept": "guard",
+    "pos": "noun",
+    "en": "the guard",
+    "nl": "de bewaker"
+   },
+   {
+    "concept": "punishment",
+    "pos": "noun",
+    "en": "the punishment",
+    "nl": "de straf"
+   },
+   {
+    "concept": "loot-noun",
+    "pos": "noun",
+    "en": "the loot",
+    "nl": "de buit"
+   },
+   {
+    "concept": "safe-noun",
+    "pos": "noun",
+    "en": "the safe",
+    "nl": "de brandkast"
+   },
+   {
+    "concept": "intention",
+    "pos": "noun",
+    "en": "the intention",
+    "nl": "de bedoeling"
+   },
+   {
+    "concept": "murder-verb",
+    "pos": "verb",
+    "en": "to murder",
+    "nl": "vermoorden"
+   },
+   {
+    "concept": "kill",
+    "pos": "verb",
+    "en": "to kill",
+    "nl": "doden"
+   },
+   {
+    "concept": "punish",
+    "pos": "verb",
+    "en": "to punish",
+    "nl": "straffen"
+   },
+   {
+    "concept": "accuse",
+    "pos": "verb",
+    "en": "to accuse",
+    "nl": "beschuldigen"
+   },
+   {
+    "concept": "escape",
+    "pos": "verb",
+    "en": "to escape",
+    "nl": "ontsnappen"
+   },
+   {
+    "concept": "kidnap",
+    "pos": "verb",
+    "en": "to kidnap",
+    "nl": "ontvoeren"
+   },
+   {
+    "concept": "false",
+    "pos": "adjective",
+    "en": "false",
+    "nl": "vals"
+   },
+   {
+    "concept": "in-the-end",
+    "pos": "adjective",
+    "en": "in the end",
+    "nl": "uiteindelijk"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 99695,
+   "seconds": 468,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28220,
+   "seconds": 187,
+   "prompt": 4,
+   "with": [
+    "treasure",
+    "sewing"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28534,
+   "seconds": 189,
+   "prompt": 4,
+   "with": [
+    "treasure",
+    "sewing"
+   ]
+  }
+ ],
+ "items": {
+  "w:crime": {
+   "tries": [
+    {
+     "hash": "bc55810c59b89a09",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:murder": {
+   "tries": [
+    {
+     "hash": "ccc694c287876006",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:murderer": {
+   "tries": [
+    {
+     "hash": "b5bef75873842aaa",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:case-noun": {
+   "tries": [
+    {
+     "hash": "0fcda98048d51c10",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:judge": {
+   "tries": [
+    {
+     "hash": "1791d350d53f9004",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:trial": {
+   "tries": [
+    {
+     "hash": "5273c1a675fd082c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:prison": {
+   "tries": [
+    {
+     "hash": "f50f90f288907486",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:arrest-noun": {
+   "tries": [
+    {
+     "hash": "479d4244c2bd72a6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:guard": {
+   "tries": [
+    {
+     "hash": "4c69ed8fb490a4cb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:punishment": {
+   "tries": [
+    {
+     "hash": "55e0dd5e5a9afb5b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:loot-noun": {
+   "tries": [
+    {
+     "hash": "b93d21c3a07baabc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:safe-noun": {
+   "tries": [
+    {
+     "hash": "bc4850f66b43c9ca",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:intention": {
+   "tries": [
+    {
+     "hash": "fc18a7296410fb75",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:murder-verb": {
+   "tries": [
+    {
+     "hash": "366f3825edd9d071",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:kill": {
+   "tries": [
+    {
+     "hash": "e527f283939783d3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:punish": {
+   "tries": [
+    {
+     "hash": "7e44e92fc29deacf",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:accuse": {
+   "tries": [
+    {
+     "hash": "745f06d9808a0edd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:escape": {
+   "tries": [
+    {
+     "hash": "abd86719b348bdfe",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:kidnap": {
+   "tries": [
+    {
+     "hash": "916802b2c093ab49",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:false": {
+   "tries": [
+    {
+     "hash": "0c55de33c7d50e7c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:in-the-end": {
+   "tries": [
+    {
+     "hash": "d3674619fd6481d1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "b593f05d04f6b83f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "3b229a6ecf6b56b5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "6a3894e9d9edabd7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "ca2d0713100ec464",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "20b6323e782a8a37",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "9fdaf40a2821ad5c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "d186a3a01e19dc16",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "0c514d7322ec00b9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "f18996b244ab5e1b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "0acbe8d1c23a8e21",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "98dae98254a9468d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

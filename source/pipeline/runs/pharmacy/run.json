@@ -1,0 +1,900 @@
+{
+ "list": "pharmacy",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "health",
+  "channel": "notices",
+  "title": {
+   "en": "At the pharmacy",
+   "nl": "Bij de apotheek"
+  },
+  "can": {
+   "en": "I can read how often to take a medicine and ask for advice.",
+   "nl": "Ik kan lezen hoe vaak ik een medicijn moet innemen en advies vragen."
+  },
+  "grammar": "Short rules with “niet” and “geen”, and “moeten” and “mogen”.",
+  "words": [
+   {
+    "concept": "pharmacy",
+    "pos": "noun",
+    "en": "the pharmacy",
+    "nl": "de apotheek"
+   },
+   {
+    "concept": "pharmacist",
+    "pos": "noun",
+    "en": "the pharmacist",
+    "nl": "de apotheker"
+   },
+   {
+    "concept": "medicine",
+    "pos": "noun",
+    "en": "the medicine",
+    "nl": "het medicijn"
+   },
+   {
+    "concept": "leaflet",
+    "pos": "noun",
+    "en": "the leaflet (with a medicine)",
+    "nl": "de bijsluiter"
+   },
+   {
+    "concept": "advice",
+    "pos": "noun",
+    "en": "the advice",
+    "nl": "het advies"
+   },
+   {
+    "concept": "remedy",
+    "pos": "noun",
+    "en": "the remedy",
+    "nl": "het middel"
+   },
+   {
+    "concept": "use-noun",
+    "pos": "noun",
+    "en": "the use",
+    "nl": "het gebruik"
+   },
+   {
+    "concept": "health",
+    "pos": "noun",
+    "en": "the health",
+    "nl": "de gezondheid"
+   },
+   {
+    "concept": "illness",
+    "pos": "noun",
+    "en": "the illness",
+    "nl": "de ziekte"
+   },
+   {
+    "concept": "skin",
+    "pos": "noun",
+    "en": "the skin",
+    "nl": "de huid"
+   },
+   {
+    "concept": "take-verb",
+    "pos": "verb",
+    "en": "to take (a medicine)",
+    "nl": "innemen"
+   },
+   {
+    "concept": "swallow",
+    "pos": "verb",
+    "en": "to swallow",
+    "nl": "slikken"
+   },
+   {
+    "concept": "prevent",
+    "pos": "verb",
+    "en": "to prevent",
+    "nl": "voorkomen"
+   },
+   {
+    "concept": "keep",
+    "pos": "verb",
+    "en": "to keep, to store",
+    "nl": "bewaren"
+   },
+   {
+    "concept": "cure",
+    "pos": "verb",
+    "en": "to cure, to heal",
+    "nl": "genezen"
+   },
+   {
+    "concept": "daily",
+    "pos": "adjective",
+    "en": "daily",
+    "nl": "dagelijks"
+   },
+   {
+    "concept": "at-most",
+    "pos": "adjective",
+    "en": "at most",
+    "nl": "maximaal"
+   },
+   {
+    "concept": "at-least",
+    "pos": "adjective",
+    "en": "at least (figures)",
+    "nl": "minimaal"
+   },
+   {
+    "concept": "at-least-adverb",
+    "pos": "adverb",
+    "en": "at least",
+    "nl": "minstens"
+   },
+   {
+    "concept": "cool",
+    "pos": "adjective",
+    "en": "cool",
+    "nl": "koel"
+   },
+   {
+    "concept": "dry",
+    "pos": "adjective",
+    "en": "dry",
+    "nl": "droog"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 102591,
+   "seconds": 271,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29722,
+   "seconds": 122,
+   "prompt": 4,
+   "with": [
+    "parcel",
+    "forest"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29627,
+   "seconds": 125,
+   "prompt": 4,
+   "with": [
+    "parcel",
+    "forest"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 88460,
+   "seconds": 448,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 11367,
+   "seconds": 96,
+   "prompt": 4,
+   "with": [
+    "chat",
+    "forest",
+    "townhall",
+    "studies",
+    "parcel"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 11388,
+   "seconds": 97,
+   "prompt": 4,
+   "with": [
+    "chat",
+    "forest",
+    "townhall",
+    "studies",
+    "parcel"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 94402,
+   "seconds": 728,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 3139,
+   "seconds": 35,
+   "prompt": 4,
+   "with": [
+    "goodnews",
+    "worries",
+    "match",
+    "chat",
+    "townhall",
+    "repairs",
+    "trip",
+    "accident",
+    "trades",
+    "farm"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 3141,
+   "seconds": 35,
+   "prompt": 4,
+   "with": [
+    "goodnews",
+    "worries",
+    "match",
+    "chat",
+    "townhall",
+    "repairs",
+    "trip",
+    "accident",
+    "trades",
+    "farm"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 84747,
+   "seconds": 946,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 4720,
+   "seconds": 63,
+   "prompt": 4,
+   "with": [
+    "dutchfood",
+    "news",
+    "chat",
+    "goodnews",
+    "trip",
+    "worries"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 4958,
+   "seconds": 64,
+   "prompt": 4,
+   "with": [
+    "dutchfood",
+    "news",
+    "chat",
+    "goodnews",
+    "trip",
+    "worries"
+   ]
+  }
+ ],
+ "items": {
+  "w:pharmacy": {
+   "tries": [
+    {
+     "hash": "051529b219a3f842",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:pharmacist": {
+   "tries": [
+    {
+     "hash": "3e0b8a6d59fa4c84",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:medicine": {
+   "tries": [
+    {
+     "hash": "80840073f26ae8a9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:leaflet": {
+   "tries": [
+    {
+     "hash": "798f5e0dcab96a0f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:advice": {
+   "tries": [
+    {
+     "hash": "7c34d62e32a66ce1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:remedy": {
+   "tries": [
+    {
+     "hash": "97aaeb199e2186c9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:use-noun": {
+   "tries": [
+    {
+     "hash": "b966076c373dc326",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:health": {
+   "tries": [
+    {
+     "hash": "95cfbb160a1507c8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:illness": {
+   "tries": [
+    {
+     "hash": "a8cb37ca8ef40d7c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:skin": {
+   "tries": [
+    {
+     "hash": "6cdf3b2605fafcea",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:take-verb": {
+   "tries": [
+    {
+     "hash": "64e33c68e194f2a3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:swallow": {
+   "tries": [
+    {
+     "hash": "52579062b50ea222",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:prevent": {
+   "tries": [
+    {
+     "hash": "89afa7fdd6dbc48e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:keep": {
+   "tries": [
+    {
+     "hash": "a17264be59a650b3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:cure": {
+   "tries": [
+    {
+     "hash": "ee61327875715583",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:daily": {
+   "tries": [
+    {
+     "hash": "bf8ec4fc7c405e43",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:at-most": {
+   "tries": [
+    {
+     "hash": "8788dca585a9a633",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:at-least": {
+   "tries": [
+    {
+     "hash": "705710a91a6ec46f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:at-least-adverb": {
+   "tries": [
+    {
+     "hash": "50d97acbdaf0c123",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:cool": {
+   "tries": [
+    {
+     "hash": "6a3bb5688af0b98c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:dry": {
+   "tries": [
+    {
+     "hash": "2b1261bc6a942dfb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "76d5df761558b1e8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "d348e53cfad6b5da",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "83d5e24d5229e1ae",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "cb621537837b7810",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "a29cf52767697295",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The line “Dit … mag u niet slikken” accepts only “middel|geneesmiddel”, so the natural “Dit medicijn mag u niet slikken” is rejected; add “medicijn”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The second pattern lacks “medicijn” (and “inslikken”), so “Dit medicijn mag u niet slikken” is refused although it is a first-choice answer."
+      }
+     }
+    },
+    {
+     "hash": "37fd86de3a6408e1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "804ac579a5fbd863",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "7af04c5a1b24e150",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "567aad02fff9f083",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The line without “in” accepts only “pillen”, so the common “Neem maximaal vier tabletten per dag” is rejected; it must be “[pillen|tabletten]”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“Neem maximaal vier tabletten per dag” is refused: the pattern without “in” has only “pillen”. “Neem niet meer dan vier …” is missing too."
+      }
+     }
+    },
+    {
+     "hash": "3830766dffc901d7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "622d46d7904c8ee0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "41c82ec2154996f2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "Every line accepts only “medicijn”, although the English accepts “medicine|medication”; “geneesmiddel” must be accepted too (“Na dit geneesmiddel mag u …”)."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "c2a0ec1ecd6345d2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The English “After taking this medicine” has no matching Dutch: “Na het innemen van dit medicijn mag u geen melk drinken” is missing."
+      }
+     }
+    },
+    {
+     "hash": "211fec9d43b36e7b",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“Geen melk drinken bij dit medicijn/geneesmiddel”, the usual notice order, is missing."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "2adaf3fa35e324fa",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "06cd8da3ee14eff8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "s10",
+   "life": 1,
+   "text": "A sentence pair. Level A2, channel notices.\nDutch:\n  - Na dit [medicijn|geneesmiddel] mag [u|je|jij] geen melk drinken.\n  - [U|Je|Jij] mag na dit [medicijn|geneesmiddel] geen melk drinken.\n  - [U|Je|Jij] mag geen melk drinken na dit [medicijn|geneesmiddel].\nEnglish:\n  - After {taking} this [medicine|medication] you [must not|may not|cannot|are not allowed to] drink {any} milk.\n  - You [must not|may not|cannot|are not allowed to] drink {any} milk after {taking} this [medicine|medication].\nTip for the learner: Dutch says “geen melk”, so “no milk”, where English puts “not” with the verb.",
+   "reasons": [
+    "The English “After taking this medicine” has no matching Dutch: “Na het innemen van dit medicijn mag u geen melk drinken” is missing."
+   ]
+  }
+ ]
+}

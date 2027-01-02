@@ -1,0 +1,737 @@
+{
+ "list": "birds",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "nature",
+  "channel": "speech",
+  "title": {
+   "en": "Birds in the garden",
+   "nl": "Vogels in de tuin"
+  },
+  "can": {
+   "en": "I can name the animals in a garden and say what they do.",
+   "nl": "Ik kan de dieren in een tuin noemen en zeggen wat ze doen."
+  },
+  "grammar": "“Zitten te”, “staan te” and “aan het” for what goes on now.",
+  "words": [
+   {
+    "concept": "bird",
+    "pos": "noun",
+    "en": "the bird",
+    "nl": "de vogel"
+   },
+   {
+    "concept": "robin",
+    "pos": "noun",
+    "en": "the robin",
+    "nl": "het roodborstje"
+   },
+   {
+    "concept": "pigeon",
+    "pos": "noun",
+    "en": "the pigeon, the dove",
+    "nl": "de duif"
+   },
+   {
+    "concept": "owl",
+    "pos": "noun",
+    "en": "the owl",
+    "nl": "de uil"
+   },
+   {
+    "concept": "wing",
+    "pos": "noun",
+    "en": "the wing",
+    "nl": "de vleugel"
+   },
+   {
+    "concept": "butterfly",
+    "pos": "noun",
+    "en": "the butterfly",
+    "nl": "de vlinder"
+   },
+   {
+    "concept": "cockchafer",
+    "pos": "noun",
+    "en": "the cockchafer",
+    "nl": "de meikever"
+   },
+   {
+    "concept": "mouse",
+    "pos": "noun",
+    "en": "the mouse",
+    "nl": "de muis"
+   },
+   {
+    "concept": "rat",
+    "pos": "noun",
+    "en": "the rat",
+    "nl": "de rat"
+   },
+   {
+    "concept": "pond",
+    "pos": "noun",
+    "en": "the pond",
+    "nl": "de vijver"
+   },
+   {
+    "concept": "hutch",
+    "pos": "noun",
+    "en": "the hutch, the kennel",
+    "nl": "het hok"
+   },
+   {
+    "concept": "whistle",
+    "pos": "verb",
+    "en": "to whistle",
+    "nl": "fluiten"
+   },
+   {
+    "concept": "bite-verb",
+    "pos": "verb",
+    "en": "to bite",
+    "nl": "bijten"
+   },
+   {
+    "concept": "dive",
+    "pos": "verb",
+    "en": "to dive",
+    "nl": "duiken"
+   },
+   {
+    "concept": "feed",
+    "pos": "verb",
+    "en": "to feed",
+    "nl": "voeren"
+   },
+   {
+    "concept": "squeak",
+    "pos": "verb",
+    "en": "to squeak, to peep",
+    "nl": "piepen"
+   },
+   {
+    "concept": "sing",
+    "pos": "verb",
+    "en": "to sing",
+    "nl": "zingen"
+   },
+   {
+    "concept": "quick",
+    "pos": "adjective",
+    "en": "quick",
+    "nl": "vlug"
+   },
+   {
+    "concept": "close-by",
+    "pos": "adverb",
+    "en": "close by",
+    "nl": "vlakbij"
+   },
+   {
+    "concept": "aside",
+    "pos": "adverb",
+    "en": "aside",
+    "nl": "opzij"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 97701,
+   "seconds": 398,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29159,
+   "seconds": 158,
+   "prompt": 4,
+   "with": [
+    "love",
+    "religion"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 30370,
+   "seconds": 166,
+   "prompt": 4,
+   "with": [
+    "love",
+    "religion"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 86323,
+   "seconds": 533,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 3982,
+   "seconds": 32,
+   "prompt": 4,
+   "with": [
+    "trouble",
+    "religion",
+    "pool",
+    "love",
+    "castle",
+    "money",
+    "newyear"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 4000,
+   "seconds": 32,
+   "prompt": 4,
+   "with": [
+    "trouble",
+    "religion",
+    "pool",
+    "love",
+    "castle",
+    "money",
+    "newyear"
+   ]
+  }
+ ],
+ "items": {
+  "w:bird": {
+   "tries": [
+    {
+     "hash": "046de5d4a0dc7544",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:robin": {
+   "tries": [
+    {
+     "hash": "90263f9f9670bad1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:pigeon": {
+   "tries": [
+    {
+     "hash": "bd14f698e46a0611",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:owl": {
+   "tries": [
+    {
+     "hash": "05a17fab7900b007",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:wing": {
+   "tries": [
+    {
+     "hash": "4a5b2a4311bb766d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:butterfly": {
+   "tries": [
+    {
+     "hash": "b42e55178c045c44",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:cockchafer": {
+   "tries": [
+    {
+     "hash": "7998d72f97f726e9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:mouse": {
+   "tries": [
+    {
+     "hash": "70aee4dd087f4efc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:rat": {
+   "tries": [
+    {
+     "hash": "fdeeb29b91f1ab84",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:pond": {
+   "tries": [
+    {
+     "hash": "2f4f85484855b9af",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:hutch": {
+   "tries": [
+    {
+     "hash": "1b7ad17fd7142c62",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:whistle": {
+   "tries": [
+    {
+     "hash": "165f4493a7e1892b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:bite-verb": {
+   "tries": [
+    {
+     "hash": "8614609ce6e3031e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:dive": {
+   "tries": [
+    {
+     "hash": "7d24bb5c6110079d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:feed": {
+   "tries": [
+    {
+     "hash": "c933a6f70842713b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:squeak": {
+   "tries": [
+    {
+     "hash": "660b7721c552f052",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sing": {
+   "tries": [
+    {
+     "hash": "a4b634fba582440d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:quick": {
+   "tries": [
+    {
+     "hash": "5de57b03ec8b763c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:close-by": {
+   "tries": [
+    {
+     "hash": "caea182b0c193c80",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:aside": {
+   "tries": [
+    {
+     "hash": "dedde67c8f8523b7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "8b9594948d19076e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "716dc1011d3badff",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "ee8133d63dca7650",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "9cf724243ab52dad",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "89c0859868329067",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "08eb9004afbbe680",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "cb5a068ae85083d3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "No English answer has “because” (or “as”) for the Dutch “want”, so “Step aside, because that rat bites” is missing."
+      }
+     }
+    },
+    {
+     "hash": "7fba4d90b1a286ce",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "32f290c10094a9bb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "ee0080f07764b0de",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "5a969f5c1f3fdf9c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "121da54d72ec7f12",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

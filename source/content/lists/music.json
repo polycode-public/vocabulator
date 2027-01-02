@@ -1,0 +1,298 @@
+{
+  "id": "music",
+  "kind": "full",
+  "level": "A2",
+  "topic": "leisure",
+  "channel": "speech",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "A song and a story",
+    "nl": "Een lied en een verhaal"
+  },
+  "can": {
+    "en": "I can talk about music, a play or a poem that I know.",
+    "nl": "Ik kan praten over muziek, een toneelstuk of een gedicht dat ik ken."
+  },
+  "words": [
+    {
+      "concept": "song",
+      "pos": "noun",
+      "en": "the song",
+      "nl": "het lied"
+    },
+    {
+      "concept": "violin",
+      "pos": "noun",
+      "en": "the violin",
+      "nl": "de viool"
+    },
+    {
+      "concept": "sound",
+      "pos": "noun",
+      "en": "the sound",
+      "nl": "het geluid"
+    },
+    {
+      "concept": "play-noun",
+      "pos": "noun",
+      "en": "the play",
+      "nl": "het toneelstuk"
+    },
+    {
+      "concept": "hall",
+      "pos": "noun",
+      "en": "the hall",
+      "nl": "de zaal"
+    },
+    {
+      "concept": "role",
+      "pos": "noun",
+      "en": "the role",
+      "nl": "de rol"
+    },
+    {
+      "concept": "art",
+      "pos": "noun",
+      "en": "the art",
+      "nl": "de kunst"
+    },
+    {
+      "concept": "painting",
+      "pos": "noun",
+      "en": "the painting",
+      "nl": "het schilderij"
+    },
+    {
+      "concept": "mask",
+      "pos": "noun",
+      "en": "the mask",
+      "nl": "het masker"
+    },
+    {
+      "concept": "guest",
+      "pos": "noun",
+      "en": "the guest",
+      "nl": "de gast"
+    },
+    {
+      "concept": "band",
+      "pos": "noun",
+      "en": "the band, the tyre",
+      "nl": "de band"
+    },
+    {
+      "concept": "word",
+      "pos": "noun",
+      "en": "the word",
+      "nl": "het woord"
+    },
+    {
+      "concept": "sound-verb",
+      "pos": "verb",
+      "en": "to sound",
+      "nl": "klinken"
+    },
+    {
+      "concept": "clap",
+      "pos": "verb",
+      "en": "to clap",
+      "nl": "klappen"
+    },
+    {
+      "concept": "perform",
+      "pos": "verb",
+      "en": "to perform",
+      "nl": "opvoeren"
+    },
+    {
+      "concept": "introduce",
+      "pos": "verb",
+      "en": "to introduce, to suggest",
+      "nl": "voorstellen"
+    },
+    {
+      "concept": "play-chess",
+      "pos": "verb",
+      "en": "to play chess",
+      "nl": "schaken"
+    },
+    {
+      "concept": "dress-up",
+      "pos": "verb",
+      "en": "to dress up, to change (clothes)",
+      "nl": "verkleden"
+    },
+    {
+      "concept": "splendid",
+      "pos": "adjective",
+      "en": "splendid",
+      "nl": "schitterend"
+    },
+    {
+      "concept": "exciting",
+      "pos": "adjective",
+      "en": "exciting",
+      "nl": "spannend"
+    },
+    {
+      "concept": "on-top-of-each-other",
+      "pos": "adverb",
+      "en": "on top of each other",
+      "nl": "op elkaar"
+    },
+    {
+      "concept": "earlier",
+      "pos": "adverb",
+      "en": "earlier, before",
+      "nl": "eerder"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "The violin sounds [splendid|magnificent|wonderful|beautiful|brilliant|superb|gorgeous|great|amazing]."
+      ],
+      "nl": [
+        "De viool klinkt [schitterend|prachtig|geweldig|fantastisch]."
+      ]
+    },
+    {
+      "id": "s2",
+      "en": [
+        "I know [every word|each word|all the words] [of|in|to] [that|the] poem."
+      ],
+      "nl": [
+        "Ik ken [elk woord|ieder woord|alle woorden] [van|in|uit] dat gedicht."
+      ]
+    },
+    {
+      "id": "s3",
+      "en": [
+        "The chairs in the hall are [on top of each other|on top of one another|stacked|stacked up|stacked on top of each other]."
+      ],
+      "nl": [
+        "De stoelen in de [zaal|hal] staan op elkaar {gestapeld}.",
+        "De stoelen in de [zaal|hal] zijn op elkaar gestapeld.",
+        "In de [zaal|hal] staan de stoelen op elkaar {gestapeld}."
+      ],
+      "tips": {
+        "en-nl": "Dutch often says how a thing is placed. Chairs “staan”, which means “stand”, where English just says “are”."
+      }
+    },
+    {
+      "id": "s4",
+      "en": [
+        "Do you know the [song|tune] {that|which} the [band|group] [is playing|plays]?"
+      ],
+      "nl": [
+        "[Ken je|Ken jij|Kent u|Kennen jullie] het [lied|liedje|nummer] dat de band {nu} speelt?",
+        "[Ken je|Ken jij|Kent u|Kennen jullie] het [lied|liedje|nummer] dat de band aan het spelen is?"
+      ],
+      "tips": {
+        "en-nl": "It is “het lied”, so “that” is “dat”. After a “de” word it is “die”. Dutch never leaves this word out, and the verb goes to the end."
+      }
+    },
+    {
+      "id": "s5",
+      "en": [
+        "I [love|like] art [that|which] surprises me."
+      ],
+      "nl": [
+        "Ik [hou van|houd van|ben dol op|ben gek op] kunst die [me|mij] verrast."
+      ]
+    },
+    {
+      "id": "s6",
+      "en": [
+        "Who is the guest [who is wearing|that is wearing|who wears|that wears|wearing] a mask?",
+        "Who is the guest [who has|that has|who has got|that has got] a mask on?"
+      ],
+      "nl": [
+        "Wie is de gast die een masker [draagt|op heeft|opheeft]?"
+      ],
+      "tips": {
+        "en-nl": "“Die” is for people as well as things. Dutch does not change it to “wie” here, although English says “who”."
+      }
+    },
+    {
+      "id": "s7",
+      "en": [
+        "[Nobody|No one] [clapped|applauded] because the sound was [bad|poor]."
+      ],
+      "nl": [
+        "Niemand [klapte|applaudisseerde], [omdat|doordat] het geluid slecht was.",
+        "Niemand [klapte|applaudisseerde], want het geluid was slecht.",
+        "Niemand heeft geklapt, [omdat|doordat] het geluid slecht was.",
+        "Niemand heeft geklapt, want het geluid was slecht.",
+        "Er klapte niemand, [omdat|doordat] het geluid slecht was.",
+        "Er klapte niemand, want het geluid was slecht.",
+        "[Omdat|Doordat] het geluid slecht was, klapte {er} niemand."
+      ]
+    },
+    {
+      "id": "s8",
+      "en": [
+        "For that [role|part] I [have to|must|need to|have got to] dress {up} as a witch."
+      ],
+      "nl": [
+        "Voor die rol moet ik [me|mij] verkleden als {een} heks.",
+        "Voor die rol moet ik [me|mij] als {een} heks verkleden.",
+        "Ik moet [me|mij] voor die rol verkleden als {een} heks.",
+        "Ik moet [me|mij] voor die rol als {een} heks verkleden."
+      ],
+      "tips": {
+        "en-nl": "In Dutch you dress “yourself” up: “ik verkleed me”. The word “me” comes early, and “verkleden” waits until later."
+      }
+    },
+    {
+      "id": "s9",
+      "en": [
+        "The play {that|which} we [are performing|perform|are putting on] is [very|really] [exciting|thrilling]."
+      ],
+      "nl": [
+        "Het [toneelstuk|stuk] dat [we|wij] [opvoeren|spelen], is [heel|erg|zeer|echt|heel erg] spannend."
+      ]
+    },
+    {
+      "id": "s10",
+      "en": [
+        "[May|Can|Could] I introduce you to the man [who|that] [plays chess|is playing chess]?"
+      ],
+      "nl": [
+        "[Mag|Kan] ik [je|jou|u|jullie] voorstellen aan de man die [schaakt|schaak speelt]?",
+        "[Mag|Kan] ik [je|jou|u|jullie] aan de man voorstellen die [schaakt|schaak speelt]?",
+        "[Mag|Kan] ik [je|jou|u|jullie] aan de man die [schaakt|schaak speelt] voorstellen?"
+      ],
+      "tips": {
+        "en-nl": "“To play chess” is one verb in Dutch: “schaken”. After “die” it goes to the end."
+      }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Yesterday I saw a play that was really exciting. It is about a painting that disappears from a museum. Everyone thinks that the guard is the thief. But the thief is a guest who is wearing a mask! My sister has seen the play before, but she did not want to tell me anything. At the end you hear a song that sounds very beautiful. The whole hall clapped.",
+      "nl": "Gisteren heb ik een toneelstuk gezien dat echt spannend was. Het gaat over een schilderij dat uit een museum verdwijnt. Iedereen denkt dat de bewaker de dief is. Maar de dief is een gast die een masker draagt! Mijn zus heeft het stuk al eerder gezien, maar ze wilde me niets vertellen. Aan het einde hoor je een lied dat heel mooi klinkt. De hele zaal klapte."
+    },
+    "question": {
+      "en": "Who steals the painting in the play?",
+      "nl": "Wie steelt het schilderij in het toneelstuk?"
+    },
+    "options": {
+      "en": [
+        "A guest with a mask",
+        "The guard of the museum",
+        "The sister of the guest"
+      ],
+      "nl": [
+        "Een gast met een masker",
+        "De bewaker van het museum",
+        "De zus van de gast"
+      ]
+    }
+  }
+}

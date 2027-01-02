@@ -1,0 +1,683 @@
+{
+ "list": "knights",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "tales",
+  "channel": "stories",
+  "title": {
+   "en": "The brave knight",
+   "nl": "De dappere ridder"
+  },
+  "can": {
+   "en": "I can follow a story about a knight and tell it again.",
+   "nl": "Ik kan een verhaal over een ridder volgen en het navertellen."
+  },
+  "grammar": "Strong verbs in the past: “reed”, “vocht”, “sloeg”, “viel”.",
+  "words": [
+   {
+    "concept": "knight",
+    "pos": "noun",
+    "en": "the knight",
+    "nl": "de ridder"
+   },
+   {
+    "concept": "sword",
+    "pos": "noun",
+    "en": "the sword",
+    "nl": "het zwaard"
+   },
+   {
+    "concept": "shield",
+    "pos": "noun",
+    "en": "the shield",
+    "nl": "het schild"
+   },
+   {
+    "concept": "helmet",
+    "pos": "noun",
+    "en": "the helmet",
+    "nl": "de helm"
+   },
+   {
+    "concept": "armour",
+    "pos": "noun",
+    "en": "the armour",
+    "nl": "het harnas"
+   },
+   {
+    "concept": "lance",
+    "pos": "noun",
+    "en": "the lance",
+    "nl": "de lans"
+   },
+   {
+    "concept": "saddle",
+    "pos": "noun",
+    "en": "the saddle",
+    "nl": "het zadel"
+   },
+   {
+    "concept": "enemy",
+    "pos": "noun",
+    "en": "the enemy",
+    "nl": "de vijand"
+   },
+   {
+    "concept": "fight",
+    "pos": "noun",
+    "en": "the fight",
+    "nl": "het gevecht"
+   },
+   {
+    "concept": "servant",
+    "pos": "noun",
+    "en": "the servant, the farmhand",
+    "nl": "de knecht"
+   },
+   {
+    "concept": "robber",
+    "pos": "noun",
+    "en": "the robber",
+    "nl": "de rover"
+   },
+   {
+    "concept": "fight-verb",
+    "pos": "verb",
+    "en": "to fight",
+    "nl": "vechten"
+   },
+   {
+    "concept": "defend",
+    "pos": "verb",
+    "en": "to defend",
+    "nl": "verdedigen"
+   },
+   {
+    "concept": "hit-verb",
+    "pos": "verb",
+    "en": "to hit",
+    "nl": "slaan"
+   },
+   {
+    "concept": "bump",
+    "pos": "verb",
+    "en": "to bump, to push",
+    "nl": "stoten"
+   },
+   {
+    "concept": "save-verb",
+    "pos": "verb",
+    "en": "to save, to rescue",
+    "nl": "redden"
+   },
+   {
+    "concept": "down",
+    "pos": "adverb",
+    "en": "down",
+    "nl": "neer"
+   },
+   {
+    "concept": "upright-adverb",
+    "pos": "adverb",
+    "en": "upright",
+    "nl": "overeind"
+   },
+   {
+    "concept": "sharp",
+    "pos": "adjective",
+    "en": "sharp",
+    "nl": "scherp"
+   },
+   {
+    "concept": "into-view",
+    "pos": "adverb",
+    "en": "into view, out",
+    "nl": "tevoorschijn"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 98112,
+   "seconds": 280,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28320,
+   "seconds": 142,
+   "prompt": 4,
+   "with": [
+    "trouble",
+    "pool"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28584,
+   "seconds": 144,
+   "prompt": 4,
+   "with": [
+    "trouble",
+    "pool"
+   ]
+  }
+ ],
+ "items": {
+  "w:knight": {
+   "tries": [
+    {
+     "hash": "db79f20c8c6bb96b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sword": {
+   "tries": [
+    {
+     "hash": "6b912850994f82bc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:shield": {
+   "tries": [
+    {
+     "hash": "d311cd92f77235bc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:helmet": {
+   "tries": [
+    {
+     "hash": "6e57aac04adcf67c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:armour": {
+   "tries": [
+    {
+     "hash": "bdf6669cf9a2c691",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:lance": {
+   "tries": [
+    {
+     "hash": "1fee5c6672f1f809",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:saddle": {
+   "tries": [
+    {
+     "hash": "3313b9f7dd93d7cd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:enemy": {
+   "tries": [
+    {
+     "hash": "ab2aa1917e2c2f8a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:fight": {
+   "tries": [
+    {
+     "hash": "64100938dd24e9f0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:servant": {
+   "tries": [
+    {
+     "hash": "95552533b9f140ad",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:robber": {
+   "tries": [
+    {
+     "hash": "99936c0f11a0f531",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:fight-verb": {
+   "tries": [
+    {
+     "hash": "4ce18711de2f9191",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:defend": {
+   "tries": [
+    {
+     "hash": "01c1af1089eb13df",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:hit-verb": {
+   "tries": [
+    {
+     "hash": "5f297a67243c0658",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:bump": {
+   "tries": [
+    {
+     "hash": "fa8ec90e698b3c77",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:save-verb": {
+   "tries": [
+    {
+     "hash": "098bb16ca683dc15",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:down": {
+   "tries": [
+    {
+     "hash": "728e9e3d9586e7fe",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:upright-adverb": {
+   "tries": [
+    {
+     "hash": "980f8038111dc86b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sharp": {
+   "tries": [
+    {
+     "hash": "df6238194f2ad39f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:into-view": {
+   "tries": [
+    {
+     "hash": "b7b540dea0e76179",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "330eb888800d2d84",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "295e77c6bb46faa0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "3befe7cb94caaa34",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "5c1213fa72fef50a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "0e4f28559aed2ed3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "f6fe370e4c061a3c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "880d7019217e3af5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "390818304ece7c07",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "ba138134b6a9de78",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "81a32977437d5308",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "bc90fb01c0219106",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

@@ -1,0 +1,870 @@
+{
+ "list": "newyear",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "leisure",
+  "channel": "texting",
+  "title": {
+   "en": "New Year’s Eve",
+   "nl": "Oud en nieuw"
+  },
+  "can": {
+   "en": "I can write about the last night of the year and what people do.",
+   "nl": "Ik kan schrijven over de laatste avond van het jaar en wat mensen doen."
+  },
+  "grammar": "“Van” and “tot”, and the past and the perfect for one evening.",
+  "words": [
+   {
+    "concept": "christmas-day",
+    "pos": "noun",
+    "en": "Christmas Day",
+    "nl": "de kerstdag"
+   },
+   {
+    "concept": "christmas-party",
+    "pos": "noun",
+    "en": "the Christmas party",
+    "nl": "het kerstfeest"
+   },
+   {
+    "concept": "christmas-season",
+    "pos": "noun",
+    "en": "the Christmas season",
+    "nl": "de kersttijd"
+   },
+   {
+    "concept": "christmas",
+    "pos": "noun",
+    "en": "Christmas",
+    "nl": "de kerst"
+   },
+   {
+    "concept": "christmas-propernoun",
+    "pos": "properNoun",
+    "en": "Christmas (the feast)",
+    "nl": "kerstmis"
+   },
+   {
+    "concept": "candle",
+    "pos": "noun",
+    "en": "the candle",
+    "nl": "de kaars"
+   },
+   {
+    "concept": "candlelight",
+    "pos": "noun",
+    "en": "the candlelight",
+    "nl": "het kaarslicht"
+   },
+   {
+    "concept": "star",
+    "pos": "noun",
+    "en": "the star",
+    "nl": "de ster"
+   },
+   {
+    "concept": "wish",
+    "pos": "noun",
+    "en": "the wish",
+    "nl": "de wens"
+   },
+   {
+    "concept": "flower-basket",
+    "pos": "noun",
+    "en": "the flower basket",
+    "nl": "de bloemenmand"
+   },
+   {
+    "concept": "moon",
+    "pos": "noun",
+    "en": "the moon",
+    "nl": "de maan"
+   },
+   {
+    "concept": "pour",
+    "pos": "verb",
+    "en": "to pour, to give",
+    "nl": "schenken"
+   },
+   {
+    "concept": "look-forward",
+    "pos": "verb",
+    "en": "to look forward",
+    "nl": "uitzien"
+   },
+   {
+    "concept": "of-it",
+    "pos": "adverb",
+    "en": "of it",
+    "nl": "ervan"
+   },
+   {
+    "concept": "golden",
+    "pos": "adjective",
+    "en": "golden",
+    "nl": "gouden"
+   },
+   {
+    "concept": "guilder",
+    "pos": "noun",
+    "en": "the guilder",
+    "nl": "de gulden"
+   },
+   {
+    "concept": "at-the-top",
+    "pos": "adverb",
+    "en": "at the top",
+    "nl": "bovenin"
+   },
+   {
+    "concept": "before-it",
+    "pos": "adverb",
+    "en": "before it, for it",
+    "nl": "ervoor"
+   },
+   {
+    "concept": "tuck-in",
+    "pos": "verb",
+    "en": "to tuck in, to feast",
+    "nl": "smullen"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 114707,
+   "seconds": 211,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28470,
+   "seconds": 98,
+   "prompt": 4,
+   "with": [
+    "character",
+    "body"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28327,
+   "seconds": 99,
+   "prompt": 4,
+   "with": [
+    "character",
+    "body"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 85251,
+   "seconds": 377,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 38572,
+   "seconds": 233,
+   "prompt": 4,
+   "with": [
+    "castle",
+    "quarrel",
+    "character",
+    "money",
+    "body"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 39421,
+   "seconds": 239,
+   "prompt": 4,
+   "with": [
+    "castle",
+    "quarrel",
+    "character",
+    "money",
+    "body"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 85225,
+   "seconds": 550,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 3982,
+   "seconds": 32,
+   "prompt": 4,
+   "with": [
+    "trouble",
+    "religion",
+    "pool",
+    "love",
+    "castle",
+    "money",
+    "birds"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 4000,
+   "seconds": 32,
+   "prompt": 4,
+   "with": [
+    "trouble",
+    "religion",
+    "pool",
+    "love",
+    "castle",
+    "money",
+    "birds"
+   ]
+  }
+ ],
+ "items": {
+  "w:christmas-day": {
+   "tries": [
+    {
+     "hash": "a362edee16c8c747",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:christmas-party": {
+   "tries": [
+    {
+     "hash": "f2568b43bf317aa4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yynyn",
+       "reason": "“Het kerstfeest” first means Christmas or the Christmas celebration (“Vrolijk kerstfeest”); “the Christmas party” is misleading."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“Het kerstfeest” first means Christmas or the Christmas celebration (“Vrolijk kerstfeest”); “the Christmas party” alone lacks that meaning."
+      }
+     }
+    },
+    {
+     "hash": "2570a07cca96dd77",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:christmas-season": {
+   "tries": [
+    {
+     "hash": "5b0f9db5d29ffecf",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:christmas": {
+   "tries": [
+    {
+     "hash": "2cd170a05fae4e0d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:christmas-propernoun": {
+   "tries": [
+    {
+     "hash": "850112a29bf12bbb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "nyyyy",
+       "reason": "The feast is written with a capital: “Kerstmis”, not “kerstmis”."
+      },
+      "b": {
+       "marks": "nyyyy",
+       "reason": "“kerstmis” must be “Kerstmis”, with a capital."
+      }
+     }
+    },
+    {
+     "hash": "a58fd790fe723f6c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:candle": {
+   "tries": [
+    {
+     "hash": "1026627130130612",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:candlelight": {
+   "tries": [
+    {
+     "hash": "3745b7a3274651f5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:star": {
+   "tries": [
+    {
+     "hash": "6cf4c04174d9d26e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:wish": {
+   "tries": [
+    {
+     "hash": "723f53db512b9777",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:flower-basket": {
+   "tries": [
+    {
+     "hash": "42f737de61ed9212",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:moon": {
+   "tries": [
+    {
+     "hash": "7ffe16860cbe5c6d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:pour": {
+   "tries": [
+    {
+     "hash": "f5c12d99c12c6be4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:look-forward": {
+   "tries": [
+    {
+     "hash": "ddde6d8602051e67",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“Uitzien” first means “to look (like), to appear” (“er goed uitzien”); “to look forward” belongs to “uitzien naar” and that first meaning is lacking."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“To look forward” is misleading without “to”; it must be “to look forward to” (uitzien naar)."
+      }
+     }
+    },
+    {
+     "hash": "43b897146d29cb15",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:of-it": {
+   "tries": [
+    {
+     "hash": "38af1e79297df29b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:golden": {
+   "tries": [
+    {
+     "hash": "b377fb1de16bbedd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:guilder": {
+   "tries": [
+    {
+     "hash": "8a75f2ef1f6e6ff1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:at-the-top": {
+   "tries": [
+    {
+     "hash": "d027e334ea1329ec",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:before-it": {
+   "tries": [
+    {
+     "hash": "3aed8621d788810f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:tuck-in": {
+   "tries": [
+    {
+     "hash": "9733a53afdc8f0d7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "c056c9788b327cf9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "d83d95931c3b5734",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "ynyyy",
+       "reason": "“Ik zie uit naar” is formal and old-fashioned in a text message; it should be “Ik kijk uit naar”."
+      },
+      "b": {
+       "marks": "ynyyy",
+       "reason": "“Ik zie uit naar” is formal and bookish for a text message; a native would text “Ik kijk uit naar”, so “zie” should not be the form shown."
+      }
+     }
+    },
+    {
+     "hash": "353542553fb19971",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "73bd884ef1e5549b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "95420f11ec8b1c1b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "Accepted “We have danced from nine to twelve” puts the present perfect with a finished past time; it must be “We danced” or “We were dancing”."
+      },
+      "b": {
+       "marks": "nyyyn",
+       "reason": "“We have danced from nine to twelve” uses the present perfect for a finished period; it must be “We danced” or “We were dancing”."
+      }
+     }
+    },
+    {
+     "hash": "cb988fb6bcb04137",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "80cf229827874fa8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "Accepted “On New Year's Eve we have eaten” / “At New Year we have dined” is wrong English; with a past time it must be “we ate” or “we dined”."
+      },
+      "b": {
+       "marks": "nyyyn",
+       "reason": "“On New Year's Eve we have eaten” and “At New Year we have eaten” are wrong with a finished time; “have eaten” must go."
+      }
+     }
+    },
+    {
+     "hash": "efe9cede0d10c74b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "7dee0a000d3a96ef",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "Accepted “At midnight Hans has poured wine” is wrong English (must be “poured”); the common Dutch “Om middernacht schonk Hans iedereen wijn in” is also missing."
+      },
+      "b": {
+       "marks": "nyyyn",
+       "reason": "“At midnight Hans has poured” is wrong with a finished time; only “poured” can stand. The very common “Om middernacht schonk Hans iedereen wijn in” (without “voor”) is also missing."
+      }
+     }
+    },
+    {
+     "hash": "1b45f3d66672a7aa",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "84cb86f48231c8b7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "331923a55459762a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "0dd48b4bde0fa04e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "For “iedereen heeft ervan gesmuld” the very common “everyone enjoyed it” (or “loved it”) is missing."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "58175e4e6c47e8cf",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The English accepts “enjoyed it” and “loved it”, but the Dutch accepts only “smullen”; “iedereen heeft ervan genoten” / “iedereen genoot ervan” is missing."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "35ec27f6e68bebed",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "d45f08f8307c41c6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "b9c1a2a0a4dde298",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "s9",
+   "life": 1,
+   "text": "A sentence pair. Level A2, channel texting.\nDutch:\n  - De taart zag er [heerlijk|lekker|erg lekker|heel lekker|verrukkelijk] uit en iedereen heeft ervan gesmuld.\n  - De taart zag er [heerlijk|lekker|erg lekker|heel lekker|verrukkelijk] uit en iedereen heeft gesmuld.\n  - De taart zag er [heerlijk|lekker|erg lekker|heel lekker|verrukkelijk] uit en iedereen smulde {ervan}.\nEnglish:\n  - The cake looked [delicious|lovely|very tasty|really tasty|gorgeous] and [everyone|everybody] [tucked into it|feasted on it|tucked in|enjoyed it|really enjoyed it|loved it].\nTip for the learner: “Er heerlijk uitzien” is “to look delicious”, and it splits: “zag er heerlijk uit”. Dutch does not say “van het” for “of it”. It says “ervan”, in one word. “Smullen” goes with “van”.",
+   "reasons": [
+    "The English accepts “enjoyed it” and “loved it”, but the Dutch accepts only “smullen”; “iedereen heeft ervan genoten” / “iedereen genoot ervan” is missing."
+   ]
+  }
+ ]
+}

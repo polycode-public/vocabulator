@@ -89,7 +89,7 @@ test('the download shows its progress, and a stop ends it for good', async t => 
   const open = await gate(context, 5);
   await all(page).click();
   await page.waitForFunction(() => +document.querySelector('#job [role=progressbar]')?.getAttribute('aria-valuenow') > 0);
-  assert.match(await page.locator('#job').innerText(), /\d+ kB of [\d.]+ [kM]B/);
+  assert.match(await page.locator('#job').innerText(), /\d+ [kM]B of [\d.]+ [kM]B/);
   await page.locator('#dx').click();
   await all(page).waitFor();
   open();

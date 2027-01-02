@@ -1,0 +1,294 @@
+{
+  "id": "ship",
+  "kind": "full",
+  "level": "A2",
+  "topic": "travel",
+  "channel": "stories",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "On board a ship",
+    "nl": "Aan boord van een schip"
+  },
+  "can": {
+    "en": "I can read about a journey by ship and say how it ended.",
+    "nl": "Ik kan over een reis per schip lezen en zeggen hoe die afliep."
+  },
+  "words": [
+    {
+      "concept": "ship",
+      "pos": "noun",
+      "en": "the ship",
+      "nl": "het schip"
+    },
+    {
+      "concept": "board",
+      "pos": "noun",
+      "en": "the side (of a ship), the collar",
+      "nl": "het boord"
+    },
+    {
+      "concept": "mast",
+      "pos": "noun",
+      "en": "the mast",
+      "nl": "de mast"
+    },
+    {
+      "concept": "sailor",
+      "pos": "noun",
+      "en": "the sailor",
+      "nl": "de matroos"
+    },
+    {
+      "concept": "helmsman",
+      "pos": "noun",
+      "en": "the helmsman",
+      "nl": "de stuurman"
+    },
+    {
+      "concept": "captain",
+      "pos": "noun",
+      "en": "the captain",
+      "nl": "de kapitein"
+    },
+    {
+      "concept": "speed",
+      "pos": "noun",
+      "en": "the speed, the voyage",
+      "nl": "de vaart"
+    },
+    {
+      "concept": "whale",
+      "pos": "noun",
+      "en": "the whale",
+      "nl": "de walvis"
+    },
+    {
+      "concept": "whaler",
+      "pos": "noun",
+      "en": "the whaler",
+      "nl": "de walvisvaarder"
+    },
+    {
+      "concept": "harpoon",
+      "pos": "noun",
+      "en": "the harpoon",
+      "nl": "de harpoen"
+    },
+    {
+      "concept": "harpooner",
+      "pos": "noun",
+      "en": "the harpooner",
+      "nl": "de harpoenier"
+    },
+    {
+      "concept": "chain",
+      "pos": "noun",
+      "en": "the chain",
+      "nl": "de ketting"
+    },
+    {
+      "concept": "sail",
+      "pos": "verb",
+      "en": "to sail",
+      "nl": "varen"
+    },
+    {
+      "concept": "sink",
+      "pos": "verb",
+      "en": "to sink",
+      "nl": "zinken"
+    },
+    {
+      "concept": "drown",
+      "pos": "verb",
+      "en": "to drown",
+      "nl": "verdrinken"
+    },
+    {
+      "concept": "hoist",
+      "pos": "verb",
+      "en": "to hoist",
+      "nl": "hijsen"
+    },
+    {
+      "concept": "row",
+      "pos": "verb",
+      "en": "to row",
+      "nl": "roeien"
+    },
+    {
+      "concept": "wild",
+      "pos": "adjective",
+      "en": "wild, fierce",
+      "nl": "woest"
+    },
+    {
+      "concept": "down-adverb",
+      "pos": "adverb",
+      "en": "down, downwards",
+      "nl": "omlaag"
+    },
+    {
+      "concept": "end-aflopen",
+      "pos": "verb",
+      "en": "to end, to go off",
+      "nl": "aflopen"
+    },
+    {
+      "concept": "on-the-way-adverb",
+      "pos": "adverb",
+      "en": "on the way",
+      "nl": "op weg"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "The captain and the helmsman [came|went] [on board|aboard].",
+        "The captain and the helmsman boarded {the ship}."
+      ],
+      "nl": [
+        "De kapitein en de stuurman [kwamen|gingen] aan boord.",
+        "De kapitein en de stuurman zijn aan boord [gekomen|gegaan]."
+      ]
+    },
+    {
+      "id": "s2",
+      "en": [
+        "The ship sailed [silently|quietly] [across|over] the sea at night.",
+        "The ship sailed [silently|quietly] [across|over] the sea [by night|during the night|in the night]."
+      ],
+      "nl": [
+        "Het schip voer ’s nachts [stil|stilletjes|geruisloos] over {de} zee.",
+        "’s Nachts voer het schip [stil|stilletjes|geruisloos] over {de} zee.",
+        "Het schip voer in de nacht [stil|stilletjes|geruisloos] over {de} zee."
+      ],
+      "tips": {
+        "en-nl": "Dutch says when, then how, then where: “’s nachts”, “stil”, “over zee”. English often puts the time last."
+      }
+    },
+    {
+      "id": "s3",
+      "en": [
+        "The whaler was on [its|the|his] way to England.",
+        "The whaler was [heading for|heading to|bound for|en route to] England."
+      ],
+      "nl": [
+        "De walvisvaarder was [op weg|onderweg] naar Engeland."
+      ]
+    },
+    {
+      "id": "s4",
+      "en": [
+        "The sailor in the mast looked down and saw a whale."
+      ],
+      "nl": [
+        "De [matroos|zeeman] in de mast keek [omlaag|naar beneden] en {hij} zag een walvis."
+      ]
+    },
+    {
+      "id": "s5",
+      "en": [
+        "The harpooner [threw|hurled|flung] his harpoon at the whale."
+      ],
+      "nl": [
+        "De harpoenier [gooide|wierp] zijn harpoen naar de walvis.",
+        "De harpoenier heeft zijn harpoen naar de walvis [gegooid|geworpen]."
+      ],
+      "tips": {
+        "en-nl": "You throw something “naar” a target in Dutch. English uses “at” here."
+      }
+    },
+    {
+      "id": "s6",
+      "en": [
+        "In the morning, the sailors rowed [calmly|quietly|peacefully] to the island.",
+        "In the morning, the sailors rowed [calmly|quietly|peacefully] towards the island."
+      ],
+      "nl": [
+        "De [matrozen|zeelieden|zeelui] roeiden [’s morgens|’s ochtends|in de ochtend] [rustig|kalm] naar het eiland.",
+        "[’s Morgens|’s Ochtends|In de ochtend] roeiden de [matrozen|zeelieden|zeelui] [rustig|kalm] naar het eiland."
+      ]
+    },
+    {
+      "id": "s7",
+      "en": [
+        "The sailors slowly [hoisted|hauled|lifted] the heavy chain [on board|aboard]."
+      ],
+      "nl": [
+        "De [matrozen|zeelieden|zeelui] hesen de zware ketting langzaam aan boord.",
+        "De [matrozen|zeelieden|zeelui] hesen langzaam de zware ketting aan boord.",
+        "Langzaam hesen de [matrozen|zeelieden|zeelui] de zware ketting aan boord."
+      ],
+      "tips": {
+        "en-nl": "“Hesen” is the past of “hijsen”. How comes before where: first “langzaam”, then “aan boord”."
+      }
+    },
+    {
+      "id": "s8",
+      "en": [
+        "The ship [sank|went down] in the storm, but [nobody|no one] drowned.",
+        "The ship [sank|went down] during the storm, but [nobody|no one] drowned."
+      ],
+      "nl": [
+        "Het schip [zonk|verging] [in|tijdens] de storm, maar [niemand verdronk|er verdronk niemand|niemand is verdronken|er is niemand verdronken].",
+        "Het schip is [in|tijdens] de storm [gezonken|vergaan], maar [niemand is verdronken|er is niemand verdronken|niemand verdronk|er verdronk niemand]."
+      ]
+    },
+    {
+      "id": "s9",
+      "en": [
+        "That night, the ship sailed to the [harbour|port] at [full|top] speed.",
+        "That night, the ship sailed [towards|into] the [harbour|port] at [full|top] speed."
+      ],
+      "nl": [
+        "Het schip voer die nacht [in volle vaart|met volle vaart|op volle snelheid|met volle snelheid|op topsnelheid] naar de haven.",
+        "Die nacht voer het schip [in volle vaart|met volle vaart|op volle snelheid|met volle snelheid|op topsnelheid] naar de haven."
+      ]
+    },
+    {
+      "id": "s10",
+      "en": [
+        "Although the sea was [wild|rough|fierce], the [journey|voyage|trip] ended well.",
+        "[Though|Even though] the sea was [wild|rough|fierce], the [journey|voyage|trip] ended well.",
+        "Although the sea was [wild|rough|fierce], the [journey|voyage|trip] [turned out|went] well."
+      ],
+      "nl": [
+        "Hoewel de zee [woest|wild|ruw] was, liep de [reis|tocht] goed af.",
+        "De [reis|tocht] liep goed af, hoewel de zee [woest|wild|ruw] was.",
+        "Ook al was de zee [woest|wild|ruw], de [reis|tocht] liep goed af.",
+        "Hoewel de zee [woest|wild|ruw] was, is de [reis|tocht] goed afgelopen."
+      ],
+      "tips": {
+        "en-nl": "“Aflopen” splits: “liep … af”. With “goed” it says that a story or a journey had a good end."
+      }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Captain Visser’s whaler had been on its way for a month. One evening, the young sailor Jan was standing high up in the mast. He saw a whale and called down. The harpooner quickly grabbed his harpoon, but suddenly the sea became wild. The helmsman sailed carefully through the storm for hours. Still, the ship sank near the coast that night. The men rowed to the beach together in a small boat. Nobody drowned. In the morning, the whale swam calmly past the beach. So the journey ended well, for the whale too.",
+      "nl": "De walvisvaarder van kapitein Visser was al een maand op weg. Op een avond stond de jonge matroos Jan hoog in de mast. Hij zag een walvis en riep omlaag. De harpoenier pakte snel zijn harpoen, maar plotseling werd de zee woest. De stuurman voer urenlang voorzichtig door de storm. Toch zonk het schip die nacht dicht bij de kust. De mannen roeiden samen in een kleine boot naar het strand. Niemand verdronk. De walvis zwom ’s ochtends rustig langs het strand. Zo liep de reis goed af, ook voor de walvis."
+    },
+    "question": {
+      "en": "How did the journey end for the men?",
+      "nl": "Hoe liep de reis af voor de mannen?"
+    },
+    "options": {
+      "en": [
+        "They reached the beach in a small boat",
+        "They came home with a whale",
+        "They drowned in the storm"
+      ],
+      "nl": [
+        "Ze bereikten het strand in een kleine boot",
+        "Ze kwamen thuis met een walvis",
+        "Ze verdronken in de storm"
+      ]
+    }
+  }
+}

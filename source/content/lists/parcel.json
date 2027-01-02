@@ -1,0 +1,99 @@
+{
+  "id": "parcel",
+  "kind": "full",
+  "level": "A2",
+  "topic": "shopping",
+  "channel": "email",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": { "en": "Where is my parcel?", "nl": "Waar blijft mijn pakket?" },
+  "can": { "en": "I can write to a shop about a parcel that has not come.", "nl": "Ik kan een winkel schrijven over een pakket dat niet is gekomen." },
+  "words": [
+    { "concept": "parcel", "pos": "noun", "en": "the parcel, the suit", "nl": "het pak" },
+    { "concept": "envelope", "pos": "noun", "en": "the envelope", "nl": "de envelop" },
+    { "concept": "stuff", "pos": "noun", "en": "the stuff", "nl": "het spul" },
+    { "concept": "size", "pos": "noun", "en": "the size", "nl": "de maat" },
+    { "concept": "receive", "pos": "verb", "en": "to receive", "nl": "ontvangen" },
+    { "concept": "open-openmaken", "pos": "verb", "en": "to open (a parcel)", "nl": "openmaken" },
+    { "concept": "disappoint", "pos": "verb", "en": "to disappoint", "nl": "teleurstellen" },
+    { "concept": "last-adjective", "pos": "adjective", "en": "last, previous", "nl": "vorig" },
+    { "concept": "all-right", "pos": "adjective", "en": "all right, in order", "nl": "in orde" },
+    { "concept": "instead-of", "pos": "preposition", "en": "instead of", "nl": "in plaats van" },
+    { "concept": "at-the-same-time", "pos": "adverb", "en": "at the same time", "nl": "tegelijk" },
+    { "concept": "appear", "pos": "verb", "en": "to appear", "nl": "verschijnen" },
+    { "concept": "with-that", "pos": "adverb", "en": "with that, in addition", "nl": "daarbij" },
+    { "concept": "in-that", "pos": "adverb", "en": "in that", "nl": "daarin" },
+    { "concept": "with-that-adverb", "pos": "adverb", "en": "with that", "nl": "daarmee" },
+    { "concept": "turn-out", "pos": "verb", "en": "to turn out", "nl": "blijken" },
+    { "concept": "full", "pos": "adjective", "en": "full", "nl": "vol" },
+    { "concept": "only", "pos": "adjective", "en": "only, single", "nl": "enkel" },
+    { "concept": "end", "pos": "noun", "en": "the end", "nl": "het einde" },
+    { "concept": "write-down", "pos": "verb", "en": "to write down", "nl": "opschrijven" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["Where is my [parcel|package]?", "Where has my [parcel|package] got to?"],
+      "nl": ["Waar [blijft|is] mijn [pakket|pakje]?"],
+      "tips": { "en-nl": "“Blijven” is “to stay”. Dutch asks “Waar blijft…?” about something that is late." }
+    },
+    {
+      "id": "s2",
+      "en": ["I have not [received|got|had] the [parcel|package] yet.", "I still have not [received|got|had] the [parcel|package]."],
+      "nl": ["Ik heb het [pakket|pakje] nog {steeds} niet [ontvangen|gekregen]."]
+    },
+    {
+      "id": "s3",
+      "en": ["[Can|Could] you help me with [that|it]?"],
+      "nl": ["[Kunt u|Kun je|Kan je|Kunnen jullie] [mij|me] [daarmee|daarbij] helpen?", "Zou [u|je] [mij|me] [daarmee|daarbij] kunnen helpen?"]
+    },
+    {
+      "id": "s4",
+      "en": ["[Someone|Somebody] {has} opened my [parcel|package]."],
+      "nl": ["Iemand heeft mijn [pakket|pakje] [opengemaakt|geopend|opengedaan].", "Er heeft iemand mijn [pakket|pakje] [opengemaakt|geopend|opengedaan]."]
+    },
+    {
+      "id": "s5",
+      "en": ["[Have I written|Have I put|Have I noted] down the wrong address?", "Did I [write|put|note] down the wrong address?"],
+      "nl": ["Heb ik [het verkeerde|een verkeerd|het foute] adres [opgeschreven|genoteerd]?"]
+    },
+    {
+      "id": "s6",
+      "en": ["[Could|Would|Can|Will] you send me a [bigger|larger] size?"],
+      "nl": ["[Zou u|Zou je|Zouden jullie] [mij|me] een grotere maat [kunnen|willen] [sturen|opsturen]?", "[Kunt u|Kun je|Kan je|Kunnen jullie|Wilt u|Wil je|Willen jullie] [mij|me] een grotere maat [sturen|opsturen]?"],
+      "tips": { "en-nl": "“Zou u…?” with “kunnen” is a polite “Could you…?”. “Kunt u…?” is polite too. The other verbs go to the end." }
+    },
+    {
+      "id": "s7",
+      "en": ["The trousers of the suit [turn out|prove] to be too small.", "The suit trousers [turn out|prove] to be too small.", "It turns out {that} the trousers of the suit are too small.", "It turns out {that} the suit trousers are too small."],
+      "nl": ["De broek van het [pak|kostuum] blijkt te klein te zijn.", "De broek van het [pak|kostuum] blijkt te klein.", "Het blijkt dat de broek van het [pak|kostuum] te klein is."],
+      "tips": { "en-nl": "“Het pak” can be a parcel, but here it is a suit. A parcel from a shop is usually “het pakket”." }
+    },
+    {
+      "id": "s8",
+      "en": ["The box was [full of|filled with] paper instead of [clothes|clothing]."],
+      "nl": ["De doos [zat vol|zat vol met|was vol met] papier in plaats van [kleding|kleren]."],
+      "tips": { "en-nl": "Dutch often uses “zitten” (to sit) for what is inside something. English says “was”." }
+    },
+    {
+      "id": "s9",
+      "en": ["I am disappointed because I have not [received|had|got] a single [answer|reply|response]."],
+      "nl": ["Ik ben teleurgesteld, want ik heb [geen enkel antwoord|geen enkele reactie] [ontvangen|gekregen].", "Ik ben teleurgesteld omdat ik [geen enkel antwoord|geen enkele reactie] [heb ontvangen|ontvangen heb|heb gekregen|gekregen heb]."],
+      "tips": { "en-nl": "“Geen enkel” is “not a single”. It is “geen enkele” before a “de” word." }
+    },
+    {
+      "id": "s10",
+      "en": ["[Could|Would|Can|Will] you send the [stuff|things] [before|by] the end of the week?"],
+      "nl": ["[Zou u|Zou je|Zouden jullie] de spullen voor het [einde|eind] van de week [kunnen|willen] [sturen|opsturen]?", "[Kunt u|Kun je|Kan je|Kunnen jullie|Wilt u|Wil je|Willen jullie] de spullen voor het [einde|eind] van de week [sturen|opsturen]?", "[Zou u|Zou je|Zouden jullie] de spullen kunnen sturen voor het einde van de week?", "[Kunt u|Kun je|Kan je|Kunnen jullie|Wilt u|Wil je|Willen jullie] de spullen sturen voor het einde van de week?"]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Dear Mr Visser, Last month I ordered a suit and a tie at the same time. Yesterday I received an envelope, but in it there was only the tie. On your website only the words “on its way” appear. Is everything all right with my suit? It is taking a very long time, and in addition I need the suit on Saturday. Could you tell me when it is coming? Kind regards, Mohammed Bakker",
+      "nl": "Beste meneer Visser, Vorige maand heb ik tegelijk een pak en een das besteld. Gisteren heb ik een envelop ontvangen, maar daarin zat alleen de das. Op uw website verschijnt alleen het woord “onderweg”. Is alles in orde met mijn pak? Het duurt erg lang, en daarbij heb ik het pak zaterdag nodig. Zou u mij kunnen vertellen wanneer het komt? Met vriendelijke groet, Mohammed Bakker"
+    },
+    "question": { "en": "What was in the envelope?", "nl": "Wat zat er in de envelop?" },
+    "options": { "en": ["A tie", "A suit", "A letter"], "nl": ["Een das", "Een pak", "Een brief"] }
+  }
+}

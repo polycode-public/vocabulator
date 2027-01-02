@@ -1,0 +1,830 @@
+{
+ "list": "carriage",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "tales",
+  "channel": "stories",
+  "title": {
+   "en": "By carriage through the night",
+   "nl": "Met de koets door de nacht"
+  },
+  "can": {
+   "en": "I can follow a story about a journey in the old days.",
+   "nl": "Ik kan een verhaal over een reis van vroeger volgen."
+  },
+  "grammar": "“Terwijl” and “totdat”, and verbs of moving in the past.",
+  "words": [
+   {
+    "concept": "carriage-noun",
+    "pos": "noun",
+    "en": "the carriage (old word)",
+    "nl": "het rijtuig"
+   },
+   {
+    "concept": "coachman",
+    "pos": "noun",
+    "en": "the coachman",
+    "nl": "de koetsier"
+   },
+   {
+    "concept": "cart",
+    "pos": "noun",
+    "en": "the cart",
+    "nl": "de kar"
+   },
+   {
+    "concept": "wagon",
+    "pos": "noun",
+    "en": "the wagon, the car",
+    "nl": "de wagen"
+   },
+   {
+    "concept": "sledge",
+    "pos": "noun",
+    "en": "the sledge",
+    "nl": "de slee"
+   },
+   {
+    "concept": "whip",
+    "pos": "noun",
+    "en": "the whip",
+    "nl": "de zweep"
+   },
+   {
+    "concept": "watchman",
+    "pos": "noun",
+    "en": "the watchman",
+    "nl": "de wachter"
+   },
+   {
+    "concept": "ten-cent-coin",
+    "pos": "noun",
+    "en": "the ten-cent coin",
+    "nl": "het dubbeltje"
+   },
+   {
+    "concept": "shilling",
+    "pos": "noun",
+    "en": "the shilling",
+    "nl": "de shilling"
+   },
+   {
+    "concept": "draught",
+    "pos": "noun",
+    "en": "the draught, the appetite",
+    "nl": "de trek"
+   },
+   {
+    "concept": "fall-noun",
+    "pos": "noun",
+    "en": "the fall, the trap",
+    "nl": "de val"
+   },
+   {
+    "concept": "blow-klap",
+    "pos": "noun",
+    "en": "the blow, the bang",
+    "nl": "de klap"
+   },
+   {
+    "concept": "gallows",
+    "pos": "noun",
+    "en": "the gallows",
+    "nl": "de galg"
+   },
+   {
+    "concept": "drag",
+    "pos": "verb",
+    "en": "to drag",
+    "nl": "slepen"
+   },
+   {
+    "concept": "run-fast",
+    "pos": "verb",
+    "en": "to run fast",
+    "nl": "hollen"
+   },
+   {
+    "concept": "stamp",
+    "pos": "verb",
+    "en": "to stamp",
+    "nl": "stampen"
+   },
+   {
+    "concept": "walk-up",
+    "pos": "verb",
+    "en": "to walk up (to)",
+    "nl": "aanlopen"
+   },
+   {
+    "concept": "push-dringen",
+    "pos": "verb",
+    "en": "to push, to be urgent",
+    "nl": "dringen"
+   },
+   {
+    "concept": "lame",
+    "pos": "adjective",
+    "en": "lame",
+    "nl": "kreupel"
+   },
+   {
+    "concept": "towards-adverb",
+    "pos": "adverb",
+    "en": "towards",
+    "nl": "tegemoet"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 101126,
+   "seconds": 677,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28715,
+   "seconds": 260,
+   "prompt": 4,
+   "with": [
+    "sadnews",
+    "monastery"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29623,
+   "seconds": 265,
+   "prompt": 4,
+   "with": [
+    "sadnews",
+    "monastery"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 80412,
+   "seconds": 831,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 10600,
+   "seconds": 135,
+   "prompt": 4,
+   "with": [
+    "sadnews",
+    "dream",
+    "war",
+    "relatives",
+    "monastery",
+    "hallway",
+    "trouble",
+    "tears"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 10720,
+   "seconds": 136,
+   "prompt": 4,
+   "with": [
+    "sadnews",
+    "dream",
+    "war",
+    "relatives",
+    "monastery",
+    "hallway",
+    "trouble",
+    "tears"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 88699,
+   "seconds": 1101,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 5566,
+   "seconds": 91,
+   "prompt": 4,
+   "with": [
+    "caliph",
+    "sadnews",
+    "relatives",
+    "tears",
+    "dream",
+    "war",
+    "marsh",
+    "vampire"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 5724,
+   "seconds": 92,
+   "prompt": 4,
+   "with": [
+    "caliph",
+    "sadnews",
+    "relatives",
+    "tears",
+    "dream",
+    "war",
+    "marsh",
+    "vampire"
+   ]
+  }
+ ],
+ "items": {
+  "w:carriage-noun": {
+   "tries": [
+    {
+     "hash": "c48e4f34d3480561",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:coachman": {
+   "tries": [
+    {
+     "hash": "d4cd9ac07c4890f8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:cart": {
+   "tries": [
+    {
+     "hash": "b6b89ccb7c456cd6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:wagon": {
+   "tries": [
+    {
+     "hash": "e4adfb05e71dc157",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sledge": {
+   "tries": [
+    {
+     "hash": "85c128a5aac5f5ea",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:whip": {
+   "tries": [
+    {
+     "hash": "559b720083b86023",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:watchman": {
+   "tries": [
+    {
+     "hash": "f66931dbab992b98",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:ten-cent-coin": {
+   "tries": [
+    {
+     "hash": "9dff0c40a813fbfb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:shilling": {
+   "tries": [
+    {
+     "hash": "d979df931200c5b7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:draught": {
+   "tries": [
+    {
+     "hash": "24c22d7b1199d5a9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“The draught” as the first meaning of “de trek” is misleading (a cold draught is “tocht”); the meaning to give is “the appetite” (“trek hebben”, to feel hungry)."
+      },
+      "b": {
+       "marks": "yynyn",
+       "reason": "“the draught” as first meaning of “de trek” misleads (a draught is normally “de tocht”); it must lead with “the appetite”, as in “trek hebben”."
+      }
+     }
+    },
+    {
+     "hash": "017af5a2858cffaa",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yynyn",
+       "reason": "“the draught” is misleading: a draught in British English is normally “tocht”, and “trek” has that sense only for a chimney or stove. It should be “the appetite” alone."
+      }
+     }
+    },
+    {
+     "hash": "d967364e0e80aabe",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:fall-noun": {
+   "tries": [
+    {
+     "hash": "48221b08d76c77ee",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:blow-klap": {
+   "tries": [
+    {
+     "hash": "a5b9b8b35c302b99",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:gallows": {
+   "tries": [
+    {
+     "hash": "f1569edc2e6ccd3b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:drag": {
+   "tries": [
+    {
+     "hash": "73118eb6c325970e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:run-fast": {
+   "tries": [
+    {
+     "hash": "b5fa2b166c669a68",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:stamp": {
+   "tries": [
+    {
+     "hash": "731035f5f0958bf9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:walk-up": {
+   "tries": [
+    {
+     "hash": "eaa73f3efc8d55a9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:push-dringen": {
+   "tries": [
+    {
+     "hash": "0c0b350bc692c36a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:lame": {
+   "tries": [
+    {
+     "hash": "758360629f4c1a89",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:towards-adverb": {
+   "tries": [
+    {
+     "hash": "92abdf1f5f069813",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "0e235df6cb2e82d7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "6190f6d3761dec47",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "6128abc7a8865575",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The English answers lack “sleigh” (“in/on the sleigh”, “by sleigh”), which many British speakers give first for a “slee” ridden in through snow."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "e4e2c41318eb9c0b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "f835bfe6e8b40879",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "e4b59a4ce077c744",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "01525231a7c77854",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "776699622914fe39",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The accepted patterns allow unnatural English such as “I heard a hard bang / hard thud” and “a loud blow”; “hard” and “blow” must go."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "Accepted “a loud blow” and “a hard bang” are not natural English: a blow is not a sound. Remove “blow” and “hard”, keeping “a loud bang/crash/thud”."
+      }
+     }
+    },
+    {
+     "hash": "29809a7dcb8760a9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "b0008054805968e4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "5ddcd7bba231ee90",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "8ed09854c7c4ebd4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "009897e354e2ddeb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "w:draught",
+   "life": 1,
+   "text": "A word (noun). Level A2, channel stories.\nDutch: de trek\nEnglish: the appetite, the draught",
+   "reasons": [
+    "“the draught” is misleading: a draught in British English is normally “tocht”, and “trek” has that sense only for a chimney or stove. It should be “the appetite” alone."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,792 @@
+{
+ "list": "bignumbers",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "shopping",
+  "channel": "speech",
+  "title": {
+   "en": "Big numbers",
+   "nl": "Grote getallen"
+  },
+  "can": {
+   "en": "I can count above forty and talk about prices and amounts.",
+   "nl": "Ik kan verder tellen dan veertig en praten over prijzen en hoeveelheden."
+  },
+  "grammar": "The order of the numbers: “vijfenveertig” is “five and forty”.",
+  "words": [
+   {
+    "concept": "forty",
+    "pos": "numeral",
+    "en": "forty",
+    "nl": "veertig"
+   },
+   {
+    "concept": "fifty",
+    "pos": "numeral",
+    "en": "fifty",
+    "nl": "vijftig"
+   },
+   {
+    "concept": "sixty",
+    "pos": "numeral",
+    "en": "sixty",
+    "nl": "zestig"
+   },
+   {
+    "concept": "seventy",
+    "pos": "numeral",
+    "en": "seventy",
+    "nl": "zeventig"
+   },
+   {
+    "concept": "eighty",
+    "pos": "numeral",
+    "en": "eighty",
+    "nl": "tachtig"
+   },
+   {
+    "concept": "ninety",
+    "pos": "numeral",
+    "en": "ninety",
+    "nl": "negentig"
+   },
+   {
+    "concept": "hundred",
+    "pos": "numeral",
+    "en": "a hundred",
+    "nl": "honderd"
+   },
+   {
+    "concept": "thousand",
+    "pos": "numeral",
+    "en": "a thousand",
+    "nl": "duizend"
+   },
+   {
+    "concept": "million",
+    "pos": "numeral",
+    "en": "a million",
+    "nl": "miljoen"
+   },
+   {
+    "concept": "whole-lot-of",
+    "pos": "determiner",
+    "en": "a whole lot of",
+    "nl": "een heleboel"
+   },
+   {
+    "concept": "one-and-a-half",
+    "pos": "numeral",
+    "en": "one and a half",
+    "nl": "anderhalf"
+   },
+   {
+    "concept": "half",
+    "pos": "noun",
+    "en": "the half",
+    "nl": "de helft"
+   },
+   {
+    "concept": "half-adjective",
+    "pos": "adjective",
+    "en": "half",
+    "nl": "half"
+   },
+   {
+    "concept": "cent",
+    "pos": "noun",
+    "en": "the cent",
+    "nl": "de cent"
+   },
+   {
+    "concept": "per-cent",
+    "pos": "noun",
+    "en": "the per cent",
+    "nl": "het procent"
+   },
+   {
+    "concept": "gram",
+    "pos": "noun",
+    "en": "the gram",
+    "nl": "de gram"
+   },
+   {
+    "concept": "pound",
+    "pos": "noun",
+    "en": "the pound (500 grams)",
+    "nl": "het pond"
+   },
+   {
+    "concept": "litre",
+    "pos": "noun",
+    "en": "the litre",
+    "nl": "de liter"
+   },
+   {
+    "concept": "metre",
+    "pos": "noun",
+    "en": "the metre",
+    "nl": "de meter"
+   },
+   {
+    "concept": "count",
+    "pos": "verb",
+    "en": "to count",
+    "nl": "tellen"
+   },
+   {
+    "concept": "free",
+    "pos": "adjective",
+    "en": "free (of charge)",
+    "nl": "gratis"
+   },
+   {
+    "concept": "cheap",
+    "pos": "adjective",
+    "en": "cheap",
+    "nl": "goedkoop"
+   },
+   {
+    "concept": "less-than",
+    "pos": "adverb",
+    "en": "less than",
+    "nl": "minder dan"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "opus",
+  "judge": "sonnet"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "opus",
+   "tokens": 99824,
+   "seconds": 95,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 30714,
+   "seconds": 21,
+   "prompt": 4,
+   "with": [
+    "colours",
+    "seasons"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 31024,
+   "seconds": 20,
+   "prompt": 4,
+   "with": [
+    "colours",
+    "seasons"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 5370,
+   "seconds": 3,
+   "prompt": 4,
+   "with": [
+    "visit",
+    "colours",
+    "yesterday",
+    "seasons",
+    "backhome"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 5432,
+   "seconds": 4,
+   "prompt": 4,
+   "with": [
+    "visit",
+    "colours",
+    "yesterday",
+    "seasons",
+    "backhome"
+   ]
+  }
+ ],
+ "items": {
+  "w:forty": {
+   "tries": [
+    {
+     "hash": "a37e571444051016",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:fifty": {
+   "tries": [
+    {
+     "hash": "4d84401a2438f0eb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sixty": {
+   "tries": [
+    {
+     "hash": "f22885a4ee686d0b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:seventy": {
+   "tries": [
+    {
+     "hash": "40072dc3b7798382",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:eighty": {
+   "tries": [
+    {
+     "hash": "e5f22490adf3a82e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:ninety": {
+   "tries": [
+    {
+     "hash": "37e1b77d02e3267b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:hundred": {
+   "tries": [
+    {
+     "hash": "94805d80d7c5fb0e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:thousand": {
+   "tries": [
+    {
+     "hash": "1267a7e187b9b083",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:million": {
+   "tries": [
+    {
+     "hash": "dde2abd632367407",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:whole-lot-of": {
+   "tries": [
+    {
+     "hash": "46ec2508852e364b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:one-and-a-half": {
+   "tries": [
+    {
+     "hash": "1f411cf1d422c14a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:half": {
+   "tries": [
+    {
+     "hash": "e10831989a4d147d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:half-adjective": {
+   "tries": [
+    {
+     "hash": "25d14e9774ec0ec8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:cent": {
+   "tries": [
+    {
+     "hash": "92d485c1fdb2fcd4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:per-cent": {
+   "tries": [
+    {
+     "hash": "e0d33ddd1c9718f4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:gram": {
+   "tries": [
+    {
+     "hash": "b6be443f6670a67c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "nyyyy",
+       "reason": "“de gram” must be “het gram” for the unit of weight."
+      },
+      "b": {
+       "marks": "nyyyy",
+       "reason": "“De gram” must be “het gram” for the unit of weight (“de gram” is the word for anger, as in “zijn gram halen”)."
+      }
+     }
+    },
+    {
+     "hash": "edb6c095d20a8d09",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:pound": {
+   "tries": [
+    {
+     "hash": "ff9fa687c7280b02",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:litre": {
+   "tries": [
+    {
+     "hash": "f368f3dd40f96526",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:metre": {
+   "tries": [
+    {
+     "hash": "9ded5ea6ceff2603",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:count": {
+   "tries": [
+    {
+     "hash": "cb5e2f0ac970f2d9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:free": {
+   "tries": [
+    {
+     "hash": "36bb493ca914a0e1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:cheap": {
+   "tries": [
+    {
+     "hash": "64a5a14beea65496",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:less-than": {
+   "tries": [
+    {
+     "hash": "5e8d0c7680613d43",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "c33e1cc63b93ecb0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "25e66e03fa2ca499",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "634c88aeb1e79fde",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "c31f52c4746a1691",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "8290d9dc45008bc8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "434716af9ff1a744",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "2c88a4891b4d67bd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "0d7deb1222f58aa0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "7d361e4810b38da7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "c27e3459ab4a3584",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "33f3e9fc6f6dff32",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

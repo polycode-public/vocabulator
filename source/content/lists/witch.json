@@ -1,0 +1,103 @@
+{
+  "id": "witch",
+  "kind": "full",
+  "level": "A2",
+  "topic": "tales",
+  "channel": "stories",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": { "en": "The witch in the tower", "nl": "De heks in de toren" },
+  "can": {
+    "en": "I can read a fairy tale and say who is good and who is bad.",
+    "nl": "Ik kan een sprookje lezen en zeggen wie goed is en wie slecht."
+  },
+  "words": [
+    { "concept": "fairy-tale", "pos": "noun", "en": "the fairy tale", "nl": "het sprookje" },
+    { "concept": "witch", "pos": "noun", "en": "the witch", "nl": "de heks" },
+    { "concept": "gnome", "pos": "noun", "en": "the gnome", "nl": "de kabouter" },
+    { "concept": "giant", "pos": "noun", "en": "the giant", "nl": "de reus" },
+    { "concept": "ghost", "pos": "noun", "en": "the ghost", "nl": "het spook" },
+    { "concept": "monster", "pos": "noun", "en": "the monster", "nl": "het monster" },
+    { "concept": "ball", "pos": "noun", "en": "the ball, the globe", "nl": "de bol" },
+    { "concept": "cat-noun", "pos": "noun", "en": "the (female) cat", "nl": "de poes" },
+    { "concept": "rabbit-hole", "pos": "noun", "en": "the rabbit hole", "nl": "het konijnenhol" },
+    { "concept": "veil", "pos": "noun", "en": "the veil", "nl": "de sluier" },
+    { "concept": "float", "pos": "verb", "en": "to float (in the air)", "nl": "zweven" },
+    { "concept": "touch", "pos": "verb", "en": "to touch", "nl": "aanraken" },
+    { "concept": "revenge", "pos": "noun", "en": "the revenge", "nl": "de wraak" },
+    { "concept": "once", "pos": "adverb", "en": "once", "nl": "eens" },
+    { "concept": "wide-adjective", "pos": "adjective", "en": "wide", "nl": "wijd" },
+    { "concept": "sleep-noun", "pos": "noun", "en": "the sleep", "nl": "de slaap" },
+    { "concept": "ugly", "pos": "adjective", "en": "ugly", "nl": "lelijk" },
+    { "concept": "creepy", "pos": "adjective", "en": "creepy", "nl": "griezelig" },
+    { "concept": "around-him", "pos": "adverb", "en": "around him, around her", "nl": "om zich heen" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["[Once upon a time|Once|Long ago] there was an ugly witch in a tower.", "There [was once|once was] an ugly witch in a tower."],
+      "nl": ["Er was [eens|ooit] een lelijke heks in een toren.", "[Lang geleden|Ooit] was er een lelijke heks in een toren."],
+      "tips": { "en-nl": "A Dutch fairy tale starts with “Er was eens”. The one word “eens” does the work of “once upon a time”, and the verbs after it are in the past tense." }
+    },
+    {
+      "id": "s2",
+      "en": ["[Once upon a time|Once|Long ago] there were three giants.", "There [were once|once were] three giants."],
+      "nl": ["Er waren [eens|ooit] drie reuzen.", "[Lang geleden|Ooit] waren er drie reuzen."],
+      "tips": { "en-nl": "For more than one, “was” becomes “waren”. The “s” of “reus” becomes a “z” in “reuzen”." }
+    },
+    {
+      "id": "s3",
+      "en": ["Yesterday I read a [creepy|scary|spooky|eerie] [fairy tale|fairytale|fairy story].", "I read a [creepy|scary|spooky|eerie] [fairy tale|fairytale|fairy story] yesterday."],
+      "nl": ["[Gisteren las ik|Ik las gisteren] een [griezelig|eng] sprookje.", "[Gisteren heb ik|Ik heb gisteren] een [griezelig|eng] sprookje gelezen."]
+    },
+    {
+      "id": "s4",
+      "en": ["The gnome is good, but the witch is [bad|evil|wicked]."],
+      "nl": ["De kabouter is goed, maar de heks is [slecht|kwaadaardig|gemeen]."]
+    },
+    {
+      "id": "s5",
+      "en": ["The witch's [cat|pussycat] [lived|was living] in a [rabbit hole|rabbit burrow|rabbit's hole].", "The [cat|pussycat] of the witch [lived|was living] in a [rabbit hole|rabbit burrow|rabbit's hole]."],
+      "nl": ["De [poes|kat] van de heks [woonde|leefde] in een konijnenhol."]
+    },
+    {
+      "id": "s6",
+      "en": ["The monster looked [around|round] angrily.", "The monster looked [around|round] [him|it|her|himself|itself] angrily.", "The monster looked angrily [around|round] {him|it|her|himself|itself}."],
+      "nl": ["Het monster keek [boos|kwaad] [om zich heen|rond|in het rond].", "[Boos|Kwaad] keek het monster [om zich heen|rond|in het rond]."],
+      "tips": { "en-nl": "“Around” is in two parts here, “om” and “heen”. Between them, “zich” points back to the monster." }
+    },
+    {
+      "id": "s7",
+      "en": ["The princess [fell|sank|went] into a deep sleep."],
+      "nl": ["De prinses [viel|zonk|raakte] in een diepe slaap."]
+    },
+    {
+      "id": "s8",
+      "en": ["A ghost [with|in] a white veil [floated|was floating|drifted|glided] through the tower.", "There was a ghost [with|in] a white veil floating through the tower."],
+      "nl": ["Een [spook|geest] met een witte sluier zweefde door de toren.", "Er zweefde een [spook|geest] met een witte sluier door de toren.", "Door de toren zweefde een [spook|geest] met een witte sluier."]
+    },
+    {
+      "id": "s9",
+      "en": ["[Nobody|No one] [was allowed to|was permitted to|could] touch the [crystal|glass] [ball|globe|sphere]."],
+      "nl": ["Niemand mocht de [glazen|kristallen] bol aanraken.", "Niemand mocht aan de [glazen|kristallen] bol [komen|zitten]."],
+      "tips": { "en-nl": "“Mocht” is the past tense of “mogen”. This one word says “was allowed to”, and the second verb stands at the end." }
+    },
+    {
+      "id": "s10",
+      "en": ["The witch wanted to [take|get|have] {her} [revenge|vengeance] on the princess.", "The witch wanted {her} [revenge|vengeance] on the princess.", "The witch wanted to [avenge|revenge] herself on the princess."],
+      "nl": ["De heks [wilde|wou] wraak nemen op de prinses.", "De heks [wilde|wou] op de prinses wraak nemen.", "De heks [wilde|wou] zich wreken op de prinses.", "De heks [wilde|wou] zich op de prinses wreken."]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Once upon a time there was a princess with a white veil. An ugly witch locked her up in a tower. One night the door was wide open. The princess looked around her and saw a giant. He was big and creepy, and she was afraid. But the giant smiled. “I touched the crystal ball,” he said. “Now the witch is in a deep sleep. Run to the forest!” And so the princess was free.",
+      "nl": "Er was eens een prinses met een witte sluier. Een lelijke heks sloot haar op in een toren. Op een nacht stond de deur wijd open. De prinses keek om zich heen en zag een reus. Hij was groot en griezelig, en ze was bang. Maar de reus glimlachte. “Ik heb de glazen bol aangeraakt”, zei hij. “Nu is de heks in een diepe slaap. Ren naar het bos!” En zo was de prinses vrij."
+    },
+    "question": { "en": "Who helped the princess?", "nl": "Wie hielp de prinses?" },
+    "options": {
+      "en": ["The giant", "The witch", "A gnome"],
+      "nl": ["De reus", "De heks", "Een kabouter"]
+    }
+  }
+}

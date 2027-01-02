@@ -1,0 +1,858 @@
+{
+ "list": "weather",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "nature",
+  "channel": "news",
+  "title": {
+   "en": "The weather forecast",
+   "nl": "Het weerbericht"
+  },
+  "can": {
+   "en": "I can understand the weather forecast and say what to wear.",
+   "nl": "Ik kan het weerbericht begrijpen en zeggen wat je aan moet doen."
+  },
+  "grammar": "“Het” for the weather, and “gaan” and “worden” for what comes.",
+  "words": [
+   {
+    "concept": "rain-noun",
+    "pos": "noun",
+    "en": "the rain",
+    "nl": "de regen"
+   },
+   {
+    "concept": "wind",
+    "pos": "noun",
+    "en": "the wind",
+    "nl": "de wind"
+   },
+   {
+    "concept": "storm",
+    "pos": "noun",
+    "en": "the storm",
+    "nl": "de storm"
+   },
+   {
+    "concept": "snow",
+    "pos": "noun",
+    "en": "the snow",
+    "nl": "de sneeuw"
+   },
+   {
+    "concept": "fog",
+    "pos": "noun",
+    "en": "the fog",
+    "nl": "de mist"
+   },
+   {
+    "concept": "cloud",
+    "pos": "noun",
+    "en": "the cloud",
+    "nl": "de wolk"
+   },
+   {
+    "concept": "air",
+    "pos": "noun",
+    "en": "the air, the sky",
+    "nl": "de lucht"
+   },
+   {
+    "concept": "cold-noun",
+    "pos": "noun",
+    "en": "the cold",
+    "nl": "de kou"
+   },
+   {
+    "concept": "warmth",
+    "pos": "noun",
+    "en": "the warmth",
+    "nl": "de warmte"
+   },
+   {
+    "concept": "east",
+    "pos": "noun",
+    "en": "the east",
+    "nl": "het oosten"
+   },
+   {
+    "concept": "midnight",
+    "pos": "noun",
+    "en": "the midnight",
+    "nl": "de middernacht"
+   },
+   {
+    "concept": "snow-verb",
+    "pos": "verb",
+    "en": "to snow",
+    "nl": "sneeuwen"
+   },
+   {
+    "concept": "be-stormy",
+    "pos": "verb",
+    "en": "to be stormy, to blow a gale",
+    "nl": "stormen"
+   },
+   {
+    "concept": "come-up",
+    "pos": "verb",
+    "en": "to come up, to rise",
+    "nl": "opkomen"
+   },
+   {
+    "concept": "wet",
+    "pos": "adjective",
+    "en": "wet",
+    "nl": "nat"
+   },
+   {
+    "concept": "clear-adjective",
+    "pos": "adjective",
+    "en": "clear, bright",
+    "nl": "helder"
+   },
+   {
+    "concept": "ice-cold",
+    "pos": "adjective",
+    "en": "ice-cold",
+    "nl": "ijskoud"
+   },
+   {
+    "concept": "suddenly",
+    "pos": "adjective",
+    "en": "suddenly",
+    "nl": "plotseling"
+   },
+   {
+    "concept": "now-and-then",
+    "pos": "adverb",
+    "en": "now and then",
+    "nl": "af en toe"
+   },
+   {
+    "concept": "meanwhile",
+    "pos": "adverb",
+    "en": "meanwhile",
+    "nl": "intussen"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "opus",
+  "judge": "sonnet"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "opus",
+   "tokens": 101795,
+   "seconds": 88,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 30282,
+   "seconds": 23,
+   "prompt": 4,
+   "with": [
+    "theft",
+    "dinner",
+    "doctor",
+    "kitchen"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 30823,
+   "seconds": 26,
+   "prompt": 4,
+   "with": [
+    "theft",
+    "dinner",
+    "doctor",
+    "kitchen"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 4738,
+   "seconds": 5,
+   "prompt": 4,
+   "with": [
+    "faces",
+    "newhome",
+    "schoolletter",
+    "lost",
+    "theft",
+    "dinner",
+    "jobsearch",
+    "myself",
+    "doctor"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 4709,
+   "seconds": 4,
+   "prompt": 4,
+   "with": [
+    "faces",
+    "newhome",
+    "schoolletter",
+    "lost",
+    "theft",
+    "dinner",
+    "jobsearch",
+    "myself",
+    "doctor"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 8713,
+   "seconds": 5,
+   "prompt": 4,
+   "with": [
+    "faces",
+    "newhome",
+    "schoolletter",
+    "lost",
+    "jobsearch",
+    "dinner"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 8778,
+   "seconds": 5,
+   "prompt": 4,
+   "with": [
+    "faces",
+    "newhome",
+    "schoolletter",
+    "lost",
+    "jobsearch",
+    "dinner"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 12736,
+   "seconds": 5,
+   "prompt": 4,
+   "with": [
+    "dinner",
+    "faces",
+    "newhome",
+    "lost"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 12845,
+   "seconds": 6,
+   "prompt": 4,
+   "with": [
+    "dinner",
+    "faces",
+    "newhome",
+    "lost"
+   ]
+  }
+ ],
+ "items": {
+  "w:rain-noun": {
+   "tries": [
+    {
+     "hash": "416767716e333aa1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:wind": {
+   "tries": [
+    {
+     "hash": "5749058b024ab9ff",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:storm": {
+   "tries": [
+    {
+     "hash": "bb6f36b9b32d5fbc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:snow": {
+   "tries": [
+    {
+     "hash": "dafe70b58a9fdf7e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:fog": {
+   "tries": [
+    {
+     "hash": "cf292c0f6faf3e35",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:cloud": {
+   "tries": [
+    {
+     "hash": "35a9120f3abc7b37",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:air": {
+   "tries": [
+    {
+     "hash": "bdf98d695b8adbb0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:cold-noun": {
+   "tries": [
+    {
+     "hash": "8e582f1599ad3ae2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:warmth": {
+   "tries": [
+    {
+     "hash": "bea3df7c21f89671",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:east": {
+   "tries": [
+    {
+     "hash": "96dd75409ce49871",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:midnight": {
+   "tries": [
+    {
+     "hash": "a34fd6ef75d368b5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "nyyyn",
+       "reason": "“the midnight” is wrong English: it must be “midnight”, with no article."
+      }
+     }
+    },
+    {
+     "hash": "ff1b943dbdbfe855",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:snow-verb": {
+   "tries": [
+    {
+     "hash": "af8609c4636e4911",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:be-stormy": {
+   "tries": [
+    {
+     "hash": "29ec6807a33ba0c7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:come-up": {
+   "tries": [
+    {
+     "hash": "68e875c59e61ef24",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:wet": {
+   "tries": [
+    {
+     "hash": "0da1bf18f4b6cbb7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:clear-adjective": {
+   "tries": [
+    {
+     "hash": "4ffe67718f815695",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:ice-cold": {
+   "tries": [
+    {
+     "hash": "bdfac45d7575d007",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:suddenly": {
+   "tries": [
+    {
+     "hash": "a494cc94ea44821c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:now-and-then": {
+   "tries": [
+    {
+     "hash": "e8435186f87801d4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:meanwhile": {
+   "tries": [
+    {
+     "hash": "3838bad3eafda641",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "e52a443a70470795",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "ecf1f6574b3ede36",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The natural “Er zal af en toe wat regen vallen” for “There will be some rain now and then” is missing: the last pattern lacks {wat}."
+      }
+     }
+    },
+    {
+     "hash": "88630cef340925e8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "Dutch accepts “Soms”, but no English answer has “sometimes” (e.g. “Sometimes there will be some rain”); “Soms regent het” / “Het regent soms” are also missing."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The Dutch accepts “soms” but the English lacks “sometimes”; also the common “Soms regent het” / “Het regent soms” are missing."
+      }
+     }
+    },
+    {
+     "hash": "8219bb90d8f58d81",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The subject-first form with “ophouden” is missing: “De regen houdt af en toe/soms {even} op”."
+      },
+      "b": {
+       "marks": "yynyn",
+       "reason": "Dutch “even” has no English: “for a bit / for a moment / briefly” is not accepted. “De regen houdt [af en toe] {even} op” is also missing."
+      }
+     }
+    },
+    {
+     "hash": "585aa99496b49a4b",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "c1b01c4a352fa0e0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "6842a0f6f4ee5cd4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "nyyyn",
+       "reason": "“De zon komt om acht uur op morgen” is wrong word order: “morgen” cannot follow the particle “op”; it must be “De zon komt morgen om acht uur op”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The accepted “De zon komt om acht uur op morgen” has unnatural word order for news; “morgen” must come before “op” (“De zon komt om acht uur morgen op” or “morgen om acht uur op”)."
+      }
+     }
+    },
+    {
+     "hash": "34855a36172a9331",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "748e417a96f4fa0e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "106831abadee78a0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "dbdf56b20832e5ee",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "ba74c2303faf6cd2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "135c5d1b133ef4fc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "fdd79ef3c84f6dc9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "a8eb3d27466b854d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "s2",
+   "life": 1,
+   "text": "A sentence pair. Level A2, channel news.\nDutch:\n  - Af en toe [valt|is|komt] er {wat} regen.\n  - Er [valt|is|komt] af en toe {wat} regen.\n  - [Nu en dan|Zo nu en dan|Soms] [valt|is|komt] er {wat} regen.\n  - Er [valt|is] [nu en dan|zo nu en dan|soms] regen.\n  - Af en toe [regent het|gaat het regenen|zal het regenen|zal er regen vallen|zal er regen zijn].\n  - Het regent af en toe.\n  - Het [zal|gaat] af en toe regenen.\n  - Er zal af en toe {wat} regen [vallen|zijn].\nEnglish:\n  - There [will be|is going to be|is] {some} rain [now and then|occasionally|from time to time|now and again].\n  - [Rain|Some rain] [will fall|falls] [now and then|occasionally|from time to time].\n  - It [will rain|is going to rain|rains] [now and then|occasionally|from time to time].\nTip for the learner: In Dutch, rain “falls”: “er valt regen”. The word “er” does the work of “there”.",
+   "reasons": [
+    "Dutch accepts “Soms”, but no English answer has “sometimes” (e.g. “Sometimes there will be some rain”); “Soms regent het” / “Het regent soms” are also missing.",
+    "The Dutch accepts “soms” but the English lacks “sometimes”; also the common “Soms regent het” / “Het regent soms” are missing."
+   ]
+  }
+ ]
+}

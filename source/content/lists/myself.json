@@ -1,0 +1,286 @@
+{
+  "id": "myself",
+  "kind": "full",
+  "level": "A2",
+  "topic": "meeting",
+  "channel": "speech",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "Sorry, my mistake",
+    "nl": "Sorry, mijn fout"
+  },
+  "can": {
+    "en": "I can say sorry, and talk about what I do and how I feel.",
+    "nl": "Ik kan sorry zeggen en vertellen wat ik doe en hoe ik me voel."
+  },
+  "words": [
+    {
+      "concept": "be-wrong",
+      "pos": "verb",
+      "en": "to be wrong, to make a mistake",
+      "nl": "vergissen"
+    },
+    {
+      "concept": "remember",
+      "pos": "verb",
+      "en": "to remember (with “zich”), to remind",
+      "nl": "herinneren"
+    },
+    {
+      "concept": "be-ashamed",
+      "pos": "verb",
+      "en": "to be ashamed",
+      "nl": "schamen"
+    },
+    {
+      "concept": "feel",
+      "pos": "verb",
+      "en": "to feel",
+      "nl": "voelen"
+    },
+    {
+      "concept": "be-bored",
+      "pos": "verb",
+      "en": "to be bored (with “zich”), to bore",
+      "nl": "vervelen"
+    },
+    {
+      "concept": "relax",
+      "pos": "verb",
+      "en": "to relax",
+      "nl": "ontspannen"
+    },
+    {
+      "concept": "interfere",
+      "pos": "verb",
+      "en": "to interfere",
+      "nl": "bemoeien"
+    },
+    {
+      "concept": "be-sorry",
+      "pos": "verb",
+      "en": "to be sorry, to regret",
+      "nl": "spijten"
+    },
+    {
+      "concept": "mistake",
+      "pos": "noun",
+      "en": "the mistake",
+      "nl": "de fout"
+    },
+    {
+      "concept": "hurry",
+      "pos": "noun",
+      "en": "the hurry",
+      "nl": "de haast"
+    },
+    {
+      "concept": "rest",
+      "pos": "noun",
+      "en": "the rest, the calm",
+      "nl": "de rust"
+    },
+    {
+      "concept": "feeling",
+      "pos": "noun",
+      "en": "the feeling",
+      "nl": "het gevoel"
+    },
+    {
+      "concept": "myself",
+      "pos": "pronoun",
+      "en": "myself",
+      "nl": "mezelf"
+    },
+    {
+      "concept": "yourself",
+      "pos": "pronoun",
+      "en": "yourself",
+      "nl": "jezelf"
+    },
+    {
+      "concept": "himself",
+      "pos": "pronoun",
+      "en": "himself, herself, themselves",
+      "nl": "zichzelf"
+    },
+    {
+      "concept": "wrong",
+      "pos": "adjective",
+      "en": "wrong",
+      "nl": "verkeerd"
+    },
+    {
+      "concept": "bad",
+      "pos": "adjective",
+      "en": "bad",
+      "nl": "slecht"
+    },
+    {
+      "concept": "quiet-adjective",
+      "pos": "adjective",
+      "en": "quiet, calm",
+      "nl": "rustig"
+    },
+    {
+      "concept": "sure",
+      "pos": "adjective",
+      "en": "sure, certain",
+      "nl": "zeker"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "You are [wrong|mistaken|making a mistake], sir.",
+        "You have made a mistake, sir.",
+        "You have got it wrong, sir."
+      ],
+      "nl": [
+        "U vergist [zich|u], meneer.",
+        "Meneer, u vergist [zich|u].",
+        "U [heeft|hebt] [zich|u] vergist, meneer.",
+        "U [heeft|hebt] het [mis|fout], meneer."
+      ],
+      "tips": {
+        "en-nl": "“Vergissen” needs a small word for the same person: “ik vergis me”, “jij vergist je”, “u vergist zich”. English has no such word here."
+      }
+    },
+    {
+      "id": "s2",
+      "en": [
+        "I'm sorry, I'm in a [hurry|rush].",
+        "Sorry, I'm in a [hurry|rush]."
+      ],
+      "nl": [
+        "Het spijt [me|mij], ik heb haast.",
+        "Sorry, ik heb haast."
+      ],
+      "tips": {
+        "en-nl": "In Dutch you have hurry: “ik heb haast”. There is no “in” and no “een”."
+      }
+    },
+    {
+      "id": "s3",
+      "en": [
+        "My [grandma|gran|granny|grandmother|nan] often feels [lonely|alone].",
+        "My [grandma|gran|granny|grandmother|nan] is often lonely."
+      ],
+      "nl": [
+        "Mijn [oma|grootmoeder] voelt zich vaak [eenzaam|alleen].",
+        "Vaak voelt mijn [oma|grootmoeder] zich [eenzaam|alleen].",
+        "Mijn [oma|grootmoeder] is vaak eenzaam."
+      ]
+    },
+    {
+      "id": "s4",
+      "en": [
+        "[Are you|Do you get|Do you feel|Are you getting] bored at home?"
+      ],
+      "nl": [
+        "Verveel [je|jij] je thuis?",
+        "Vervelen jullie je thuis?",
+        "Verveelt u [zich|u] thuis?"
+      ],
+      "tips": {
+        "en-nl": "“Je je” is right. The first “je” is “you”, and the second one belongs to “vervelen”."
+      }
+    },
+    {
+      "id": "s5",
+      "en": [
+        "I'm ashamed of my [mistake|error]."
+      ],
+      "nl": [
+        "Ik schaam [me|mij] voor mijn [fout|vergissing]."
+      ],
+      "tips": {
+        "en-nl": "You are ashamed “of” something, but in Dutch it is “voor”: “ik schaam me voor mijn fout”."
+      }
+    },
+    {
+      "id": "s6",
+      "en": [
+        "I [sometimes|occasionally] [talk|speak] to myself."
+      ],
+      "nl": [
+        "Ik praat soms [tegen|in|met] [mezelf|mijzelf].",
+        "Soms praat ik [tegen|in|met] [mezelf|mijzelf].",
+        "Ik praat af en toe [tegen|in|met] [mezelf|mijzelf].",
+        "Af en toe praat ik [tegen|in|met] [mezelf|mijzelf]."
+      ]
+    },
+    {
+      "id": "s7",
+      "en": [
+        "[In the evening|In the evenings|At night] I relax with [quiet|calm|peaceful|relaxing] music."
+      ],
+      "nl": [
+        "['s Avonds|In de avond] ontspan ik [me|] met [rustige|kalme] muziek.",
+        "Ik ontspan [me|] ['s avonds|in de avond] met [rustige|kalme] muziek."
+      ]
+    },
+    {
+      "id": "s8",
+      "en": [
+        "I'm [sure|certain]: this is the wrong address.",
+        "I know for [sure|certain]: this is the wrong address."
+      ],
+      "nl": [
+        "Ik weet het zeker: dit is het [verkeerde|foute] adres.",
+        "Ik ben er zeker van: dit is het [verkeerde|foute] adres."
+      ],
+      "tips": {
+        "en-nl": "For “I'm sure”, Dutch says “I know it surely”: “ik weet het zeker”."
+      }
+    },
+    {
+      "id": "s9",
+      "en": [
+        "My uncle always [interferes|meddles] [in|with] everything.",
+        "My uncle is always [interfering|meddling] [in|with] everything."
+      ],
+      "nl": [
+        "Mijn oom bemoeit zich altijd [met alles|overal mee]."
+      ]
+    },
+    {
+      "id": "s10",
+      "en": [
+        "I [still|can still] remember that [bad|nasty|unpleasant] feeling [well|clearly|very well]."
+      ],
+      "nl": [
+        "Ik herinner me dat [slechte|nare|vervelende] gevoel nog [goed|heel goed|duidelijk].",
+        "Dat [slechte|nare|vervelende] gevoel herinner ik me nog [goed|heel goed|duidelijk].",
+        "Ik kan me dat [slechte|nare|vervelende] gevoel nog [goed|heel goed|duidelijk] herinneren."
+      ]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Hi Roos, it's Aisha. I'm so sorry, I forgot our plans for yesterday. I'm really ashamed. I'm very busy, and my brother only thinks of himself. He never helps at home. I need some rest, so tonight I'm relaxing on the sofa. Do you have time for a coffee on Saturday? You work so hard, so take some time for yourself too.",
+      "nl": "Hallo Roos, met Aisha. Het spijt me zo, ik ben onze afspraak van gisteren vergeten. Ik schaam me echt. Ik heb het erg druk, en mijn broer denkt alleen aan zichzelf. Hij helpt thuis nooit. Ik heb rust nodig, dus vanavond ontspan ik me op de bank. Heb je zaterdag tijd voor een kop koffie? Je werkt zo hard, dus neem ook wat tijd voor jezelf."
+    },
+    "question": {
+      "en": "Why does Aisha say sorry?",
+      "nl": "Waarom zegt Aisha sorry?"
+    },
+    "options": {
+      "en": [
+        "She forgot their plans",
+        "She arrived too late",
+        "She forgot a birthday"
+      ],
+      "nl": [
+        "Ze is hun afspraak vergeten",
+        "Ze is te laat gekomen",
+        "Ze is een verjaardag vergeten"
+      ]
+    }
+  }
+}

@@ -1,0 +1,294 @@
+{
+  "id": "trades",
+  "kind": "full",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "level": "A2",
+  "topic": "work",
+  "channel": "speech",
+  "title": {
+    "en": "What do you want to be?",
+    "nl": "Wat wil je worden?"
+  },
+  "can": {
+    "en": "I can say what work people do and what I would like to be.",
+    "nl": "Ik kan zeggen welk werk mensen doen en wat ik wil worden."
+  },
+  "words": [
+    {
+      "concept": "baker",
+      "pos": "noun",
+      "en": "the baker",
+      "nl": "de bakker"
+    },
+    {
+      "concept": "cook-noun",
+      "pos": "noun",
+      "en": "the cook",
+      "nl": "de kok"
+    },
+    {
+      "concept": "painter",
+      "pos": "noun",
+      "en": "the painter",
+      "nl": "de schilder"
+    },
+    {
+      "concept": "carpenter",
+      "pos": "noun",
+      "en": "the carpenter",
+      "nl": "de timmerman"
+    },
+    {
+      "concept": "gardener",
+      "pos": "noun",
+      "en": "the gardener",
+      "nl": "de tuinman"
+    },
+    {
+      "concept": "police-officer",
+      "pos": "noun",
+      "en": "the police officer",
+      "nl": "de agent"
+    },
+    {
+      "concept": "writer",
+      "pos": "noun",
+      "en": "the writer",
+      "nl": "de schrijver"
+    },
+    {
+      "concept": "conductor",
+      "pos": "noun",
+      "en": "the conductor",
+      "nl": "de conducteur"
+    },
+    {
+      "concept": "soldier",
+      "pos": "noun",
+      "en": "the soldier",
+      "nl": "de soldaat"
+    },
+    {
+      "concept": "farmer",
+      "pos": "noun",
+      "en": "the farmer",
+      "nl": "de boer"
+    },
+    {
+      "concept": "leader",
+      "pos": "noun",
+      "en": "the leader",
+      "nl": "de leider"
+    },
+    {
+      "concept": "dream",
+      "pos": "noun",
+      "en": "the dream",
+      "nl": "de droom"
+    },
+    {
+      "concept": "dream-verb",
+      "pos": "verb",
+      "en": "to dream",
+      "nl": "dromen"
+    },
+    {
+      "concept": "build",
+      "pos": "verb",
+      "en": "to build",
+      "nl": "bouwen"
+    },
+    {
+      "concept": "serve",
+      "pos": "verb",
+      "en": "to serve",
+      "nl": "bedienen"
+    },
+    {
+      "concept": "decide-verb",
+      "pos": "verb",
+      "en": "to decide",
+      "nl": "besluiten"
+    },
+    {
+      "concept": "call-noemen",
+      "pos": "verb",
+      "en": "to call, to name",
+      "nl": "noemen"
+    },
+    {
+      "concept": "even",
+      "pos": "adverb",
+      "en": "even",
+      "nl": "zelfs"
+    },
+    {
+      "concept": "not-yet-a",
+      "pos": "determiner",
+      "en": "not yet a",
+      "nl": "nog geen"
+    },
+    {
+      "concept": "famous",
+      "pos": "adjective",
+      "en": "famous",
+      "nl": "beroemd"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "What do you want to [be|become]?",
+        "What would you like to [be|become]?"
+      ],
+      "nl": [
+        "Wat wil [je|jij] {graag} worden?",
+        "Wat [wilt|wil] u {graag} worden?",
+        "Wat willen jullie {graag} worden?",
+        "Wat zou [je|jij|u] {graag} willen worden?",
+        "Wat zouden jullie {graag} willen worden?"
+      ]
+    },
+    {
+      "id": "s2",
+      "en": [
+        "I [want|would like] to [be|become] a baker."
+      ],
+      "nl": [
+        "Ik wil {graag} bakker worden.",
+        "Ik zou {graag} bakker willen worden."
+      ],
+      "tips": {
+        "en-nl": "Dutch has no “a” before a job after “worden” or “zijn”: “bakker worden”."
+      }
+    },
+    {
+      "id": "s3",
+      "en": [
+        "My sister is [going to be|going to become|becoming] a [police officer|policewoman|cop].",
+        "My sister will [be|become] a [police officer|policewoman|cop]."
+      ],
+      "nl": [
+        "Mijn [zus|zuster] wordt [agent|agente|politieagent|politieagente].",
+        "Mijn [zus|zuster] gaat [agent|agente|politieagent|politieagente] worden."
+      ]
+    },
+    {
+      "id": "s4",
+      "en": [
+        "The [carpenter|joiner] [is building|builds] a [house|home] for the farmer.",
+        "The [carpenter|joiner] [is building|builds] the farmer a [house|home]."
+      ],
+      "nl": [
+        "De timmerman bouwt een huis voor de boer.",
+        "De timmerman bouwt voor de boer een huis.",
+        "De timmerman is een huis aan het bouwen voor de boer.",
+        "De timmerman is een huis voor de boer aan het bouwen.",
+        "De timmerman is voor de boer een huis aan het bouwen."
+      ]
+    },
+    {
+      "id": "s5",
+      "en": [
+        "My [father|dad] is a gardener in a [big|large] park."
+      ],
+      "nl": [
+        "Mijn [vader|papa|pa] is [tuinman|hovenier] in een groot park."
+      ]
+    },
+    {
+      "id": "s6",
+      "en": [
+        "I [work|am working] in the kitchen, but I'm not a [cook|chef] yet.",
+        "I [work|am working] in the kitchen, but I'm not yet a [cook|chef]."
+      ],
+      "nl": [
+        "Ik werk in de keuken, maar {ik} ben nog geen kok.",
+        "Ik werk in de keuken, maar kok ben ik nog niet."
+      ],
+      "tips": {
+        "en-nl": "“Nog geen” is “not yet a”. “Geen” does the work of “not” and “a” together."
+      }
+    },
+    {
+      "id": "s7",
+      "en": [
+        "Bart [has decided|decided] to [become|be] a soldier.",
+        "Bart [has decided|decided] {that} he [will|is going to] [become|be] a soldier."
+      ],
+      "nl": [
+        "Bart heeft [besloten|beslist] {om} [soldaat|militair] te worden.",
+        "Bart [besloot|besliste] {om} [soldaat|militair] te worden.",
+        "Bart heeft [besloten|beslist] dat hij [soldaat|militair] wordt."
+      ],
+      "tips": {
+        "en-nl": "“Te” stands just before the last verb. You can say “om” before the job, or leave it out."
+      }
+    },
+    {
+      "id": "s8",
+      "en": [
+        "It is my dream to [be|become] a [famous|well-known] [writer|author].",
+        "My dream is to [be|become] a [famous|well-known] [writer|author]."
+      ],
+      "nl": [
+        "Het is mijn droom {om} een [beroemde|bekende] [schrijver|schrijfster|auteur] te worden.",
+        "Mijn droom is {om} een [beroemde|bekende] [schrijver|schrijfster|auteur] te worden.",
+        "Het is mijn droom {om} een beroemd schrijver te worden."
+      ],
+      "tips": {
+        "en-nl": "A job alone has no “een”. With an adjective before it, “een” comes back: “een beroemde schrijver”."
+      }
+    },
+    {
+      "id": "s9",
+      "en": [
+        "On [Saturdays|Saturday] even the [boss|manager] [serves|waits on] the customers.",
+        "Even the [boss|manager] [serves|waits on] the customers on [Saturdays|Saturday]."
+      ],
+      "nl": [
+        "[Op zaterdag|Op zaterdagen|’s Zaterdags] bedient zelfs de [baas|manager] de klanten.",
+        "Zelfs de [baas|manager] bedient [op zaterdag|op zaterdagen|’s zaterdags] de klanten.",
+        "Zelfs de [baas|manager] bedient de klanten [op zaterdag|op zaterdagen|’s zaterdags]."
+      ]
+    },
+    {
+      "id": "s10",
+      "en": [
+        "We call Fatima our leader [because|as|since] she helps [everyone|everybody]."
+      ],
+      "nl": [
+        "[We|Wij] noemen Fatima onze [leider|leidster], omdat [ze|zij] iedereen helpt.",
+        "[We|Wij] noemen Fatima onze [leider|leidster], want [ze|zij] helpt iedereen.",
+        "Omdat [ze|zij] iedereen helpt, noemen [we|wij] Fatima onze [leider|leidster]."
+      ]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "My name is Eva. My grandad was a conductor on the train. As a child I dreamed of that job too. But I love colours and I like working with my hands. So I'm going to be a painter, just like my mum. My course starts in September. Grandad thinks it's a pity, but he can laugh about it.",
+      "nl": "Ik heet Eva. Mijn opa was conducteur op de trein. Als kind droomde ik ook van die baan. Maar ik houd van kleuren en ik werk graag met mijn handen. Dus ik word schilder, net als mijn moeder. In september begint mijn opleiding. Opa vindt het jammer, maar hij kan erom lachen."
+    },
+    "question": {
+      "en": "What is Eva going to be?",
+      "nl": "Wat wordt Eva?"
+    },
+    "options": {
+      "en": [
+        "A painter",
+        "A conductor",
+        "A gardener"
+      ],
+      "nl": [
+        "Schilder",
+        "Conducteur",
+        "Tuinman"
+      ]
+    }
+  }
+}

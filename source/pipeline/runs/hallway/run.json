@@ -1,0 +1,920 @@
+{
+ "list": "hallway",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "housing",
+  "channel": "speech",
+  "title": {
+   "en": "The hall and the table",
+   "nl": "De gang en de tafel"
+  },
+  "can": {
+   "en": "I can say where things belong and put them in order.",
+   "nl": "Ik kan zeggen waar dingen horen en ze op hun plaats zetten."
+  },
+  "grammar": "“Staan, liggen, hangen, zitten” for where a thing is, and “zetten, leggen” to put it there.",
+  "words": [
+   {
+    "concept": "hall-noun",
+    "pos": "noun",
+    "en": "the hall",
+    "nl": "de hal"
+   },
+   {
+    "concept": "coat-noun",
+    "pos": "noun",
+    "en": "the coat, the cloak",
+    "nl": "de mantel"
+   },
+   {
+    "concept": "mirror",
+    "pos": "noun",
+    "en": "the mirror",
+    "nl": "de spiegel"
+   },
+   {
+    "concept": "plate-noun",
+    "pos": "noun",
+    "en": "the plate, the sign",
+    "nl": "het bord"
+   },
+   {
+    "concept": "vase",
+    "pos": "noun",
+    "en": "the vase",
+    "nl": "de vaas"
+   },
+   {
+    "concept": "pot",
+    "pos": "noun",
+    "en": "the pot, the jar",
+    "nl": "de pot"
+   },
+   {
+    "concept": "pile",
+    "pos": "noun",
+    "en": "the pile",
+    "nl": "de stapel"
+   },
+   {
+    "concept": "handle",
+    "pos": "noun",
+    "en": "the handle, the stem",
+    "nl": "de steel"
+   },
+   {
+    "concept": "iron-noun",
+    "pos": "noun",
+    "en": "the iron",
+    "nl": "het ijzer"
+   },
+   {
+    "concept": "side",
+    "pos": "noun",
+    "en": "the side",
+    "nl": "de kant"
+   },
+   {
+    "concept": "smell",
+    "pos": "noun",
+    "en": "the smell, the scent",
+    "nl": "de geur"
+   },
+   {
+    "concept": "electricity",
+    "pos": "noun",
+    "en": "the electricity",
+    "nl": "de elektriciteit"
+   },
+   {
+    "concept": "stick-verb",
+    "pos": "verb",
+    "en": "to stick",
+    "nl": "plakken"
+   },
+   {
+    "concept": "smell-verb",
+    "pos": "verb",
+    "en": "to smell",
+    "nl": "ruiken"
+   },
+   {
+    "concept": "lean-verb",
+    "pos": "verb",
+    "en": "to lean",
+    "nl": "leunen"
+   },
+   {
+    "concept": "tick",
+    "pos": "verb",
+    "en": "to tick, to tap",
+    "nl": "tikken"
+   },
+   {
+    "concept": "bang",
+    "pos": "verb",
+    "en": "to bang",
+    "nl": "bonken"
+   },
+   {
+    "concept": "pour-verb",
+    "pos": "verb",
+    "en": "to pour",
+    "nl": "gieten"
+   },
+   {
+    "concept": "spotted",
+    "pos": "adjective",
+    "en": "spotted",
+    "nl": "gespikkeld"
+   },
+   {
+    "concept": "bare-adjective",
+    "pos": "adjective",
+    "en": "bare, unpainted (of wood)",
+    "nl": "blank"
+   },
+   {
+    "concept": "put",
+    "pos": "verb",
+    "en": "to put, to sting",
+    "nl": "steken"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 101838,
+   "seconds": 590,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29953,
+   "seconds": 232,
+   "prompt": 4,
+   "with": [
+    "ship",
+    "relatives"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 30616,
+   "seconds": 235,
+   "prompt": 4,
+   "with": [
+    "ship",
+    "relatives"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 87024,
+   "seconds": 749,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 7993,
+   "seconds": 86,
+   "prompt": 4,
+   "with": [
+    "relatives",
+    "sewing",
+    "pool",
+    "trouble",
+    "ship",
+    "treasure"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 8009,
+   "seconds": 86,
+   "prompt": 4,
+   "with": [
+    "relatives",
+    "sewing",
+    "pool",
+    "trouble",
+    "ship",
+    "treasure"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 81760,
+   "seconds": 928,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 3533,
+   "seconds": 45,
+   "prompt": 4,
+   "with": [
+    "sadnews",
+    "dream",
+    "carriage",
+    "war",
+    "relatives",
+    "monastery",
+    "trouble",
+    "tears"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 3573,
+   "seconds": 45,
+   "prompt": 4,
+   "with": [
+    "sadnews",
+    "dream",
+    "carriage",
+    "war",
+    "relatives",
+    "monastery",
+    "trouble",
+    "tears"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 5623,
+   "seconds": 5,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "castle",
+    "because",
+    "dinner",
+    "love",
+    "tears",
+    "marsh",
+    "visit",
+    "yesterday",
+    "backhome",
+    "myself",
+    "jobsearch",
+    "schoolletter",
+    "newhome",
+    "faces",
+    "farm",
+    "zoo",
+    "body",
+    "character",
+    "trouble",
+    "caliph"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 5444,
+   "seconds": 4,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "castle",
+    "because",
+    "dinner",
+    "love",
+    "tears",
+    "marsh",
+    "visit",
+    "yesterday",
+    "backhome",
+    "myself",
+    "jobsearch",
+    "schoolletter",
+    "newhome",
+    "faces",
+    "farm",
+    "zoo",
+    "body",
+    "character",
+    "trouble",
+    "caliph"
+   ]
+  }
+ ],
+ "items": {
+  "w:hall-noun": {
+   "tries": [
+    {
+     "hash": "82d99465fb9f90b9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:coat-noun": {
+   "tries": [
+    {
+     "hash": "58d96375c08a7a49",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:mirror": {
+   "tries": [
+    {
+     "hash": "bbfb9424df8ac4dc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:plate-noun": {
+   "tries": [
+    {
+     "hash": "3c8e8742c36c5ace",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:vase": {
+   "tries": [
+    {
+     "hash": "b004cbbb72f68f23",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:pot": {
+   "tries": [
+    {
+     "hash": "e983d54adc8027a5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:pile": {
+   "tries": [
+    {
+     "hash": "4b2571ad585116a1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:handle": {
+   "tries": [
+    {
+     "hash": "b03bf92f5ccab703",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:iron-noun": {
+   "tries": [
+    {
+     "hash": "2c099c11a0d90738",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:side": {
+   "tries": [
+    {
+     "hash": "00b5709d6508844d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:smell": {
+   "tries": [
+    {
+     "hash": "7a7970f2a70f1a4a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:electricity": {
+   "tries": [
+    {
+     "hash": "ea5b00c92a1a80f1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:stick-verb": {
+   "tries": [
+    {
+     "hash": "142d1aee7b044923",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:smell-verb": {
+   "tries": [
+    {
+     "hash": "e0cc7f8f3c36782c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:lean-verb": {
+   "tries": [
+    {
+     "hash": "86d2651a6b856e7d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:tick": {
+   "tries": [
+    {
+     "hash": "8fae58f6a1f7e16c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:bang": {
+   "tries": [
+    {
+     "hash": "6528e7f9a67e2bc1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:pour-verb": {
+   "tries": [
+    {
+     "hash": "ad132f44a9af136a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:spotted": {
+   "tries": [
+    {
+     "hash": "49520e84a27a0bdc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:bare-adjective": {
+   "tries": [
+    {
+     "hash": "537cab05a6d3565f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:put": {
+   "tries": [
+    {
+     "hash": "b9806caa41e70d40",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "003752685f955e63",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "95e17fd3b26adf23",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "352e76d067e5066d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "99973b391040ccf0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "7d12da36d541f6b2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "353831513c69e9e4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "d6addd6e6d9abace",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "60b539d35e401983",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“De kale/ongeverfde houten plank leunt tegen de muur” is missing, though many natives would say it first and English accepts “the bare wooden plank”."
+      }
+     }
+    },
+    {
+     "hash": "01b3f6482a0a5424",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "nyyyn",
+       "reason": "“De blank houten plank” must be “De blanke houten plank” or “De blankhouten plank”. Dutch accepts “staat tegen de muur”, but English lacks “is standing / stands against the wall”."
+      },
+      "b": {
+       "marks": "nyyyn",
+       "reason": "The accepted form “De blank houten plank” is wrong: it must be written “blankhouten” (or “De blanke houten plank”)."
+      }
+     }
+    },
+    {
+     "hash": "25005b239fdab36a",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "596a1ef27d247e1e",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "b58f060bb700b0a5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "Dutch accepts “scheef”, but English lacks the equally common “crooked”, as in “The clock is hanging crooked”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "Dutch accepts “scheef”, but English lacks “is crooked” / “is hanging crooked”, which many would give."
+      }
+     }
+    },
+    {
+     "hash": "fb1203c3b061630b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "da115166bf007b1c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "bbf8265e82e7009a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "21efd6d20444f2bc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "s8",
+   "life": 1,
+   "text": "A sentence pair. Level A2, channel speech.\nDutch:\n  - De plank van [blank|kaal|onbehandeld|ongeverfd] hout [leunt|staat] tegen de muur.\n  - De [blanke|blank|kale|onbehandelde|ongeverfde] houten plank [leunt|staat] tegen de muur.\n  - Tegen de muur [leunt|staat] de plank van [blank|kaal|onbehandeld|ongeverfd] hout.\n  - Tegen de muur [leunt|staat] de [blanke|blank|kale|onbehandelde|ongeverfde] houten plank.\nEnglish:\n  - The [plank|board|shelf] of [bare|unpainted|untreated] wood [is leaning|leans|is resting] against the wall.\n  - The [bare|unpainted|untreated] wooden [plank|board|shelf] [is leaning|leans|is resting] against the wall.\n  - The bare wood [plank|board|shelf] [is leaning|leans|is resting] against the wall.\nTip for the learner: “Blank hout” has no paint on it, so you see the wood itself. It is not the English “blank”.",
+   "reasons": [
+    "“De blank houten plank” must be “De blanke houten plank” or “De blankhouten plank”. Dutch accepts “staat tegen de muur”, but English lacks “is standing / stands against the wall”.",
+    "The accepted form “De blank houten plank” is wrong: it must be written “blankhouten” (or “De blanke houten plank”)."
+   ]
+  }
+ ]
+}

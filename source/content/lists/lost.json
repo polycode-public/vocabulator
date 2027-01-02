@@ -1,0 +1,290 @@
+{
+  "id": "lost",
+  "kind": "full",
+  "level": "A2",
+  "topic": "city",
+  "channel": "speech",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "I have lost my way",
+    "nl": "Ik ben de weg kwijt"
+  },
+  "can": {
+    "en": "I can ask where something is and follow longer directions.",
+    "nl": "Ik kan vragen waar iets is en een langere uitleg volgen."
+  },
+  "words": [
+    {
+      "concept": "corner",
+      "pos": "noun",
+      "en": "the corner",
+      "nl": "de hoek"
+    },
+    {
+      "concept": "other-side",
+      "pos": "noun",
+      "en": "the other side",
+      "nl": "de overkant"
+    },
+    {
+      "concept": "back-achterkant",
+      "pos": "noun",
+      "en": "the back",
+      "nl": "de achterkant"
+    },
+    {
+      "concept": "outside-noun",
+      "pos": "noun",
+      "en": "the outside",
+      "nl": "de buitenkant"
+    },
+    {
+      "concept": "direction",
+      "pos": "noun",
+      "en": "the direction",
+      "nl": "de richting"
+    },
+    {
+      "concept": "alley",
+      "pos": "noun",
+      "en": "the alley",
+      "nl": "de steeg"
+    },
+    {
+      "concept": "gate",
+      "pos": "noun",
+      "en": "the gate",
+      "nl": "de poort"
+    },
+    {
+      "concept": "place",
+      "pos": "noun",
+      "en": "the place, the spot",
+      "nl": "de plek"
+    },
+    {
+      "concept": "place-noun",
+      "pos": "noun",
+      "en": "the place",
+      "nl": "de plaats"
+    },
+    {
+      "concept": "turn",
+      "pos": "verb",
+      "en": "to turn",
+      "nl": "draaien"
+    },
+    {
+      "concept": "turn-round",
+      "pos": "verb",
+      "en": "to turn round",
+      "nl": "keren"
+    },
+    {
+      "concept": "this-way",
+      "pos": "adverb",
+      "en": "this way, here",
+      "nl": "hierheen"
+    },
+    {
+      "concept": "to-adverb",
+      "pos": "adverb",
+      "en": "to (where)",
+      "nl": "naartoe"
+    },
+    {
+      "concept": "past-adjective",
+      "pos": "adjective",
+      "en": "past",
+      "nl": "voorbij"
+    },
+    {
+      "concept": "near-adjective",
+      "pos": "adjective",
+      "en": "near, close by",
+      "nl": "dichtbij"
+    },
+    {
+      "concept": "round-the-back",
+      "pos": "adverb",
+      "en": "round the back",
+      "nl": "achterom"
+    },
+    {
+      "concept": "just-adjective",
+      "pos": "adjective",
+      "en": "right, correct",
+      "nl": "juist"
+    },
+    {
+      "concept": "exactly",
+      "pos": "adverb",
+      "en": "exactly",
+      "nl": "precies"
+    },
+    {
+      "concept": "unknown",
+      "pos": "adjective",
+      "en": "unknown",
+      "nl": "onbekend"
+    },
+    {
+      "concept": "through-adverb",
+      "pos": "adverb",
+      "en": "through",
+      "nl": "doorheen"
+    },
+    {
+      "concept": "with-which",
+      "pos": "adverb",
+      "en": "with which",
+      "nl": "waarmee"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "Where is this bus [going|heading|headed] {to}?",
+        "Where does this bus go {to}?"
+      ],
+      "nl": [
+        "Waar [gaat|rijdt] deze bus [naartoe|heen]?",
+        "Waarheen [gaat|rijdt] deze bus?"
+      ],
+      "tips": {
+        "en-nl": "For a place that you go to, Dutch says “waar … naartoe”. The question word comes first, and “naartoe” comes at the end."
+      }
+    },
+    {
+      "id": "s2",
+      "en": [
+        "[I have lost my way|I am lost|I have got lost]. Is the {train} station [near here|close by|nearby|near|close]?"
+      ],
+      "nl": [
+        "Ik ben [de weg kwijt|verdwaald]. [Is|Ligt] het station {hier} [dichtbij|vlakbij|in de buurt]?"
+      ]
+    },
+    {
+      "id": "s3",
+      "en": [
+        "Where [exactly|precisely] is the museum?",
+        "Where is the museum [exactly|precisely]?"
+      ],
+      "nl": [
+        "Waar [is|ligt|zit|staat] het museum [precies|exact]?",
+        "Waar [precies|exact] [is|ligt|zit|staat] het museum?"
+      ]
+    },
+    {
+      "id": "s4",
+      "en": [
+        "The bus stop is [round|around] the corner, on the [other|opposite|far] side.",
+        "The bus stop is [round|around] the corner, on the [other|opposite|far] side of the [street|road].",
+        "The bus stop is [round|around] the corner, [across|over] the [street|road]."
+      ],
+      "nl": [
+        "De [bushalte|halte] [is|ligt|zit] om de hoek, aan de [overkant|andere kant|overkant van de straat|overkant van de weg].",
+        "De [bushalte|halte] [is|ligt|zit] om de hoek, aan de andere kant van de [straat|weg]."
+      ]
+    },
+    {
+      "id": "s5",
+      "en": [
+        "This is not the [right|correct] [direction|way], so you [have to|must|need to] turn [round|around]."
+      ],
+      "nl": [
+        "Dit is niet de [juiste|goede] richting, dus [je moet|jij moet|u moet|jullie moeten] [keren|omkeren|omdraaien].",
+        "Dit is niet de [juiste|goede] richting, dus moet [je|u] [keren|omkeren|omdraaien]."
+      ]
+    },
+    {
+      "id": "s6",
+      "en": [
+        "[Do|Can] you see that [alley|alleyway]? You [have to|must|need to] [go|walk] through [it|there]."
+      ],
+      "nl": [
+        "Zie [je|jij] [die steeg|dat steegje]? Daar moet je [doorheen|doorheen gaan|doorheen lopen|door].",
+        "Zie [je|jij] [die steeg|dat steegje]? Je moet [erdoorheen|erdoorheen gaan|erdoorheen lopen|daardoorheen].",
+        "Ziet u [die steeg|dat steegje]? Daar moet u [doorheen|doorheen gaan|doorheen lopen|door].",
+        "Ziet u [die steeg|dat steegje]? U moet [erdoorheen|erdoorheen gaan|erdoorheen lopen|daardoorheen]."
+      ],
+      "tips": {
+        "en-nl": "“Through it” is “daar … doorheen” or “er … doorheen”, never “door het”. Dutch needs no word for “go” here."
+      }
+    },
+    {
+      "id": "s7",
+      "en": [
+        "[Come|Just come] [round|around] {to} the back, [because|as|since] the gate is open."
+      ],
+      "nl": [
+        "Kom [maar|] achterom, want [de poort|het hek] [is|staat] open.",
+        "Kom {maar} achterom, omdat [de poort|het hek] [open is|openstaat].",
+        "Komt u {maar} achterom, want [de poort|het hek] [is|staat] open."
+      ]
+    },
+    {
+      "id": "s8",
+      "en": [
+        "[Past|After] the church, the road [turns left|bends left|turns to the left|goes left], and the hotel [is|stands] there."
+      ],
+      "nl": [
+        "[Voorbij|Na] de kerk [draait de weg naar links|gaat de weg naar links|buigt de weg naar links|gaat de weg linksaf], en daar [is|ligt|staat] het hotel.",
+        "De weg [draait|gaat|buigt] [voorbij|na] de kerk naar links, en daar [is|staat] het hotel."
+      ]
+    },
+    {
+      "id": "s9",
+      "en": [
+        "This is the bus [that|which|] I [came|got|have come] here [on|in].",
+        "This is the bus [on|in] which I [came|got|have come] here."
+      ],
+      "nl": [
+        "Dit is de bus [waarmee ik|waar ik mee] [hierheen|hiernaartoe|hier] [ben gekomen|gekomen ben|kwam]."
+      ],
+      "tips": {
+        "en-nl": "For a thing, “with which” is one word: “waarmee”. Dutch cannot leave it out, and the verbs then go to the end."
+      }
+    },
+    {
+      "id": "s10",
+      "en": [
+        "The [place|town] [I|that I|where I] [come|am] from is unknown to [many|a lot of|lots of] people."
+      ],
+      "nl": [
+        "De [plaats|plek] waar ik vandaan kom, is [bij|voor] [veel|heel veel|een heleboel] mensen onbekend.",
+        "De [plaats|plek] waar ik vandaan kom, is onbekend [bij|voor] [veel|heel veel|een heleboel] mensen."
+      ],
+      "tips": {
+        "en-nl": "“Where … from” is “waar … vandaan”. “Vandaan” stands just before the verb at the end."
+      }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "How nice that you are coming here tonight! Our house is not easy to find. From the outside it looks like an old shop. Don't ring the bell there, because we live at the back. Walk to the corner and go into the alley. You go through it until you see a green gate. I'll wait for you there. Are you coming by car? There is no space for it in the alley or in front of the door, but there is by the church.",
+      "nl": "Wat leuk dat je vanavond hierheen komt! Ons huis is niet makkelijk te vinden. Aan de buitenkant lijkt het een oude winkel. Bel daar niet aan, want we wonen aan de achterkant. Loop naar de hoek en ga de steeg in. Daar ga je doorheen, totdat je een groene poort ziet. Daar wacht ik op je. Kom je met de auto? In de steeg en voor de deur is er geen plek, maar bij de kerk wel."
+    },
+    "question": {
+      "en": "Where is there a space for the car?",
+      "nl": "Waar is er plek voor de auto?"
+    },
+    "options": {
+      "en": [
+        "By the church",
+        "In the alley",
+        "In front of the door"
+      ],
+      "nl": [
+        "Bij de kerk",
+        "In de steeg",
+        "Voor de deur"
+      ]
+    }
+  }
+}

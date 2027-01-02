@@ -1,0 +1,850 @@
+{
+ "list": "love",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "feelings",
+  "channel": "texting",
+  "title": {
+   "en": "In love",
+   "nl": "Verliefd"
+  },
+  "can": {
+   "en": "I can write about love and say what I like about somebody.",
+   "nl": "Ik kan over liefde schrijven en zeggen wat ik leuk vind aan iemand."
+  },
+  "grammar": "“Op iemand verliefd zijn”, “van iemand houden”, and the place of “ook”.",
+  "words": [
+   {
+    "concept": "love",
+    "pos": "noun",
+    "en": "the love",
+    "nl": "de liefde"
+   },
+   {
+    "concept": "kiss-noun",
+    "pos": "noun",
+    "en": "the kiss",
+    "nl": "de zoen"
+   },
+   {
+    "concept": "darling",
+    "pos": "noun",
+    "en": "the darling",
+    "nl": "de lieverd"
+   },
+   {
+    "concept": "couple",
+    "pos": "noun",
+    "en": "the couple",
+    "nl": "het stel"
+   },
+   {
+    "concept": "rose",
+    "pos": "noun",
+    "en": "the rose",
+    "nl": "de roos"
+   },
+   {
+    "concept": "poem",
+    "pos": "noun",
+    "en": "the poem",
+    "nl": "het gedicht"
+   },
+   {
+    "concept": "kiss-verb",
+    "pos": "verb",
+    "en": "to kiss",
+    "nl": "zoenen"
+   },
+   {
+    "concept": "long-verb",
+    "pos": "verb",
+    "en": "to long (for)",
+    "nl": "verlangen"
+   },
+   {
+    "concept": "trust",
+    "pos": "verb",
+    "en": "to trust",
+    "nl": "vertrouwen"
+   },
+   {
+    "concept": "split-up",
+    "pos": "verb",
+    "en": "to split up, to divorce",
+    "nl": "scheiden"
+   },
+   {
+    "concept": "caress",
+    "pos": "verb",
+    "en": "to caress",
+    "nl": "strelen"
+   },
+   {
+    "concept": "in-love",
+    "pos": "adjective",
+    "en": "in love",
+    "nl": "verliefd"
+   },
+   {
+    "concept": "faithful",
+    "pos": "adjective",
+    "en": "faithful",
+    "nl": "trouw"
+   },
+   {
+    "concept": "shy",
+    "pos": "adjective",
+    "en": "shy",
+    "nl": "verlegen"
+   },
+   {
+    "concept": "crazy-adjective",
+    "pos": "adjective",
+    "en": "crazy (about), mad",
+    "nl": "dol"
+   },
+   {
+    "concept": "surely",
+    "pos": "adverb",
+    "en": "surely, fixed",
+    "nl": "vast"
+   },
+   {
+    "concept": "who-knows",
+    "pos": "adverb",
+    "en": "who knows",
+    "nl": "wie weet"
+   },
+   {
+    "concept": "by-chance",
+    "pos": "adjective",
+    "en": "by chance",
+    "nl": "toevallig"
+   },
+   {
+    "concept": "as-soon-as",
+    "pos": "conjunction",
+    "en": "as soon as",
+    "nl": "zodra"
+   },
+   {
+    "concept": "got-hold-of",
+    "pos": "adverb",
+    "en": "got hold of",
+    "nl": "te pakken"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 105042,
+   "seconds": 372,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29159,
+   "seconds": 158,
+   "prompt": 4,
+   "with": [
+    "religion",
+    "birds"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 30370,
+   "seconds": 166,
+   "prompt": 4,
+   "with": [
+    "religion",
+    "birds"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 86529,
+   "seconds": 542,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 11946,
+   "seconds": 95,
+   "prompt": 4,
+   "with": [
+    "trouble",
+    "religion",
+    "pool",
+    "castle",
+    "money",
+    "newyear",
+    "birds"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 11999,
+   "seconds": 95,
+   "prompt": 4,
+   "with": [
+    "trouble",
+    "religion",
+    "pool",
+    "castle",
+    "money",
+    "newyear",
+    "birds"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 5623,
+   "seconds": 5,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "castle",
+    "because",
+    "dinner",
+    "tears",
+    "marsh",
+    "hallway",
+    "visit",
+    "yesterday",
+    "backhome",
+    "myself",
+    "jobsearch",
+    "schoolletter",
+    "newhome",
+    "faces",
+    "farm",
+    "zoo",
+    "body",
+    "character",
+    "trouble",
+    "caliph"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 5444,
+   "seconds": 4,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "castle",
+    "because",
+    "dinner",
+    "tears",
+    "marsh",
+    "hallway",
+    "visit",
+    "yesterday",
+    "backhome",
+    "myself",
+    "jobsearch",
+    "schoolletter",
+    "newhome",
+    "faces",
+    "farm",
+    "zoo",
+    "body",
+    "character",
+    "trouble",
+    "caliph"
+   ]
+  }
+ ],
+ "items": {
+  "w:love": {
+   "tries": [
+    {
+     "hash": "782b3e9ca095dae7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:kiss-noun": {
+   "tries": [
+    {
+     "hash": "50afd690558e3f94",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:darling": {
+   "tries": [
+    {
+     "hash": "477e2ebbe44a1a68",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:couple": {
+   "tries": [
+    {
+     "hash": "0031f0215ab3e899",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:rose": {
+   "tries": [
+    {
+     "hash": "a7651740e5c09b3c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:poem": {
+   "tries": [
+    {
+     "hash": "c2c5b106e04b0aeb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:kiss-verb": {
+   "tries": [
+    {
+     "hash": "da98602ffd1aa227",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:long-verb": {
+   "tries": [
+    {
+     "hash": "454d475ef0f56132",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:trust": {
+   "tries": [
+    {
+     "hash": "032595b213181c4e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:split-up": {
+   "tries": [
+    {
+     "hash": "5b37379ecca3e2e2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:caress": {
+   "tries": [
+    {
+     "hash": "dd904da80722a403",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:in-love": {
+   "tries": [
+    {
+     "hash": "23a73860ccbf230f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:faithful": {
+   "tries": [
+    {
+     "hash": "71ccef46e3735b82",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:shy": {
+   "tries": [
+    {
+     "hash": "0827a50129275d6c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:crazy-adjective": {
+   "tries": [
+    {
+     "hash": "e18bcee552656745",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:surely": {
+   "tries": [
+    {
+     "hash": "8e0d771ff0da596a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yynyn",
+       "reason": "As an adverb “vast” is not “fixed” (that is the adjective); the English should be “surely, probably”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“fixed” is the adjective sense of “vast”, not the adverb; the adverb means “surely” or “probably”."
+      }
+     }
+    },
+    {
+     "hash": "09a824de79163453",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:who-knows": {
+   "tries": [
+    {
+     "hash": "f89096650a67cd8f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "nnyyy",
+       "reason": "“wie weten” is not Dutch as an expression; it must be “wie weet”."
+      },
+      "b": {
+       "marks": "nnyyy",
+       "reason": "“wie weten” is not Dutch; it must be “wie weet”."
+      }
+     }
+    },
+    {
+     "hash": "0b71c8c97752d04e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:by-chance": {
+   "tries": [
+    {
+     "hash": "b89c8f388da71e0d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:as-soon-as": {
+   "tries": [
+    {
+     "hash": "106288282d53bff9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:got-hold-of": {
+   "tries": [
+    {
+     "hash": "efa31b0603aca78a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "1c5e068e538cda7f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "0bc76a4186786f5c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "2591e4226d7c2fcc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“I love you and your poems!” is missing from the English answers, and many would give it first for “Ik ben dol op”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The accepted English lacks “I love you and your poems!”, which many would give first for “Ik ben dol op jou en op je gedichten!”."
+      }
+     }
+    },
+    {
+     "hash": "06c2506bb409f742",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "3cc2fce6f6229baa",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "93072c5732604dbe",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "68f6ba00f7d8e8d3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "c2a4629e1c30afa1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "258c5216c51d8f3f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "99a36e64108fd8ff",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "7d4138bc52d46161",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "7d1d25b57a90988c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "a2c317bcdf389b4b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "be02d332e5aa922a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

@@ -1,7 +1,7 @@
 {
   "name": "vocabulator-source",
   "private": true,
-  "description": "The app, the lessons and the build. The word levels (levels/ and the built levels-* files) and the choice of the words of lists 7 to 34 (their records in content/lists/, their runs in pipeline/runs/ and the built lexicon-* files of these lists) are CC-BY-NC-SA-4.0, for non-commercial use only.",
+  "description": "The app, the lessons and the build. The word levels (levels/ and the built levels-* files) and the choice of the words of the lists of the course, from number 7 on (their records in content/lists/, their runs in pipeline/runs/ and the built lexicon-* files of these lists) are CC-BY-NC-SA-4.0, for non-commercial use only.",
   "license": "AGPL-3.0-only AND CC-BY-SA-4.0 AND CC-BY-NC-SA-4.0 AND MIT",
   "type": "module",
   "engines": {

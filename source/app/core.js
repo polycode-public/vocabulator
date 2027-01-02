@@ -202,10 +202,12 @@ export function isTarget(q, { target, home, targetWords, homeWords }) { const ow
 
 /* ---------- the tiles of a word order step ---------- */
 const bare = s => s.replace(/[¿?¡!.,]/g, '').split(/\s+/).filter(Boolean), pieces = s => s.split(/(?<=[.?!])\s+/).map(bare).filter(p => p.length), isBig = w => /^\P{L}*\p{Lu}/u.test(w);
+// Dutch writes “’s Nachts” at the start of a sentence, so its capital stands in the second word.
+const firstOf = ws => ws.length > 1 && /^['’]\p{Ll}$/u.test(ws[0]) ? 1 : 0;
 /** The words of a sentence and two words of other sentences. A capital would say which word comes first, so a word loses it, unless it has one in the middle
     of a sentence too, or the question has the same name. "texts" are sentences in the language of the tiles. */
-export function tilesOf(best, texts, prompt, lang) { const X = lexicon(lang, true), all = [best, ...texts].map(pieces), inside = new Set(all.flat().flatMap(ws => ws.slice(1))), asked = new Set(bare(prompt)), plain = w => strip(w.toLowerCase());
-  const name = w => X.capital.has(plain(w).split(/['’]/)[0]) || (inside.has(w) ? !inside.has(w.toLowerCase()) : asked.has(w) && !inside.has(w.toLowerCase()) && ![X.small, X.hard, X.persons, X.pointers, X.verbs].some(s => s.has(plain(w)))), show = ps => ps.flatMap(ws => ws.map((w, i) => i || !isBig(w) || name(w) ? w : w.replace(/\p{Lu}/u, c => c.toLowerCase())));
+export function tilesOf(best, texts, prompt, lang) { const X = lexicon(lang, true), all = [best, ...texts].map(pieces), inside = new Set(all.flat().flatMap(ws => ws.slice(firstOf(ws) + 1))), asked = new Set(bare(prompt)), plain = w => strip(w.toLowerCase());
+  const name = w => X.capital.has(plain(w).split(/['’]/)[0]) || (inside.has(w) ? !inside.has(w.toLowerCase()) : asked.has(w) && !inside.has(w.toLowerCase()) && ![X.small, X.hard, X.persons, X.pointers, X.verbs].some(s => s.has(plain(w)))), show = ps => ps.flatMap(ws => ws.map((w, i) => i !== firstOf(ws) || !isBig(w) || name(w) ? w : w.replace(/\p{Lu}/u, c => c.toLowerCase())));
   const base = show(all[0]), noise = [...new Set(all.slice(1).flatMap(show))].filter(w => !base.some(b => b.toLowerCase() === w.toLowerCase())).slice(1, 3); return { base, noise }; }
 
 /* ---------- progress log: xAPI statements (IEEE 9274.1.1) ----------

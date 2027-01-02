@@ -1,0 +1,283 @@
+{
+  "id": "farm",
+  "kind": "full",
+  "level": "A2",
+  "topic": "nature",
+  "channel": "speech",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "On the farm",
+    "nl": "Op de boerderij"
+  },
+  "can": {
+    "en": "I can talk about the animals and the work on a farm.",
+    "nl": "Ik kan praten over de dieren en het werk op een boerderij."
+  },
+  "words": [
+    {
+      "concept": "animal",
+      "pos": "noun",
+      "en": "the animal",
+      "nl": "het dier"
+    },
+    {
+      "concept": "horse",
+      "pos": "noun",
+      "en": "the horse",
+      "nl": "het paard"
+    },
+    {
+      "concept": "cow",
+      "pos": "noun",
+      "en": "the cow",
+      "nl": "de koe"
+    },
+    {
+      "concept": "pig",
+      "pos": "noun",
+      "en": "the pig",
+      "nl": "het varken"
+    },
+    {
+      "concept": "sheep",
+      "pos": "noun",
+      "en": "the sheep",
+      "nl": "het schaap"
+    },
+    {
+      "concept": "cockerel",
+      "pos": "noun",
+      "en": "the cockerel",
+      "nl": "de haan"
+    },
+    {
+      "concept": "donkey",
+      "pos": "noun",
+      "en": "the donkey",
+      "nl": "de ezel"
+    },
+    {
+      "concept": "stable",
+      "pos": "noun",
+      "en": "the stable",
+      "nl": "de stal"
+    },
+    {
+      "concept": "barn",
+      "pos": "noun",
+      "en": "the barn, the shed",
+      "nl": "de schuur"
+    },
+    {
+      "concept": "fence",
+      "pos": "noun",
+      "en": "the fence, the gate",
+      "nl": "het hek"
+    },
+    {
+      "concept": "tail",
+      "pos": "noun",
+      "en": "the tail",
+      "nl": "de staart"
+    },
+    {
+      "concept": "leg-noun",
+      "pos": "noun",
+      "en": "the leg (of an animal), the paw",
+      "nl": "de poot"
+    },
+    {
+      "concept": "field",
+      "pos": "noun",
+      "en": "the field",
+      "nl": "het veld"
+    },
+    {
+      "concept": "stroke",
+      "pos": "verb",
+      "en": "to stroke",
+      "nl": "aaien"
+    },
+    {
+      "concept": "stink",
+      "pos": "verb",
+      "en": "to stink",
+      "nl": "stinken"
+    },
+    {
+      "concept": "dig",
+      "pos": "verb",
+      "en": "to dig",
+      "nl": "graven"
+    },
+    {
+      "concept": "fetch",
+      "pos": "verb",
+      "en": "to fetch, to get",
+      "nl": "halen"
+    },
+    {
+      "concept": "dirty-adjective",
+      "pos": "adjective",
+      "en": "dirty",
+      "nl": "vuil"
+    },
+    {
+      "concept": "outside-adverb",
+      "pos": "adverb",
+      "en": "outside",
+      "nl": "buiten"
+    },
+    {
+      "concept": "off-it",
+      "pos": "adverb",
+      "en": "off it",
+      "nl": "eraf"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "[Can|May|Could] I [stroke|pet|pat] the donkeys?",
+        "Am I allowed to [stroke|pet|pat] the donkeys?"
+      ],
+      "nl": [
+        "Mag ik de ezels {even} [aaien|strelen]?"
+      ]
+    },
+    {
+      "id": "s2",
+      "en": [
+        "Our pigs [stink|smell|are smelly], but they are [very|really] [sweet|nice|kind|lovely]."
+      ],
+      "nl": [
+        "Onze varkens stinken, maar [ze|zij] zijn [heel|erg|zeer] [lief|schattig]."
+      ],
+      "tips": {
+        "en-nl": "For more than one, most nouns add “-en”: “paarden”, “koeien”. After a weak “-el” or “-en” at the end, add “-s”: “ezels”, “varkens”."
+      }
+    },
+    {
+      "id": "s3",
+      "en": [
+        "Is that [cockerel|rooster|cock] always [awake|up] [so|this|that] early?"
+      ],
+      "nl": [
+        "Is die haan altijd zo vroeg [wakker|op]?"
+      ]
+    },
+    {
+      "id": "s4",
+      "en": [
+        "How many horses are {there} in the stable?",
+        "How many horses are standing in the stable?"
+      ],
+      "nl": [
+        "Hoeveel paarden [staan|zijn] er in de stal?"
+      ]
+    },
+    {
+      "id": "s5",
+      "en": [
+        "The sheep are {standing} [outside|out] in the [field|meadow|pasture]."
+      ],
+      "nl": [
+        "De schapen [staan|zijn|lopen] buiten in [het veld|de wei|het weiland].",
+        "De schapen [staan|zijn|lopen] buiten op het veld.",
+        "Buiten [staan|lopen] de schapen in [het veld|de wei|het weiland]."
+      ],
+      "tips": {
+        "en-nl": "English has “sheep” for one and for many. Dutch has “schaap” and “schapen”: one “a” is enough before “-pen”, and the sound stays long."
+      }
+    },
+    {
+      "id": "s6",
+      "en": [
+        "Why does a cow have such a long tail?",
+        "Why has a cow got such a long tail?"
+      ],
+      "nl": [
+        "Waarom heeft een koe zo’n lange staart?"
+      ],
+      "tips": {
+        "en-nl": "“Zo’n” is short for “zo een”. It does the work of “such a”, so no second “een” comes after it."
+      }
+    },
+    {
+      "id": "s7",
+      "en": [
+        "[Watch out|Look out|Careful|Be careful], the dog [has|has got] dirty [paws|legs|feet].",
+        "[Watch out|Look out|Careful|Be careful], the dog has filthy paws."
+      ],
+      "nl": [
+        "[Pas op|Kijk uit|Let op|Voorzichtig], de hond heeft [vuile|vieze|smerige] poten."
+      ],
+      "tips": {
+        "en-nl": "A person has “benen” and “voeten”. A dog has “poten”, for its legs and for its paws."
+      }
+    },
+    {
+      "id": "s8",
+      "en": [
+        "I [have to|must|need to|have got to] [fetch|get|collect] the eggs from the [barn|shed] first.",
+        "I [have to|must] [fetch|get] the eggs out of the [barn|shed] first."
+      ],
+      "nl": [
+        "Ik moet eerst de eieren uit de schuur [halen|ophalen|pakken].",
+        "Eerst moet ik de eieren uit de schuur [halen|ophalen|pakken].",
+        "Ik moet de eieren eerst uit de schuur [halen|ophalen|pakken]."
+      ]
+    },
+    {
+      "id": "s9",
+      "en": [
+        "My [father|dad] [is digging|digs] holes for the new [fence|gate]."
+      ],
+      "nl": [
+        "Mijn [vader|pa|papa] graaft [gaten|kuilen] voor [het nieuwe hek|de nieuwe schutting|de nieuwe omheining].",
+        "Mijn [vader|pa] is [gaten|kuilen] aan het graven voor [het nieuwe hek|de nieuwe schutting].",
+        "Mijn vader is [gaten|kuilen] voor [het nieuwe hek|de nieuwe schutting] aan het graven."
+      ]
+    },
+    {
+      "id": "s10",
+      "en": [
+        "I [was sitting|sat|was] on the horse, but {I} fell off {it}."
+      ],
+      "nl": [
+        "Ik zat op het paard, maar {ik} viel [eraf|ervanaf].",
+        "Ik zat op het paard, maar ik ben eraf gevallen."
+      ],
+      "tips": {
+        "en-nl": "English can stop at “I fell off”. Dutch needs “er” for the thing that you fall off: “ik viel eraf”."
+      }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "On Saturday I always help my uncle on the farm. He has two cows, six pigs and four horses. First I give all the animals water. Then I fetch the eggs from the hens. I like the old donkey best. He is often dirty, but very sweet. In the afternoon I open the gate and walk to the field with him. Yesterday the cockerel sat on his back. That was very funny!",
+      "nl": "Op zaterdag help ik altijd mijn oom op de boerderij. Hij heeft twee koeien, zes varkens en vier paarden. Eerst geef ik alle dieren water. Daarna haal ik de eieren bij de kippen. De oude ezel vind ik het leukst. Hij is vaak vuil, maar heel lief. ’s Middags doe ik het hek open en loop ik met hem naar het veld. Gisteren zat de haan op zijn rug. Dat was heel grappig!"
+    },
+    "question": {
+      "en": "Where does the donkey go in the afternoon?",
+      "nl": "Waar gaat de ezel ’s middags naartoe?"
+    },
+    "options": {
+      "en": [
+        "To the field",
+        "To the forest",
+        "To the market"
+      ],
+      "nl": [
+        "Naar het veld",
+        "Naar het bos",
+        "Naar de markt"
+      ]
+    }
+  }
+}

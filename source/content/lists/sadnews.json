@@ -1,0 +1,283 @@
+{
+  "id": "sadnews",
+  "kind": "full",
+  "level": "A2",
+  "topic": "feelings",
+  "channel": "letters",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "In times of sadness",
+    "nl": "In tijden van verdriet"
+  },
+  "can": {
+    "en": "I can write to somebody who has lost a person they loved.",
+    "nl": "Ik kan iemand schrijven die een dierbaar persoon heeft verloren."
+  },
+  "words": [
+    {
+      "concept": "grief",
+      "pos": "noun",
+      "en": "the grief, the sorrow",
+      "nl": "het verdriet"
+    },
+    {
+      "concept": "death",
+      "pos": "noun",
+      "en": "the death",
+      "nl": "de dood"
+    },
+    {
+      "concept": "grave",
+      "pos": "noun",
+      "en": "the grave",
+      "nl": "het graf"
+    },
+    {
+      "concept": "funeral",
+      "pos": "noun",
+      "en": "the funeral",
+      "nl": "de begrafenis"
+    },
+    {
+      "concept": "churchyard",
+      "pos": "noun",
+      "en": "the churchyard",
+      "nl": "het kerkhof"
+    },
+    {
+      "concept": "wreath",
+      "pos": "noun",
+      "en": "the wreath",
+      "nl": "de krans"
+    },
+    {
+      "concept": "heart",
+      "pos": "noun",
+      "en": "the heart",
+      "nl": "het hart"
+    },
+    {
+      "concept": "die",
+      "pos": "verb",
+      "en": "to die",
+      "nl": "sterven"
+    },
+    {
+      "concept": "die-verb",
+      "pos": "verb",
+      "en": "to die (everyday word)",
+      "nl": "doodgaan"
+    },
+    {
+      "concept": "bury",
+      "pos": "verb",
+      "en": "to bury",
+      "nl": "begraven"
+    },
+    {
+      "concept": "comfort",
+      "pos": "verb",
+      "en": "to comfort",
+      "nl": "troosten"
+    },
+    {
+      "concept": "wish-verb",
+      "pos": "verb",
+      "en": "to wish",
+      "nl": "wensen"
+    },
+    {
+      "concept": "sad-droevig",
+      "pos": "adjective",
+      "en": "sad",
+      "nl": "droevig"
+    },
+    {
+      "concept": "sorrowful",
+      "pos": "adjective",
+      "en": "sad, sorrowful",
+      "nl": "bedroefd"
+    },
+    {
+      "concept": "loved",
+      "pos": "adjective",
+      "en": "loved",
+      "nl": "geliefd"
+    },
+    {
+      "concept": "pity-noun",
+      "pos": "noun",
+      "en": "the pity",
+      "nl": "het medelijden"
+    },
+    {
+      "concept": "one",
+      "pos": "pronoun",
+      "en": "the one (who)",
+      "nl": "degene"
+    },
+    {
+      "concept": "calm",
+      "pos": "adjective",
+      "en": "calm",
+      "nl": "kalm"
+    },
+    {
+      "concept": "worth",
+      "pos": "adjective",
+      "en": "worth",
+      "nl": "waard"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "Your mother had a [big|great|large] heart."
+      ],
+      "nl": [
+        "Uw moeder had een groot hart."
+      ]
+    },
+    {
+      "id": "s2",
+      "en": [
+        "We wish you and your family {a lot of} strength.",
+        "We wish you and your family [much|lots of|every] strength."
+      ],
+      "nl": [
+        "[Wij|We] wensen u en uw [familie|gezin] {veel} [kracht|sterkte]."
+      ]
+    },
+    {
+      "id": "s3",
+      "en": [
+        "[I'm coming|I'll come|I'll be coming|I'm going|I'll go] to the funeral {on} Friday.",
+        "I'll be at the funeral {on} Friday."
+      ],
+      "nl": [
+        "Ik [kom|ga] {op} vrijdag naar de [begrafenis|uitvaart].",
+        "{Op} vrijdag [kom|ga] ik naar de [begrafenis|uitvaart].",
+        "Ik [kom|ga] naar de [begrafenis|uitvaart] op vrijdag.",
+        "Ik zal {op} vrijdag naar de [begrafenis|uitvaart] komen."
+      ],
+      "tips": {
+        "en-nl": "Dutch often puts the day first and the place after it: “vrijdag naar de begrafenis”. It needs no word for “on”."
+      }
+    },
+    {
+      "id": "s4",
+      "en": [
+        "Your husband [died|has died|passed away|has passed away] [much|far|way] too young."
+      ],
+      "nl": [
+        "Uw [man|echtgenoot] is veel te jong [gestorven|overleden].",
+        "Uw [man|echtgenoot] [stierf|overleed] veel te jong."
+      ],
+      "tips": {
+        "en-nl": "“Sterven” makes its perfect tense with “is”, not with “heeft”: “is gestorven”. So does “overlijden”, a softer word: “is overleden”."
+      }
+    },
+    {
+      "id": "s5",
+      "en": [
+        "I [have heard|heard] {that} your brother [has died|died|has passed away|passed away].",
+        "I heard {that} your brother had [died|passed away]."
+      ],
+      "nl": [
+        "Ik [heb gehoord|hoorde] dat uw broer [is overleden|overleden is|is gestorven|gestorven is|was gestorven|gestorven was|was overleden|overleden was]."
+      ]
+    },
+    {
+      "id": "s6",
+      "en": [
+        "After his [death|passing], my [children|kids] were [very|really|deeply] [sad|saddened].",
+        "My [children|kids] were [very|really|deeply] [sad|saddened] after his [death|passing]."
+      ],
+      "nl": [
+        "Na zijn [dood|overlijden] waren mijn kinderen [zeer|heel|erg] [bedroefd|verdrietig|droevig].",
+        "Mijn kinderen waren na zijn [dood|overlijden] [zeer|heel|erg] [bedroefd|verdrietig|droevig].",
+        "Mijn kinderen waren [zeer|heel|erg] [bedroefd|verdrietig|droevig] na zijn [dood|overlijden].",
+        "Na zijn [dood|overlijden] waren mijn kinderen diepbedroefd.",
+        "Mijn kinderen waren diepbedroefd na zijn [dood|overlijden].",
+        "Mijn kinderen waren na zijn [dood|overlijden] diepbedroefd."
+      ]
+    },
+    {
+      "id": "s7",
+      "en": [
+        "My [grandfather|grandad] [is|was] buried in this [churchyard|graveyard|cemetery] too.",
+        "My [grandfather|grandad] [is|was] also buried in this [churchyard|graveyard|cemetery].",
+        "My grandfather [is|was] buried in this [churchyard|graveyard|cemetery] as well."
+      ],
+      "nl": [
+        "Mijn [grootvader|opa] [is|ligt] ook op [dit kerkhof|deze begraafplaats] begraven.",
+        "Mijn [grootvader|opa] [is|ligt] ook begraven op [dit kerkhof|deze begraafplaats].",
+        "Ook mijn [grootvader|opa] [is|ligt] op [dit kerkhof|deze begraafplaats] begraven."
+      ],
+      "tips": {
+        "en-nl": "English says “in” a churchyard, and Dutch says “op”: “op het kerkhof”."
+      }
+    },
+    {
+      "id": "s8",
+      "en": [
+        "My father also [died|passed away] [suddenly|unexpectedly] last year.",
+        "My father [died|passed away] [suddenly|unexpectedly] last year [too|as well]."
+      ],
+      "nl": [
+        "Mijn vader is vorig jaar ook [plotseling|opeens|ineens|onverwacht] [gestorven|overleden|doodgegaan].",
+        "Ook mijn vader is vorig jaar [plotseling|onverwacht] [gestorven|overleden|doodgegaan].",
+        "Vorig jaar is mijn vader ook [plotseling|onverwacht] [gestorven|overleden|doodgegaan].",
+        "Mijn vader [stierf|overleed] vorig jaar ook [plotseling|onverwacht]."
+      ],
+      "tips": {
+        "en-nl": "“Doodgaan” is the everyday word, for people and animals. In a letter about a person, “overlijden” sounds softer."
+      }
+    },
+    {
+      "id": "s9",
+      "en": [
+        "[Nobody|No one] [can|is able to] [comfort|console] my daughter."
+      ],
+      "nl": [
+        "Niemand kan mijn dochter troosten."
+      ]
+    },
+    {
+      "id": "s10",
+      "en": [
+        "Your sister was the one [who|that] always [stayed|remained|kept] calm."
+      ],
+      "nl": [
+        "Uw [zus|zuster] was [degene|diegene] die altijd [kalm|rustig] bleef."
+      ]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Dear Mrs Visser, Yesterday I heard the sad news that your husband has died. He was loved by the whole street. After the death of my wife, he often helped me. I did not want pity, and he understood that. He simply came for coffee every week. That was worth a lot to me. Unfortunately, I cannot come on Friday, because I am in hospital. My daughter will lay a wreath on the grave for me. I wish you strength in your grief. Hans Meijer",
+      "nl": "Beste mevrouw Visser, Gisteren hoorde ik het droevige bericht dat uw man is gestorven. Hij was geliefd in de hele straat. Na de dood van mijn vrouw heeft hij mij vaak geholpen. Ik wilde geen medelijden, en dat begreep hij. Hij kwam gewoon elke week koffie drinken. Dat was mij veel waard. Helaas kan ik vrijdag niet komen, want ik lig in het ziekenhuis. Mijn dochter legt voor mij een krans op het graf. Ik wens u veel kracht in uw verdriet. Hans Meijer"
+    },
+    "question": {
+      "en": "Why can't Hans come on Friday?",
+      "nl": "Waarom kan Hans vrijdag niet komen?"
+    },
+    "options": {
+      "en": [
+        "He is in hospital",
+        "He is on holiday",
+        "He has to work"
+      ],
+      "nl": [
+        "Hij ligt in het ziekenhuis",
+        "Hij is op vakantie",
+        "Hij moet werken"
+      ]
+    }
+  }
+}

@@ -1,0 +1,300 @@
+{
+  "id": "visit",
+  "kind": "full",
+  "level": "A2",
+  "topic": "family",
+  "channel": "texting",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "Our grandparents visit",
+    "nl": "Onze grootouders op bezoek"
+  },
+  "can": {
+    "en": "I can write about my relatives and say who is coming to visit.",
+    "nl": "Ik kan schrijven over mijn familie en zeggen wie er op bezoek komt."
+  },
+  "words": [
+    {
+      "concept": "grandpa",
+      "pos": "noun",
+      "en": "the grandpa, the grandad",
+      "nl": "de opa"
+    },
+    {
+      "concept": "grandparent",
+      "pos": "noun",
+      "en": "the grandparent",
+      "nl": "de grootouder"
+    },
+    {
+      "concept": "uncle",
+      "pos": "noun",
+      "en": "the uncle",
+      "nl": "de oom"
+    },
+    {
+      "concept": "aunt",
+      "pos": "noun",
+      "en": "the aunt",
+      "nl": "de tante"
+    },
+    {
+      "concept": "cousin",
+      "pos": "noun",
+      "en": "the cousin, the nephew",
+      "nl": "de neef"
+    },
+    {
+      "concept": "cousin-noun",
+      "pos": "noun",
+      "en": "the cousin, the niece",
+      "nl": "de nicht"
+    },
+    {
+      "concept": "relative",
+      "pos": "noun",
+      "en": "the relative",
+      "nl": "het familielid"
+    },
+    {
+      "concept": "family-noun",
+      "pos": "noun",
+      "en": "the family (parents and children)",
+      "nl": "het gezin"
+    },
+    {
+      "concept": "baby",
+      "pos": "noun",
+      "en": "the baby",
+      "nl": "de baby"
+    },
+    {
+      "concept": "birthday",
+      "pos": "noun",
+      "en": "the birthday",
+      "nl": "de verjaardag"
+    },
+    {
+      "concept": "visit",
+      "pos": "noun",
+      "en": "the visit",
+      "nl": "het bezoek"
+    },
+    {
+      "concept": "visitors",
+      "pos": "noun",
+      "en": "the visitors",
+      "nl": "de visite"
+    },
+    {
+      "concept": "age",
+      "pos": "noun",
+      "en": "the age",
+      "nl": "de leeftijd"
+    },
+    {
+      "concept": "pet",
+      "pos": "noun",
+      "en": "the pet",
+      "nl": "het huisdier"
+    },
+    {
+      "concept": "our-determiner",
+      "pos": "determiner",
+      "en": "our",
+      "nl": "onze"
+    },
+    {
+      "concept": "born",
+      "pos": "adjective",
+      "en": "born",
+      "nl": "geboren"
+    },
+    {
+      "concept": "cosy",
+      "pos": "adjective",
+      "en": "cosy, fun",
+      "nl": "gezellig"
+    },
+    {
+      "concept": "visit-verb",
+      "pos": "verb",
+      "en": "to visit",
+      "nl": "bezoeken"
+    },
+    {
+      "concept": "stay-verb",
+      "pos": "verb",
+      "en": "to stay (the night)",
+      "nl": "logeren"
+    },
+    {
+      "concept": "both-determiner",
+      "pos": "determiner",
+      "en": "both",
+      "nl": "beide"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "Our baby [has been|is|was] born."
+      ],
+      "nl": [
+        "Onze baby is geboren."
+      ]
+    },
+    {
+      "id": "s2",
+      "en": [
+        "Our [grandparents|grandma and grandpa] [are coming|will come] [to visit|for a visit|to visit us|to see us|over|round].",
+        "Our [grandparents|grandma and grandpa] [are visiting|will visit] {us}."
+      ],
+      "nl": [
+        "Onze [grootouders|opa en oma] komen [op bezoek|op visite|langs|ons bezoeken|bij ons op bezoek]."
+      ]
+    },
+    {
+      "id": "s3",
+      "en": [
+        "Our family has {got} a new pet."
+      ],
+      "nl": [
+        "[Ons gezin|Onze familie] heeft een nieuw huisdier."
+      ],
+      "tips": {
+        "en-nl": "“Our” is “ons” before one het-word: “het gezin”, “ons gezin”. Before every other noun it is “onze”: “onze baby”, “onze grootouders”."
+      }
+    },
+    {
+      "id": "s4",
+      "en": [
+        "We have {got} [visitors|guests|company] today.",
+        "We [are having|are getting] [visitors|guests|company] today.",
+        "We [have|have got|are having] people [over|round] today."
+      ],
+      "nl": [
+        "[We|Wij] hebben vandaag [visite|bezoek|gasten].",
+        "[We|Wij] hebben [visite|bezoek|gasten] vandaag.",
+        "Vandaag hebben [we|wij] [visite|bezoek|gasten].",
+        "[We|Wij] krijgen vandaag [visite|bezoek|gasten].",
+        "Vandaag krijgen [we|wij] [visite|bezoek|gasten]."
+      ],
+      "tips": {
+        "en-nl": "“Visite” is singular and has no “een” here. It can be one visitor or ten."
+      }
+    },
+    {
+      "id": "s5",
+      "en": [
+        "It is always [fun|cosy|nice|lovely|great] at your [grandpa’s|grandad’s|grandfather’s] {house}.",
+        "It is always [fun|nice] with your [grandpa|grandad|grandfather]."
+      ],
+      "nl": [
+        "Het is altijd [gezellig|leuk|fijn] bij [je|jouw|jullie|uw] [opa|grootvader] {thuis}.",
+        "Bij [je|jouw|jullie|uw] opa is het altijd [gezellig|leuk|fijn]."
+      ],
+      "tips": {
+        "en-nl": "English has no single word for “gezellig”. It is the good feeling of a nice time with people, or of a cosy place."
+      }
+    },
+    {
+      "id": "s6",
+      "en": [
+        "Is Sem [a relative|a family member|a relation] of yours?",
+        "Is Sem [related to you|your relative|family of yours]?",
+        "Are you related to Sem?"
+      ],
+      "nl": [
+        "Is Sem [een familielid|familie] van [jou|je|jullie|u]?",
+        "[Ben je|Ben jij|Bent u|Zijn jullie] familie van Sem?"
+      ]
+    },
+    {
+      "id": "s7",
+      "en": [
+        "My nephew and {my} niece are the same age.",
+        "My [nephew and my cousin|cousin and my niece] are the same age.",
+        "My {two} cousins are the same age."
+      ],
+      "nl": [
+        "Mijn [neef|neefje] en {mijn} [nicht|nichtje] [hebben dezelfde leeftijd|zijn even oud|zijn van dezelfde leeftijd]."
+      ],
+      "tips": {
+        "en-nl": "“Neef” is a nephew or a male cousin, and “nicht” is a niece or a female cousin. Dutch says that people “have” the same age."
+      }
+    },
+    {
+      "id": "s8",
+      "en": [
+        "My [aunt|auntie] [is staying|will be staying|will stay|stays] [with us|at ours|at our place|at our house] this weekend.",
+        "My [aunt|auntie] [is coming to stay|will come to stay|is going to stay] {with us} this weekend."
+      ],
+      "nl": [
+        "Mijn tante [logeert|slaapt] dit weekend bij ons.",
+        "Dit weekend [logeert|slaapt] mijn tante bij ons.",
+        "Mijn tante logeert bij ons dit weekend.",
+        "Mijn tante komt dit weekend bij ons [logeren|slapen].",
+        "Dit weekend komt mijn tante bij ons [logeren|slapen].",
+        "Mijn tante blijft dit weekend bij ons [logeren|slapen]."
+      ],
+      "tips": {
+        "en-nl": "“With us”, in the sense of “in our home”, is “bij ons”, not “met ons”."
+      }
+    },
+    {
+      "id": "s9",
+      "en": [
+        "Both {the} babies are [asleep|sleeping].",
+        "Both of the babies are [asleep|sleeping].",
+        "The babies are both [asleep|sleeping]."
+      ],
+      "nl": [
+        "[Beide|De beide|Allebei de] baby’s slapen.",
+        "De baby’s slapen [allebei|beiden].",
+        "[Beide|De beide|Allebei de] baby’s zijn aan het slapen."
+      ],
+      "tips": {
+        "en-nl": "“Beide” is “both”. In talk and in messages, people also say “allebei”: “de baby’s slapen allebei”."
+      }
+    },
+    {
+      "id": "s10",
+      "en": [
+        "My uncle [wants|would like] to celebrate his birthday {together} with our [family|relatives]."
+      ],
+      "nl": [
+        "Mijn oom wil {graag} zijn verjaardag {samen} met [onze familie|ons gezin] vieren.",
+        "Mijn oom wil {graag} zijn verjaardag vieren {samen} met [onze familie|ons gezin].",
+        "Mijn oom wil zijn verjaardag graag {samen} met [onze familie|ons gezin] vieren."
+      ]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Hi Carmen! Our grandma and grandpa are coming to visit on Saturday. Grandpa is celebrating his birthday with us. He is turning eighty! Our house is small, so they are staying the night at my aunt’s. Her house is big and she has no pets. Our uncle is coming too, with his family. Are you coming as well? It will be fun!",
+      "nl": "Hoi Carmen! Onze opa en oma komen zaterdag op bezoek. Opa viert zijn verjaardag bij ons. Hij wordt tachtig! Ons huis is klein, dus ze logeren bij mijn tante. Haar huis is groot en ze heeft geen huisdieren. Onze oom komt ook, met zijn gezin. Kom jij ook? Het wordt gezellig!"
+    },
+    "question": {
+      "en": "Where are Grandma and Grandpa staying the night?",
+      "nl": "Waar logeren opa en oma?"
+    },
+    "options": {
+      "en": [
+        "At the aunt’s",
+        "At Carmen’s",
+        "In a hotel"
+      ],
+      "nl": [
+        "Bij de tante",
+        "Bij Carmen",
+        "In een hotel"
+      ]
+    }
+  }
+}

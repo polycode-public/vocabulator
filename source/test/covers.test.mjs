@@ -1,18 +1,19 @@
 // The covers of the lists, and the site with drafts that the browser tests use.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { COLOURS, colours, picture } from '../app/covers.js';
 
-const json = p => JSON.parse(readFileSync(new URL('../' + p, import.meta.url), 'utf8')), topics = Object.keys(json('content/topics.json').concepts), of = topic => ({ id: 'x', topic });
+const json = p => JSON.parse(readFileSync(new URL('../' + p, import.meta.url), 'utf8')), out = new Set(json('build/lists.json').filter(e => !e.draft).map(e => json(`content/lists/${e.id}.json`).topic)), topics = Object.keys(json('content/topics.json').concepts).filter(t => out.has(t)), of = topic => ({ id: 'x', topic });
 const light = hex => { const h = hex.length === 4 ? hex.replace(/[^#]/g, '$&$&') : hex, [r, g, b] = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
 const contrast = (a, b) => { const [x, y] = [light(a), light(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
 
-test('each topic has a picture and a colour of its own, and a new topic gets the plain cover', () => {
+// A topic can come before its picture, with the plan of a level. It needs one before a list of it is published.
+test('each topic of a published list has a picture and a colour of its own, and a new topic gets the plain cover', () => {
   const plain = picture(of('volcanoes')), ground = colours(of('volcanoes'));
   assert.ok(plain.includes('<path'));
   assert.equal(new Set([plain, ...topics.map(t => picture(of(t)))]).size, topics.length + 1);
@@ -47,6 +48,6 @@ test('the site build takes drafts for a folder of its own alone, and empties no 
   rmSync(join(folder, 'letter.txt'));
   run('--drafts', '--out', folder);
   const register = json('build/lists.json'), ids = p => new Set(JSON.parse(readFileSync(p, 'utf8')).hasPart.map(l => l.identifier)), here = ids(join(folder, 'catalogue.json')), live = ids(new URL('../dist/catalogue.json', import.meta.url));
-  assert.deepEqual([...here].sort(), register.map(e => e.id).sort());
+  assert.deepEqual([...here].sort(), register.filter(e => existsSync(new URL(`../content/lists/${e.id}.json`, import.meta.url))).map(e => e.id).sort());
   assert.deepEqual(register.filter(e => e.draft && live.has(e.id)), []);
 });

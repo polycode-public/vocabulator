@@ -1,0 +1,935 @@
+{
+ "list": "quarrel",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "meeting",
+  "channel": "speech",
+  "title": {
+   "en": "An argument",
+   "nl": "Een ruzie"
+  },
+  "can": {
+   "en": "I can say why I am angry and make up with somebody.",
+   "nl": "Ik kan zeggen waarom ik boos ben en het weer goedmaken."
+  },
+  "grammar": "“Je had… moeten” is too hard here. Use “Je moet niet zo…” and “Waarom heb je…?”",
+  "words": [
+   {
+    "concept": "argument",
+    "pos": "noun",
+    "en": "the argument, the quarrel",
+    "nl": "de ruzie"
+   },
+   {
+    "concept": "fault",
+    "pos": "noun",
+    "en": "the fault, the debt",
+    "nl": "de schuld"
+   },
+   {
+    "concept": "nonsense",
+    "pos": "noun",
+    "en": "the nonsense",
+    "nl": "de onzin"
+   },
+   {
+    "concept": "gossip",
+    "pos": "noun",
+    "en": "the gossip",
+    "nl": "de roddel"
+   },
+   {
+    "concept": "dislike",
+    "pos": "noun",
+    "en": "the dislike",
+    "nl": "de hekel"
+   },
+   {
+    "concept": "regret",
+    "pos": "noun",
+    "en": "the regret",
+    "nl": "de spijt"
+   },
+   {
+    "concept": "lie-verb",
+    "pos": "verb",
+    "en": "to lie (not tell the truth)",
+    "nl": "liegen"
+   },
+   {
+    "concept": "call-names",
+    "pos": "verb",
+    "en": "to call names",
+    "nl": "schelden"
+   },
+   {
+    "concept": "forgive",
+    "pos": "verb",
+    "en": "to forgive",
+    "nl": "vergeven"
+   },
+   {
+    "concept": "complain",
+    "pos": "verb",
+    "en": "to complain",
+    "nl": "klagen"
+   },
+   {
+    "concept": "grumble",
+    "pos": "verb",
+    "en": "to grumble",
+    "nl": "mopperen"
+   },
+   {
+    "concept": "deceive",
+    "pos": "verb",
+    "en": "to deceive",
+    "nl": "bedriegen"
+   },
+   {
+    "concept": "be-silent",
+    "pos": "verb",
+    "en": "to be silent",
+    "nl": "zwijgen"
+   },
+   {
+    "concept": "angry-adjective",
+    "pos": "adjective",
+    "en": "angry",
+    "nl": "kwaad"
+   },
+   {
+    "concept": "furious",
+    "pos": "adjective",
+    "en": "furious",
+    "nl": "woedend"
+   },
+   {
+    "concept": "cross",
+    "pos": "adjective",
+    "en": "cross",
+    "nl": "nijdig"
+   },
+   {
+    "concept": "mean-adjective",
+    "pos": "adjective",
+    "en": "mean, nasty",
+    "nl": "gemeen"
+   },
+   {
+    "concept": "jealous",
+    "pos": "adjective",
+    "en": "jealous",
+    "nl": "jaloers"
+   },
+   {
+    "concept": "cheeky",
+    "pos": "adjective",
+    "en": "cheeky",
+    "nl": "brutaal"
+   },
+   {
+    "concept": "what-do-you-mean",
+    "pos": "adverb",
+    "en": "what do you mean, how so",
+    "nl": "hoezo"
+   },
+   {
+    "concept": "not-true",
+    "pos": "adjective",
+    "en": "not true, isn't it",
+    "nl": "niet waar"
+   },
+   {
+    "concept": "anyway",
+    "pos": "adverb",
+    "en": "anyway",
+    "nl": "maar goed"
+   },
+   {
+    "concept": "stop-verb",
+    "pos": "verb",
+    "en": "to stop",
+    "nl": "ophouden"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 103169,
+   "seconds": 191,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29594,
+   "seconds": 50,
+   "prompt": 4,
+   "with": [
+    "money",
+    "zoo"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 30209,
+   "seconds": 51,
+   "prompt": 4,
+   "with": [
+    "money",
+    "zoo"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 87029,
+   "seconds": 201,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 20812,
+   "seconds": 86,
+   "prompt": 4,
+   "with": [
+    "money",
+    "music",
+    "castle",
+    "palace",
+    "neighbourhood",
+    "zoo",
+    "laundry"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 20852,
+   "seconds": 86,
+   "prompt": 4,
+   "with": [
+    "money",
+    "music",
+    "castle",
+    "palace",
+    "neighbourhood",
+    "zoo",
+    "laundry"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 80832,
+   "seconds": 413,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 9643,
+   "seconds": 58,
+   "prompt": 4,
+   "with": [
+    "newyear",
+    "castle",
+    "character",
+    "money",
+    "body"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 9855,
+   "seconds": 60,
+   "prompt": 4,
+   "with": [
+    "newyear",
+    "castle",
+    "character",
+    "money",
+    "body"
+   ]
+  }
+ ],
+ "items": {
+  "w:argument": {
+   "tries": [
+    {
+     "hash": "54a7fdb79dcc90db",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:fault": {
+   "tries": [
+    {
+     "hash": "26fa0386bc8248a5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:nonsense": {
+   "tries": [
+    {
+     "hash": "3afce0ce0b052d6f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:gossip": {
+   "tries": [
+    {
+     "hash": "c71c81ef36d05bd1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:dislike": {
+   "tries": [
+    {
+     "hash": "0d006790fa821fbc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:regret": {
+   "tries": [
+    {
+     "hash": "1b3bd3b07e26768f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:lie-verb": {
+   "tries": [
+    {
+     "hash": "89588d9784f6f727",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:call-names": {
+   "tries": [
+    {
+     "hash": "a9e0af88fa218d47",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:forgive": {
+   "tries": [
+    {
+     "hash": "8d0f11d31bc7820c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:complain": {
+   "tries": [
+    {
+     "hash": "6a5a28e60aab2bcf",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:grumble": {
+   "tries": [
+    {
+     "hash": "a8e0198da050cc5b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:deceive": {
+   "tries": [
+    {
+     "hash": "cfd62b948dff38ef",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:be-silent": {
+   "tries": [
+    {
+     "hash": "dfa93610f75531ca",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:angry-adjective": {
+   "tries": [
+    {
+     "hash": "fc591dcd04cace51",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:furious": {
+   "tries": [
+    {
+     "hash": "5ea76ac4e42fa63a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:cross": {
+   "tries": [
+    {
+     "hash": "d18aa3b3a6453454",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:mean-adjective": {
+   "tries": [
+    {
+     "hash": "5a102b37c72cd14b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:jealous": {
+   "tries": [
+    {
+     "hash": "2d52ec156e28a7c1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:cheeky": {
+   "tries": [
+    {
+     "hash": "222cb9d1c9c68ee8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:what-do-you-mean": {
+   "tries": [
+    {
+     "hash": "15c0d6838c4c06f1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:not-true": {
+   "tries": [
+    {
+     "hash": "dd847cc6c8aed68d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yynyn",
+       "reason": "“niet waar” (two words) means only “not true”; the tag question “isn't it” is spelled “nietwaar”. Drop “isn't it”, or change the Dutch to “nietwaar” for that meaning."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“isn't it” is the tag “nietwaar”, written as one word; “niet waar” means only “not true”."
+      }
+     }
+    },
+    {
+     "hash": "317677dd6910aed6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:anyway": {
+   "tries": [
+    {
+     "hash": "2a95935a8305c7b2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:stop-verb": {
+   "tries": [
+    {
+     "hash": "43d244b400ece5a3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "3cc1f793ef593cd2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "198718e890c7b316",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "0294ad6108aeea6f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "ba0f8e3654d74586",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "75c21cdd9a91727b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "a59298a7ce477a10",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“Doe niet zo jaloers” is missing; many natives would give it first for “Do not be so jealous”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "6592956c59d13f88",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "c254d760728b1f29",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "English accepts “complain” and “moan”, but Dutch accepts only “klagen”; the very common “Zeur niet zo” / “Je moet niet zo zeuren” must be added."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "2de639ec48f23009",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The u and jullie pattern accepts only “niet zo [klagen|zeuren]”, so “U moet niet zoveel klagen” / “Jullie moeten niet zoveel zeuren” for “so much” is missing."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "027ec1b9ecf357e0",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "3c60aecd7541c579",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“Do not swear like that” / “Don't curse so much” is missing: the imperative is accepted only with “call people names”, although “swear/curse” is accepted with “should not/must not”."
+      }
+     }
+    },
+    {
+     "hash": "cb08bbce95a5bbf4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“Je mag mensen niet uitschelden” / “Je mag niet zo schelden” is missing; it is what many natives would give first for “You must not call people names”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "67ea0404dd9084fb",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "5a2edcc615fd1276",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "8ca8a2c9e507c9ae",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The second line lacks “Hoe dan ook, het spijt me” and the forms “Kun jij” and “Kunnen jullie”, so “Maar goed, het spijt me. Kun jij me vergeven?” is rejected."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The second Dutch pattern lacks “Kun jij” and “Kunnen jullie”, so “Maar goed, het spijt me. Kun jij me vergeven?” is rejected."
+      }
+     }
+    },
+    {
+     "hash": "057d5403d7541a60",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "f24dacba009a4226",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "s7",
+   "life": 1,
+   "text": "A sentence pair. Level A2, channel speech.\nDutch:\n  - [Hou op|Houd op|Hou ermee op|Houd ermee op|Stop|Stop ermee|Stop daarmee]! Je moet niet [zo|zoveel] [klagen|zeuren].\n  - [Hou op|Stop]! Jij moet niet [zo|zoveel] [klagen|zeuren].\n  - [Hou op|Stop]! Je zou niet [zo|zoveel] moeten [klagen|zeuren].\n  - [Hou op|Houd op|Stop]! [Klaag|Zeur] niet [zo|zoveel].\n  - [Hou op|Stop]! [U moet|Jullie moeten] niet zo [klagen|zeuren].\nEnglish:\n  - Stop [it|that|]! You [should not|must not|ought not to] [complain|moan] [so much|like that].\n  - Stop [it|that|]! Do not [complain|moan] [so much|like that].",
+   "reasons": [
+    "The u and jullie pattern accepts only “niet zo [klagen|zeuren]”, so “U moet niet zoveel klagen” / “Jullie moeten niet zoveel zeuren” for “so much” is missing."
+   ]
+  },
+  {
+   "item": "s8",
+   "life": 1,
+   "text": "A sentence pair. Level A2, channel speech.\nDutch:\n  - [Je|Jij] moet niet zo schelden. [Dat|Het] is gemeen.\n  - [U moet|Jullie moeten] niet zo schelden. Dat is gemeen.\n  - Je zou niet zo moeten schelden. Dat is gemeen.\n  - Je moet mensen niet {zo} uitschelden. [Dat|Het] is gemeen.\n  - Je zou mensen niet {zo} moeten uitschelden. Dat is gemeen.\n  - [Scheld niet zo|Scheld mensen niet zo uit]. Dat is gemeen.\nEnglish:\n  - You [should not|must not] call people names {like that}. [That|It] is [mean|nasty].\n  - You [should not|must not] [swear|curse] [like that|so much]. That is [mean|nasty].\n  - Do not call people names {like that}. [That|It] is [mean|nasty].\n  - Do not [swear|curse] [like that|so much]. [That|It] is [mean|nasty].",
+   "reasons": [
+    "“Je mag mensen niet uitschelden” / “Je mag niet zo schelden” is missing; it is what many natives would give first for “You must not call people names”."
+   ]
+  }
+ ]
+}

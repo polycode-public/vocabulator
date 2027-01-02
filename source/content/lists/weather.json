@@ -1,0 +1,339 @@
+{
+  "id": "weather",
+  "kind": "full",
+  "level": "A2",
+  "topic": "nature",
+  "channel": "news",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "The weather forecast",
+    "nl": "Het weerbericht"
+  },
+  "can": {
+    "en": "I can understand the weather forecast and say what to wear.",
+    "nl": "Ik kan het weerbericht begrijpen en zeggen wat je aan moet doen."
+  },
+  "words": [
+    {
+      "concept": "rain-noun",
+      "pos": "noun",
+      "en": "the rain",
+      "nl": "de regen"
+    },
+    {
+      "concept": "wind",
+      "pos": "noun",
+      "en": "the wind",
+      "nl": "de wind"
+    },
+    {
+      "concept": "storm",
+      "pos": "noun",
+      "en": "the storm",
+      "nl": "de storm"
+    },
+    {
+      "concept": "snow",
+      "pos": "noun",
+      "en": "the snow",
+      "nl": "de sneeuw"
+    },
+    {
+      "concept": "fog",
+      "pos": "noun",
+      "en": "the fog",
+      "nl": "de mist"
+    },
+    {
+      "concept": "cloud",
+      "pos": "noun",
+      "en": "the cloud",
+      "nl": "de wolk"
+    },
+    {
+      "concept": "air",
+      "pos": "noun",
+      "en": "the air, the sky",
+      "nl": "de lucht"
+    },
+    {
+      "concept": "cold-noun",
+      "pos": "noun",
+      "en": "the cold",
+      "nl": "de kou"
+    },
+    {
+      "concept": "warmth",
+      "pos": "noun",
+      "en": "the warmth",
+      "nl": "de warmte"
+    },
+    {
+      "concept": "east",
+      "pos": "noun",
+      "en": "the east",
+      "nl": "het oosten"
+    },
+    {
+      "concept": "midnight",
+      "pos": "noun",
+      "en": "midnight",
+      "nl": "de middernacht"
+    },
+    {
+      "concept": "snow-verb",
+      "pos": "verb",
+      "en": "to snow",
+      "nl": "sneeuwen"
+    },
+    {
+      "concept": "be-stormy",
+      "pos": "verb",
+      "en": "to be stormy, to blow a gale",
+      "nl": "stormen"
+    },
+    {
+      "concept": "come-up",
+      "pos": "verb",
+      "en": "to come up, to rise",
+      "nl": "opkomen"
+    },
+    {
+      "concept": "wet",
+      "pos": "adjective",
+      "en": "wet",
+      "nl": "nat"
+    },
+    {
+      "concept": "clear-adjective",
+      "pos": "adjective",
+      "en": "clear, bright",
+      "nl": "helder"
+    },
+    {
+      "concept": "ice-cold",
+      "pos": "adjective",
+      "en": "ice-cold",
+      "nl": "ijskoud"
+    },
+    {
+      "concept": "suddenly",
+      "pos": "adjective",
+      "en": "suddenly",
+      "nl": "plotseling"
+    },
+    {
+      "concept": "now-and-then",
+      "pos": "adverb",
+      "en": "now and then, occasionally",
+      "nl": "af en toe"
+    },
+    {
+      "concept": "meanwhile",
+      "pos": "adverb",
+      "en": "meanwhile, in the meantime",
+      "nl": "intussen"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "It [will be|is going to be|will get|is going to get|will become|is] [ice-cold|freezing cold|freezing|icy cold] tomorrow."
+      ],
+      "nl": [
+        "Het wordt morgen [ijskoud|ijzig koud].",
+        "Morgen wordt het [ijskoud|ijzig koud].",
+        "Het is morgen [ijskoud|ijzig koud].",
+        "Morgen is het [ijskoud|ijzig koud].",
+        "Het zal morgen [ijskoud|ijzig koud] [worden|zijn].",
+        "Morgen zal het [ijskoud|ijzig koud] [worden|zijn].",
+        "Het gaat morgen [ijskoud|ijzig koud] worden.",
+        "Morgen gaat het [ijskoud|ijzig koud] worden."
+      ],
+      "tips": {
+        "en-nl": "Dutch uses “worden”, to become, when the weather changes: “het wordt koud”. English often says “it will be cold”."
+      }
+    },
+    {
+      "id": "s2",
+      "en": [
+        "[Now and then|Occasionally|From time to time|Now and again|Every now and then|At times|Sometimes] the rain [stops|will stop].",
+        "The rain [stops|will stop] [now and then|occasionally|from time to time|now and again|every now and then|at times|sometimes].",
+        "The rain [occasionally|sometimes] stops."
+      ],
+      "nl": [
+        "[Af en toe|Nu en dan|Zo nu en dan|Soms] stopt de regen.",
+        "De regen stopt [af en toe|nu en dan|zo nu en dan|soms].",
+        "[Af en toe|Nu en dan|Zo nu en dan|Soms] houdt de regen op.",
+        "De regen houdt [af en toe|nu en dan|zo nu en dan|soms] op."
+      ],
+      "tips": {
+        "en-nl": "After “af en toe” the verb comes at once, and then the rain: “Af en toe stopt de regen.”"
+      }
+    },
+    {
+      "id": "s3",
+      "en": [
+        "It [is going to be|will be|is] stormy {on} Friday.",
+        "It [is going to|will] [storm|blow a gale] {on} Friday.",
+        "There [is going to be|will be|is] a [storm|gale] {on} Friday."
+      ],
+      "nl": [
+        "{Op} vrijdag [gaat het stormen|zal het stormen|stormt het|wordt het stormachtig|is het stormachtig].",
+        "Het [gaat|zal] {op} vrijdag stormen.",
+        "Het stormt {op} vrijdag.",
+        "Het [wordt|is] {op} vrijdag stormachtig.",
+        "Het [gaat|zal] {op} vrijdag stormachtig worden.",
+        "{Op} vrijdag [gaat|zal] het stormachtig worden.",
+        "Het [gaat stormen|wordt stormachtig] op vrijdag."
+      ],
+      "tips": {
+        "en-nl": "Weather verbs take “het”, as English takes “it”. For what comes, put “gaat” second and the other verb at the end: “gaat het stormen”."
+      }
+    },
+    {
+      "id": "s4",
+      "en": [
+        "The sun [comes up|rises|will come up|will rise|is coming up|is rising|is going to come up|is going to rise] at [eight o'clock|eight] tomorrow.",
+        "{The} sunrise [is|will be] at [eight o'clock|eight] tomorrow."
+      ],
+      "nl": [
+        "De zon komt morgen om acht uur op.",
+        "Morgen komt de zon om acht uur op.",
+        "Morgen om acht uur komt de zon op.",
+        "De zon [zal|gaat] morgen om acht uur opkomen.",
+        "Morgen [zal|gaat] de zon om acht uur opkomen."
+      ]
+    },
+    {
+      "id": "s5",
+      "en": [
+        "There [will be|is going to be|is] [fog|mist] in the east [this evening|tonight].",
+        "It [will be|is going to be|is] [foggy|misty] in the east [this evening|tonight].",
+        "[Fog|Mist] [is coming|will come] in the east [this evening|tonight]."
+      ],
+      "nl": [
+        "Vanavond [komt|is] er mist in het oosten.",
+        "In het oosten [komt|is] er vanavond mist.",
+        "In het oosten [komt|is] vanavond mist.",
+        "Er [komt|is] vanavond mist in het oosten.",
+        "Er [komt|is] in het oosten vanavond mist.",
+        "Vanavond [wordt|is] het mistig in het oosten.",
+        "In het oosten [wordt|is] het vanavond mistig.",
+        "Het [wordt|is] vanavond mistig in het oosten.",
+        "Vanavond zal er mist zijn in het oosten.",
+        "Er zal vanavond mist zijn in het oosten.",
+        "In het oosten zal er vanavond mist zijn."
+      ]
+    },
+    {
+      "id": "s6",
+      "en": [
+        "[Wear|Put on] a warm [coat|jacket] against the cold.",
+        "[Wear|Put on] a warm [coat|jacket] to keep [out the cold|the cold out]."
+      ],
+      "nl": [
+        "Draag een warme jas tegen de kou.",
+        "[Doe|Trek] een warme jas aan tegen de kou.",
+        "[Doe|Trek] tegen de kou een warme jas aan.",
+        "Draag tegen de kou een warme jas."
+      ]
+    },
+    {
+      "id": "s7",
+      "en": [
+        "The wind [will|is going to] suddenly [get|become|grow] stronger.",
+        "The wind is suddenly [getting|becoming|growing] stronger.",
+        "The wind suddenly [gets|becomes|grows] stronger.",
+        "The wind [will suddenly pick up|is suddenly picking up|suddenly picks up]."
+      ],
+      "nl": [
+        "De wind wordt [plotseling|opeens|ineens|plots] [sterker|krachtiger].",
+        "[Plotseling|Opeens|Ineens|Plots] wordt de wind [sterker|krachtiger].",
+        "De wind [zal|gaat] [plotseling|opeens|ineens|plots] sterker worden.",
+        "[Plotseling|Opeens|Ineens|Plots] zal de wind sterker worden.",
+        "De wind neemt [plotseling|opeens|ineens|plots] toe."
+      ]
+    },
+    {
+      "id": "s8",
+      "en": [
+        "After midnight the sky [will become|will be|is going to be|is going to become|will get|will turn|becomes|is|is becoming] clear.",
+        "After midnight the sky [will clear|clears|is going to clear] {up}."
+      ],
+      "nl": [
+        "Na middernacht wordt de [lucht|hemel] helder.",
+        "De [lucht|hemel] wordt na middernacht helder.",
+        "Na middernacht is de [lucht|hemel] helder.",
+        "De [lucht|hemel] is na middernacht helder.",
+        "De [lucht|hemel] wordt helder na middernacht.",
+        "Na middernacht [zal|gaat] de [lucht|hemel] helder worden.",
+        "De [lucht|hemel] [zal|gaat] na middernacht helder worden.",
+        "Na middernacht zal de [lucht|hemel] helder zijn.",
+        "De [lucht|hemel] zal na middernacht helder zijn.",
+        "Na middernacht klaart de [lucht|hemel] op."
+      ],
+      "tips": {
+        "en-nl": "“De lucht” is both the air and the sky. In a weather forecast it is usually the sky."
+      }
+    },
+    {
+      "id": "s9",
+      "en": [
+        "[Put on|Wear] your boots, [because|as] the streets [will get|will be|are going to get|are going to be|are getting|get|will become] wet.",
+        "[Put on|Wear] your boots, since the streets [will get|will be|are getting] wet."
+      ],
+      "nl": [
+        "[Doe|Trek] [je|uw|jullie] laarzen aan, want de straten worden nat.",
+        "Draag [je|uw|jullie] laarzen, want de straten worden nat.",
+        "[Doe|Trek] [je|uw|jullie] laarzen aan, omdat de straten nat worden.",
+        "Draag [je|uw|jullie] laarzen, omdat de straten nat worden.",
+        "[Doe|Trek] [je|uw] laarzen aan, want de straten [zullen|gaan] nat worden.",
+        "Draag [je|uw] laarzen, want de straten [zullen|gaan] nat worden."
+      ],
+      "tips": {
+        "en-nl": "After “want” the word order stays normal: “want de straten worden nat”. After “omdat” the verb goes to the end."
+      }
+    },
+    {
+      "id": "s10",
+      "en": [
+        "What [should I|do I have to|do I need to] [wear|put on] [if|when] [it's going to snow|it snows]?",
+        "What [must I|shall I|ought I to] wear if [it's going to snow|it snows]?"
+      ],
+      "nl": [
+        "Wat moet ik [aandoen|aantrekken|dragen] [als|wanneer] het [gaat sneeuwen|sneeuwt]?",
+        "Wat moet ik aan [als|wanneer] het [gaat sneeuwen|sneeuwt]?",
+        "Wat [kan|zal] ik [aandoen|aantrekken|dragen] als het [gaat sneeuwen|sneeuwt]?",
+        "Als het [gaat sneeuwen|sneeuwt], wat moet ik dan [aandoen|aantrekken|dragen]?"
+      ]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "On Saturday evening a heavy storm is coming to the Netherlands. There will be dark clouds and a lot of rain. On Sunday it is going to snow in the east. The snow will stay on the ground, so the roads will turn white. Many trains will not run. In Utrecht it is already very cold now. Meanwhile, many people are looking for the warmth of a café. On Monday the weather will get better and the sun will shine.",
+      "nl": "Zaterdagavond komt er een zware storm naar Nederland. Er komen donkere wolken en veel regen. Zondag gaat het in het oosten sneeuwen. De sneeuw blijft liggen, dus de wegen worden wit. Veel treinen gaan niet rijden. In Utrecht is het nu al erg koud. Veel mensen zoeken intussen de warmte van een café. Maandag wordt het weer beter en gaat de zon schijnen."
+    },
+    "question": {
+      "en": "When will the weather get better?",
+      "nl": "Wanneer wordt het weer beter?"
+    },
+    "options": {
+      "en": [
+        "On Monday",
+        "On Sunday",
+        "On Saturday evening"
+      ],
+      "nl": [
+        "Op maandag",
+        "Op zondag",
+        "Op zaterdagavond"
+      ]
+    }
+  }
+}

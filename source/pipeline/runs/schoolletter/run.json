@@ -1,0 +1,963 @@
+{
+ "list": "schoolletter",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "education",
+  "channel": "letters",
+  "title": {
+   "en": "A letter from school",
+   "nl": "Een brief van school"
+  },
+  "can": {
+   "en": "I can read a letter from my child’s school and answer it.",
+   "nl": "Ik kan een brief van de school van mijn kind lezen en beantwoorden."
+  },
+  "grammar": "Long sentences with “als” and “omdat” in a letter.",
+  "words": [
+   {
+    "concept": "primary-school",
+    "pos": "noun",
+    "en": "the primary school",
+    "nl": "de basisschool"
+   },
+   {
+    "concept": "teacher",
+    "pos": "noun",
+    "en": "the teacher (a man)",
+    "nl": "de meester"
+   },
+   {
+    "concept": "teacher-noun",
+    "pos": "noun",
+    "en": "the teacher (a woman), Miss",
+    "nl": "de juffrouw"
+   },
+   {
+    "concept": "group",
+    "pos": "noun",
+    "en": "the group",
+    "nl": "de groep"
+   },
+   {
+    "concept": "timetable",
+    "pos": "noun",
+    "en": "the timetable",
+    "nl": "het rooster"
+   },
+   {
+    "concept": "education",
+    "pos": "noun",
+    "en": "the education",
+    "nl": "het onderwijs"
+   },
+   {
+    "concept": "exercise-book",
+    "pos": "noun",
+    "en": "the exercise book",
+    "nl": "het schrift"
+   },
+   {
+    "concept": "pen",
+    "pos": "noun",
+    "en": "the pen",
+    "nl": "de pen"
+   },
+   {
+    "concept": "figure",
+    "pos": "noun",
+    "en": "the figure, the mark",
+    "nl": "het cijfer"
+   },
+   {
+    "concept": "drawing",
+    "pos": "noun",
+    "en": "the drawing",
+    "nl": "de tekening"
+   },
+   {
+    "concept": "circle",
+    "pos": "noun",
+    "en": "the circle",
+    "nl": "de kring"
+   },
+   {
+    "concept": "practise",
+    "pos": "verb",
+    "en": "to practise",
+    "nl": "oefenen"
+   },
+   {
+    "concept": "answer-verb",
+    "pos": "verb",
+    "en": "to answer",
+    "nl": "beantwoorden"
+   },
+   {
+    "concept": "give-up",
+    "pos": "verb",
+    "en": "to give up, to register",
+    "nl": "opgeven"
+   },
+   {
+    "concept": "give-verb",
+    "pos": "verb",
+    "en": "to give (to take along)",
+    "nl": "meegeven"
+   },
+   {
+    "concept": "forbid",
+    "pos": "verb",
+    "en": "to forbid",
+    "nl": "verbieden"
+   },
+   {
+    "concept": "attentive",
+    "pos": "adjective",
+    "en": "attentive",
+    "nl": "aandachtig"
+   },
+   {
+    "concept": "curious",
+    "pos": "adjective",
+    "en": "curious",
+    "nl": "nieuwsgierig"
+   },
+   {
+    "concept": "strict",
+    "pos": "adjective",
+    "en": "strict",
+    "nl": "streng"
+   },
+   {
+    "concept": "especially",
+    "pos": "adverb",
+    "en": "especially",
+    "nl": "vooral"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 4
+ },
+ "models": {
+  "writer": "opus",
+  "judge": "sonnet"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "opus",
+   "tokens": 96959,
+   "seconds": 96,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28597,
+   "seconds": 30,
+   "prompt": 4,
+   "with": [
+    "lost",
+    "newhome",
+    "childhood",
+    "myself",
+    "compare",
+    "jobsearch"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29182,
+   "seconds": 35,
+   "prompt": 4,
+   "with": [
+    "lost",
+    "newhome",
+    "childhood",
+    "myself",
+    "compare",
+    "jobsearch"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 7897,
+   "seconds": 8,
+   "prompt": 4,
+   "with": [
+    "faces",
+    "newhome",
+    "lost",
+    "theft",
+    "weather",
+    "dinner",
+    "jobsearch",
+    "myself",
+    "doctor"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 7849,
+   "seconds": 7,
+   "prompt": 4,
+   "with": [
+    "faces",
+    "newhome",
+    "lost",
+    "theft",
+    "weather",
+    "dinner",
+    "jobsearch",
+    "myself",
+    "doctor"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 8713,
+   "seconds": 5,
+   "prompt": 4,
+   "with": [
+    "faces",
+    "newhome",
+    "lost",
+    "jobsearch",
+    "weather",
+    "dinner"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 8778,
+   "seconds": 5,
+   "prompt": 4,
+   "with": [
+    "faces",
+    "newhome",
+    "lost",
+    "jobsearch",
+    "weather",
+    "dinner"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 2811,
+   "seconds": 3,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "castle",
+    "because",
+    "dinner",
+    "love",
+    "tears",
+    "marsh",
+    "hallway",
+    "visit",
+    "yesterday",
+    "backhome",
+    "myself",
+    "jobsearch",
+    "newhome",
+    "faces",
+    "farm",
+    "zoo",
+    "body",
+    "character",
+    "trouble",
+    "caliph"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 2722,
+   "seconds": 2,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "castle",
+    "because",
+    "dinner",
+    "love",
+    "tears",
+    "marsh",
+    "hallway",
+    "visit",
+    "yesterday",
+    "backhome",
+    "myself",
+    "jobsearch",
+    "newhome",
+    "faces",
+    "farm",
+    "zoo",
+    "body",
+    "character",
+    "trouble",
+    "caliph"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 9618,
+   "seconds": 4,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "castle",
+    "body",
+    "trouble",
+    "tears",
+    "theft",
+    "sadnews"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 9695,
+   "seconds": 4,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "castle",
+    "body",
+    "trouble",
+    "tears",
+    "theft",
+    "sadnews"
+   ]
+  }
+ ],
+ "items": {
+  "w:primary-school": {
+   "tries": [
+    {
+     "hash": "2554822ce5c6f44c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:teacher": {
+   "tries": [
+    {
+     "hash": "a552ac832cf46bd9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:teacher-noun": {
+   "tries": [
+    {
+     "hash": "311d95b7c815676a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:group": {
+   "tries": [
+    {
+     "hash": "a2bc318bc970f37f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:timetable": {
+   "tries": [
+    {
+     "hash": "3e4f1c89021872c1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:education": {
+   "tries": [
+    {
+     "hash": "4cda375428e161bb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:exercise-book": {
+   "tries": [
+    {
+     "hash": "8cfb8c11daa208d3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:pen": {
+   "tries": [
+    {
+     "hash": "c3c5383c63c48f3a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:figure": {
+   "tries": [
+    {
+     "hash": "323a145206c07b4d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:drawing": {
+   "tries": [
+    {
+     "hash": "1a7ac261368bd403",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:circle": {
+   "tries": [
+    {
+     "hash": "ae29d622ea79ab2a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:practise": {
+   "tries": [
+    {
+     "hash": "a6e550d7db5f59e5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:answer-verb": {
+   "tries": [
+    {
+     "hash": "b7de61f1679248da",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:give-up": {
+   "tries": [
+    {
+     "hash": "5175f842550cc483",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:give-verb": {
+   "tries": [
+    {
+     "hash": "96cb5a68a6b77d11",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:forbid": {
+   "tries": [
+    {
+     "hash": "8aa6c933330d7fdc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:attentive": {
+   "tries": [
+    {
+     "hash": "55ef650eadc9c943",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:curious": {
+   "tries": [
+    {
+     "hash": "7370442107e2d6b8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:strict": {
+   "tries": [
+    {
+     "hash": "55342405638e360e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:especially": {
+   "tries": [
+    {
+     "hash": "49f807ab79866ad2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "7ab5d7e61ead206d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "English accepts “group” and “class”, but Dutch accepts only “groep”; “Deze klas heeft een nieuw rooster” is missing."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "English accepts “class”, but Dutch lacks the equally common “Deze klas heeft een nieuw rooster”."
+      }
+     }
+    },
+    {
+     "hash": "231d8ae76c12a596",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "3d5387d544d5e015",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The common “Zou u op deze brief kunnen reageren/antwoorden?” is missing: that line accepts only “willen”, though the line with “beantwoorden” accepts “kunnen”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "d102020d31f81476",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "8da57abe5ee69356",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "a22e384f438380a7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "e95f2ec14fe2464f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "Accepted “Geef uw kind een pen en een schrift mee” and “Geef … mee aan uw kind” drop “naar school”, which the English requires, and “mee aan uw kind voor school” is unnatural (it can read as “before school”). Each form must keep “mee naar school”."
+      }
+     }
+    },
+    {
+     "hash": "88e16c43d265fde2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "3645b610d6be2710",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The very common “Ik wil graag mijn dochter inschrijven/opgeven/aanmelden voor de zomerschool” (and “Ik zou graag mijn dochter …”) is missing."
+      }
+     }
+    },
+    {
+     "hash": "3bdb3e62c2cec529",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "76623568a3e1da24",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "adba71ff19a9fe8f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "6cfbb703d4b02afd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The accepted “omdat de kinderen luisteren moeten” is not normal standard Dutch; it must be “omdat de kinderen moeten luisteren”."
+      }
+     }
+    },
+    {
+     "hash": "8dbccbfe0705c814",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "Dutch accepts “in de les” and “tijdens de les”, but English has only “in class|the classroom”; “in lessons” / “during lessons” must also be accepted."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "d2c4c04dbec33911",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "3d2fa9a97fed823c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "41ac67fbb547bc1e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "bfdfb52f27401782",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "ynyyy",
+       "reason": "“Juffrouw Samira” is dated; a Dutch primary school teacher today signs “Juf Samira”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "005274b3d96b297e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "s9",
+   "life": 1,
+   "text": "A sentence pair. Level A2, channel letters.\nDutch:\n  - [Wij|We] verbieden [telefoons|mobiele telefoons] in de [klas|les], omdat de kinderen moeten luisteren.\n  - [Wij|We] verbieden telefoons in de [klas|les], want de kinderen moeten luisteren.\n  - [Wij|We] verbieden telefoons tijdens de les, omdat de kinderen moeten luisteren.\nEnglish:\n  - We [forbid|ban|do not allow] phones in [class|the classroom] because the children [must|have to|need to] listen.\n  - We [forbid|ban|do not allow] mobile phones in [class|the classroom] because the children [must|have to] listen.",
+   "reasons": [
+    "Dutch accepts “in de les” and “tijdens de les”, but English has only “in class|the classroom”; “in lessons” / “during lessons” must also be accepted."
+   ]
+  }
+ ]
+}

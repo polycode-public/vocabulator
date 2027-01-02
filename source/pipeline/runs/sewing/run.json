@@ -1,0 +1,821 @@
+{
+ "list": "sewing",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "leisure",
+  "channel": "speech",
+  "title": {
+   "en": "Made by hand",
+   "nl": "Met de hand gemaakt"
+  },
+  "can": {
+   "en": "I can say how I make something and ask for what I need.",
+   "nl": "Ik kan zeggen hoe ik iets maak en vragen wat ik nodig heb."
+  },
+  "grammar": "“Om te” for a purpose: “een schaar om te knippen”.",
+  "words": [
+   {
+    "concept": "fabric",
+    "pos": "noun",
+    "en": "the fabric, the dust",
+    "nl": "de stof"
+   },
+   {
+    "concept": "thread",
+    "pos": "noun",
+    "en": "the thread",
+    "nl": "de draad"
+   },
+   {
+    "concept": "button",
+    "pos": "noun",
+    "en": "the button, the knot",
+    "nl": "de knoop"
+   },
+   {
+    "concept": "sleeve",
+    "pos": "noun",
+    "en": "the sleeve",
+    "nl": "de mouw"
+   },
+   {
+    "concept": "piece",
+    "pos": "noun",
+    "en": "the piece",
+    "nl": "het stuk"
+   },
+   {
+    "concept": "shape",
+    "pos": "noun",
+    "en": "the shape",
+    "nl": "de vorm"
+   },
+   {
+    "concept": "basket",
+    "pos": "noun",
+    "en": "the basket",
+    "nl": "de mand"
+   },
+   {
+    "concept": "box",
+    "pos": "noun",
+    "en": "the box",
+    "nl": "de doos"
+   },
+   {
+    "concept": "sew",
+    "pos": "verb",
+    "en": "to sew",
+    "nl": "naaien"
+   },
+   {
+    "concept": "fold",
+    "pos": "verb",
+    "en": "to fold",
+    "nl": "vouwen"
+   },
+   {
+    "concept": "tie-verb",
+    "pos": "verb",
+    "en": "to tie",
+    "nl": "binden"
+   },
+   {
+    "concept": "colour-verb",
+    "pos": "verb",
+    "en": "to colour",
+    "nl": "kleuren"
+   },
+   {
+    "concept": "decorate",
+    "pos": "verb",
+    "en": "to decorate",
+    "nl": "versieren"
+   },
+   {
+    "concept": "tear",
+    "pos": "verb",
+    "en": "to tear",
+    "nl": "scheuren"
+   },
+   {
+    "concept": "tight",
+    "pos": "adjective",
+    "en": "tight",
+    "nl": "strak"
+   },
+   {
+    "concept": "limp",
+    "pos": "adjective",
+    "en": "limp, weak",
+    "nl": "slap"
+   },
+   {
+    "concept": "supple",
+    "pos": "adjective",
+    "en": "supple",
+    "nl": "soepel"
+   },
+   {
+    "concept": "neat",
+    "pos": "adjective",
+    "en": "neat",
+    "nl": "keurig"
+   },
+   {
+    "concept": "on-it-adverb",
+    "pos": "adverb",
+    "en": "on it, to it",
+    "nl": "eraan"
+   },
+   {
+    "concept": "together-in-elkaar",
+    "pos": "adverb",
+    "en": "together, in one piece",
+    "nl": "in elkaar"
+   },
+   {
+    "concept": "dress-kleden",
+    "pos": "verb",
+    "en": "to dress",
+    "nl": "kleden"
+   },
+   {
+    "concept": "make-up",
+    "pos": "verb",
+    "en": "to make up, to use up",
+    "nl": "opmaken"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 100653,
+   "seconds": 479,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29102,
+   "seconds": 193,
+   "prompt": 4,
+   "with": [
+    "treasure",
+    "crime"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29426,
+   "seconds": 195,
+   "prompt": 4,
+   "with": [
+    "treasure",
+    "crime"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 93401,
+   "seconds": 634,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 15987,
+   "seconds": 171,
+   "prompt": 4,
+   "with": [
+    "relatives",
+    "hallway",
+    "pool",
+    "trouble",
+    "ship",
+    "treasure"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 16017,
+   "seconds": 172,
+   "prompt": 4,
+   "with": [
+    "relatives",
+    "hallway",
+    "pool",
+    "trouble",
+    "ship",
+    "treasure"
+   ]
+  }
+ ],
+ "items": {
+  "w:fabric": {
+   "tries": [
+    {
+     "hash": "9d34873256ba2f1d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yynyn",
+       "reason": "“De stof” is not “the dust”: dust is “het stof”. The English must be “the fabric, the material” (or “the substance”)."
+      },
+      "b": {
+       "marks": "yynyn",
+       "reason": "“De stof” does not mean “the dust”; dust is “het stof”. The English must be “the fabric” (or “the material, the substance”)."
+      }
+     }
+    },
+    {
+     "hash": "33533d5cd1bb28ae",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:thread": {
+   "tries": [
+    {
+     "hash": "ff3569a5fb90843a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:button": {
+   "tries": [
+    {
+     "hash": "62d82d92d56c2b4c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sleeve": {
+   "tries": [
+    {
+     "hash": "4a5d583b16d35626",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:piece": {
+   "tries": [
+    {
+     "hash": "03e6588f3c8b4373",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:shape": {
+   "tries": [
+    {
+     "hash": "3168e15c08ac6a25",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:basket": {
+   "tries": [
+    {
+     "hash": "d33e7dc714276ed6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:box": {
+   "tries": [
+    {
+     "hash": "6fe80236b2c5cc47",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sew": {
+   "tries": [
+    {
+     "hash": "3e01e52784ec5701",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:fold": {
+   "tries": [
+    {
+     "hash": "95fcc387a4064df1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:tie-verb": {
+   "tries": [
+    {
+     "hash": "42da6197286a4597",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:colour-verb": {
+   "tries": [
+    {
+     "hash": "f5ca80ac3e9affd9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:decorate": {
+   "tries": [
+    {
+     "hash": "2bda62576ee89848",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:tear": {
+   "tries": [
+    {
+     "hash": "396a6ef30799e756",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:tight": {
+   "tries": [
+    {
+     "hash": "d48d64f4c94b15af",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:limp": {
+   "tries": [
+    {
+     "hash": "4f884e980ee9d38d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:supple": {
+   "tries": [
+    {
+     "hash": "947a55710345563e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:neat": {
+   "tries": [
+    {
+     "hash": "c0af54fdf68fb5cf",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:on-it-adverb": {
+   "tries": [
+    {
+     "hash": "ab45f1c312bf8ca6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:together-in-elkaar": {
+   "tries": [
+    {
+     "hash": "b4adfddb3c625c3e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yynyn",
+       "reason": "“In one piece” is wrong for “in elkaar”: in English it means intact or unharmed. It must be “together” (assembled) or “into each other”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "6d673bf546a0b5ee",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:dress-kleden": {
+   "tries": [
+    {
+     "hash": "b9b0f7de298fabf4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:make-up": {
+   "tries": [
+    {
+     "hash": "65abfc82e1a21927",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "51615e2808af02d7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "8dbf8e26aea02672",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "f3d221613393f9de",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "39c7f43ac1a865c9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "ynyyy",
+       "reason": "The accepted form “men” in “Hoe zet men deze mand in elkaar?” is stiff and bookish for talk; it should be removed."
+      },
+      "b": {
+       "marks": "ynyyy",
+       "reason": "The accepted answer “Hoe zet men deze mand in elkaar?” uses “men”, which is stiff and formal in talk; it should be removed."
+      }
+     }
+    },
+    {
+     "hash": "13d8f9ded61127b8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "62487300f4420d2c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "9dee1287da27ef91",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "7d721e5f1bfff2ea",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "d344bf4b7d001727",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "With “when”, only “This fabric” is accepted: “This cloth/material tears when you pull on it” is missing. It must allow “[fabric|cloth|material]” there too."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“This cloth/material tears (rips) when you pull it” is rejected: the “when” line accepts only “fabric”, and must also accept “cloth” and “material”."
+      }
+     }
+    },
+    {
+     "hash": "6a23f56d21ee851b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "1f8d21f81aecfaa0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "b3f35774c49e7d81",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "0bf11ce281aa6d83",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

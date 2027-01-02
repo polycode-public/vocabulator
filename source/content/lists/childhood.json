@@ -1,0 +1,290 @@
+{
+  "id": "childhood",
+  "kind": "full",
+  "level": "A2",
+  "topic": "family",
+  "channel": "stories",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "When I was young",
+    "nl": "Toen ik jong was"
+  },
+  "can": {
+    "en": "I can tell what life was like when I was a child.",
+    "nl": "Ik kan vertellen hoe het leven was toen ik een kind was."
+  },
+  "words": [
+    {
+      "concept": "when-conjunction",
+      "pos": "conjunction",
+      "en": "when, then",
+      "nl": "toen"
+    },
+    {
+      "concept": "as-long-as",
+      "pos": "conjunction",
+      "en": "as long as",
+      "nl": "zolang"
+    },
+    {
+      "concept": "while",
+      "pos": "conjunction",
+      "en": "while",
+      "nl": "terwijl"
+    },
+    {
+      "concept": "time",
+      "pos": "noun",
+      "en": "the time",
+      "nl": "de tijd"
+    },
+    {
+      "concept": "grandfather",
+      "pos": "noun",
+      "en": "the grandfather",
+      "nl": "de grootvader"
+    },
+    {
+      "concept": "neighbour",
+      "pos": "noun",
+      "en": "the neighbour (a man)",
+      "nl": "de buurman"
+    },
+    {
+      "concept": "neighbour-noun",
+      "pos": "noun",
+      "en": "the neighbour (a woman)",
+      "nl": "de buurvrouw"
+    },
+    {
+      "concept": "diary",
+      "pos": "noun",
+      "en": "the diary",
+      "nl": "het dagboek"
+    },
+    {
+      "concept": "story",
+      "pos": "noun",
+      "en": "the story",
+      "nl": "het verhaal"
+    },
+    {
+      "concept": "adventure",
+      "pos": "noun",
+      "en": "the adventure",
+      "nl": "het avontuur"
+    },
+    {
+      "concept": "luck",
+      "pos": "noun",
+      "en": "the luck, the happiness",
+      "nl": "het geluk"
+    },
+    {
+      "concept": "past",
+      "pos": "noun",
+      "en": "the past",
+      "nl": "het verleden"
+    },
+    {
+      "concept": "exist",
+      "pos": "verb",
+      "en": "to exist",
+      "nl": "bestaan"
+    },
+    {
+      "concept": "experience",
+      "pos": "verb",
+      "en": "to experience",
+      "nl": "beleven"
+    },
+    {
+      "concept": "during-the-day",
+      "pos": "adverb",
+      "en": "during the day",
+      "nl": "overdag"
+    },
+    {
+      "concept": "at-night",
+      "pos": "adverb",
+      "en": "at night",
+      "nl": "’s nachts"
+    },
+    {
+      "concept": "in-the-evening",
+      "pos": "adverb",
+      "en": "in the evening",
+      "nl": "’s avonds"
+    },
+    {
+      "concept": "ever-adverb",
+      "pos": "adverb",
+      "en": "ever, once",
+      "nl": "ooit"
+    },
+    {
+      "concept": "good-adjective",
+      "pos": "adjective",
+      "en": "good, well-behaved",
+      "nl": "braaf"
+    },
+    {
+      "concept": "simple",
+      "pos": "adjective",
+      "en": "simple",
+      "nl": "eenvoudig"
+    },
+    {
+      "concept": "get-lost",
+      "pos": "verb",
+      "en": "to get lost",
+      "nl": "verdwalen"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "Were you a [well-behaved|good|obedient] [child|kid]?",
+        "Were you [well-behaved|good|obedient] as a [child|kid]?"
+      ],
+      "nl": [
+        "Was [jij|je|u] een braaf kind?",
+        "Was [jij|je|u] braaf als kind?",
+        "Was [jij|je|u] als kind braaf?"
+      ]
+    },
+    {
+      "id": "s2",
+      "en": [
+        "Life was simple [then|back then|at that time|at the time|in those days]."
+      ],
+      "nl": [
+        "Het leven was [toen|in die tijd|destijds] [eenvoudig|simpel].",
+        "[Toen|In die tijd|Destijds] was het leven [eenvoudig|simpel]."
+      ]
+    },
+    {
+      "id": "s3",
+      "en": [
+        "[Every|Each] day was an adventure."
+      ],
+      "nl": [
+        "[Elke|Iedere] dag was een avontuur."
+      ]
+    },
+    {
+      "id": "s4",
+      "en": [
+        "When I was young, I [lived|used to live|was living] in a village."
+      ],
+      "nl": [
+        "Toen ik jong was, woonde ik in een [dorp|dorpje].",
+        "Ik woonde in een [dorp|dorpje] toen ik jong was.",
+        "Toen ik jong was, heb ik in een [dorp|dorpje] gewoond."
+      ],
+      "tips": {
+        "en-nl": "For one time in the past, “when” is “toen”. Its verb goes to the end, and the next part starts with a verb: “was, woonde ik”."
+      }
+    },
+    {
+      "id": "s5",
+      "en": [
+        "In the [evening|evenings] my [mother|mum] [told|would tell|used to tell] a story."
+      ],
+      "nl": [
+        "[’s Avonds|In de avond] vertelde mijn [moeder|mama|mam] een [verhaal|verhaaltje].",
+        "Mijn [moeder|mama|mam] vertelde [’s avonds|in de avond] een [verhaal|verhaaltje]."
+      ]
+    },
+    {
+      "id": "s6",
+      "en": [
+        "My [grandfather|grandad|grandpa] often [talked|spoke|used to talk|would talk] about the past."
+      ],
+      "nl": [
+        "Mijn [grootvader|opa] [praatte|sprak|vertelde] vaak over [het verleden|vroeger].",
+        "Mijn [grootvader|opa] heeft vaak over [het verleden|vroeger] [gepraat|gesproken|verteld]."
+      ]
+    },
+    {
+      "id": "s7",
+      "en": [
+        "Did you ever get lost [as a child|as a kid|when you were a child]?",
+        "Were you ever lost as a [child|kid]?"
+      ],
+      "nl": [
+        "Ben [je|jij] als kind [ooit|weleens|wel eens] [verdwaald|de weg kwijtgeraakt]?",
+        "Ben [je|jij] [ooit|weleens|wel eens] als kind verdwaald?",
+        "Bent u als kind [ooit|weleens|wel eens] verdwaald?",
+        "Verdwaalde [je|jij|u] als kind [weleens|wel eens|ooit]?"
+      ],
+      "tips": {
+        "en-nl": "Dutch has one verb for “to get lost”: “verdwalen”. It takes “zijn” in the perfect tense: “ik ben verdwaald”."
+      }
+    },
+    {
+      "id": "s8",
+      "en": [
+        "[As long as|So long as|While] it was light, we [played|were playing|used to play|would play] [outside|outdoors]."
+      ],
+      "nl": [
+        "Zolang het licht was, speelden [we|wij] buiten.",
+        "[We|Wij] speelden buiten zolang het licht was."
+      ]
+    },
+    {
+      "id": "s9",
+      "en": [
+        "Our neighbour worked [at night|nights|during the night], and [during the day|in the daytime|by day] {he} was [at home|home]."
+      ],
+      "nl": [
+        "Onze buurman werkte [’s nachts|in de nacht] en [overdag was hij|hij was overdag|was overdag] thuis.",
+        "[’s Nachts|In de nacht] werkte onze buurman en [overdag was hij|hij was overdag] thuis."
+      ],
+      "tips": {
+        "en-nl": "A regular verb gets “-te” in the past after a sound such as k, p, s, f or t: “werkte”. After other sounds it gets “-de”: “woonde”."
+      }
+    },
+    {
+      "id": "s10",
+      "en": [
+        "Our neighbour [listened|was listening|used to listen] to the radio while [she was cooking|she cooked|cooking]."
+      ],
+      "nl": [
+        "Onze buurvrouw luisterde naar de radio [terwijl ze kookte|terwijl zij kookte|terwijl ze aan het koken was|terwijl zij aan het koken was|tijdens het koken].",
+        "[Terwijl ze kookte|Terwijl zij kookte|Terwijl ze aan het koken was|Terwijl zij aan het koken was], luisterde onze buurvrouw naar de radio.",
+        "Tijdens het koken luisterde onze buurvrouw naar de radio."
+      ],
+      "tips": {
+        "en-nl": "After “terwijl” the verb goes to the end. The simple past “kookte” is both “cooked” and “was cooking”."
+      }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "When I was eight, my brother and I had a big adventure. We walked to another village, but we got lost. It was raining and we had no phone. We were lucky: our neighbour was on her way home. She knew the way and walked with us. At home my mother was angry, but in the evening she laughed again. The story is in my diary from that time. The village still exists, but now I go there by car.",
+      "nl": "Toen ik acht was, beleefden mijn broer en ik een groot avontuur. We wandelden naar een ander dorp, maar we verdwaalden. Het regende en we hadden geen telefoon. We hadden geluk: onze buurvrouw was onderweg naar huis. Ze kende de weg en wandelde met ons mee. Thuis was mijn moeder boos, maar ’s avonds lachte ze weer. Het verhaal staat in mijn dagboek uit die tijd. Het dorp bestaat nog, maar nu ga ik er met de auto naartoe."
+    },
+    "question": {
+      "en": "Why were the children lucky?",
+      "nl": "Waarom hadden de kinderen geluk?"
+    },
+    "options": {
+      "en": [
+        "Their neighbour knew the way",
+        "They had a phone with them",
+        "Their mother came by car"
+      ],
+      "nl": [
+        "Hun buurvrouw kende de weg",
+        "Ze hadden een telefoon bij zich",
+        "Hun moeder kwam met de auto"
+      ]
+    }
+  }
+}

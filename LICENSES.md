@@ -6,9 +6,9 @@ The code is under AGPL-3.0-only. The full text is in the file `LICENSE`. The exe
 
 | Part | Source | Licence |
 |---|---|---|
-| Definitions (`definitions-nl-NL`) | [English Wiktionary](https://en.wiktionary.org) contributors, each page at the revision that `source/pipeline/wiktionary-pins.tsv` names. Our changes: up to three meanings a word, old and rare meanings left out, the names of forms in plain words. A few words have no page there, and `source/content/definitions/own.json` has definitions of our own. The note below each of them names us | CC BY-SA 4.0 |
+| Definitions (`definitions-nl-NL*`) | [English Wiktionary](https://en.wiktionary.org) contributors, each page at the revision that `source/pipeline/wiktionary-pins.tsv` names. Our changes: up to three meanings a word, old and rare meanings left out, the names of forms in plain words. Some words have no page there, or one that does not help a learner, and `source/content/definitions/own.json` has definitions of our own. The note below each of them names us | CC BY-SA 4.0 |
 | Word levels (`levels-*`) | NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), EFLLex, ELELex, FLELex, adapted: word classes added together, one level picked per word | CC BY-NC-SA 4.0, non-commercial use only |
-| Word lists of the course, from number 7 on (`lexicon-*` of these lists) | The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), [aclanthology.org/W18-0514](https://aclanthology.org/W18-0514). Our changes: the words at A1 in lists of our own, with an article, an English meaning, a word class and 12 more words | CC BY-NC-SA 4.0, non-commercial use only |
+| Word lists of the course, from number 7 on (`lexicon-*` of these lists) | The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), [aclanthology.org/W18-0514](https://aclanthology.org/W18-0514). Our changes: the words at A1 and A2 in lists of our own, with an article, an English meaning, a word class and 24 more words | CC BY-NC-SA 4.0, non-commercial use only |
 | Spelling check | OpenTaal word list, version 2.20.23, [opentaal.org](https://opentaal.org). Our change: packed with gzip. Its licence text is beside it | CC BY 3.0 |
 | Sentences for writers, not on the site | [Tatoeba](https://tatoeba.org), each sentence with its number and its author. Our change: a choice of short sentences with the words of the course | CC BY 2.0 FR |
 | Exercises, posts, and the word lists 1 to 6 (`items-*`, `posts-*`, `lexicon-*`) | Written with Claude for Vocabulator. Not yet reviewed by a native speaker | CC BY-SA 4.0 |
@@ -47,7 +47,7 @@ Their exercises, in the `items-*` files, are our own sentences and passages. The
 
 Where the adapted data sits in this repository:
 
-- CC BY-SA 4.0: `source/content/definitions/nl-NL.json`, `source/content/definitions/own.json`, the built `definitions-nl-NL` file, and the definitions inside `prototype/preview/extras.json`
+- CC BY-SA 4.0: `source/content/definitions/nl-NL.json`, `source/content/definitions/own.json`, the built `definitions-nl-NL*` files, and the definitions inside `prototype/preview/extras.json`
 - CC BY-NC-SA 4.0: the files in `source/levels/`, the built `levels-*` files, the records, the plans and the built `lexicon-*` files of the lists of the course, and `prototype/preview/levels.json`
 - CC BY 3.0: `source/pipeline/opentaal/`
 - CC BY 2.0 FR: `source/pipeline/tatoeba/`

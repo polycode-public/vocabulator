@@ -1,0 +1,756 @@
+{
+ "list": "accident",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "health",
+  "channel": "speech",
+  "title": {
+   "en": "A small accident",
+   "nl": "Een ongelukje"
+  },
+  "can": {
+   "en": "I can say what happened and help somebody who is hurt.",
+   "nl": "Ik kan zeggen wat er is gebeurd en iemand helpen die gewond is."
+  },
+  "grammar": "The perfect tense with “zijn” for what happened: “Ik ben gevallen.”",
+  "words": [
+   {
+    "concept": "accident",
+    "pos": "noun",
+    "en": "the accident",
+    "nl": "het ongeluk"
+   },
+   {
+    "concept": "hand",
+    "pos": "noun",
+    "en": "the hand",
+    "nl": "de hand"
+   },
+   {
+    "concept": "finger",
+    "pos": "noun",
+    "en": "the finger",
+    "nl": "de vinger"
+   },
+   {
+    "concept": "toe",
+    "pos": "noun",
+    "en": "the toe",
+    "nl": "de teen"
+   },
+   {
+    "concept": "shoulder",
+    "pos": "noun",
+    "en": "the shoulder",
+    "nl": "de schouder"
+   },
+   {
+    "concept": "neck-noun",
+    "pos": "noun",
+    "en": "the neck",
+    "nl": "de nek"
+   },
+   {
+    "concept": "bone",
+    "pos": "noun",
+    "en": "the bone",
+    "nl": "het bot"
+   },
+   {
+    "concept": "blood",
+    "pos": "noun",
+    "en": "the blood",
+    "nl": "het bloed"
+   },
+   {
+    "concept": "wound",
+    "pos": "noun",
+    "en": "the wound",
+    "nl": "de wond"
+   },
+   {
+    "concept": "doctor-noun",
+    "pos": "noun",
+    "en": "the doctor, the physician",
+    "nl": "de arts"
+   },
+   {
+    "concept": "nurse",
+    "pos": "noun",
+    "en": "the nurse",
+    "nl": "de zuster"
+   },
+   {
+    "concept": "bleed",
+    "pos": "verb",
+    "en": "to bleed",
+    "nl": "bloeden"
+   },
+   {
+    "concept": "break",
+    "pos": "verb",
+    "en": "to break",
+    "nl": "breken"
+   },
+   {
+    "concept": "treat",
+    "pos": "verb",
+    "en": "to treat",
+    "nl": "behandelen"
+   },
+   {
+    "concept": "care-for",
+    "pos": "verb",
+    "en": "to care for",
+    "nl": "verzorgen"
+   },
+   {
+    "concept": "injured",
+    "pos": "adjective",
+    "en": "injured",
+    "nl": "gewond"
+   },
+   {
+    "concept": "careful",
+    "pos": "adjective",
+    "en": "careful",
+    "nl": "voorzichtig"
+   },
+   {
+    "concept": "immediately-adjective",
+    "pos": "adjective",
+    "en": "immediately",
+    "nl": "onmiddellijk"
+   },
+   {
+    "concept": "suddenly-adverb",
+    "pos": "adverb",
+    "en": "suddenly",
+    "nl": "ineens"
+   },
+   {
+    "concept": "nothing-pronoun",
+    "pos": "pronoun",
+    "en": "nothing",
+    "nl": "niks"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 101793,
+   "seconds": 583,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28382,
+   "seconds": 221,
+   "prompt": 4,
+   "with": [
+    "trades",
+    "witch"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28916,
+   "seconds": 225,
+   "prompt": 4,
+   "with": [
+    "trades",
+    "witch"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 87908,
+   "seconds": 724,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 6278,
+   "seconds": 69,
+   "prompt": 4,
+   "with": [
+    "goodnews",
+    "worries",
+    "match",
+    "chat",
+    "townhall",
+    "repairs",
+    "trip",
+    "pharmacy",
+    "trades",
+    "farm"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 6283,
+   "seconds": 69,
+   "prompt": 4,
+   "with": [
+    "goodnews",
+    "worries",
+    "match",
+    "chat",
+    "townhall",
+    "repairs",
+    "trip",
+    "pharmacy",
+    "trades",
+    "farm"
+   ]
+  }
+ ],
+ "items": {
+  "w:accident": {
+   "tries": [
+    {
+     "hash": "77257863f4552e7b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:hand": {
+   "tries": [
+    {
+     "hash": "9b94bb749beb569b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:finger": {
+   "tries": [
+    {
+     "hash": "583c148da21b78cd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:toe": {
+   "tries": [
+    {
+     "hash": "7ce393107b753f65",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:shoulder": {
+   "tries": [
+    {
+     "hash": "680c4dfe6a79f6d4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:neck-noun": {
+   "tries": [
+    {
+     "hash": "a3b86a2c33cbfab3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:bone": {
+   "tries": [
+    {
+     "hash": "bc8de6ecaefb90fd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:blood": {
+   "tries": [
+    {
+     "hash": "f15c0d6a5326e7b7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:wound": {
+   "tries": [
+    {
+     "hash": "7c3d87c0761161cd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:doctor-noun": {
+   "tries": [
+    {
+     "hash": "90297beef8dd340a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:nurse": {
+   "tries": [
+    {
+     "hash": "06bbee380c8b2369",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“De zuster” is given only as “the nurse”; the meaning most people give first, “the sister”, is missing and should be “the sister, the nurse”."
+      }
+     }
+    },
+    {
+     "hash": "c76cb3f252f89974",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:bleed": {
+   "tries": [
+    {
+     "hash": "17eb8f538f0092ed",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:break": {
+   "tries": [
+    {
+     "hash": "d537b3e6e85fd39b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:treat": {
+   "tries": [
+    {
+     "hash": "ad47b2f5e94167eb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:care-for": {
+   "tries": [
+    {
+     "hash": "b9c19dd8b9c908d7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:injured": {
+   "tries": [
+    {
+     "hash": "d424b7ae370543eb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:careful": {
+   "tries": [
+    {
+     "hash": "02c57722df8ca70b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:immediately-adjective": {
+   "tries": [
+    {
+     "hash": "55a3a4af3c85b096",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:suddenly-adverb": {
+   "tries": [
+    {
+     "hash": "88ba3b1b24a4ed79",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:nothing-pronoun": {
+   "tries": [
+    {
+     "hash": "0c5eab632a7a07be",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "29c7069a6faeb820",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "aced686633e3945d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "655d8313a61577e9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "0c1d55c1c533ef2c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "59b9ad065f94d438",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "3253e6ce67569aeb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "English accepts “I can help you”, but no Dutch answer uses “kunnen”: “dan kan ik je/u helpen” and “en ik kan je/u helpen” are missing."
+      }
+     }
+    },
+    {
+     "hash": "468e02cf70a5297d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "d4953877ccebf2b8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "18fa090290a5c2c7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "28f46460d2ed87c1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "b451c11d2f716146",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "6902f8c7eb85b6fc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

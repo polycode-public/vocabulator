@@ -1,0 +1,293 @@
+{
+  "id": "sewing",
+  "kind": "full",
+  "level": "A2",
+  "topic": "leisure",
+  "channel": "speech",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "Made by hand",
+    "nl": "Met de hand gemaakt"
+  },
+  "can": {
+    "en": "I can say how I make something and ask for what I need.",
+    "nl": "Ik kan zeggen hoe ik iets maak en vragen wat ik nodig heb."
+  },
+  "words": [
+    {
+      "concept": "fabric",
+      "pos": "noun",
+      "en": "the fabric, the material",
+      "nl": "de stof"
+    },
+    {
+      "concept": "thread",
+      "pos": "noun",
+      "en": "the thread",
+      "nl": "de draad"
+    },
+    {
+      "concept": "button",
+      "pos": "noun",
+      "en": "the button, the knot",
+      "nl": "de knoop"
+    },
+    {
+      "concept": "sleeve",
+      "pos": "noun",
+      "en": "the sleeve",
+      "nl": "de mouw"
+    },
+    {
+      "concept": "piece",
+      "pos": "noun",
+      "en": "the piece",
+      "nl": "het stuk"
+    },
+    {
+      "concept": "shape",
+      "pos": "noun",
+      "en": "the shape",
+      "nl": "de vorm"
+    },
+    {
+      "concept": "basket",
+      "pos": "noun",
+      "en": "the basket",
+      "nl": "de mand"
+    },
+    {
+      "concept": "box",
+      "pos": "noun",
+      "en": "the box",
+      "nl": "de doos"
+    },
+    {
+      "concept": "sew",
+      "pos": "verb",
+      "en": "to sew",
+      "nl": "naaien"
+    },
+    {
+      "concept": "fold",
+      "pos": "verb",
+      "en": "to fold",
+      "nl": "vouwen"
+    },
+    {
+      "concept": "tie-verb",
+      "pos": "verb",
+      "en": "to tie",
+      "nl": "binden"
+    },
+    {
+      "concept": "colour-verb",
+      "pos": "verb",
+      "en": "to colour",
+      "nl": "kleuren"
+    },
+    {
+      "concept": "decorate",
+      "pos": "verb",
+      "en": "to decorate",
+      "nl": "versieren"
+    },
+    {
+      "concept": "tear",
+      "pos": "verb",
+      "en": "to tear",
+      "nl": "scheuren"
+    },
+    {
+      "concept": "tight",
+      "pos": "adjective",
+      "en": "tight",
+      "nl": "strak"
+    },
+    {
+      "concept": "limp",
+      "pos": "adjective",
+      "en": "limp, weak",
+      "nl": "slap"
+    },
+    {
+      "concept": "supple",
+      "pos": "adjective",
+      "en": "supple",
+      "nl": "soepel"
+    },
+    {
+      "concept": "neat",
+      "pos": "adjective",
+      "en": "neat",
+      "nl": "keurig"
+    },
+    {
+      "concept": "on-it-adverb",
+      "pos": "adverb",
+      "en": "on it, to it",
+      "nl": "eraan"
+    },
+    {
+      "concept": "together-in-elkaar",
+      "pos": "adverb",
+      "en": "together, into each other",
+      "nl": "in elkaar"
+    },
+    {
+      "concept": "dress-kleden",
+      "pos": "verb",
+      "en": "to dress",
+      "nl": "kleden"
+    },
+    {
+      "concept": "make-up",
+      "pos": "verb",
+      "en": "to make up, to use up",
+      "nl": "opmaken"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "[Do you have|Have you got] [any|some|] thread to sew with?",
+        "[Do you have|Have you got] [any|some|] thread for sewing?"
+      ],
+      "nl": [
+        "[Heb je|Heb jij|Heeft u|Hebben jullie] {wat} [draad|garen] om {mee} te naaien?"
+      ],
+      "tips": {
+        "en-nl": "“Om te” says what something is for, where English has only “to”. The verb stands at the end, after “te”."
+      }
+    },
+    {
+      "id": "s2",
+      "en": [
+        "I need a piece of [fabric|cloth|material] {in order} to make a bag.",
+        "To make a bag, I need a piece of [fabric|cloth|material]."
+      ],
+      "nl": [
+        "Ik heb een [stuk|stukje|lap] stof nodig om een [tas|tasje] {van} te maken.",
+        "Om een [tas|tasje] te maken, heb ik een [stuk|stukje|lap] stof nodig."
+      ],
+      "tips": {
+        "en-nl": "Dutch has no word for “of” after an amount: a piece of fabric is “een stuk stof”."
+      }
+    },
+    {
+      "id": "s3",
+      "en": [
+        "[I'm sewing|I sew|I'll sew] a button [on|onto|to] the sleeve."
+      ],
+      "nl": [
+        "Ik [naai|zet] een knoop [aan|op] de mouw.",
+        "Ik ben een knoop [aan|op] de mouw aan het [naaien|zetten]."
+      ]
+    },
+    {
+      "id": "s4",
+      "en": [
+        "How do you [put this basket together|put together this basket|assemble this basket]?"
+      ],
+      "nl": [
+        "Hoe zet [je|jij|u] deze mand in elkaar?",
+        "Hoe zetten jullie deze mand in elkaar?"
+      ],
+      "tips": {
+        "en-nl": "“In elkaar zetten” is to put together. In a question, “in elkaar” goes to the end."
+      }
+    },
+    {
+      "id": "s5",
+      "en": [
+        "[We're colouring|We colour|We'll colour|We're painting|We paint|We're dyeing] eggs {in order} to decorate the table {with}."
+      ],
+      "nl": [
+        "[We|Wij] [kleuren|verven|beschilderen] eieren om de tafel {mee} te versieren.",
+        "[We|Wij] zijn eieren aan het [kleuren|verven|beschilderen] om de tafel {mee} te versieren."
+      ]
+    },
+    {
+      "id": "s6",
+      "en": [
+        "Fold the paper {in order} to [make|create] a [nice|beautiful|lovely|pretty] shape."
+      ],
+      "nl": [
+        "Vouw het papier om een [mooie|leuke] vorm te maken.",
+        "Vouwt u het papier om een [mooie|leuke] vorm te maken."
+      ]
+    },
+    {
+      "id": "s7",
+      "en": [
+        "Tie the [string|rope|cord] [tightly|tight] [around|round] the box."
+      ],
+      "nl": [
+        "[Bind|Knoop] het [touw|touwtje|koord] [strak|stevig] [om|rond] de doos.",
+        "[Bind|Knoop] het [touw|touwtje|koord] [strak|stevig] om de doos heen."
+      ]
+    },
+    {
+      "id": "s8",
+      "en": [
+        "This sleeve [tears|rips|will tear|will rip] [if|when] you pull [on|at|] it.",
+        "[If|When] you pull [on|at|] it, this sleeve [tears|rips|will tear|will rip]."
+      ],
+      "nl": [
+        "Deze mouw scheurt [als|wanneer] [je|jij|u] eraan trekt.",
+        "[Als|Wanneer] [je|jij|u] eraan trekt, scheurt deze mouw.",
+        "Deze mouw scheurt [als|wanneer] jullie eraan trekken.",
+        "[Als|Wanneer] jullie eraan trekken, scheurt deze mouw."
+      ],
+      "tips": {
+        "en-nl": "For a thing, “it” after “aan” becomes “er” in front: “eraan”. Dutch does not say “aan het” here."
+      }
+    },
+    {
+      "id": "s9",
+      "en": [
+        "I'm looking for {a} [supple|flexible] [fabric|cloth|material] [that|which] isn't [limp|floppy]."
+      ],
+      "nl": [
+        "Ik [zoek|ben op zoek naar] {een} [soepele|flexibele] stof die niet slap is."
+      ]
+    },
+    {
+      "id": "s10",
+      "en": [
+        "[I've used up|I used up|I've used|I used|I've finished] [all the|all of the] blue thread."
+      ],
+      "nl": [
+        "Ik heb [alle|al de] blauwe draad [opgemaakt|opgebruikt|gebruikt].",
+        "Ik heb al het blauwe garen [opgemaakt|opgebruikt|gebruikt]."
+      ]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Look, my new dress is almost finished! I want to dress neatly for my sister's party. The sleeves are on it, but there are no buttons yet. I need three red buttons to close the dress. There are only white ones in my basket. Do you have a box of buttons?",
+      "nl": "Kijk, mijn nieuwe jurk is bijna klaar! Ik wil me keurig kleden voor het feest van mijn zus. De mouwen zitten eraan, maar er zijn nog geen knopen. Ik heb drie rode knopen nodig om de jurk dicht te maken. In mijn mand liggen alleen witte. Heb jij een doos met knopen?"
+    },
+    "question": {
+      "en": "What does the dress still need?",
+      "nl": "Wat heeft de jurk nog nodig?"
+    },
+    "options": {
+      "en": [
+        "Red buttons",
+        "Long sleeves",
+        "White thread"
+      ],
+      "nl": [
+        "Rode knopen",
+        "Lange mouwen",
+        "Witte draad"
+      ]
+    }
+  }
+}

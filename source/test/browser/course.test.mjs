@@ -91,6 +91,7 @@ test('the course stands in the order of its numbers, in parts of seven, and the 
   for (const n of await page.locator('.part').evaluateAll(all => all.map(d => d.querySelectorAll('.book').length))) assert.ok(n >= 1 && n <= 7);
   assert.equal(await page.locator('.part[open]').count(), 1, 'the part to learn now is open');
   // A part that the learner opened is open after a look at a list, at the same place.
+  await page.locator('.level > summary').last().click();
   await page.locator('.part').last().locator('summary').click();
   const last = page.locator('.part').last().locator('.book').last();
   await last.scrollIntoViewIfNeeded();
@@ -164,7 +165,7 @@ test('the words page filters by each topic of the course, and the credits name t
   for (const w of want) assert.ok((await page.locator('#wl').innerText()).includes(w), w);
   await view(page, 'more');
   const text = await page.locator('#cred').innerText();
-  for (const w of ['NT2Lex 1.0', 'lists 7 to 34', 'CC BY-NC-SA 4.0', 'non-commercial']) assert.ok(text.includes(w), w);
+  for (const w of ['NT2Lex 1.0', `lists 7 to ${lists.length}`, 'CC BY-NC-SA 4.0', 'non-commercial']) assert.ok(text.includes(w), w);
 });
 
 test('a topic that is chosen while the first words still come stays chosen', async t => {
@@ -173,7 +174,7 @@ test('a topic that is chosen while the first words still come stays chosen', asy
   await view(page, 'words');
   await page.locator('#tp').selectOption('travel');
   await page.waitForTimeout(1500);
-  assert.equal(await page.locator('#wl .wl').count(), 2);
+  assert.equal(await page.locator('#wl .wl').count(), catalogue().hasPart.filter(p => p.keywords[0] === 'travel').length);
   assert.equal(await page.locator('#tp').inputValue(), 'travel');
 });
 
@@ -224,4 +225,23 @@ for (const ui of UI) test(`${ui}: the pages of the course fit on a phone and on 
     await view(page, 'words');
     await look('words');
   }
+});
+
+test('the first list brings the shared files of its own level alone, and a list of a later level brings those of that level', async t => {
+  const { page, asked } = await device(t, full), shared = () => [...new Set(asked.filter(u => /\/(definitions|levels)-/.test(u)).map(u => u.replace(/.*\/([^/.]+)\..*/, '$1')))].sort();
+  await page.locator('.nowl').first().click();
+  await page.locator('#go').waitFor();
+  await page.waitForTimeout(1000);
+  assert.deepEqual(shared(), ['definitions-nl-NL', 'levels-nl-NL']);
+  await page.locator('#bk').click();
+  await page.locator('.level > summary').last().click();
+  await page.locator('.level').last().locator('.part summary').first().click();
+  await page.locator('.book[data-l=seasons]').click();
+  await page.locator('#go').waitFor();
+  await page.waitForTimeout(1000);
+  assert.deepEqual(shared(), ['definitions-nl-NL', 'definitions-nl-NL-A2', 'levels-nl-NL', 'levels-nl-NL-A2']);
+  await page.locator('.use summary').click();
+  assert.match(await page.locator('#uw').innerText(), /\bA2\b/, 'its words have their level');
+  await page.locator('.learnt .tw', { hasText: 'herfst' }).click();
+  await page.locator('#sheet').getByText(/autumn/).first().waitFor();
 });

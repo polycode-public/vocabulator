@@ -1,0 +1,815 @@
+{
+ "list": "farm",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "nature",
+  "channel": "speech",
+  "title": {
+   "en": "On the farm",
+   "nl": "Op de boerderij"
+  },
+  "can": {
+   "en": "I can talk about the animals and the work on a farm.",
+   "nl": "Ik kan praten over de dieren en het werk op een boerderij."
+  },
+  "grammar": "More than one: “koeien”, “paarden”, “kippen”, “schapen”.",
+  "words": [
+   {
+    "concept": "animal",
+    "pos": "noun",
+    "en": "the animal",
+    "nl": "het dier"
+   },
+   {
+    "concept": "horse",
+    "pos": "noun",
+    "en": "the horse",
+    "nl": "het paard"
+   },
+   {
+    "concept": "cow",
+    "pos": "noun",
+    "en": "the cow",
+    "nl": "de koe"
+   },
+   {
+    "concept": "pig",
+    "pos": "noun",
+    "en": "the pig",
+    "nl": "het varken"
+   },
+   {
+    "concept": "sheep",
+    "pos": "noun",
+    "en": "the sheep",
+    "nl": "het schaap"
+   },
+   {
+    "concept": "cockerel",
+    "pos": "noun",
+    "en": "the cockerel",
+    "nl": "de haan"
+   },
+   {
+    "concept": "donkey",
+    "pos": "noun",
+    "en": "the donkey",
+    "nl": "de ezel"
+   },
+   {
+    "concept": "stable",
+    "pos": "noun",
+    "en": "the stable",
+    "nl": "de stal"
+   },
+   {
+    "concept": "barn",
+    "pos": "noun",
+    "en": "the barn, the shed",
+    "nl": "de schuur"
+   },
+   {
+    "concept": "fence",
+    "pos": "noun",
+    "en": "the fence, the gate",
+    "nl": "het hek"
+   },
+   {
+    "concept": "tail",
+    "pos": "noun",
+    "en": "the tail",
+    "nl": "de staart"
+   },
+   {
+    "concept": "leg-noun",
+    "pos": "noun",
+    "en": "the leg (of an animal), the paw",
+    "nl": "de poot"
+   },
+   {
+    "concept": "field",
+    "pos": "noun",
+    "en": "the field",
+    "nl": "het veld"
+   },
+   {
+    "concept": "stroke",
+    "pos": "verb",
+    "en": "to stroke",
+    "nl": "aaien"
+   },
+   {
+    "concept": "stink",
+    "pos": "verb",
+    "en": "to stink",
+    "nl": "stinken"
+   },
+   {
+    "concept": "dig",
+    "pos": "verb",
+    "en": "to dig",
+    "nl": "graven"
+   },
+   {
+    "concept": "fetch",
+    "pos": "verb",
+    "en": "to fetch, to get",
+    "nl": "halen"
+   },
+   {
+    "concept": "dirty-adjective",
+    "pos": "adjective",
+    "en": "dirty",
+    "nl": "vuil"
+   },
+   {
+    "concept": "outside-adverb",
+    "pos": "adverb",
+    "en": "outside",
+    "nl": "buiten"
+   },
+   {
+    "concept": "off-it",
+    "pos": "adverb",
+    "en": "off it",
+    "nl": "eraf"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 104629,
+   "seconds": 658,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28157,
+   "seconds": 254,
+   "prompt": 4,
+   "with": [
+    "match",
+    "worries"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28167,
+   "seconds": 257,
+   "prompt": 4,
+   "with": [
+    "match",
+    "worries"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 92135,
+   "seconds": 803,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 3139,
+   "seconds": 35,
+   "prompt": 4,
+   "with": [
+    "goodnews",
+    "worries",
+    "match",
+    "chat",
+    "townhall",
+    "repairs",
+    "trip",
+    "accident",
+    "pharmacy",
+    "trades"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 3141,
+   "seconds": 35,
+   "prompt": 4,
+   "with": [
+    "goodnews",
+    "worries",
+    "match",
+    "chat",
+    "townhall",
+    "repairs",
+    "trip",
+    "accident",
+    "pharmacy",
+    "trades"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 2811,
+   "seconds": 3,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "castle",
+    "because",
+    "dinner",
+    "love",
+    "tears",
+    "marsh",
+    "hallway",
+    "visit",
+    "yesterday",
+    "backhome",
+    "myself",
+    "jobsearch",
+    "schoolletter",
+    "newhome",
+    "faces",
+    "zoo",
+    "body",
+    "character",
+    "trouble",
+    "caliph"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 2722,
+   "seconds": 2,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "castle",
+    "because",
+    "dinner",
+    "love",
+    "tears",
+    "marsh",
+    "hallway",
+    "visit",
+    "yesterday",
+    "backhome",
+    "myself",
+    "jobsearch",
+    "schoolletter",
+    "newhome",
+    "faces",
+    "zoo",
+    "body",
+    "character",
+    "trouble",
+    "caliph"
+   ]
+  }
+ ],
+ "items": {
+  "w:animal": {
+   "tries": [
+    {
+     "hash": "d0b738278526d8f4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:horse": {
+   "tries": [
+    {
+     "hash": "c68e46b2d5cb3c28",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:cow": {
+   "tries": [
+    {
+     "hash": "9c758cc75ced2d07",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:pig": {
+   "tries": [
+    {
+     "hash": "02158d718b9265fe",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sheep": {
+   "tries": [
+    {
+     "hash": "0578370ded3a2ad4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:cockerel": {
+   "tries": [
+    {
+     "hash": "63f56d8ce73ea223",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:donkey": {
+   "tries": [
+    {
+     "hash": "441a5db743d625f3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:stable": {
+   "tries": [
+    {
+     "hash": "f41bdbd1aad19e33",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:barn": {
+   "tries": [
+    {
+     "hash": "77e0c8ac0a432d4c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:fence": {
+   "tries": [
+    {
+     "hash": "029b150086d745f2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:tail": {
+   "tries": [
+    {
+     "hash": "196d617e8eb2db8a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:leg-noun": {
+   "tries": [
+    {
+     "hash": "8efa1f480ba8774a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:field": {
+   "tries": [
+    {
+     "hash": "ba4171b6f0ca2d34",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:stroke": {
+   "tries": [
+    {
+     "hash": "6c7db1ae145babf6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:stink": {
+   "tries": [
+    {
+     "hash": "b35ccb4597b0b6d5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:dig": {
+   "tries": [
+    {
+     "hash": "b7d458db6f299792",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:fetch": {
+   "tries": [
+    {
+     "hash": "f9488f8fce6a935b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:dirty-adjective": {
+   "tries": [
+    {
+     "hash": "2ad647ae1ae961dd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:outside-adverb": {
+   "tries": [
+    {
+     "hash": "643a09eb463a6a06",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:off-it": {
+   "tries": [
+    {
+     "hash": "55aa7b6600723363",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "3c729bccca3dff09",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "884c0425c10d690c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "923ebc35067b3cd1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "73bca652612354eb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "nyyyn",
+       "reason": "“Hoeveel paarden staan/zijn in de stal?” lacks the required “er”: it must be “Hoeveel paarden staan/zijn er in de stal?”."
+      }
+     }
+    },
+    {
+     "hash": "a156ff2c46cfb61e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "92b680f61a0349bc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "9f66c5ff24aa6352",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "00ad283864500672",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "37ccb975b821e111",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "7f653bc7700b1c8a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "c8004c74d9307478",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "05d3e23bb8c0838b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "91bb86a81ecc25bd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

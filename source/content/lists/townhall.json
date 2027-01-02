@@ -1,0 +1,316 @@
+{
+  "id": "townhall",
+  "kind": "full",
+  "level": "A2",
+  "topic": "society",
+  "channel": "notices",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "At the town hall",
+    "nl": "Op het gemeentehuis"
+  },
+  "can": {
+    "en": "I can read the notices at the town hall and register there.",
+    "nl": "Ik kan de borden op het gemeentehuis lezen en me daar inschrijven."
+  },
+  "words": [
+    {
+      "concept": "municipality",
+      "pos": "noun",
+      "en": "the municipality, the council",
+      "nl": "de gemeente"
+    },
+    {
+      "concept": "desk",
+      "pos": "noun",
+      "en": "the desk, the office",
+      "nl": "het bureau"
+    },
+    {
+      "concept": "citizen",
+      "pos": "noun",
+      "en": "the citizen",
+      "nl": "de burger"
+    },
+    {
+      "concept": "inhabitant",
+      "pos": "noun",
+      "en": "the inhabitant",
+      "nl": "de inwoner"
+    },
+    {
+      "concept": "birth",
+      "pos": "noun",
+      "en": "the birth",
+      "nl": "de geboorte"
+    },
+    {
+      "concept": "proof",
+      "pos": "noun",
+      "en": "the proof",
+      "nl": "het bewijs"
+    },
+    {
+      "concept": "opening-hours",
+      "pos": "noun",
+      "en": "the opening time",
+      "nl": "de openingstijd"
+    },
+    {
+      "concept": "turn-noun",
+      "pos": "noun",
+      "en": "the turn",
+      "nl": "de beurt"
+    },
+    {
+      "concept": "queue",
+      "pos": "noun",
+      "en": "the queue, the row",
+      "nl": "de rij"
+    },
+    {
+      "concept": "letter-noun",
+      "pos": "noun",
+      "en": "the letter (of the alphabet)",
+      "nl": "de letter"
+    },
+    {
+      "concept": "open-openen",
+      "pos": "verb",
+      "en": "to open",
+      "nl": "openen"
+    },
+    {
+      "concept": "close",
+      "pos": "verb",
+      "en": "to close",
+      "nl": "sluiten"
+    },
+    {
+      "concept": "official",
+      "pos": "adjective",
+      "en": "official",
+      "nl": "officieel"
+    },
+    {
+      "concept": "certain",
+      "pos": "adjective",
+      "en": "certain, particular",
+      "nl": "bepaald"
+    },
+    {
+      "concept": "general",
+      "pos": "adjective",
+      "en": "general",
+      "nl": "algemeen"
+    },
+    {
+      "concept": "except",
+      "pos": "preposition",
+      "en": "except",
+      "nl": "behalve"
+    },
+    {
+      "concept": "please-interjection",
+      "pos": "interjection",
+      "en": "please (polite)",
+      "nl": "alstublieft"
+    },
+    {
+      "concept": "certainly",
+      "pos": "interjection",
+      "en": "certainly, yes",
+      "nl": "jazeker"
+    },
+    {
+      "concept": "adult",
+      "pos": "noun",
+      "en": "the adult",
+      "nl": "de volwassene"
+    },
+    {
+      "concept": "member",
+      "pos": "noun",
+      "en": "the member",
+      "nl": "het lid"
+    },
+    {
+      "concept": "locked",
+      "pos": "adverb",
+      "en": "locked",
+      "nl": "op slot"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "Please wait for your turn.",
+        "Please [wait|await] your turn.",
+        "Wait for your turn, please."
+      ],
+      "nl": [
+        "Wacht alstublieft op uw beurt.",
+        "Wacht op uw beurt, alstublieft.",
+        "Wacht alsjeblieft op je beurt.",
+        "Wacht op je beurt, alsjeblieft."
+      ],
+      "tips": {
+        "en-nl": "A notice starts with the verb and has no word for “you”. “Uw” is the polite “your”, and “alstublieft” is the polite “please”."
+      }
+    },
+    {
+      "id": "s2",
+      "en": [
+        "This door is always [locked|kept locked].",
+        "This door is [locked|kept locked] at all times."
+      ],
+      "nl": [
+        "Deze deur [is|zit] altijd op slot.",
+        "Deze deur is altijd afgesloten.",
+        "Deze deur [is|zit] te allen tijde op slot."
+      ],
+      "tips": {
+        "en-nl": "“Op slot” is two words for “locked”. “Slot” is the lock, so the door is “on lock”."
+      }
+    },
+    {
+      "id": "s3",
+      "en": [
+        "Go to the [desk|counter] with the letter B."
+      ],
+      "nl": [
+        "Ga naar [het bureau|de balie] met de letter B.",
+        "Gaat u naar [het bureau|de balie] met de letter B."
+      ]
+    },
+    {
+      "id": "s4",
+      "en": [
+        "Are you a new [inhabitant|resident]? [Register|Sign up|Enrol] here."
+      ],
+      "nl": [
+        "Bent u een nieuwe [inwoner|bewoner]? Schrijf u hier in.",
+        "Ben [je|jij] een nieuwe [inwoner|bewoner]? Schrijf je hier in.",
+        "Bent u een nieuwe [inwoner|bewoner]? Schrijft u zich hier in.",
+        "Bent u een nieuwe [inwoner|bewoner]? Meld u hier aan.",
+        "Ben [je|jij] een nieuwe [inwoner|bewoner]? Meld je hier aan."
+      ],
+      "tips": {
+        "en-nl": "“Inschrijven” splits, and it needs a word for “yourself”. In a polite instruction that word is “u”: “Schrijf u in.”"
+      }
+    },
+    {
+      "id": "s5",
+      "en": [
+        "We [close|shut] at five {o’clock} [every|each] day except {on} Thursday.",
+        "We [close|shut] at five {o’clock} [every|each] day, apart from {on} Thursday."
+      ],
+      "nl": [
+        "[Wij|We] sluiten [elke|iedere] dag om vijf uur, behalve {op} donderdag.",
+        "[Wij|We] sluiten om vijf uur, [elke|iedere] dag behalve {op} donderdag.",
+        "[Elke|Iedere] dag sluiten [wij|we] om vijf uur, behalve {op} donderdag.",
+        "[Wij|We] gaan [elke|iedere] dag om vijf uur dicht, behalve {op} donderdag."
+      ]
+    },
+    {
+      "id": "s6",
+      "en": [
+        "Are you a [member of the council|council member]? [Use|Take] this entrance."
+      ],
+      "nl": [
+        "Bent u [lid|een lid] van de [raad|gemeenteraad]? [Gebruik|Neem] deze ingang.",
+        "Ben [je|jij] [lid|een lid] van de [raad|gemeenteraad]? [Gebruik|Neem] deze ingang.",
+        "Bent u raadslid? [Gebruik|Neem] deze ingang.",
+        "Ben [je|jij] raadslid? [Gebruik|Neem] deze ingang."
+      ],
+      "tips": {
+        "en-nl": "Dutch often leaves out “een” when you say what somebody is: “Bent u lid?” is “Are you a member?”"
+      }
+    },
+    {
+      "id": "s7",
+      "en": [
+        "[Join|Stand in|Wait in|Get in] this [queue|line] for general questions.",
+        "For general questions, [join|stand in|wait in|get in] this [queue|line]."
+      ],
+      "nl": [
+        "Ga in deze rij staan voor algemene vragen.",
+        "Ga voor algemene vragen in deze rij staan.",
+        "Voor algemene vragen: ga in deze rij staan.",
+        "Sluit {u} voor algemene vragen aan in deze rij.",
+        "Sluit {u} aan in deze rij voor algemene vragen."
+      ],
+      "tips": {
+        "en-nl": "Dutch has no single everyday verb for “to queue”. You “go and stand in the row”: “in de rij gaan staan”."
+      }
+    },
+    {
+      "id": "s8",
+      "en": [
+        "[Can|May] citizens [come|go] to the meeting? [Certainly|Yes|Yes, certainly|Of course|Yes, of course|Definitely|Yes, definitely].",
+        "Are citizens allowed to [come|go] to the meeting? [Certainly|Yes|Yes, certainly|Of course|Yes, of course|Definitely|Yes, definitely]."
+      ],
+      "nl": [
+        "[Mogen|Kunnen] burgers naar de vergadering [komen|gaan]? [Jazeker|Zeker|Ja, zeker|Natuurlijk|Ja, natuurlijk|Uiteraard|Ja, uiteraard]."
+      ]
+    },
+    {
+      "id": "s9",
+      "en": [
+        "Our opening [hours|times] are different on [certain|particular|some] days.",
+        "On [certain|particular|some] days our opening [hours|times] are different."
+      ],
+      "nl": [
+        "Onze openingstijden zijn op [bepaalde|sommige] dagen anders.",
+        "Op [bepaalde|sommige] dagen zijn onze openingstijden anders.",
+        "Onze openingstijden zijn anders op [bepaalde|sommige] dagen.",
+        "[Wij|We] hebben op [bepaalde|sommige] dagen andere openingstijden.",
+        "Op [bepaalde|sommige] dagen hebben [wij|we] andere openingstijden."
+      ]
+    },
+    {
+      "id": "s10",
+      "en": [
+        "After a birth, we [need|require] official proof from {the} hospital.",
+        "We [need|require] official proof from {the} hospital after a birth."
+      ],
+      "nl": [
+        "Na een [geboorte|bevalling] hebben [wij|we] {een} officieel bewijs van het ziekenhuis nodig.",
+        "Na een [geboorte|bevalling] hebben [wij|we] {een} officieel bewijs nodig van het ziekenhuis.",
+        "[Wij|We] hebben na een [geboorte|bevalling] {een} officieel bewijs van het ziekenhuis nodig.",
+        "[Wij|We] hebben na een [geboorte|bevalling] {een} officieel bewijs nodig van het ziekenhuis.",
+        "[Wij|We] hebben {een} officieel bewijs van het ziekenhuis nodig na een [geboorte|bevalling]."
+      ],
+      "tips": {
+        "en-nl": "“To need” is “nodig hebben”. “Hebben” comes second, straight after “Na een geboorte”, and “nodig” goes to the end."
+      }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Welcome to the council. Do you want to register? Take a number and wait for your turn. Each adult must come in person. Bring your papers with you. We open at nine o’clock and close at five o’clock, except on Thursday. Then you can come until eight o’clock in the evening.",
+      "nl": "Welkom bij de gemeente. Wilt u zich inschrijven? Neem een nummer en wacht op uw beurt. Elke volwassene moet zelf komen. Neem uw papieren mee. Wij openen om negen uur en sluiten om vijf uur, behalve op donderdag. Dan kunt u tot acht uur ’s avonds komen."
+    },
+    "question": {
+      "en": "Until what time can you come on Thursday?",
+      "nl": "Tot hoe laat kunt u op donderdag komen?"
+    },
+    "options": {
+      "en": [
+        "Until eight o’clock",
+        "Until five o’clock",
+        "Until nine o’clock"
+      ],
+      "nl": [
+        "Tot acht uur",
+        "Tot vijf uur",
+        "Tot negen uur"
+      ]
+    }
+  }
+}

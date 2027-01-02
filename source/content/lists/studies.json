@@ -1,0 +1,173 @@
+{
+  "id": "studies",
+  "kind": "full",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "level": "A2",
+  "topic": "education",
+  "channel": "email",
+  "title": { "en": "After secondary school", "nl": "Na de middelbare school" },
+  "can": { "en": "I can write about my studies and my plans for later.", "nl": "Ik kan schrijven over mijn studie en mijn plannen voor later." },
+  "words": [
+    { "concept": "havo", "pos": "noun", "en": "the havo (secondary school, five years)", "nl": "de havo" },
+    { "concept": "vwo", "pos": "noun", "en": "the vwo (secondary school, six years)", "nl": "het vwo" },
+    { "concept": "university-of-applied-sciences", "pos": "noun", "en": "the university of applied sciences", "nl": "de hogeschool" },
+    { "concept": "university", "pos": "noun", "en": "the university", "nl": "de universiteit" },
+    { "concept": "student", "pos": "noun", "en": "the student", "nl": "de student" },
+    { "concept": "student-house", "pos": "noun", "en": "the student house", "nl": "het studentenhuis" },
+    { "concept": "study-noun", "pos": "noun", "en": "the studies, the degree course", "nl": "de studie" },
+    { "concept": "professor", "pos": "noun", "en": "the professor", "nl": "de professor" },
+    { "concept": "energy", "pos": "noun", "en": "the energy", "nl": "de energie" },
+    { "concept": "research", "pos": "noun", "en": "the research, the investigation", "nl": "het onderzoek" },
+    { "concept": "atlas", "pos": "noun", "en": "the atlas", "nl": "de atlas" },
+    { "concept": "point-noun", "pos": "noun", "en": "the point", "nl": "het punt" },
+    { "concept": "remember-verb", "pos": "verb", "en": "to remember, to keep in mind", "nl": "onthouden" },
+    { "concept": "think-verb", "pos": "verb", "en": "to think, to consider", "nl": "nadenken" },
+    { "concept": "notice", "pos": "verb", "en": "to notice", "nl": "merken" },
+    { "concept": "succeed", "pos": "verb", "en": "to succeed, to work out", "nl": "lukken" },
+    { "concept": "clever", "pos": "adjective", "en": "clever", "nl": "slim" },
+    { "concept": "logical", "pos": "adjective", "en": "logical", "nl": "logisch" },
+    { "concept": "busy-adjective", "pos": "adjective", "en": "busy (with something)", "nl": "bezig" },
+    { "concept": "average", "pos": "adjective", "en": "average", "nl": "gemiddeld" },
+    { "concept": "something-like-that", "pos": "pronoun", "en": "something like that", "nl": "zoiets" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "Are you still [busy with|working on|doing] your [studies|degree|course]?"
+      ],
+      "nl": [
+        "Ben [je|jij] nog {steeds} {druk} bezig met je studie?",
+        "Ben [je|jij] nog {steeds} druk met je studie?",
+        "Bent u nog {steeds} {druk} bezig met uw studie?",
+        "Bent u nog {steeds} druk met uw studie?",
+        "Zijn jullie nog {steeds} {druk} bezig met jullie studie?",
+        "Zijn jullie nog {steeds} druk met jullie studie?"
+      ],
+      "tips": { "en-nl": "“Bezig met” says what somebody is working on. “Studie” is singular, where English says “studies”." }
+    },
+    {
+      "id": "s2",
+      "en": [
+        "I [want to|would like to] do research [later|later on|in the future].",
+        "[Later|Later on|In the future] I [want to|would like to] do research."
+      ],
+      "nl": [
+        "Ik wil {graag} [later|in de toekomst] onderzoek doen.",
+        "Ik wil [later|in de toekomst] graag onderzoek doen.",
+        "[Later|In de toekomst] wil ik {graag} onderzoek doen.",
+        "Ik zou [later|in de toekomst] graag onderzoek willen doen."
+      ],
+      "tips": { "en-nl": "After “willen” or “gaan”, the second verb goes to the end of the sentence. There is no word for “to”." }
+    },
+    {
+      "id": "s3",
+      "en": [
+        "My average {mark|grade|score} is {a} seven.",
+        "On average I [have|get] a seven."
+      ],
+      "nl": [
+        "Mijn gemiddelde {cijfer} is een zeven.",
+        "Gemiddeld [heb|sta] ik een zeven.",
+        "Ik [heb|sta] gemiddeld een zeven."
+      ],
+      "tips": { "en-nl": "Dutch schools give marks from one to ten. A mark has “een” before it: “een zeven”." }
+    },
+    {
+      "id": "s4",
+      "en": [
+        "I [am going to|will] study at a university of applied sciences."
+      ],
+      "nl": [
+        "Ik ga [aan|op] een hogeschool studeren.",
+        "Ik ga studeren [aan|op] een hogeschool."
+      ]
+    },
+    {
+      "id": "s5",
+      "en": [
+        "In September I [am going to live|will live|will be living] in a student house.",
+        "In September I [am moving|am going to move|will move] into a student house."
+      ],
+      "nl": [
+        "In september ga ik in een studentenhuis wonen.",
+        "Ik ga in september in een studentenhuis wonen.",
+        "In september ga ik wonen in een studentenhuis."
+      ]
+    },
+    {
+      "id": "s6",
+      "en": [
+        "I [did|have done] the havo, not the vwo."
+      ],
+      "nl": [
+        "Ik heb {de} havo gedaan, [geen|niet het] vwo.",
+        "Ik deed {de} havo, [geen|niet het] vwo."
+      ]
+    },
+    {
+      "id": "s7",
+      "en": [
+        "First I [want to|would like to] think [carefully|hard|properly] about my plans.",
+        "I [want to|would like to] think [carefully|hard|properly] about my plans first.",
+        "First I [want to|would like to] think my plans through {carefully|properly}."
+      ],
+      "nl": [
+        "Ik wil eerst [goed|zorgvuldig] over mijn plannen nadenken.",
+        "Ik wil eerst [goed|zorgvuldig] nadenken over mijn plannen.",
+        "Eerst wil ik [goed|zorgvuldig] over mijn plannen nadenken.",
+        "Eerst wil ik [goed|zorgvuldig] nadenken over mijn plannen.",
+        "Ik zou eerst graag goed over mijn plannen willen nadenken."
+      ]
+    },
+    {
+      "id": "s8",
+      "en": [
+        "The professor is [clever|smart|intelligent] and explains everything [logically|in a logical way]."
+      ],
+      "nl": [
+        "De [professor|hoogleraar] is [slim|intelligent|knap] en legt alles [logisch|op een logische manier] uit.",
+        "De [professor|hoogleraar] is [slim|intelligent|knap] en [hij|zij|ze] legt alles logisch uit."
+      ],
+      "tips": { "en-nl": "“Uitleggen” splits, so “uit” goes to the end. “Logisch” has the same form for “logical” and “logically”." }
+    },
+    {
+      "id": "s9",
+      "en": [
+        "I [have not managed|did not manage|have not been able|was not able] to order the atlas.",
+        "I [have not succeeded|did not succeed] in ordering the atlas.",
+        "I could not order the atlas."
+      ],
+      "nl": [
+        "Het is [mij|me] niet gelukt {om} de atlas te bestellen.",
+        "Het lukte [mij|me] niet {om} de atlas te bestellen.",
+        "Ik heb de atlas niet kunnen bestellen.",
+        "Ik kon de atlas niet bestellen."
+      ],
+      "tips": { "en-nl": "With “lukken”, the person is not the subject. Dutch says “it has not succeeded to me”." }
+    },
+    {
+      "id": "s10",
+      "en": [
+        "I [have noticed|noticed] {that} my studies take {up} [a lot of|lots of] energy.",
+        "I [have noticed|noticed] {that} my [degree|course] takes {up} a lot of energy."
+      ],
+      "nl": [
+        "Ik [heb gemerkt|merkte] dat mijn studie {me|mij} [veel|een hoop|een heleboel] energie kost."
+      ]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Dear Mrs Smit, I am at secondary school, doing the vwo, and after this I want to study at university. I am going to choose history. I can remember stories well, but maths is my weak point. May I come along with a student for a day in March? I have never done anything like that before, and I would like to attend a lesson. Kind regards, Martín Meijer",
+      "nl": "Beste mevrouw Smit, Ik zit op het vwo en ik wil hierna aan de universiteit studeren. Ik ga geschiedenis kiezen. Verhalen kan ik goed onthouden, maar wiskunde is mijn zwakke punt. Mag ik in maart een dag met een student meegaan? Ik heb zoiets nog nooit gedaan en ik wil graag een les volgen. Met vriendelijke groet, Martín Meijer"
+    },
+    "question": { "en": "What does Martín find difficult?", "nl": "Wat vindt Martín moeilijk?" },
+    "options": {
+      "en": ["Maths", "History", "Remembering stories"],
+      "nl": ["Wiskunde", "Geschiedenis", "Verhalen onthouden"]
+    }
+  }
+}

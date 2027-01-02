@@ -1,0 +1,887 @@
+{
+ "list": "townhall",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "society",
+  "channel": "notices",
+  "title": {
+   "en": "At the town hall",
+   "nl": "Op het gemeentehuis"
+  },
+  "can": {
+   "en": "I can read the notices at the town hall and register there.",
+   "nl": "Ik kan de borden op het gemeentehuis lezen en me daar inschrijven."
+  },
+  "grammar": "The polite form with “u” and “uw”, and the order with no subject.",
+  "words": [
+   {
+    "concept": "municipality",
+    "pos": "noun",
+    "en": "the municipality, the council",
+    "nl": "de gemeente"
+   },
+   {
+    "concept": "desk",
+    "pos": "noun",
+    "en": "the desk, the office",
+    "nl": "het bureau"
+   },
+   {
+    "concept": "citizen",
+    "pos": "noun",
+    "en": "the citizen",
+    "nl": "de burger"
+   },
+   {
+    "concept": "inhabitant",
+    "pos": "noun",
+    "en": "the inhabitant",
+    "nl": "de inwoner"
+   },
+   {
+    "concept": "birth",
+    "pos": "noun",
+    "en": "the birth",
+    "nl": "de geboorte"
+   },
+   {
+    "concept": "proof",
+    "pos": "noun",
+    "en": "the proof",
+    "nl": "het bewijs"
+   },
+   {
+    "concept": "opening-hours",
+    "pos": "noun",
+    "en": "the opening hours",
+    "nl": "de openingstijd"
+   },
+   {
+    "concept": "turn-noun",
+    "pos": "noun",
+    "en": "the turn",
+    "nl": "de beurt"
+   },
+   {
+    "concept": "queue",
+    "pos": "noun",
+    "en": "the queue, the row",
+    "nl": "de rij"
+   },
+   {
+    "concept": "letter-noun",
+    "pos": "noun",
+    "en": "the letter (of the alphabet)",
+    "nl": "de letter"
+   },
+   {
+    "concept": "open-openen",
+    "pos": "verb",
+    "en": "to open",
+    "nl": "openen"
+   },
+   {
+    "concept": "close",
+    "pos": "verb",
+    "en": "to close",
+    "nl": "sluiten"
+   },
+   {
+    "concept": "official",
+    "pos": "adjective",
+    "en": "official",
+    "nl": "officieel"
+   },
+   {
+    "concept": "certain",
+    "pos": "adjective",
+    "en": "certain, particular",
+    "nl": "bepaald"
+   },
+   {
+    "concept": "general",
+    "pos": "adjective",
+    "en": "general",
+    "nl": "algemeen"
+   },
+   {
+    "concept": "except",
+    "pos": "preposition",
+    "en": "except",
+    "nl": "behalve"
+   },
+   {
+    "concept": "please-interjection",
+    "pos": "interjection",
+    "en": "please (polite)",
+    "nl": "alstublieft"
+   },
+   {
+    "concept": "certainly",
+    "pos": "interjection",
+    "en": "certainly, yes",
+    "nl": "jazeker"
+   },
+   {
+    "concept": "adult",
+    "pos": "noun",
+    "en": "the adult",
+    "nl": "de volwassene"
+   },
+   {
+    "concept": "member",
+    "pos": "noun",
+    "en": "the member",
+    "nl": "het lid"
+   },
+   {
+    "concept": "locked",
+    "pos": "adverb",
+    "en": "locked",
+    "nl": "op slot"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 98581,
+   "seconds": 355,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29698,
+   "seconds": 160,
+   "prompt": 4,
+   "with": [
+    "studies",
+    "chat"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29796,
+   "seconds": 164,
+   "prompt": 4,
+   "with": [
+    "studies",
+    "chat"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 78923,
+   "seconds": 531,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 15156,
+   "seconds": 128,
+   "prompt": 4,
+   "with": [
+    "chat",
+    "forest",
+    "pharmacy",
+    "studies",
+    "parcel"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 15184,
+   "seconds": 130,
+   "prompt": 4,
+   "with": [
+    "chat",
+    "forest",
+    "pharmacy",
+    "studies",
+    "parcel"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 96474,
+   "seconds": 737,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 6278,
+   "seconds": 69,
+   "prompt": 4,
+   "with": [
+    "goodnews",
+    "worries",
+    "match",
+    "chat",
+    "repairs",
+    "trip",
+    "accident",
+    "pharmacy",
+    "trades",
+    "farm"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 6283,
+   "seconds": 69,
+   "prompt": 4,
+   "with": [
+    "goodnews",
+    "worries",
+    "match",
+    "chat",
+    "repairs",
+    "trip",
+    "accident",
+    "pharmacy",
+    "trades",
+    "farm"
+   ]
+  }
+ ],
+ "items": {
+  "w:municipality": {
+   "tries": [
+    {
+     "hash": "5548ec4c2246e032",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:desk": {
+   "tries": [
+    {
+     "hash": "fa5b149f042aff49",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:citizen": {
+   "tries": [
+    {
+     "hash": "c6b138f83db2c84b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:inhabitant": {
+   "tries": [
+    {
+     "hash": "d50a6acf00a3c735",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:birth": {
+   "tries": [
+    {
+     "hash": "4710fa5d509212f7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:proof": {
+   "tries": [
+    {
+     "hash": "29dc8cef73a963b5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:opening-hours": {
+   "tries": [
+    {
+     "hash": "122ca5fd690da521",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yynyn",
+       "reason": "“de openingstijd” is singular, “the opening time”; “the opening hours” is “de openingstijden”."
+      },
+      "b": {
+       "marks": "yynyn",
+       "reason": "“the opening hours” is plural but “de openingstijd” is singular: it must be “the opening time” (or the Dutch must be “de openingstijden”)."
+      }
+     }
+    },
+    {
+     "hash": "d253bf1aa970f77e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:turn-noun": {
+   "tries": [
+    {
+     "hash": "d9414c97400851bb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:queue": {
+   "tries": [
+    {
+     "hash": "0569b8ca968d63f0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:letter-noun": {
+   "tries": [
+    {
+     "hash": "b0d9f1979fd1b3c9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:open-openen": {
+   "tries": [
+    {
+     "hash": "199e9f4e7a8c61da",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:close": {
+   "tries": [
+    {
+     "hash": "84f6d0ccffebebbd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:official": {
+   "tries": [
+    {
+     "hash": "1383b7e0b7663841",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:certain": {
+   "tries": [
+    {
+     "hash": "a79bae3e15eb73d4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:general": {
+   "tries": [
+    {
+     "hash": "77cea3c448707e65",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:except": {
+   "tries": [
+    {
+     "hash": "7b1075cbc1b98af8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:please-interjection": {
+   "tries": [
+    {
+     "hash": "873ad7085fc80197",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:certainly": {
+   "tries": [
+    {
+     "hash": "7ed74be8a33bac64",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:adult": {
+   "tries": [
+    {
+     "hash": "46648906c173970f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:member": {
+   "tries": [
+    {
+     "hash": "4e0bf488ecdfde7b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:locked": {
+   "tries": [
+    {
+     "hash": "bc875451ac24faf3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "60a74bcafb484c11",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "d5fbe853c92c9153",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yynyn",
+       "reason": "“at night” is accepted but means “’s nachts”, not “’s avonds” or “in de avond”; remove it."
+      },
+      "b": {
+       "marks": "yynyn",
+       "reason": "“at night” is accepted but means “’s nachts”, not “’s avonds” or “in de avond”; it must be removed."
+      }
+     }
+    },
+    {
+     "hash": "f85106369fca3e3b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The English accepts “every evening”, but “Deze deur is elke/iedere avond op slot” is missing; “Deze deur gaat ’s avonds op slot” is missing too."
+      }
+     }
+    },
+    {
+     "hash": "94e8e22da1baa370",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "2aafe3aafb781ebf",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "f6cb478ccc9a5060",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "a09409a53738f315",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "c29a2e2087cfa6b7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "f49f9c6eed84cecc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "3e3ad2fcc6419502",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The very common answers “Yes, of course” (English) and “Ja, natuurlijk” (Dutch) are missing."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "0356f56573db18c0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "8569ee824a0d6cc4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "fa7d4ecd6fa9b547",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "nyyyn",
+       "reason": "“Bring an official proof of your birth” is wrong English: “proof” takes no article here, so it must be “official proof of your birth”."
+      },
+      "b": {
+       "marks": "nyyyn",
+       "reason": "“an official proof of your birth” is wrong English because “proof” is uncountable here; it must be “official proof of your birth”, without “an”."
+      }
+     }
+    },
+    {
+     "hash": "c142f147ad3fcc69",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The answer many natives would give first, “Neem een officieel geboortebewijs mee” (also with “Breng”), is missing. On the English side, “official proof of birth” is missing."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The usual Dutch “Neem een officieel geboortebewijs mee” is missing."
+      }
+     }
+    },
+    {
+     "hash": "4b2097858306920c",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "bb850ed987e2041d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "s2",
+   "life": 1,
+   "text": "A sentence pair. Level A2, channel notices.\nDutch:\n  - Deze deur is ’s avonds op slot.\n  - ’s Avonds is deze deur op slot.\n  - Deze deur is in de avond op slot.\n  - In de avond is deze deur op slot.\nEnglish:\n  - This door is locked in the [evening|evenings].\n  - This door is locked every evening.\nTip for the learner: “Op slot” is two words for “locked”. “Slot” is the lock, so the door is “on lock”.",
+   "reasons": [
+    "The English accepts “every evening”, but “Deze deur is elke/iedere avond op slot” is missing; “Deze deur gaat ’s avonds op slot” is missing too."
+   ]
+  },
+  {
+   "item": "s10",
+   "life": 1,
+   "text": "A sentence pair. Level A2, channel notices.\nDutch:\n  - Neem {een} officieel bewijs van [uw|je] geboorte mee.\n  - Breng {een} officieel bewijs van [uw|je] geboorte mee.\n  - Neemt u {een} officieel bewijs van uw geboorte mee.\nEnglish:\n  - Bring official proof of your birth {with you}.\n  - [Take|Bring along] official proof of your birth {with you}.\nTip for the learner: “Meenemen” splits in an instruction. “Neem” comes first, and “mee” waits until the very end.",
+   "reasons": [
+    "The answer many natives would give first, “Neem een officieel geboortebewijs mee” (also with “Breng”), is missing. On the English side, “official proof of birth” is missing.",
+    "The usual Dutch “Neem een officieel geboortebewijs mee” is missing."
+   ]
+  }
+ ]
+}

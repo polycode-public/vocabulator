@@ -1,0 +1,908 @@
+{
+ "list": "lost",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "city",
+  "channel": "speech",
+  "title": {
+   "en": "I have lost my way",
+   "nl": "Ik ben de weg kwijt"
+  },
+  "can": {
+   "en": "I can ask where something is and follow longer directions.",
+   "nl": "Ik kan vragen waar iets is en een langere uitleg volgen."
+  },
+  "grammar": "“Ergens heen” and “ergens vandaan”: “hierheen”, “daarin”, “waar ga je naartoe”.",
+  "words": [
+   {
+    "concept": "corner",
+    "pos": "noun",
+    "en": "the corner",
+    "nl": "de hoek"
+   },
+   {
+    "concept": "other-side",
+    "pos": "noun",
+    "en": "the other side",
+    "nl": "de overkant"
+   },
+   {
+    "concept": "back-achterkant",
+    "pos": "noun",
+    "en": "the back",
+    "nl": "de achterkant"
+   },
+   {
+    "concept": "outside-noun",
+    "pos": "noun",
+    "en": "the outside",
+    "nl": "de buitenkant"
+   },
+   {
+    "concept": "direction",
+    "pos": "noun",
+    "en": "the direction",
+    "nl": "de richting"
+   },
+   {
+    "concept": "alley",
+    "pos": "noun",
+    "en": "the alley",
+    "nl": "de steeg"
+   },
+   {
+    "concept": "gate",
+    "pos": "noun",
+    "en": "the gate",
+    "nl": "de poort"
+   },
+   {
+    "concept": "place",
+    "pos": "noun",
+    "en": "the place, the spot",
+    "nl": "de plek"
+   },
+   {
+    "concept": "place-noun",
+    "pos": "noun",
+    "en": "the place",
+    "nl": "de plaats"
+   },
+   {
+    "concept": "turn",
+    "pos": "verb",
+    "en": "to turn",
+    "nl": "draaien"
+   },
+   {
+    "concept": "turn-round",
+    "pos": "verb",
+    "en": "to turn round",
+    "nl": "keren"
+   },
+   {
+    "concept": "this-way",
+    "pos": "adverb",
+    "en": "this way, here",
+    "nl": "hierheen"
+   },
+   {
+    "concept": "to-adverb",
+    "pos": "adverb",
+    "en": "to (where)",
+    "nl": "naartoe"
+   },
+   {
+    "concept": "past-adjective",
+    "pos": "adjective",
+    "en": "past",
+    "nl": "voorbij"
+   },
+   {
+    "concept": "near-adjective",
+    "pos": "adjective",
+    "en": "near, close by",
+    "nl": "dichtbij"
+   },
+   {
+    "concept": "round-the-back",
+    "pos": "adverb",
+    "en": "round the back",
+    "nl": "achterom"
+   },
+   {
+    "concept": "just-adjective",
+    "pos": "adjective",
+    "en": "just, correct",
+    "nl": "juist"
+   },
+   {
+    "concept": "exactly",
+    "pos": "adverb",
+    "en": "exactly",
+    "nl": "precies"
+   },
+   {
+    "concept": "unknown",
+    "pos": "adjective",
+    "en": "unknown",
+    "nl": "onbekend"
+   },
+   {
+    "concept": "through-adverb",
+    "pos": "adverb",
+    "en": "through",
+    "nl": "doorheen"
+   },
+   {
+    "concept": "with-which",
+    "pos": "adverb",
+    "en": "with which",
+    "nl": "waarmee"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "opus",
+  "judge": "sonnet"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "opus",
+   "tokens": 99491,
+   "seconds": 121,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29519,
+   "seconds": 31,
+   "prompt": 4,
+   "with": [
+    "newhome",
+    "schoolletter",
+    "childhood",
+    "myself",
+    "compare",
+    "jobsearch"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 30123,
+   "seconds": 36,
+   "prompt": 4,
+   "with": [
+    "newhome",
+    "schoolletter",
+    "childhood",
+    "myself",
+    "compare",
+    "jobsearch"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 7897,
+   "seconds": 8,
+   "prompt": 4,
+   "with": [
+    "faces",
+    "newhome",
+    "schoolletter",
+    "theft",
+    "weather",
+    "dinner",
+    "jobsearch",
+    "myself",
+    "doctor"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 7849,
+   "seconds": 7,
+   "prompt": 4,
+   "with": [
+    "faces",
+    "newhome",
+    "schoolletter",
+    "theft",
+    "weather",
+    "dinner",
+    "jobsearch",
+    "myself",
+    "doctor"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 8713,
+   "seconds": 5,
+   "prompt": 4,
+   "with": [
+    "faces",
+    "newhome",
+    "schoolletter",
+    "jobsearch",
+    "weather",
+    "dinner"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 8778,
+   "seconds": 5,
+   "prompt": 4,
+   "with": [
+    "faces",
+    "newhome",
+    "schoolletter",
+    "jobsearch",
+    "weather",
+    "dinner"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 12736,
+   "seconds": 5,
+   "prompt": 4,
+   "with": [
+    "dinner",
+    "faces",
+    "newhome",
+    "weather"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 12845,
+   "seconds": 6,
+   "prompt": 4,
+   "with": [
+    "dinner",
+    "faces",
+    "newhome",
+    "weather"
+   ]
+  }
+ ],
+ "items": {
+  "w:corner": {
+   "tries": [
+    {
+     "hash": "2336b78bd0c55e87",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:other-side": {
+   "tries": [
+    {
+     "hash": "5bf965d9bfbd3606",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:back-achterkant": {
+   "tries": [
+    {
+     "hash": "6217b120a5d5feed",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:outside-noun": {
+   "tries": [
+    {
+     "hash": "df6b966fb2ead580",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:direction": {
+   "tries": [
+    {
+     "hash": "4d52622de264fedc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:alley": {
+   "tries": [
+    {
+     "hash": "e42902e52d91e992",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:gate": {
+   "tries": [
+    {
+     "hash": "816b6976b8e83ebd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:place": {
+   "tries": [
+    {
+     "hash": "561ec7fafe5bbc77",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:place-noun": {
+   "tries": [
+    {
+     "hash": "da13e9b09ed13e34",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:turn": {
+   "tries": [
+    {
+     "hash": "451506b00afa5f92",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:turn-round": {
+   "tries": [
+    {
+     "hash": "aa273b54c0f02fcd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:this-way": {
+   "tries": [
+    {
+     "hash": "5e8ee41775a6393d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:to-adverb": {
+   "tries": [
+    {
+     "hash": "6f35a0af6fc0a8d2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:past-adjective": {
+   "tries": [
+    {
+     "hash": "4acc0a876260dc67",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:near-adjective": {
+   "tries": [
+    {
+     "hash": "e92005c98fd811d6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:round-the-back": {
+   "tries": [
+    {
+     "hash": "a83ad95089ed9355",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:just-adjective": {
+   "tries": [
+    {
+     "hash": "88af4cbd55270930",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "For the adjective “juist”, “just” reads as “fair” and misleads; the English should be “right, correct”."
+      },
+      "b": {
+       "marks": "yynyn",
+       "reason": "As an adjective “just” means fair and is easily read as “only”; for “juist” the English must be “right, correct”."
+      }
+     }
+    },
+    {
+     "hash": "437703cdd0b89150",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:exactly": {
+   "tries": [
+    {
+     "hash": "575083a6c0b2683f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:unknown": {
+   "tries": [
+    {
+     "hash": "45145bf1e960fa0e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:through-adverb": {
+   "tries": [
+    {
+     "hash": "39b02f1fff103ab4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:with-which": {
+   "tries": [
+    {
+     "hash": "92fca0f856f4d241",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "bdb027d0758e4f62",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "56f89b71e0594f45",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "d8a3db1aea801319",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "4f33b9dc7a26b07c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "cebc3d33684273dd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "bb4b775396eba784",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "nyyyn",
+       "reason": "“Je moet er doorheen” and “U moet er doorheen” must be written with one word, “erdoorheen”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "fbd2ce79cf1c948f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“Je moet [erdoorheen|daar doorheen]” and “U moet …” lack “gaan|lopen”; “Je moet erdoorheen lopen” / “Je moet erdoorheen gaan” for “You have to go through it” must be accepted."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "cd1723c9f5d231cd",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "nyyyn",
+       "reason": "Adjacent “daar doorheen” (also before “gaan” and “lopen”) must be written as one word, “daardoorheen”; the very common “Daar moet je door” is also missing."
+      },
+      "b": {
+       "marks": "nyyyn",
+       "reason": "“daar doorheen” must be written “daardoorheen” when the words stand together. “Daar moet je door” is missing, and English lacks “walk through” although Dutch accepts “doorheen lopen”."
+      }
+     }
+    },
+    {
+     "hash": "b4880e61592dd2ee",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "da77056f96b3aeef",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "nyyyn",
+       "reason": "In the “omdat” clause, “de poort open staat” must be “de poort openstaat”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "3638c659b71b485a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "031eaf4a76e1ff73",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "497f6985d0e14609",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The accepted “the bus I came/got here with” and “the bus with which I came here” are not English for travel by bus; it must be “on” or “in”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "eb5714c195438433",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "abffdad8e3230df4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "b4bfd1c1e0dcf237",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "ynyyy",
+       "reason": "“There is no place for it” and “Where is there a place for the car?” are not natural British English; it must be “no space/room for it” and “a space for the car”."
+      }
+     }
+    },
+    {
+     "hash": "0b7c1ec31b752d22",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "s6",
+   "life": 1,
+   "text": "A sentence pair. Level A2, channel speech.\nDutch:\n  - Zie je [die steeg|dat steegje]? Daar moet je [doorheen|doorheen gaan|doorheen lopen].\n  - Zie je [die steeg|dat steegje]? Je moet [erdoorheen|daar doorheen].\n  - Zie jij [die steeg|dat steegje]? Daar moet je doorheen.\n  - Ziet u [die steeg|dat steegje]? Daar moet u [doorheen|doorheen gaan|doorheen lopen].\n  - Ziet u [die steeg|dat steegje]? U moet [erdoorheen|daar doorheen].\nEnglish:\n  - [Do|Can] you see that [alley|alleyway]? You [have to|must|need to] go through [it|there].\nTip for the learner: “Through it” is “daar … doorheen” or “er … doorheen”, never “door het”. Dutch needs no word for “go” here.",
+   "reasons": [
+    "“Je moet [erdoorheen|daar doorheen]” and “U moet …” lack “gaan|lopen”; “Je moet erdoorheen lopen” / “Je moet erdoorheen gaan” for “You have to go through it” must be accepted."
+   ]
+  }
+ ]
+}

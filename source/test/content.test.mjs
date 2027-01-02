@@ -38,7 +38,7 @@ test('a part of a pattern that is left out leaves no space before a mark, and gi
 test('each sentence and each answer of the course starts with a capital, and no space stands before its marks', () => {
   const TAG = { en: 'en-GB', nl: 'nl-NL' }, bad = []; for (const l of lists.filter(l => l.courses)) for (const [f, xml] of Object.entries(itemsOf(l, 'en', 'nl', TAG))) for (const [, s] of xml.matchAll(/(?:map-key="|title="|<qti-value>)([^"<]{2,})/g)) if (/\s[.,!?;:]|  |[\u0001\u0002]/.test(s) || /^\p{Ll}/u.test(s)) bad.push(`${f}: ${s}`); assert.deepEqual(bad, []);
 });
-test('the lesson files of the published lists are the ones that are published, by name and hash', () => { const there = new Set(readdirSync(new URL('packs/', new URL('../app/', import.meta.url)))), out = json('test/fixtures/published-packs.json'); assert.equal(out.length, 180); for (const f of out) assert.ok(there.has(f), `${f} is published, and the build no longer makes it`); });
+test('the lesson files of the published lists are the ones that are published, by name and hash', () => { const there = new Set(readdirSync(new URL('packs/', new URL('../app/', import.meta.url)))), out = json('test/fixtures/published-packs.json'); assert.equal(out.length, 396); for (const f of out) assert.ok(there.has(f), `${f} is published, and the build no longer makes it`); });
 test('the catalogue gives each list the level of its record, and not the one that its words add up to', () => {
   const cat = json('app/catalogue.json'); for (const p of cat.hasPart) assert.equal(p.educationalLevel, lists.find(l => l.id === p.identifier).level, p.identifier);
   // “Running late” is a list of A2 with many words of A1.

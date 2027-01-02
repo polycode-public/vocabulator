@@ -59,12 +59,12 @@ export async function reach(page, kind) {
   assert.fail(`no step of the kind ${kind} came`);
 }
 
-/** Opens a list from the page Learn. A part of the course that is closed opens first. */
+/** Opens a list from the page Learn. A level and a part of the course that are closed open first. */
 export async function openList(page, id) {
   await page.locator('#nav a').first().click();
-  const book = page.locator(`.book[data-l=${id}]`), part = page.locator('details.part', { has: book });
+  const book = page.locator(`.book[data-l=${id}]`), around = page.locator('details', { has: book });
   await book.waitFor({ state: 'attached' });
-  if (await part.count() && !await part.evaluate(d => d.open)) await part.locator('summary').click();
+  for (let i = 0, n = await around.count(); i < n; i++) if (!await around.nth(i).evaluate(d => d.open)) await around.nth(i).locator('> summary').click();
   await book.click();
   await page.locator('#go').waitFor();
 }

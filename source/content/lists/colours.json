@@ -1,0 +1,290 @@
+{
+  "id": "colours",
+  "kind": "full",
+  "level": "A2",
+  "topic": "shopping",
+  "channel": "speech",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "The right colour",
+    "nl": "De juiste kleur"
+  },
+  "can": {
+    "en": "I can say which colour I want and ask for other clothes in a shop.",
+    "nl": "Ik kan zeggen welke kleur ik wil en in een winkel om andere kleren vragen."
+  },
+  "words": [
+    {
+      "concept": "green",
+      "pos": "adjective",
+      "en": "green",
+      "nl": "groen"
+    },
+    {
+      "concept": "black",
+      "pos": "adjective",
+      "en": "black",
+      "nl": "zwart"
+    },
+    {
+      "concept": "orange-adjective",
+      "pos": "adjective",
+      "en": "orange",
+      "nl": "oranje"
+    },
+    {
+      "concept": "purple",
+      "pos": "adjective",
+      "en": "purple",
+      "nl": "paars"
+    },
+    {
+      "concept": "pink",
+      "pos": "adjective",
+      "en": "pink",
+      "nl": "roze"
+    },
+    {
+      "concept": "dark",
+      "pos": "adjective",
+      "en": "dark",
+      "nl": "donker"
+    },
+    {
+      "concept": "light",
+      "pos": "adjective",
+      "en": "light",
+      "nl": "licht"
+    },
+    {
+      "concept": "clothing",
+      "pos": "noun",
+      "en": "the clothing, the clothes",
+      "nl": "de kleding"
+    },
+    {
+      "concept": "trousers",
+      "pos": "noun",
+      "en": "the trousers",
+      "nl": "de broek"
+    },
+    {
+      "concept": "dress",
+      "pos": "noun",
+      "en": "the dress",
+      "nl": "de jurk"
+    },
+    {
+      "concept": "shoe",
+      "pos": "noun",
+      "en": "the shoe",
+      "nl": "de schoen"
+    },
+    {
+      "concept": "boot",
+      "pos": "noun",
+      "en": "the boot",
+      "nl": "de laars"
+    },
+    {
+      "concept": "hat",
+      "pos": "noun",
+      "en": "the hat",
+      "nl": "de hoed"
+    },
+    {
+      "concept": "woolly-hat",
+      "pos": "noun",
+      "en": "the woolly hat",
+      "nl": "de muts"
+    },
+    {
+      "concept": "cap",
+      "pos": "noun",
+      "en": "the cap",
+      "nl": "de pet"
+    },
+    {
+      "concept": "tie",
+      "pos": "noun",
+      "en": "the tie, the scarf",
+      "nl": "de das"
+    },
+    {
+      "concept": "glove",
+      "pos": "noun",
+      "en": "the glove",
+      "nl": "de handschoen"
+    },
+    {
+      "concept": "pocket",
+      "pos": "noun",
+      "en": "the pocket, the bag",
+      "nl": "de zak"
+    },
+    {
+      "concept": "put-on",
+      "pos": "verb",
+      "en": "to put on",
+      "nl": "aandoen"
+    },
+    {
+      "concept": "same-pronoun",
+      "pos": "pronoun",
+      "en": "the same",
+      "nl": "hetzelfde"
+    },
+    {
+      "concept": "your",
+      "pos": "determiner",
+      "en": "your",
+      "nl": "jouw"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "I [want|would like] a purple T-shirt."
+      ],
+      "nl": [
+        "Ik wil {graag} een paars T-shirt.",
+        "Ik zou {graag} een paars T-shirt willen {hebben}."
+      ],
+      "tips": {
+        "en-nl": "Before a noun, an adjective gets -e: “een groene broek”. But a “het” word after “een” has no -e: “het T-shirt”, “een paars T-shirt”."
+      }
+    },
+    {
+      "id": "s2",
+      "en": [
+        "I'm looking for [green trousers|some green trousers|a pair of green trousers]."
+      ],
+      "nl": [
+        "Ik [zoek|ben op zoek naar] een groene broek."
+      ],
+      "tips": {
+        "en-nl": "“Trousers” is plural in English, but “broek” is singular. So one pair is “een broek”."
+      }
+    },
+    {
+      "id": "s3",
+      "en": [
+        "The pink hat is too [big|large] for me."
+      ],
+      "nl": [
+        "De roze hoed is te groot voor [mij|me]."
+      ]
+    },
+    {
+      "id": "s4",
+      "en": [
+        "I'd [rather have|prefer] a dark colour.",
+        "I prefer a dark colour."
+      ],
+      "nl": [
+        "Ik [wil|heb] liever een donkere kleur.",
+        "Ik zou liever een donkere kleur [willen|hebben]."
+      ]
+    },
+    {
+      "id": "s5",
+      "en": [
+        "[Do you have|Have you got] this dress in blue [too|as well]?",
+        "[Do you also have|Have you also got] this dress in blue?",
+        "[Do you have|Have you got] this dress in blue?"
+      ],
+      "nl": [
+        "[Heeft u|Hebt u|Heb je|Heb jij|Hebben jullie] deze jurk ook in {het} blauw?"
+      ],
+      "tips": {
+        "en-nl": "For the colour of clothes, Dutch often puts “het” before the colour: “in het blauw”."
+      }
+    },
+    {
+      "id": "s6",
+      "en": [
+        "[Do you have|Have you got] {any} [other|different] gloves?"
+      ],
+      "nl": [
+        "[Heeft u|Hebt u|Heb je|Heb jij|Hebben jullie] [nog|ook] andere handschoenen?",
+        "[Heeft u|Hebt u|Heb je|Heb jij|Hebben jullie] andere handschoenen?"
+      ]
+    },
+    {
+      "id": "s7",
+      "en": [
+        "The colour of this [tie|scarf] is too [light|pale]."
+      ],
+      "nl": [
+        "De kleur van deze [das|stropdas] is te licht."
+      ]
+    },
+    {
+      "id": "s8",
+      "en": [
+        "I'd like the same {thing|one}, but in [a different|another] colour.",
+        "I want the same {thing|one}, but in [a different|another] colour."
+      ],
+      "nl": [
+        "Ik wil {graag} [hetzelfde|dezelfde], maar {dan} in een andere kleur.",
+        "Ik zou {graag} [hetzelfde|dezelfde] willen, maar {dan} in een andere kleur."
+      ]
+    },
+    {
+      "id": "s9",
+      "en": [
+        "Is this your orange [woolly hat|hat|beanie|bobble hat]?",
+        "Is this orange [woolly hat|hat|beanie|bobble hat] yours?"
+      ],
+      "nl": [
+        "Is dit [jouw|je|uw] oranje [muts|mutsje]?",
+        "Is deze oranje muts van [jou|je|u]?",
+        "Is dit oranje mutsje van [jou|je|u]?"
+      ],
+      "tips": {
+        "en-nl": "“Oranje” and “roze” already end in -e, so they never change: “een oranje muts”, “een oranje T-shirt”."
+      }
+    },
+    {
+      "id": "s10",
+      "en": [
+        "I'm putting on my black boots [because|as|since] it's raining.",
+        "I'll put on my black boots [because|as|since] it's raining."
+      ],
+      "nl": [
+        "Ik [doe|trek] mijn zwarte laarzen aan, want het regent.",
+        "Ik [doe|trek] mijn zwarte laarzen aan omdat het regent."
+      ],
+      "tips": {
+        "en-nl": "“Aandoen” splits in two. “Doe” is the second part of the sentence, and “aan” comes after the clothes."
+      }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Hello, I'm looking for clothes for my son. These trousers are nice, but the pockets are too small. Do you have black trousers with big pockets? He also wants a green cap and brown shoes. He already has a green T-shirt.",
+      "nl": "Hallo, ik zoek kleding voor mijn zoon. Deze broek is mooi, maar de zakken zijn te klein. Heeft u een zwarte broek met grote zakken? Hij wil ook een groene pet en bruine schoenen. Hij heeft al een groen T-shirt."
+    },
+    "question": {
+      "en": "Why doesn't the customer want the first trousers?",
+      "nl": "Waarom wil de klant de eerste broek niet?"
+    },
+    "options": {
+      "en": [
+        "The pockets are too small",
+        "The colour is too light",
+        "The trousers are too expensive"
+      ],
+      "nl": [
+        "De zakken zijn te klein",
+        "De kleur is te licht",
+        "De broek is te duur"
+      ]
+    }
+  }
+}

@@ -1,0 +1,954 @@
+{
+ "list": "dutchfood",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "food",
+  "channel": "speech",
+  "title": {
+   "en": "Cheese and pea soup",
+   "nl": "Kaas en erwtensoep"
+  },
+  "can": {
+   "en": "I can talk about Dutch food and say what it tastes like.",
+   "nl": "Ik kan over Nederlands eten praten en zeggen hoe het smaakt."
+  },
+  "grammar": "“Ik vind het lekker”, and “zin hebben in”.",
+  "words": [
+   {
+    "concept": "bread",
+    "pos": "noun",
+    "en": "the bread",
+    "nl": "het brood"
+   },
+   {
+    "concept": "cheese",
+    "pos": "noun",
+    "en": "the cheese",
+    "nl": "de kaas"
+   },
+   {
+    "concept": "ham",
+    "pos": "noun",
+    "en": "the ham",
+    "nl": "de ham"
+   },
+   {
+    "concept": "sausage",
+    "pos": "noun",
+    "en": "the sausage",
+    "nl": "de worst"
+   },
+   {
+    "concept": "bacon",
+    "pos": "noun",
+    "en": "the bacon",
+    "nl": "het spek"
+   },
+   {
+    "concept": "pea-soup",
+    "pos": "noun",
+    "en": "the pea soup",
+    "nl": "de erwtensoep"
+   },
+   {
+    "concept": "mashed-potatoes-with-vegetables",
+    "pos": "noun",
+    "en": "the mashed potatoes with vegetables",
+    "nl": "de stamppot"
+   },
+   {
+    "concept": "gravy",
+    "pos": "noun",
+    "en": "the gravy",
+    "nl": "de jus"
+   },
+   {
+    "concept": "dutch-rusk",
+    "pos": "noun",
+    "en": "the Dutch rusk",
+    "nl": "de beschuit"
+   },
+   {
+    "concept": "honey",
+    "pos": "noun",
+    "en": "the honey",
+    "nl": "de honing"
+   },
+   {
+    "concept": "sugar",
+    "pos": "noun",
+    "en": "the sugar",
+    "nl": "de suiker"
+   },
+   {
+    "concept": "taste",
+    "pos": "noun",
+    "en": "the taste",
+    "nl": "de smaak"
+   },
+   {
+    "concept": "hunger",
+    "pos": "noun",
+    "en": "the hunger",
+    "nl": "de honger"
+   },
+   {
+    "concept": "bite",
+    "pos": "noun",
+    "en": "the bite",
+    "nl": "de hap"
+   },
+   {
+    "concept": "sentence",
+    "pos": "noun",
+    "en": "the sentence, the wish (for something)",
+    "nl": "de zin"
+   },
+   {
+    "concept": "taste-verb",
+    "pos": "verb",
+    "en": "to taste",
+    "nl": "smaken"
+   },
+   {
+    "concept": "taste-proeven",
+    "pos": "verb",
+    "en": "to taste, to try",
+    "nl": "proeven"
+   },
+   {
+    "concept": "delicious",
+    "pos": "adjective",
+    "en": "delicious",
+    "nl": "heerlijk"
+   },
+   {
+    "concept": "fatty",
+    "pos": "adjective",
+    "en": "fatty, greasy",
+    "nl": "vet"
+   },
+   {
+    "concept": "typical",
+    "pos": "adjective",
+    "en": "typical",
+    "nl": "typisch"
+   },
+   {
+    "concept": "dutch-adjective",
+    "pos": "adjective",
+    "en": "Dutch",
+    "nl": "hollands"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 104481,
+   "seconds": 724,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 40757,
+   "seconds": 407,
+   "prompt": 4,
+   "with": [
+    "news"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 41459,
+   "seconds": 412,
+   "prompt": 4,
+   "with": [
+    "news"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 90639,
+   "seconds": 890,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28319,
+   "seconds": 378,
+   "prompt": 4,
+   "with": [
+    "news",
+    "chat",
+    "goodnews",
+    "pharmacy",
+    "trip",
+    "worries"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29746,
+   "seconds": 386,
+   "prompt": 4,
+   "with": [
+    "news",
+    "chat",
+    "goodnews",
+    "pharmacy",
+    "trip",
+    "worries"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 91644,
+   "seconds": 1156,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 31049,
+   "seconds": 522,
+   "prompt": 4,
+   "with": [
+    "chat",
+    "worries",
+    "news"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 31798,
+   "seconds": 527,
+   "prompt": 4,
+   "with": [
+    "chat",
+    "worries",
+    "news"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 33915,
+   "seconds": 637,
+   "prompt": 4,
+   "with": [
+    "chat"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 34626,
+   "seconds": 642,
+   "prompt": 4,
+   "with": [
+    "chat"
+   ]
+  }
+ ],
+ "items": {
+  "w:bread": {
+   "tries": [
+    {
+     "hash": "245ad56aa8b48cc9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:cheese": {
+   "tries": [
+    {
+     "hash": "3e411e174fc199ff",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:ham": {
+   "tries": [
+    {
+     "hash": "b836dd9969637ae2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sausage": {
+   "tries": [
+    {
+     "hash": "c0967fad54986615",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:bacon": {
+   "tries": [
+    {
+     "hash": "126c289e83b4dcba",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:pea-soup": {
+   "tries": [
+    {
+     "hash": "1df9df76e2eb9e1f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:mashed-potatoes-with-vegetables": {
+   "tries": [
+    {
+     "hash": "57040f641fd9a932",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:gravy": {
+   "tries": [
+    {
+     "hash": "0e19c313ea68507b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:dutch-rusk": {
+   "tries": [
+    {
+     "hash": "ca2d9706bd1c2673",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:honey": {
+   "tries": [
+    {
+     "hash": "6efe04afa8a5802c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sugar": {
+   "tries": [
+    {
+     "hash": "7063297b939f125f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:taste": {
+   "tries": [
+    {
+     "hash": "1027baac741838fc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:hunger": {
+   "tries": [
+    {
+     "hash": "38f936c969139c5c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:bite": {
+   "tries": [
+    {
+     "hash": "d52c8f847b505230",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sentence": {
+   "tries": [
+    {
+     "hash": "1bd3cde4757a532b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:taste-verb": {
+   "tries": [
+    {
+     "hash": "2d81ba6031847f19",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:taste-proeven": {
+   "tries": [
+    {
+     "hash": "e005dc863892a1d0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:delicious": {
+   "tries": [
+    {
+     "hash": "61e7b23aa17134f7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:fatty": {
+   "tries": [
+    {
+     "hash": "9004813a01ac3c83",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:typical": {
+   "tries": [
+    {
+     "hash": "46a6a968a0ce5105",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:dutch-adjective": {
+   "tries": [
+    {
+     "hash": "68da627184901681",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "803cc879a0840b70",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "5303b638c7fc3160",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "nyyyn",
+       "reason": "The accepted “Vind u deze worst/dit worstje lekker?” is wrong; with “u” it must be “Vindt u”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "4eae015e975c5a0e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "f1856a11dc883aa9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The English accepts “How is the gravy?”, but its plain Dutch equivalent “Hoe is de jus?” is missing."
+      },
+      "b": {
+       "marks": "nyyyn",
+       "reason": "The accepted form “How is the taste of the gravy like?” is wrong English; “like” goes only with “What is”, so it must be “How is the taste of the gravy?”."
+      }
+     }
+    },
+    {
+     "hash": "4e301198f4e91848",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "ynyyn",
+       "reason": "The accepted “How is the taste of the gravy?” is not what an English speaker says; remove “How is” from that pattern (keep “What is the taste of the gravy?” or “How is the gravy?”)."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "a05de1c2f511da85",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "a3a83206a5f3572a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "90bd9902f8261bed",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "949aaebdfe66ab02",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "cfb31e8f14129774",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The English accepts “some bread”, but the Dutch lacks “wat brood” (“ik wil graag wat brood met ham”); for “een boterham met ham” the English also lacks “a ham sandwich”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“Een boterham met ham” is accepted, but the English lacks “a ham sandwich”, which many British speakers would give first."
+      }
+     }
+    },
+    {
+     "hash": "b98abee367f38aa9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "For “een broodje ham” / “een broodje met ham” the very common British “a ham roll” (also “a roll with ham”) is missing; only sandwich forms are accepted."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“Een broodje ham” is usually “a ham roll” in British English, which is missing; add “[ham roll|roll with ham]”."
+      }
+     }
+    },
+    {
+     "hash": "eeec5d7e15163c47",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The accepted form “geen brood of geen ham” is wrong: it means that one of the two is missing. It must be “geen brood en geen ham” or “geen brood of ham”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "35ce49e1051f858b",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "d60269542aeaeed6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "With “it is” left out, the accepted “I like the bacon, but very greasy/fatty” is wrong English; “it is” must be required there."
+      },
+      "b": {
+       "marks": "nnyyn",
+       "reason": "“De bacon …, maar het is erg vet” must be “hij is”, and “I like the bacon, but very greasy” (without “it is”) is wrong English. “Zeer vet” is also too stiff for talk."
+      }
+     }
+    },
+    {
+     "hash": "b5ffe9f0bc1a87a3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "9e445b04ff60b635",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The English accepts both “tastes” and “is delicious”, but the Dutch accepts only “smaakt”; “en is heerlijk” / “en het is heel lekker” (also “smaakt lekker”) are missing."
+      },
+      "b": {
+       "marks": "nyyyn",
+       "reason": "“Erwtensoep … en het smaakt” is wrong because soep is a de-word; it must be “hij smaakt” (or no pronoun)."
+      }
+     }
+    },
+    {
+     "hash": "486175c597b6b6e7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "65e29b484e037e1b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "ba4e47537c38f88f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "nyyyy",
+       "reason": "In “Hij vindt het te vet”, “het” refers to de soep; it must be “Hij vindt die te vet” (or “hem”)."
+      }
+     }
+    },
+    {
+     "hash": "b01cd318fd92cf0f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yynyy",
+       "reason": "“Stamppot met jus” is not “Mashed potatoes with gravy”: stamppot is potatoes mashed with vegetables, so the English should say so, e.g. “Mashed potatoes and vegetables with gravy” or “Stamppot with gravy”."
+      }
+     }
+    },
+    {
+     "hash": "26cd73110b062370",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "s3",
+   "life": 1,
+   "text": "A sentence pair. Level A2, channel speech.\nDutch:\n  - Hoe smaakt de jus?\n  - Hoe is de smaak van de jus?\n  - Hoe is de jus?\nEnglish:\n  - How does the gravy taste?\n  - What does the gravy taste like?\n  - [How is|What is] the taste of the gravy?\n  - What is the taste of the gravy like?\n  - How is the gravy?\n  - What is the gravy like?",
+   "reasons": [
+    "The accepted “How is the taste of the gravy?” is not what an English speaker says; remove “How is” from that pattern (keep “What is the taste of the gravy?” or “How is the gravy?”)."
+   ]
+  },
+  {
+   "item": "s7",
+   "life": 1,
+   "text": "A sentence pair. Level A2, channel speech.\nDutch:\n  - Ik heb [honger|trek] en {ik} wil {graag} [brood|wat brood|een boterham|een broodje] met ham.\n  - Ik heb [honger|trek] en {ik} wil {graag} een broodje ham.\n  - Ik heb [honger|trek] en {ik} zou graag [brood|wat brood|een boterham|een broodje] met ham willen.\n  - Ik heb [honger|trek] en {ik} zou graag een broodje ham willen.\nEnglish:\n  - I am hungry and {I} [want|would like] {some} bread with ham.\n  - I am hungry and {I} [want|would like] a [slice|piece] of bread with ham.\n  - I am hungry and {I} [want|would like] a [ham sandwich|sandwich with ham].\nTip for the learner: Dutch says “ik heb honger”: I have hunger. English uses “to be” here.",
+   "reasons": [
+    "For “een broodje ham” / “een broodje met ham” the very common British “a ham roll” (also “a roll with ham”) is missing; only sandwich forms are accepted.",
+    "“Een broodje ham” is usually “a ham roll” in British English, which is missing; add “[ham roll|roll with ham]”."
+   ]
+  },
+  {
+   "item": "passage",
+   "life": 1,
+   "text": "A passage. Level A2, channel speech.\nDutch text:\n  > Bart, proef deze erwtensoep eens! Mijn oma maakt hem altijd met worst en spek. Ik vind hem heerlijk, maar mijn broer heeft nooit zin in soep. Die vindt hij te vet. Daarom eet hij vandaag brood met kaas. Heb jij ook honger? Neem dan een groot bord. Daarna eten we beschuit met honing.\nDutch question: Wat eet de broer vandaag?\nDutch answers: right: “Brood met kaas”; wrong: “Erwtensoep met worst”; wrong: “Stamppot met jus”\nEnglish text:\n  > Bart, try this pea soup! My grandma always makes it with sausage and bacon. I think it is delicious, but my brother never feels like soup. He finds it too greasy. So today he is having bread with cheese. Are you hungry too? Then take a big bowl. Afterwards we are having Dutch rusk with honey.\nEnglish question: What is the brother eating today?\nEnglish answers: right: “Bread with cheese”; wrong: “Pea soup with sausage”; wrong: “Mashed potatoes with gravy”",
+   "reasons": [
+    "“Stamppot met jus” is not “Mashed potatoes with gravy”: stamppot is potatoes mashed with vegetables, so the English should say so, e.g. “Mashed potatoes and vegetables with gravy” or “Stamppot with gravy”."
+   ]
+  }
+ ]
+}

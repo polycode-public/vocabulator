@@ -1,4 +1,4 @@
-<!-- version: 5 -->
+<!-- version: 7 -->
 # Write one list of a Dutch course
 
 You write one list of Polycode Vocabulator, a free Dutch course for adults who speak British English. You write natural Dutch of the Netherlands, as people say and write it today, and natural British English. Two judges read each sentence after you, and a program checks the file.
@@ -19,9 +19,10 @@ One JSON record, in the file that the section “This list” names. The form is
 
 ## The sentences
 
-- Each sentence is something that a person says or writes in real life, in the channel of the list: `speech` is talk, `texting` is a message to someone you know, `letters` is a letter or a mail to someone you do not know well. In `letters`, no answer has a word for friends, such as “lol”, “groetjes”, “papa” or “hoi”, and “je” stands only where the letter says “je” to somebody.
+- Each sentence is something that a person says or writes in real life, in the channel of the list: `speech` is talk, `texting` is a message to someone you know, `letters` is a letter or a mail to someone you do not know well, `email` is a mail for work or to a shop, `notices` is a sign or a notice, `news` is a short item in a newspaper, and `stories` is a story that somebody tells. In `stories` and `news` the past tense is normal. In `letters`, no answer has a word for friends, such as “lol”, “groetjes”, “papa” or “hoi”, and “je” stands only where the letter says “je” to somebody.
 - Each statement ends with a full stop in both languages, in every accepted answer. A question ends with a question mark.
 - **Each sentence stands on its own.** The learner sees one sentence and types the other language, with no other context. So nobody has to guess who “ze” or “it” is, and the English gives one clear Dutch sentence.
+- **Where “This list” has a line “Grammar”, at least four sentences and the passage show it.** One tip explains it in plain words. “Grammar of earlier lists” names what the learner has met already, so the other sentences can use that. Use no other new grammar. Where neither is there, write in the present tense.
 - Use the words of “Words that you can use”. A sentence can hold one word that is not there, and the passage two. Numbers are free, and so are the names under `names` in `source/content/exceptions.json`. Take a name that the other lists do not have much, of any origin.
 - Keep most sentences to seven words. Every accepted answer must stay under the limit too, and a long sentence leaves no room for its longer forms.
 - No two sentences are nearly the same, and no two have the same meaning.
@@ -45,6 +46,6 @@ A learner who gives a correct answer must be marked right. This is the hardest p
 
 ## When you are ready
 
-Write no file but the one of this list. Other writers work beside you, and a file of theirs can be half done. So do not change `exceptions.json`: when a name or a word is refused, use another one.
+Write no file but the one of this list. When you need a file for a moment, such as a script, put it in the folder for temporary files, and put the id of this list in its name, because other agents use that folder too. Other writers work beside you, and a file of theirs can be half done. So do not change `exceptions.json`: when a name or a word is refused, use another one.
 
 Run the command of “This list”. Correct the file until it reports no fault. Then answer with one line: `done`, or the fault that you could not correct.

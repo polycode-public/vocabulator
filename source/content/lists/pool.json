@@ -1,0 +1,102 @@
+{
+  "id": "pool",
+  "kind": "full",
+  "level": "A2",
+  "topic": "leisure",
+  "channel": "notices",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": { "en": "Rules at the pool", "nl": "Regels in het zwembad" },
+  "can": { "en": "I can read rules and say what I may and may not do.", "nl": "Ik kan regels lezen en zeggen wat ik wel en niet mag doen." },
+  "words": [
+    { "concept": "bath", "pos": "noun", "en": "the bath", "nl": "het bad" },
+    { "concept": "swimming-pool-pass", "pos": "noun", "en": "the swimming pool pass", "nl": "de zwembadpas" },
+    { "concept": "toilet-noun", "pos": "noun", "en": "the toilet", "nl": "de wc" },
+    { "concept": "safety", "pos": "noun", "en": "the safety", "nl": "de veiligheid" },
+    { "concept": "second", "pos": "noun", "en": "the second", "nl": "de seconde" },
+    { "concept": "gesture", "pos": "verb", "en": "to gesture", "nl": "gebaren" },
+    { "concept": "pay-attention", "pos": "verb", "en": "to pay attention", "nl": "letten" },
+    { "concept": "smoke-verb", "pos": "verb", "en": "to smoke", "nl": "roken" },
+    { "concept": "slide", "pos": "verb", "en": "to slide", "nl": "glijden" },
+    { "concept": "float-verb", "pos": "verb", "en": "to float", "nl": "drijven" },
+    { "concept": "warn", "pos": "verb", "en": "to warn", "nl": "waarschuwen" },
+    { "concept": "hold", "pos": "verb", "en": "to hold (on to)", "nl": "vasthouden" },
+    { "concept": "leave-verb", "pos": "verb", "en": "to leave", "nl": "verlaten" },
+    { "concept": "go-on", "pos": "verb", "en": "to go on, to continue", "nl": "doorgaan" },
+    { "concept": "slippery", "pos": "adjective", "en": "slippery, smooth", "nl": "glad" },
+    { "concept": "mobile", "pos": "adjective", "en": "mobile", "nl": "mobiel" },
+    { "concept": "come-in", "pos": "verb", "en": "to come in, to enter", "nl": "binnenkomen" },
+    { "concept": "at-least-tenminste", "pos": "adverb", "en": "at least", "nl": "tenminste" },
+    { "concept": "such", "pos": "determiner", "en": "such", "nl": "zulk" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["[No running|Do not run|You must not run|Running is forbidden], the floor is slippery."],
+      "nl": ["[Niet rennen|Ren niet|Je mag niet rennen|U mag niet rennen|Verboden te rennen|Rennen is verboden], de vloer is glad."],
+      "tips": { "en-nl": "A Dutch sign often gives a rule with “niet” and the whole verb: “niet rennen”. English uses “no” and “-ing”." }
+    },
+    {
+      "id": "s2",
+      "en": ["You [may not|cannot|must not|are not allowed to] use a [mobile phone|mobile|cell phone] here."],
+      "nl": ["Hier mag [je|jij|u] geen [mobiele telefoon|mobiel|mobieltje] gebruiken.", "[Je|Jij|U] mag hier geen [mobiele telefoon|mobiel|mobieltje] gebruiken."]
+    },
+    {
+      "id": "s3",
+      "en": ["Smoke [outside|outdoors], {and} not in the [toilet|toilets|loo]."],
+      "nl": ["Rook buiten, {en} niet [op de wc|in de wc|op het toilet|in het toilet].", "Buiten roken, {en} niet [op de wc|in de wc|op het toilet|in het toilet].", "Ga buiten roken, {en} niet [op de wc|in de wc|op het toilet|in het toilet].", "Roken doe [je|jij] buiten, {en} niet [op de wc|in de wc|op het toilet|in het toilet]."],
+      "tips": { "en-nl": "Dutch people say “op de wc”, where English has “in”." }
+    },
+    {
+      "id": "s4",
+      "en": ["Do not [go on|continue|carry on|keep going] [if|when] you are tired."],
+      "nl": ["Ga niet [door|verder] [als|wanneer] [je|jij|u] moe bent.", "[Als|Wanneer] [je|u] moe bent, ga dan niet [door|verder].", "Niet [doorgaan|verdergaan] [als|wanneer] [je|u] moe bent."]
+    },
+    {
+      "id": "s5",
+      "en": ["Do not [come in|enter|come inside|go in|go inside] without paying.", "No [entry|entrance] without paying."],
+      "nl": ["Kom niet [binnen|naar binnen] zonder te betalen.", "Ga niet naar binnen zonder te betalen.", "Niet [binnenkomen|naar binnen komen|naar binnen gaan] zonder te betalen."],
+      "tips": { "en-nl": "English says “without” and “-ing”. Dutch says “zonder te” and the whole verb: “zonder te betalen”." }
+    },
+    {
+      "id": "s6",
+      "en": ["[Pay attention to|Watch out for|Look out for] the safety of your [children|kids].", "[Pay attention to|Watch out for|Look out for] your [children's|kids'] safety."],
+      "nl": ["Let op de veiligheid van [je|jouw|uw|jullie] [kinderen|kids]."]
+    },
+    {
+      "id": "s7",
+      "en": ["An accident [can|may] happen in {just} [one|a] second."],
+      "nl": ["Een [ongeluk|ongeval] kan in [één|een] seconde gebeuren.", "Een [ongeluk|ongeval] kan gebeuren in [één|een] seconde.", "In [één|een] seconde kan {er} een [ongeluk|ongeval] gebeuren."]
+    },
+    {
+      "id": "s8",
+      "en": ["[Leave|Get out of] the [pool|swimming pool|bath] [immediately|straight away|right away|at once] [if|when] we warn you.", "Immediately leave the [pool|swimming pool] [if|when] we warn you.", "[If|When] we warn you, [leave|get out of] the pool [immediately|straight away|right away]."],
+      "nl": ["Verlaat het [bad|zwembad] [meteen|direct|onmiddellijk] als [we|wij] [je|u] waarschuwen.", "Verlaat [meteen|direct|onmiddellijk] het [bad|zwembad] als we [je|u] waarschuwen.", "Ga [meteen|direct|onmiddellijk] uit het [bad|zwembad] als we [je|u] waarschuwen.", "Verlaat het [bad|zwembad] [meteen|direct] wanneer we [je|u] waarschuwen.", "Ga meteen uit het [bad|zwembad] wanneer we [je|u] waarschuwen.", "Als we [je|u] waarschuwen, verlaat dan meteen het [bad|zwembad]."],
+      "tips": { "en-nl": "“Het zwembad” is the whole place. Each pool in it is “een bad”, the same word as the bath at home." }
+    },
+    {
+      "id": "s9",
+      "en": ["With a [swimming pool|pool|swimming] pass, at least you [do not have to|do not need to|need not] wait.", "With a [swimming pool|pool|swimming] pass you at least [do not have to|do not need to|need not] wait.", "With a [swimming pool|pool|swimming] pass you [do not have to|do not need to|need not] wait, at least.", "At least you [do not have to|do not need to|need not] wait with a [swimming pool|pool|swimming] pass.", "You at least [do not have to|do not need to|need not] wait with a [swimming pool|pool|swimming] pass."],
+      "nl": ["Met een zwembadpas [hoef je|hoef jij|hoeft u] [tenminste|in elk geval|in ieder geval] niet te wachten.", "[Je|Jij|U] hoeft [tenminste|in elk geval|in ieder geval] niet te wachten met een zwembadpas.", "[Je|Jij|U] hoeft met een zwembadpas [tenminste|in elk geval|in ieder geval] niet te wachten.", "[In elk geval|In ieder geval] [hoef je|hoef jij|hoeft u] niet te wachten met een zwembadpas."],
+      "tips": { "en-nl": "“Tenminste” in one word means “at least” as in “that is one good thing”. For the lowest number, Dutch writes “ten minste” in two words." }
+    },
+    {
+      "id": "s10",
+      "en": ["Do not let [small|young|little] [children|kids] float without holding {on to} them."],
+      "nl": ["Laat [kleine|jonge] kinderen niet drijven zonder [ze|hen] vast te houden."],
+      "tips": { "en-nl": "“Vasthouden” splits, and “te” goes between its two parts: “vast te houden”." }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Welcome to our swimming pool! The big pool is open from ten to six. In such warm weather it is busy here. Do you want to slide? Then wait at the top until a staff member gestures to you. It is forbidden to slide without waiting. No running on the stairs, because they are slippery. These rules are there for your safety. The small pool is closed today, because we are cleaning it.",
+      "nl": "Welkom in ons zwembad! Het grote bad is open van tien tot zes uur. Met zulk warm weer is het hier druk. Wil je glijden? Wacht dan boven tot een medewerker naar je gebaart. Het is verboden te glijden zonder te wachten. Niet rennen op de trap, want die is glad. Deze regels zijn er voor je veiligheid. Het kleine bad is vandaag dicht, omdat we het schoonmaken."
+    },
+    "question": { "en": "When may you slide?", "nl": "Wanneer mag je glijden?" },
+    "options": {
+      "en": ["When a staff member gestures to you", "When the small pool is open again", "Only after six o'clock"],
+      "nl": ["Als een medewerker naar je gebaart", "Als het kleine bad weer open is", "Alleen na zes uur"]
+    }
+  }
+}

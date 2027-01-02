@@ -1,0 +1,853 @@
+{
+ "list": "zoo",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "nature",
+  "channel": "speech",
+  "title": {
+   "en": "Lions and elephants",
+   "nl": "Leeuwen en olifanten"
+  },
+  "can": {
+   "en": "I can talk about wild animals and say what they can do.",
+   "nl": "Ik kan over wilde dieren praten en zeggen wat ze kunnen."
+  },
+  "grammar": "“Kunnen” with a second verb, and “het sterkste dier”.",
+  "words": [
+   {
+    "concept": "lion",
+    "pos": "noun",
+    "en": "the lion",
+    "nl": "de leeuw"
+   },
+   {
+    "concept": "tiger",
+    "pos": "noun",
+    "en": "the tiger",
+    "nl": "de tijger"
+   },
+   {
+    "concept": "elephant",
+    "pos": "noun",
+    "en": "the elephant",
+    "nl": "de olifant"
+   },
+   {
+    "concept": "bear",
+    "pos": "noun",
+    "en": "the bear",
+    "nl": "de beer"
+   },
+   {
+    "concept": "wolf",
+    "pos": "noun",
+    "en": "the wolf",
+    "nl": "de wolf"
+   },
+   {
+    "concept": "snake",
+    "pos": "noun",
+    "en": "the snake",
+    "nl": "de slang"
+   },
+   {
+    "concept": "hare",
+    "pos": "noun",
+    "en": "the hare",
+    "nl": "de haas"
+   },
+   {
+    "concept": "rabbit",
+    "pos": "noun",
+    "en": "the rabbit",
+    "nl": "het konijn"
+   },
+   {
+    "concept": "vulture",
+    "pos": "noun",
+    "en": "the vulture",
+    "nl": "de gier"
+   },
+   {
+    "concept": "beast",
+    "pos": "noun",
+    "en": "the beast, the animal",
+    "nl": "het beest"
+   },
+   {
+    "concept": "guide",
+    "pos": "noun",
+    "en": "the guide",
+    "nl": "de gids"
+   },
+   {
+    "concept": "jump-verb",
+    "pos": "verb",
+    "en": "to jump",
+    "nl": "springen"
+   },
+   {
+    "concept": "grab-verb",
+    "pos": "verb",
+    "en": "to grab",
+    "nl": "grijpen"
+   },
+   {
+    "concept": "catch-verb",
+    "pos": "verb",
+    "en": "to catch",
+    "nl": "vangen"
+   },
+   {
+    "concept": "hunt",
+    "pos": "verb",
+    "en": "to hunt",
+    "nl": "jagen"
+   },
+   {
+    "concept": "crawl",
+    "pos": "verb",
+    "en": "to crawl, to creep",
+    "nl": "kruipen"
+   },
+   {
+    "concept": "climb",
+    "pos": "verb",
+    "en": "to climb",
+    "nl": "klimmen"
+   },
+   {
+    "concept": "roar",
+    "pos": "verb",
+    "en": "to roar",
+    "nl": "brullen"
+   },
+   {
+    "concept": "huge",
+    "pos": "adjective",
+    "en": "huge",
+    "nl": "enorm"
+   },
+   {
+    "concept": "scary",
+    "pos": "adjective",
+    "en": "scary, narrow",
+    "nl": "eng"
+   },
+   {
+    "concept": "in-the-middle",
+    "pos": "adverb",
+    "en": "in the middle",
+    "nl": "midden"
+   },
+   {
+    "concept": "and-fro",
+    "pos": "adverb",
+    "en": "to and fro",
+    "nl": "heen en weer"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 95378,
+   "seconds": 169,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28724,
+   "seconds": 49,
+   "prompt": 4,
+   "with": [
+    "quarrel",
+    "money"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29320,
+   "seconds": 49,
+   "prompt": 4,
+   "with": [
+    "quarrel",
+    "money"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 89205,
+   "seconds": 170,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 4162,
+   "seconds": 17,
+   "prompt": 4,
+   "with": [
+    "quarrel",
+    "money",
+    "music",
+    "castle",
+    "palace",
+    "neighbourhood",
+    "laundry"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 4170,
+   "seconds": 17,
+   "prompt": 4,
+   "with": [
+    "quarrel",
+    "money",
+    "music",
+    "castle",
+    "palace",
+    "neighbourhood",
+    "laundry"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 2811,
+   "seconds": 3,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "castle",
+    "because",
+    "dinner",
+    "love",
+    "tears",
+    "marsh",
+    "hallway",
+    "visit",
+    "yesterday",
+    "backhome",
+    "myself",
+    "jobsearch",
+    "schoolletter",
+    "newhome",
+    "faces",
+    "farm",
+    "body",
+    "character",
+    "trouble",
+    "caliph"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 2722,
+   "seconds": 2,
+   "prompt": 4,
+   "with": [
+    "worktask",
+    "castle",
+    "because",
+    "dinner",
+    "love",
+    "tears",
+    "marsh",
+    "hallway",
+    "visit",
+    "yesterday",
+    "backhome",
+    "myself",
+    "jobsearch",
+    "schoolletter",
+    "newhome",
+    "faces",
+    "farm",
+    "body",
+    "character",
+    "trouble",
+    "caliph"
+   ]
+  }
+ ],
+ "items": {
+  "w:lion": {
+   "tries": [
+    {
+     "hash": "42a4cdf26110d4c3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:tiger": {
+   "tries": [
+    {
+     "hash": "227d1b3f1240e0cd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:elephant": {
+   "tries": [
+    {
+     "hash": "00324c9a45158d97",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:bear": {
+   "tries": [
+    {
+     "hash": "262c60c601ebdc05",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:wolf": {
+   "tries": [
+    {
+     "hash": "487308d8cf7cae3f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:snake": {
+   "tries": [
+    {
+     "hash": "ad7a6a7cdf61e91d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:hare": {
+   "tries": [
+    {
+     "hash": "895bda3c42d3c4a3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:rabbit": {
+   "tries": [
+    {
+     "hash": "f106a5516b817c56",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:vulture": {
+   "tries": [
+    {
+     "hash": "82e284ea8cc89401",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:beast": {
+   "tries": [
+    {
+     "hash": "72e3b9067533aa04",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:guide": {
+   "tries": [
+    {
+     "hash": "07adce0e8e46dcad",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:jump-verb": {
+   "tries": [
+    {
+     "hash": "3f5d32b7966c2d2f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:grab-verb": {
+   "tries": [
+    {
+     "hash": "168bb38d1899320c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:catch-verb": {
+   "tries": [
+    {
+     "hash": "716233cca527275d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:hunt": {
+   "tries": [
+    {
+     "hash": "b46423fa53dd1713",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:crawl": {
+   "tries": [
+    {
+     "hash": "028459ae41a73347",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:climb": {
+   "tries": [
+    {
+     "hash": "eaaf27958c76abd7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:roar": {
+   "tries": [
+    {
+     "hash": "d93d14cf401d6472",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:huge": {
+   "tries": [
+    {
+     "hash": "bea6da024c81f22c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:scary": {
+   "tries": [
+    {
+     "hash": "07f992e67f335940",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“narrow” is misleading for “eng” in everyday Netherlands Dutch (that is “smal” or “nauw”); the English should be “scary, creepy”."
+      }
+     }
+    },
+    {
+     "hash": "da1bc9388b2b915a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:in-the-middle": {
+   "tries": [
+    {
+     "hash": "526f0469ed0e133b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:and-fro": {
+   "tries": [
+    {
+     "hash": "ddccb36cf1fa5b36",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "25ed8ab861f9eabc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "f23876519c050f23",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "d01846d6d34dd7f0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "dd0f6aefa478f774",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "2cb018a76f98ac62",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "21545c6ecfbec3f2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "71e64de892093029",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "8b7248d6d953ac1d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "cd694105e2d38991",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "5821446ccb849283",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "5276f4956da75fa4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "caca0ccd4be6582b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

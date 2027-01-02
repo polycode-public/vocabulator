@@ -1,0 +1,738 @@
+{
+ "list": "neighbourhood",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "housing",
+  "channel": "letters",
+  "title": {
+   "en": "A letter to the neighbours",
+   "nl": "Een brief aan de buren"
+  },
+  "can": {
+   "en": "I can write to my neighbours about a problem or a plan.",
+   "nl": "Ik kan mijn buren schrijven over een probleem of een plan."
+  },
+  "grammar": "“Zou u… willen” for a polite question to somebody you do not know well.",
+  "words": [
+   {
+    "concept": "neighbour-buur",
+    "pos": "noun",
+    "en": "the neighbour",
+    "nl": "de buur"
+   },
+   {
+    "concept": "bell",
+    "pos": "noun",
+    "en": "the bell",
+    "nl": "de bel"
+   },
+   {
+    "concept": "front-door",
+    "pos": "noun",
+    "en": "the front door",
+    "nl": "de voordeur"
+   },
+   {
+    "concept": "courtyard",
+    "pos": "noun",
+    "en": "the courtyard",
+    "nl": "de binnenplaats"
+   },
+   {
+    "concept": "smoke",
+    "pos": "noun",
+    "en": "the smoke",
+    "nl": "de rook"
+   },
+   {
+    "concept": "prove",
+    "pos": "verb",
+    "en": "to prove",
+    "nl": "bewijzen"
+   },
+   {
+    "concept": "offer",
+    "pos": "verb",
+    "en": "to offer",
+    "nl": "bieden"
+   },
+   {
+    "concept": "lend",
+    "pos": "verb",
+    "en": "to lend, to borrow",
+    "nl": "lenen"
+   },
+   {
+    "concept": "pleasant-adjective",
+    "pos": "adjective",
+    "en": "pleasant",
+    "nl": "prettig"
+   },
+   {
+    "concept": "dead-quiet",
+    "pos": "adjective",
+    "en": "dead quiet",
+    "nl": "doodstil"
+   },
+   {
+    "concept": "next-to-that",
+    "pos": "adverb",
+    "en": "next to that, besides",
+    "nl": "daarnaast"
+   },
+   {
+    "concept": "on-that",
+    "pos": "adverb",
+    "en": "on that",
+    "nl": "daarop"
+   },
+   {
+    "concept": "for-this",
+    "pos": "adverb",
+    "en": "for this, before this",
+    "nl": "hiervoor"
+   },
+   {
+    "concept": "with-this",
+    "pos": "adverb",
+    "en": "with this",
+    "nl": "hiermee"
+   },
+   {
+    "concept": "because-of-this",
+    "pos": "adverb",
+    "en": "because of this",
+    "nl": "hierdoor"
+   },
+   {
+    "concept": "every-time",
+    "pos": "adverb",
+    "en": "every time",
+    "nl": "telkens"
+   },
+   {
+    "concept": "only-adjective",
+    "pos": "adjective",
+    "en": "only, any",
+    "nl": "enig"
+   },
+   {
+    "concept": "not-even",
+    "pos": "adverb",
+    "en": "not even",
+    "nl": "niet eens"
+   },
+   {
+    "concept": "for-weeks",
+    "pos": "adjective",
+    "en": "for weeks",
+    "nl": "wekenlang"
+   },
+   {
+    "concept": "for-hours",
+    "pos": "adjective",
+    "en": "for hours",
+    "nl": "urenlang"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 103662,
+   "seconds": 578,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28819,
+   "seconds": 65,
+   "prompt": 4,
+   "with": [
+    "music",
+    "castle"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29585,
+   "seconds": 68,
+   "prompt": 4,
+   "with": [
+    "music",
+    "castle"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 94923,
+   "seconds": 114,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 4162,
+   "seconds": 17,
+   "prompt": 4,
+   "with": [
+    "quarrel",
+    "money",
+    "music",
+    "castle",
+    "palace",
+    "zoo",
+    "laundry"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 4170,
+   "seconds": 17,
+   "prompt": 4,
+   "with": [
+    "quarrel",
+    "money",
+    "music",
+    "castle",
+    "palace",
+    "zoo",
+    "laundry"
+   ]
+  }
+ ],
+ "items": {
+  "w:neighbour-buur": {
+   "tries": [
+    {
+     "hash": "b2b744d1c38b57cc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:bell": {
+   "tries": [
+    {
+     "hash": "2a344aac3b3906f8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:front-door": {
+   "tries": [
+    {
+     "hash": "daf0527c863bee19",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:courtyard": {
+   "tries": [
+    {
+     "hash": "5cb89802c83523b6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:smoke": {
+   "tries": [
+    {
+     "hash": "fe7d63241adc7e83",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:prove": {
+   "tries": [
+    {
+     "hash": "8140a8507d4a0722",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:offer": {
+   "tries": [
+    {
+     "hash": "58b998f8e47bb7fe",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:lend": {
+   "tries": [
+    {
+     "hash": "e692d18796f88dc0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:pleasant-adjective": {
+   "tries": [
+    {
+     "hash": "56f5f63dbea227b4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:dead-quiet": {
+   "tries": [
+    {
+     "hash": "983b28a63629577f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:next-to-that": {
+   "tries": [
+    {
+     "hash": "10b6a443055893ad",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:on-that": {
+   "tries": [
+    {
+     "hash": "96b983971b0e924e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:for-this": {
+   "tries": [
+    {
+     "hash": "1b555a67358f38b4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:with-this": {
+   "tries": [
+    {
+     "hash": "93e73ef0dfff76af",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:because-of-this": {
+   "tries": [
+    {
+     "hash": "bb00e2df7c4091ff",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:every-time": {
+   "tries": [
+    {
+     "hash": "7460df2ee6a7fa3b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:only-adjective": {
+   "tries": [
+    {
+     "hash": "282250251b9be651",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:not-even": {
+   "tries": [
+    {
+     "hash": "4e76b963d018e9d4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:for-weeks": {
+   "tries": [
+    {
+     "hash": "287c4f69f48ff716",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:for-hours": {
+   "tries": [
+    {
+     "hash": "11f7af31b47c2c76",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "f58fbe53e873d2d5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "f2eebb630c6cb428",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "101fd20d304ec79c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "79c0b05c54c319ad",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "6cd85074a34b43f7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "e31c82ecb50a45fc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "9b85df9b82df4457",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "dab550130ea20650",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "3d17e994f6b13421",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "Missing the split form that many natives would say first: “maar daar hebben [we|wij] geld voor nodig” (also with “hier … voor”)."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The very common split form “maar daar/hier hebben we geld voor nodig” (also “we hebben daar/hier geld voor nodig”) is missing and must be accepted."
+      }
+     }
+    },
+    {
+     "hash": "954897087cd2c1db",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "f261da78c440f2a4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "5fe23bcb58db1bc5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

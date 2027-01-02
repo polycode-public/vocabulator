@@ -1,0 +1,304 @@
+{
+  "id": "backhome",
+  "kind": "full",
+  "level": "A2",
+  "topic": "travel",
+  "channel": "texting",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "Back home again",
+    "nl": "Weer terug naar huis"
+  },
+  "can": {
+    "en": "I can write where I went and how I got home.",
+    "nl": "Ik kan schrijven waar ik ben geweest en hoe ik thuis ben gekomen."
+  },
+  "words": [
+    {
+      "concept": "hotel",
+      "pos": "noun",
+      "en": "the hotel",
+      "nl": "het hotel"
+    },
+    {
+      "concept": "suitcase",
+      "pos": "noun",
+      "en": "the suitcase",
+      "nl": "de koffer"
+    },
+    {
+      "concept": "foreign-countries",
+      "pos": "noun",
+      "en": "abroad, foreign countries",
+      "nl": "het buitenland"
+    },
+    {
+      "concept": "flight",
+      "pos": "noun",
+      "en": "the flight",
+      "nl": "de vlucht"
+    },
+    {
+      "concept": "reason",
+      "pos": "noun",
+      "en": "the reason",
+      "nl": "de reden"
+    },
+    {
+      "concept": "arrive",
+      "pos": "verb",
+      "en": "to arrive",
+      "nl": "aankomen"
+    },
+    {
+      "concept": "come-home",
+      "pos": "verb",
+      "en": "to come home",
+      "nl": "thuiskomen"
+    },
+    {
+      "concept": "come-back",
+      "pos": "verb",
+      "en": "to come back",
+      "nl": "terugkomen"
+    },
+    {
+      "concept": "go-back",
+      "pos": "verb",
+      "en": "to go back",
+      "nl": "teruggaan"
+    },
+    {
+      "concept": "get-off",
+      "pos": "verb",
+      "en": "to get off, to get out",
+      "nl": "uitstappen"
+    },
+    {
+      "concept": "get-up",
+      "pos": "verb",
+      "en": "to get up",
+      "nl": "opstaan"
+    },
+    {
+      "concept": "happen",
+      "pos": "verb",
+      "en": "to happen",
+      "nl": "gebeuren"
+    },
+    {
+      "concept": "fly",
+      "pos": "verb",
+      "en": "to fly",
+      "nl": "vliegen"
+    },
+    {
+      "concept": "travel",
+      "pos": "verb",
+      "en": "to travel",
+      "nl": "reizen"
+    },
+    {
+      "concept": "forget",
+      "pos": "verb",
+      "en": "to forget",
+      "nl": "vergeten"
+    },
+    {
+      "concept": "on-time",
+      "pos": "adverb",
+      "en": "on time",
+      "nl": "op tijd"
+    },
+    {
+      "concept": "on-the-way",
+      "pos": "adverb",
+      "en": "on the way",
+      "nl": "onderweg"
+    },
+    {
+      "concept": "by-now",
+      "pos": "adverb",
+      "en": "by now",
+      "nl": "inmiddels"
+    },
+    {
+      "concept": "soon-adverb",
+      "pos": "adverb",
+      "en": "soon",
+      "nl": "gauw"
+    },
+    {
+      "concept": "dead-tired",
+      "pos": "adjective",
+      "en": "dead tired",
+      "nl": "doodmoe"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "I'm [dead tired|exhausted|shattered|knackered|worn out]."
+      ],
+      "nl": [
+        "Ik ben [doodmoe|uitgeput|bekaf|doodop]."
+      ]
+    },
+    {
+      "id": "s2",
+      "en": [
+        "Are you on [your|the] way [yet|already|now]?",
+        "Are you already on [your|the] way?"
+      ],
+      "nl": [
+        "Ben [je|jij] al onderweg?",
+        "Zijn jullie al onderweg?",
+        "Bent u al onderweg?"
+      ]
+    },
+    {
+      "id": "s3",
+      "en": [
+        "I'll [come back|be back|return] soon.",
+        "I'm coming back soon.",
+        "I'm returning soon."
+      ],
+      "nl": [
+        "Ik kom [gauw|snel|binnenkort] {weer} terug.",
+        "Ik ben [gauw|snel|binnenkort] {weer} terug.",
+        "Ik zal [gauw|snel|binnenkort] {weer} terugkomen."
+      ]
+    },
+    {
+      "id": "s4",
+      "en": [
+        "We [arrived|have arrived|got there|got here] on time."
+      ],
+      "nl": [
+        "[We|Wij] zijn op tijd aangekomen.",
+        "[We|Wij] kwamen op tijd aan."
+      ],
+      "tips": {
+        "en-nl": "“Aankomen” splits. In the perfect tense, “ge” goes between its two parts: “aan-ge-komen”. Arriving is a change of place, so it has “zijn”."
+      }
+    },
+    {
+      "id": "s5",
+      "en": [
+        "Where did you get [off|out]?"
+      ],
+      "nl": [
+        "Waar ben [je|jij] uitgestapt?",
+        "Waar zijn jullie uitgestapt?",
+        "Waar bent u uitgestapt?",
+        "Waar stapte [je|jij] uit?",
+        "Waar stapten jullie uit?",
+        "Waar stapte u uit?"
+      ],
+      "tips": {
+        "en-nl": "“Uitstappen” has two parts. In the perfect tense, “ge” goes between them: “uit-ge-stapt”."
+      }
+    },
+    {
+      "id": "s6",
+      "en": [
+        "I [forgot|have forgotten] my [suitcase|case].",
+        "I [left|have left] my [suitcase|case] behind."
+      ],
+      "nl": [
+        "Ik [ben|heb] mijn koffer vergeten.",
+        "Ik vergat mijn koffer."
+      ]
+    },
+    {
+      "id": "s7",
+      "en": [
+        "I [went|got|travelled|have gone] home by train.",
+        "I [went|got|travelled|have gone] home on the train.",
+        "I [took|got|caught] the train home."
+      ],
+      "nl": [
+        "Ik ben met de trein naar huis gegaan.",
+        "Ik ben naar huis gegaan met de trein.",
+        "Ik ging met de trein naar huis.",
+        "Ik ging naar huis met de trein.",
+        "Ik heb de trein naar huis [genomen|gepakt].",
+        "Ik [nam|pakte] de trein naar huis."
+      ],
+      "tips": {
+        "en-nl": "For going from one place to another, the perfect tense has “zijn”: “ik ben gegaan”. English says “I have gone” or “I went”."
+      }
+    },
+    {
+      "id": "s8",
+      "en": [
+        "We're [going back|returning] to the hotel tomorrow.",
+        "We'll [go back|return] to the hotel tomorrow.",
+        "We [go back|return] to the hotel tomorrow.",
+        "Tomorrow [we're going back|we're returning|we'll go back|we'll return] to the hotel."
+      ],
+      "nl": [
+        "[We|Wij] gaan morgen terug naar het hotel.",
+        "[We|Wij] gaan morgen naar het hotel terug.",
+        "Morgen gaan [we|wij] terug naar het hotel.",
+        "Morgen gaan [we|wij] naar het hotel terug.",
+        "[We|Wij] zullen morgen teruggaan naar het hotel."
+      ]
+    },
+    {
+      "id": "s9",
+      "en": [
+        "I [have travelled|travelled] a lot [abroad|in foreign countries|in other countries].",
+        "I [have done|did] a lot of travelling [abroad|in foreign countries|in other countries]."
+      ],
+      "nl": [
+        "Ik heb veel gereisd in het buitenland.",
+        "Ik heb veel in het buitenland gereisd.",
+        "Ik heb in het buitenland veel gereisd.",
+        "Ik reisde veel in het buitenland."
+      ],
+      "tips": {
+        "en-nl": "“Reizen” has “hebben”, although you move: “ik heb gereisd”. But it is “ik ben gegaan” and “ik ben gekomen”."
+      }
+    },
+    {
+      "id": "s10",
+      "en": [
+        "I went to bed early [because|as|since] I [have to|must|need to|have got to] get up at four {o'clock}."
+      ],
+      "nl": [
+        "Ik ben vroeg naar bed gegaan, want ik moet om vier uur opstaan.",
+        "Ik ben vroeg naar bed gegaan, omdat ik om vier uur [moet opstaan|op moet staan].",
+        "Ik ging vroeg naar bed, want ik moet om vier uur opstaan.",
+        "Ik ging vroeg naar bed, omdat ik om vier uur [moet opstaan|op moet staan]."
+      ]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Hi Linh! I'm back home by now, but dead tired. My flight left three hours late. The reason: a broken door! That can happen, but I don't want to fly again this year. There are no trains at night, so I went home by taxi. I'm going to sleep now. When are you coming home? See you soon! Youssef",
+      "nl": "Hallo Linh! Ik ben inmiddels weer thuis, maar wel doodmoe. Mijn vlucht is drie uur te laat vertrokken. De reden: een kapotte deur! Dat kan gebeuren, maar ik wil dit jaar niet meer vliegen. Er rijden ’s nachts geen treinen, dus ik ben met de taxi naar huis gegaan. Ik ga nu slapen. Wanneer kom jij thuis? Tot gauw! Youssef"
+    },
+    "question": {
+      "en": "How did Youssef get home?",
+      "nl": "Hoe is Youssef naar huis gegaan?"
+    },
+    "options": {
+      "en": [
+        "By taxi",
+        "By train",
+        "By bus"
+      ],
+      "nl": [
+        "Met de taxi",
+        "Met de trein",
+        "Met de bus"
+      ]
+    }
+  }
+}

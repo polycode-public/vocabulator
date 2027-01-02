@@ -1,0 +1,288 @@
+{
+  "id": "theft",
+  "kind": "full",
+  "level": "A2",
+  "topic": "society",
+  "channel": "speech",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "At the police station",
+    "nl": "Op het politiebureau"
+  },
+  "can": {
+    "en": "I can report a theft and say what is gone.",
+    "nl": "Ik kan aangifte doen van een diefstal en zeggen wat er weg is."
+  },
+  "words": [
+    {
+      "concept": "police",
+      "pos": "noun",
+      "en": "the police",
+      "nl": "de politie"
+    },
+    {
+      "concept": "police-station",
+      "pos": "noun",
+      "en": "the police station",
+      "nl": "het politiebureau"
+    },
+    {
+      "concept": "thief",
+      "pos": "noun",
+      "en": "the thief",
+      "nl": "de dief"
+    },
+    {
+      "concept": "inspector",
+      "pos": "noun",
+      "en": "the inspector",
+      "nl": "de inspecteur"
+    },
+    {
+      "concept": "detective",
+      "pos": "noun",
+      "en": "the detective",
+      "nl": "de detective"
+    },
+    {
+      "concept": "crook",
+      "pos": "noun",
+      "en": "the crook",
+      "nl": "de boef"
+    },
+    {
+      "concept": "gang",
+      "pos": "noun",
+      "en": "the gang",
+      "nl": "de bende"
+    },
+    {
+      "concept": "bag",
+      "pos": "noun",
+      "en": "the bag",
+      "nl": "de tas"
+    },
+    {
+      "concept": "track",
+      "pos": "noun",
+      "en": "the track, the trace",
+      "nl": "het spoor"
+    },
+    {
+      "concept": "steal",
+      "pos": "verb",
+      "en": "to steal",
+      "nl": "stelen"
+    },
+    {
+      "concept": "rob",
+      "pos": "verb",
+      "en": "to rob",
+      "nl": "beroven"
+    },
+    {
+      "concept": "arrest",
+      "pos": "verb",
+      "en": "to arrest",
+      "nl": "arresteren"
+    },
+    {
+      "concept": "disappear",
+      "pos": "verb",
+      "en": "to disappear",
+      "nl": "verdwijnen"
+    },
+    {
+      "concept": "tackle",
+      "pos": "verb",
+      "en": "to tackle, to deal with",
+      "nl": "aanpakken"
+    },
+    {
+      "concept": "catch",
+      "pos": "verb",
+      "en": "to catch (in the act)",
+      "nl": "betrappen"
+    },
+    {
+      "concept": "lost",
+      "pos": "adjective",
+      "en": "lost, gone",
+      "nl": "kwijt"
+    },
+    {
+      "concept": "guilty",
+      "pos": "adjective",
+      "en": "guilty",
+      "nl": "schuldig"
+    },
+    {
+      "concept": "secretly",
+      "pos": "adjective",
+      "en": "secretly",
+      "nl": "stiekem"
+    },
+    {
+      "concept": "honest",
+      "pos": "adjective",
+      "en": "honest, fair",
+      "nl": "eerlijk"
+    },
+    {
+      "concept": "outside-the-door",
+      "pos": "adverb",
+      "en": "outside the door",
+      "nl": "voor de deur"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "My [bag|handbag] [has been|was|got] stolen."
+      ],
+      "nl": [
+        "Mijn [tas|tasje] is gestolen."
+      ],
+      "tips": {
+        "en-nl": "Dutch says “is gestolen” where English says “has been stolen”. There is no Dutch word for “been” here."
+      }
+    },
+    {
+      "id": "s2",
+      "en": [
+        "I [have lost|lost|can't find] my watch and [my|] keys.",
+        "My watch and {my} keys are [gone|missing|lost]."
+      ],
+      "nl": [
+        "Ik ben mijn horloge en [mijn|] sleutels kwijt.",
+        "Ik heb mijn horloge en {mijn} sleutels verloren.",
+        "Mijn horloge en {mijn} sleutels zijn [kwijt|weg]."
+      ],
+      "tips": {
+        "en-nl": "“Ik ben … kwijt” means “I have lost …”. Dutch uses “zijn” here, and “kwijt” stands at the end."
+      }
+    },
+    {
+      "id": "s3",
+      "en": [
+        "I [want|would like] to report a crime.",
+        "I [want|would like] to [file|make] a {police} report.",
+        "I have come to report a crime."
+      ],
+      "nl": [
+        "Ik wil {graag} aangifte doen.",
+        "Ik zou {graag} aangifte willen doen.",
+        "Ik wil {graag} een misdaad [aangeven|melden].",
+        "Ik kom aangifte doen.",
+        "Ik kom een misdaad [aangeven|melden].",
+        "Ik zou {graag} een misdaad willen [aangeven|melden].",
+        "Ik zou graag aangifte doen."
+      ],
+      "tips": {
+        "en-nl": "“Aangifte doen” is what you do at the police station: you report a crime, and the police write it down."
+      }
+    },
+    {
+      "id": "s4",
+      "en": [
+        "Do I [have|need] to come to the [police station|station]?",
+        "[Must|Should] I come to the [police station|station]?",
+        "Have I got to come to the [police station|station]?"
+      ],
+      "nl": [
+        "Moet ik naar het [politiebureau|bureau] komen?"
+      ]
+    },
+    {
+      "id": "s5",
+      "en": [
+        "Has the thief been arrested [yet|already]?",
+        "Has the thief already been arrested?"
+      ],
+      "nl": [
+        "Is de dief al [gearresteerd|opgepakt|aangehouden]?"
+      ]
+    },
+    {
+      "id": "s6",
+      "en": [
+        "I [have been|was|got] [robbed|mugged] [in|on] the street."
+      ],
+      "nl": [
+        "Ik ben [op straat beroofd|beroofd op straat]."
+      ]
+    },
+    {
+      "id": "s7",
+      "en": [
+        "My [bike|bicycle] [has been|was|got] stolen [from|] [outside|in front of] [the|my] door."
+      ],
+      "nl": [
+        "Mijn fiets is [voor de deur gestolen|gestolen voor de deur]."
+      ]
+    },
+    {
+      "id": "s8",
+      "en": [
+        "The police [must|have to|need to|should] [deal with|tackle] this gang."
+      ],
+      "nl": [
+        "De politie moet deze bende aanpakken."
+      ],
+      "tips": {
+        "en-nl": "“De politie” is singular in Dutch: “de politie moet”, not “moeten”."
+      }
+    },
+    {
+      "id": "s9",
+      "en": [
+        "There is still no [trace|sign] of the [crook|villain].",
+        "There is no [trace|sign] of the [crook|villain] yet.",
+        "There [is not|still is not] any [trace|sign] of the [crook|villain] {yet}."
+      ],
+      "nl": [
+        "Er is nog {steeds|altijd} geen spoor van de [boef|schurk].",
+        "Van de [boef|schurk] is {er} nog {steeds} geen spoor."
+      ]
+    },
+    {
+      "id": "s10",
+      "en": [
+        "Hans is honest, so I don't [think|believe] {that} he is guilty.",
+        "Hans is honest, so I [think|believe] {that} he is not guilty."
+      ],
+      "nl": [
+        "Hans is eerlijk, dus [ik denk|ik geloof|denk ik|geloof ik] niet dat hij schuldig is.",
+        "Hans is eerlijk, dus [ik denk|ik geloof|denk ik|geloof ik] dat hij niet schuldig is.",
+        "Hans is eerlijk, dus volgens mij is hij niet schuldig."
+      ]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "“Good evening, I'm Inspector Visser. What has happened?” “My phone has been stolen in the café. A man secretly took it from the table and then disappeared. But my son is just like a detective: he has found a clue. It is a receipt with a name on it.” “Very good! We know that name. That man was also caught in a shop last week.”",
+      "nl": "“Goedenavond, ik ben inspecteur Visser. Wat is er gebeurd?” “Mijn telefoon is in het café gestolen. Een man heeft hem stiekem van de tafel gepakt en is toen verdwenen. Maar mijn zoon is net een detective: hij heeft een spoor gevonden. Het is een bon met een naam erop.” “Heel goed! We kennen die naam. Die man is vorige week ook in een winkel betrapt.”"
+    },
+    "question": {
+      "en": "What has the son found?",
+      "nl": "Wat heeft de zoon gevonden?"
+    },
+    "options": {
+      "en": [
+        "A receipt with a name",
+        "The stolen phone",
+        "The man's coat"
+      ],
+      "nl": [
+        "Een bon met een naam",
+        "De gestolen telefoon",
+        "De jas van de man"
+      ]
+    }
+  }
+}

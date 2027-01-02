@@ -1,0 +1,775 @@
+{
+ "list": "childhood",
+ "plan": {
+  "kind": "full",
+  "level": "A2",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "family",
+  "channel": "stories",
+  "title": {
+   "en": "When I was young",
+   "nl": "Toen ik jong was"
+  },
+  "can": {
+   "en": "I can tell what life was like when I was a child.",
+   "nl": "Ik kan vertellen hoe het leven was toen ik een kind was."
+  },
+  "grammar": "The past tense of “zijn”, “hebben”, “gaan” and regular verbs: “ik was”, “ik woonde”.",
+  "words": [
+   {
+    "concept": "when-conjunction",
+    "pos": "conjunction",
+    "en": "when, then",
+    "nl": "toen"
+   },
+   {
+    "concept": "as-long-as",
+    "pos": "conjunction",
+    "en": "as long as",
+    "nl": "zolang"
+   },
+   {
+    "concept": "while",
+    "pos": "conjunction",
+    "en": "while",
+    "nl": "terwijl"
+   },
+   {
+    "concept": "time",
+    "pos": "noun",
+    "en": "the time",
+    "nl": "de tijd"
+   },
+   {
+    "concept": "grandfather",
+    "pos": "noun",
+    "en": "the grandfather",
+    "nl": "de grootvader"
+   },
+   {
+    "concept": "neighbour",
+    "pos": "noun",
+    "en": "the neighbour (a man)",
+    "nl": "de buurman"
+   },
+   {
+    "concept": "neighbour-noun",
+    "pos": "noun",
+    "en": "the neighbour (a woman)",
+    "nl": "de buurvrouw"
+   },
+   {
+    "concept": "diary",
+    "pos": "noun",
+    "en": "the diary",
+    "nl": "het dagboek"
+   },
+   {
+    "concept": "story",
+    "pos": "noun",
+    "en": "the story",
+    "nl": "het verhaal"
+   },
+   {
+    "concept": "adventure",
+    "pos": "noun",
+    "en": "the adventure",
+    "nl": "het avontuur"
+   },
+   {
+    "concept": "luck",
+    "pos": "noun",
+    "en": "the luck, the happiness",
+    "nl": "het geluk"
+   },
+   {
+    "concept": "past",
+    "pos": "noun",
+    "en": "the past",
+    "nl": "het verleden"
+   },
+   {
+    "concept": "exist",
+    "pos": "verb",
+    "en": "to exist",
+    "nl": "bestaan"
+   },
+   {
+    "concept": "experience",
+    "pos": "verb",
+    "en": "to experience",
+    "nl": "beleven"
+   },
+   {
+    "concept": "during-the-day",
+    "pos": "adverb",
+    "en": "during the day",
+    "nl": "overdag"
+   },
+   {
+    "concept": "at-night",
+    "pos": "adverb",
+    "en": "at night",
+    "nl": "’s nachts"
+   },
+   {
+    "concept": "in-the-evening",
+    "pos": "adverb",
+    "en": "in the evening",
+    "nl": "’s avonds"
+   },
+   {
+    "concept": "ever-adverb",
+    "pos": "adverb",
+    "en": "ever, once",
+    "nl": "ooit"
+   },
+   {
+    "concept": "good-adjective",
+    "pos": "adjective",
+    "en": "good, well-behaved",
+    "nl": "braaf"
+   },
+   {
+    "concept": "simple",
+    "pos": "adjective",
+    "en": "simple",
+    "nl": "eenvoudig"
+   },
+   {
+    "concept": "get-lost",
+    "pos": "verb",
+    "en": "to get lost",
+    "nl": "verdwalen"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 6,
+  "judge": 4,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "opus",
+  "judge": "sonnet"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "opus",
+   "tokens": 95790,
+   "seconds": 87,
+   "prompt": 6
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 27852,
+   "seconds": 18,
+   "prompt": 4,
+   "with": [
+    "compare",
+    "jobsearch"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29425,
+   "seconds": 24,
+   "prompt": 4,
+   "with": [
+    "compare",
+    "jobsearch"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 2767,
+   "seconds": 3,
+   "prompt": 4,
+   "with": [
+    "lost",
+    "newhome",
+    "schoolletter",
+    "myself",
+    "compare",
+    "jobsearch"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 2824,
+   "seconds": 3,
+   "prompt": 4,
+   "with": [
+    "lost",
+    "newhome",
+    "schoolletter",
+    "myself",
+    "compare",
+    "jobsearch"
+   ]
+  }
+ ],
+ "items": {
+  "w:when-conjunction": {
+   "tries": [
+    {
+     "hash": "c4903208d75fb36f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:as-long-as": {
+   "tries": [
+    {
+     "hash": "54bcb6f297b564e9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:while": {
+   "tries": [
+    {
+     "hash": "e2ec4e5a686844e2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:time": {
+   "tries": [
+    {
+     "hash": "04d1c26a7e767443",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:grandfather": {
+   "tries": [
+    {
+     "hash": "c87bb6802e2415f2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:neighbour": {
+   "tries": [
+    {
+     "hash": "32cf6563159e3835",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:neighbour-noun": {
+   "tries": [
+    {
+     "hash": "379ae3ddf0716e18",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:diary": {
+   "tries": [
+    {
+     "hash": "101fed5ca993ec02",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:story": {
+   "tries": [
+    {
+     "hash": "28a32e259e29809a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:adventure": {
+   "tries": [
+    {
+     "hash": "d9248d00b32fbd45",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:luck": {
+   "tries": [
+    {
+     "hash": "10f668c695efc599",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:past": {
+   "tries": [
+    {
+     "hash": "b03be40b469f3cd2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:exist": {
+   "tries": [
+    {
+     "hash": "0c8815e8ad6093c2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:experience": {
+   "tries": [
+    {
+     "hash": "7aba977eae3575e9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:during-the-day": {
+   "tries": [
+    {
+     "hash": "42a552f781c71d84",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:at-night": {
+   "tries": [
+    {
+     "hash": "d5aa98ea8b803ad9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:in-the-evening": {
+   "tries": [
+    {
+     "hash": "089b5adeefbcdf82",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:ever-adverb": {
+   "tries": [
+    {
+     "hash": "4f519aa13fd37c43",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:good-adjective": {
+   "tries": [
+    {
+     "hash": "677eb410ebe33ffd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:simple": {
+   "tries": [
+    {
+     "hash": "d20cdd2adcc35136",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:get-lost": {
+   "tries": [
+    {
+     "hash": "4c169c55abc95fee",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "8628c304a6b033b5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "5b44b44ce838b5f1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "e83ae524333675d2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "98d828807138f2ad",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "bd0a0846d4fb7f89",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "f2737241ebd05eda",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "1e5afd3d565ee4f1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "nyyyn",
+       "reason": "“Have you ever got/been lost as a child?” uses the present perfect for a finished childhood; it must be the past, “Did you ever get lost as a child?” or “Were you ever lost as a child?”."
+      }
+     }
+    },
+    {
+     "hash": "93157dbfec9165b8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "d3b993e8c762c216",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "c54a30dac38b1c9c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The English requires “he was”, so “Our neighbour worked at night and was at home during the day” is refused, although the Dutch side accepts the form without “hij” (“was overdag thuis”). The subject must be optional: “{he} was”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "66eb46749cefd8fa",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "a07205a2e9d7dd70",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "01237ef1e3e72cbd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "ynyyy",
+       "reason": "“my brother and I experienced a big adventure” is unnatural English; it must be “my brother and I had a big adventure”."
+      }
+     }
+    },
+    {
+     "hash": "34bbf08265dd8b5c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}
