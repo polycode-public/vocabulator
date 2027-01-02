@@ -28,7 +28,7 @@ function release(changes = [], reports = {}) {
   writeFileSync(at('sw.js'), sw.replace(old, sha(readFileSync(at('catalogue.json')))).replace(/VERSION = '\w+'/, `VERSION = '${sha(body).slice(0, 16)}'`));
   return root;
 }
-/** An address with the functions behind /signal. `how` is "ok", "lost" (the message arrives and its answer does not), or a status. */
+/** An address with the functions behind /signal. `hold` is a promise that the corrections wait for. `how` is "ok", "lost" (the message arrives and its answer does not), or a status. */
 async function address(t, root = release()) {
   const store = memory(), handle = make({ store }), net = { root, how: 'ok', store, got: [] };
   const server = createServer(async (q, r) => {
@@ -44,6 +44,7 @@ async function address(t, root = release()) {
     }
     const name = path === '/' ? 'index.html' : path.slice(1), file = join(net.root, name);
     if (!existsSync(file)) return r.writeHead(404).end();
+    if (name.startsWith('packs/corrections')) await net.hold;
     r.writeHead(200, { 'content-type': typeOf(name), 'cache-control': name.startsWith('packs/') ? 'max-age=31536000, immutable' : 'no-cache' }).end(readFileSync(file));
   });
   await new Promise(ok => server.listen(0, '127.0.0.1', ok));
@@ -150,6 +151,28 @@ test('a fault that we found: the old answer is right on the next day, a withdraw
   await view(page, 'share'); const news = (await page.locator('#lk').innerText()).split('#')[1], now = await page.locator('#fp').innerText(); assert.notEqual(now, was);
   await view(other, 'share'); await other.locator('#pa').fill(news); await other.locator('#ad').click(); await until(async () => (await other.locator('#fp').innerText()) === now, 'both devices show the same number');
   const log = C.append([], '0a1b2c3d', C.answered({ item: `${COURSE}/late-passage-passage/1`, res: 'ok', why: 'exact' }), TODAY).log, L = C.withdraw(structuredClone(lists), [gone]); assert.equal(C.fold(log, L).total, 0); assert.deepEqual(L.find(l => l.id === 'late').steps, steps('late'));
+});
+
+/** A new device whose corrections arrive when `arrive` is called. `changes` are in that file. */
+async function late(t, engine, changes, path = '') {
+  const net = await address(t, release(changes)); let open; net.hold = new Promise(ok => { open = ok; });
+  const { page } = await device(t, net, { engine, path });
+  const arrive = async () => { open(); await until(() => page.evaluate(n => new Promise(ok => { const r = indexedDB.open('vocabulator'); r.onsuccess = () => { const q = r.result.transaction('kv').objectStore('kv').get('fixes'); q.onsuccess = () => { r.result.close(); ok(q.result?.changes?.length === n); }; }; }), changes.length), 'the corrections are here'); await page.waitForTimeout(400); };
+  return { page, arrive };
+}
+for (const [engine, absent] of ENGINES) test(`${engine}: the corrections of a first visit take no tap and no text away`, { skip: absent, timeout: 60_000 }, async t => {
+  const gone = fix('withdraw'), same = (page, css) => page.evaluate(q => document.querySelector(q) === window.seen, css), see = (page, css) => page.evaluate(q => { window.seen = document.querySelector(q); }, css);
+  // An accepted answer changes nothing that a new device shows, so the page stays as it is.
+  { const { page, arrive } = await late(t, engine, [fix('accept')]); await see(page, '.book'); await arrive(); assert.ok(await same(page, '.book'), 'the page is not drawn again'); }
+  // A withdrawn question does: the list has one exercise less.
+  { const { page, arrive } = await late(t, engine, [gone]), card = page.locator('.book[data-l=market] .st'); assert.equal(await card.innerText(), en('itemsn', { n: 12 })); await arrive(); assert.equal(await card.innerText(), en('itemsn', { n: 11 })); }
+  // A tap that has begun ends on its button.
+  { const { page, arrive } = await late(t, engine, [gone]), b = await page.locator('.nowl').boundingBox(); await page.mouse.move(b.x + 40, b.y + 40); await page.mouse.down(); await arrive(); await page.mouse.up(); await page.locator('#go').waitFor(); }
+  // Text in a field, and a choice that is half made.
+  { const { page, arrive } = await late(t, engine, [gone], '#share'); await page.locator('#pa').pressSequentially('half a li'); await see(page, '#pa'); await arrive(); await page.locator('#pa').pressSequentially('nk'); assert.ok(await same(page, '#pa')); assert.equal(await page.locator('#pa').inputValue(), 'half a link'); }
+  { const { page, arrive } = await late(t, engine, [gone], '#more'); await page.locator('#ls2').selectOption('cy'); await page.locator('#lg2').waitFor(); await arrive(); assert.equal(await page.locator('#ls2').inputValue(), 'cy'); await page.locator('#lg2').click(); await page.locator('#bx').waitFor(); }
+  // A definition that is open.
+  { const { page, arrive } = await late(t, engine, [gone], '#words'); await page.locator('.w .tw').first().click(); await page.locator('#sheet').waitFor(); await arrive(); assert.equal(await page.locator('#sheet').count(), 1); }
 });
 
 test('the learner sees each field before it goes, can leave the answer out, and picks one of three reasons', async t => {

@@ -41,13 +41,6 @@ function start(made, names) {
 /** A log of answers. Each is [item, result, reason]. */
 export const answers = (...list) => list.reduce((log, [item, res, why = 'exact'], i) => C.append(log, '0a1b2c3d', C.answered({ item: `${COURSE}/${item}/1`, res, why }), Date.now() - 36e5 + i * 1000).log, []);
 
-/** Waits until a new device holds the corrections. The app draws its page again then, and a test that reads the page at that moment finds nothing. */
-export async function settled(page) {
-  const held = () => page.evaluate(() => new Promise(ok => { const r = indexedDB.open('vocabulator'); r.onerror = () => ok(true); r.onsuccess = () => { try { const q = r.result.transaction('kv').objectStore('kv').get('fixes'); q.onsuccess = () => { r.result.close(); ok(!!q.result); }; } catch { r.result.close(); ok(false); } }; })).catch(() => true);
-  for (let i = 0; i < 40 && !await held(); i++) await new Promise(ok => setTimeout(ok, 25));
-  await new Promise(ok => setTimeout(ok, 150));
-}
-
 /** Opens the app on a device of its own. `log` is there before the app starts. `voices` are the languages of pretended voices. `setup` runs on the browser context before the first page. */
 export async function device(t, s, { engine = 'chromium', path = '', width = 390, height = 844, log, init, voices = [], context: more = {}, setup } = {}) {
   const context = await s.browsers[engine].newContext({ locale: 'en-GB', viewport: { width, height }, ...more }), page = await context.newPage(), errors = [], asked = [];
@@ -71,7 +64,6 @@ export async function device(t, s, { engine = 'chromium', path = '', width = 390
   }
   await page.goto(s.url + path);
   await page.locator('main h1').first().waitFor();
-  await settled(page);
   return { page, context, errors, asked };
 }
 /** Goes to a view of the app and waits until it is there. */

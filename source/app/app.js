@@ -384,13 +384,17 @@ function wireAsk() { if (!$('#la')) return; const show = () => { const speak = $
   $('#ls1').onchange = $('#ls2').onchange = show; }
 
 /* ---------- corrections: what the reports changed ---------- */
-async function applyFixes() { const p = cat.encoding.find(e => e.name === 'corrections'); let fresh = false;
-  if (p && fixes.sha256 !== p.sha256) { try { const file = JSON.parse(await readPack(p)); if (file.format === 1) { const old = JSON.stringify(changes); fixes = { ...file, sha256: p.sha256 }; changes = C.changesIn(fixes); await db.put('kv', 'fixes', fixes); C.withdraw(LISTS, changes); for (const k in cache) delete cache[k]; folded = null; fresh = JSON.stringify(changes) !== old; } } catch {} }
+let pressed = false; for (const [e, now] of [['pointerdown', true], ['pointerup', false], ['pointercancel', false]]) addEventListener(e, () => { if (now) pressed = true; else setTimeout(() => { pressed = false; }); }, true); // the click comes after the finger is up
+/** Is the learner in the middle of something that a new drawing of the page would take away? The next page shows the change then.
+    A definition and the form of a report stand on pages that are not drawn again here. */
+const busy = () => pressed || route() === 'lesson' || !!openId || !!postId || $$('textarea, #ls2', main).some(e => e.value);
+async function applyFixes() { const p = cat.encoding.find(e => e.name === 'corrections'); let fresh = false; const gone = () => JSON.stringify(changes.filter(c => c.kind === 'withdraw' && (c.course === course() || route() === 'share'))); // an accepted answer alone changes nothing on a page
+  if (p && fixes.sha256 !== p.sha256) { try { const file = JSON.parse(await readPack(p)); if (file.format === 1) { const old = gone(); fixes = { ...file, sha256: p.sha256 }; changes = C.changesIn(fixes); await db.put('kv', 'fixes', fixes); C.withdraw(LISTS, changes); for (const k in cache) delete cache[k]; folded = null; fresh = gone() !== old; } } catch {} }
   // A step with an answer of today waits for another day, so this runs at each start.
   await sharedKeep('log', async () => { const all = C.merge(log, await db.all('log')), texts = {}; for (const e of all) if (e.verb.id === C.VERB.answered && C.resOf(e) !== 'ok') { const [, c, l, s] = C.itemOf(e).match(/^(\w+-\w+-\w+-\w+)\/([a-z]+)-(.+)\/\d+$/) || []; if (c && C.addedAnswers(changes, c, l, s).length) texts[e.id] = await db.get('text', e.id); }
     const r = C.markAgain(C.merge(all, log), set.dev, texts, changes, LISTS); if (!r.news.length) return; log = r.log; fresh = true; for (const e of r.news) if (texts[e.id]) await keepText(e.id, texts[e.id]); await write(r.news); });
   const known = fixes.reports || {}; let news = false; if ((await db.get('kv', 'sent') || []).some(e => e.kind === 'report' && !e.outcome && known[JSON.parse(e.text).id])) { news = true; await changeBox(all => all.map(e => { const o = e.kind === 'report' && !e.outcome && known[JSON.parse(e.text).id]; return o ? { ...e, state: 'sent', outcome: o.outcome, told: false } : e; })); }
-  if ((fresh || news) && route() !== 'lesson' && !openId && !postId) draw(); }
+  if (((fresh && ['learn', 'progress', 'share'].includes(route())) || (news && ['learn', 'more'].includes(route()))) && !busy()) draw(); }
 
 /* ---------- something wrong with the app itself: a public issue on GitHub ---------- */
 const ISSUE = 'https://github.com/polycode-public/vocabulator/issues/new/choose';
