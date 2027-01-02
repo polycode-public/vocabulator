@@ -88,7 +88,7 @@ async function report(page, { reason, answer }) {
 /** One whole lesson. The first written answer is wrong, and its text is in no lesson file. Two questions are reported: that one with the answer, and a right one without it. */
 async function lesson(page) {
   let wrong = false; const shown = [];
-  await page.locator('[data-l=market]').click();
+  await page.locator('.book[data-l=market]').click();
   await page.locator('#go').click();
   for (let i = 0; i < 20; i++) {
     await page.locator('#act').or(page.locator('main').getByText(en('donehead'))).first().waitFor();

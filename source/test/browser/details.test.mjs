@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import * as C from '../../app/core.js';
 import { make, UI } from '../../app/strings.js';
-import { answers, COURSE, device, en, lists, site, view } from './helper.mjs';
+import { answers, catalogue, COURSE, device, en, lists, site, view } from './helper.mjs';
 
 const s = site();
-const inList = async (page, id = 'market') => { await page.locator(`[data-l=${id}]`).click(); await page.locator('#go').click(); await page.locator('.lesson').waitFor(); };
+const inList = async (page, id = 'market') => { await page.locator(`.book[data-l=${id}]`).click(); await page.locator('#go').click(); await page.locator('.lesson').waitFor(); };
 /** Skips to the first step with this title. */
 async function until(page, title) { for (let i = 0; i < 12; i++) { if (await page.locator('.lesson h2').first().innerText() === title) return; await page.locator('#sk').click(); await page.locator('#nx').click(); await page.locator('#nx').waitFor({ state: 'detached' }); } assert.fail(`no step "${title}"`); }
 
@@ -45,7 +45,7 @@ test('a voice of the country of the course goes before another voice of the lang
 
 test('"Recent answers" shows the question of each answer, and the name of a list whose files are gone', async t => {
   const { page } = await device(t, s, { log: answers(['market-s1-read', 'ok'], ['market-s2-build', 'ok'], ['market-s2-listen', 'no', 'word'], ['market-passage-passage', 'no', 'choice'], ['groceries-s1-read', 'ok'], ['q-half-tien-1-watch', 'ok']) });
-  await page.locator('[data-l=market]').click();
+  await page.locator('.book[data-l=market]').click();
   await page.locator('#go').waitFor();
   await view(page, 'quirks');
   await page.locator('[data-q]').first().waitFor();
@@ -57,11 +57,12 @@ test('"Recent answers" shows the question of each answer, and the name of a list
 test('a new device shows words on Words, and asks for no more than one list', async t => {
   const { page, asked } = await device(t, s, { path: '#words' });
   await page.locator('.w').first().waitFor();
-  assert.match(await page.locator('#wl').innerText(), /de prijs/);
-  assert.equal(await page.locator('#wl .w').count(), 6);
-  assert.deepEqual([...new Set(asked.filter(u => u.startsWith('packs/items-')).map(u => u.split('.')[0]))], [`packs/items-${COURSE}-market`]);
-  await page.locator('[data-g=groceries]').click();
-  await page.locator('#wl .w').nth(11).waitFor();
+  assert.match(await page.locator('#wl').innerText(), /de naam/);
+  const words = l => catalogue().hasPart.find(p => p.identifier === l).numberOfWords;
+  assert.equal(await page.locator('#wl .w').count(), words('hello'));
+  assert.deepEqual([...new Set(asked.filter(u => u.startsWith('packs/items-')).map(u => u.split('.')[0]))], [`packs/items-${COURSE}-hello`]);
+  await page.locator('[data-g=family]').click();
+  await page.locator('#wl .w').nth(words('hello') + words('family') - 1).waitFor();
 });
 
 test('no card on Learn and no button on Words shows a size', async t => {

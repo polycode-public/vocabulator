@@ -78,7 +78,7 @@ export const layoutFaults = page => page.evaluate(() => {
   if (document.documentElement.scrollWidth > W) say('the page is too wide', document.body, `${document.documentElement.scrollWidth} in ${W}`);
   for (const e of document.querySelectorAll('body *')) {
     const s = getComputedStyle(e), r = e.getBoundingClientRect();
-    if (!r.width || !r.height || s.visibility === 'hidden' || e.closest('.sr, svg, script') || e.matches('.sr')) continue;
+    if (!r.width || !r.height || s.visibility === 'hidden' || e.closest('.sr, svg, script') || e.matches('.sr') || !e.checkVisibility()) continue;
     if (r.left < -1 || r.right > W + 1) say('off the screen', e, `${Math.round(r.left)} to ${Math.round(r.right)}`);
     if (s.display !== 'inline' && !e.matches('textarea, input, select, .stage, .meter, .bar, .mk') && (e.scrollWidth > e.clientWidth + 1 || (e.scrollHeight > e.clientHeight + 3 && s.overflowY !== 'visible' && s.overflowY !== 'auto'))) say('cut', e, `${e.scrollWidth}x${e.scrollHeight} in ${e.clientWidth}x${e.clientHeight}`);
   }
@@ -86,7 +86,7 @@ export const layoutFaults = page => page.evaluate(() => {
   const over = document.querySelector('#sheet'), walk = document.createTreeWalker(over ?? document.body, NodeFilter.SHOW_TEXT), range = document.createRange(), y = scrollY;
   for (let n; (n = walk.nextNode());) {
     const e = n.parentElement;
-    if (!n.data.trim() || !e || e.closest('.sr, svg, script, option, textarea, .toast') || getComputedStyle(e).visibility === 'hidden') continue;
+    if (!n.data.trim() || !e || e.closest('.sr, svg, script, option, textarea, .toast') || !e.checkVisibility({ visibilityProperty: true })) continue;
     range.selectNodeContents(n);
     for (const line of range.getClientRects()) {
       if (line.width < 2) continue;

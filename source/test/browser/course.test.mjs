@@ -1,13 +1,13 @@
-// The full course, on a site with the drafts: what a new learner sees, what a learner of the preview finds again, and how fast it is.
+// The full course: what a new learner sees, what a learner of the preview finds again, and how fast it is.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { make, UI } from '../../app/strings.js';
 import * as C from '../../app/core.js';
-import { answers, COURSE, device, en, ENGINES, fullSite, layoutFaults, lists, site, view } from './helper.mjs';
+import { answers, COURSE, device, en, ENGINES, layoutFaults, lists, site, view } from './helper.mjs';
 
-const full = fullSite(...ENGINES.map(([n]) => n)), now = site('chromium');
+const full = site(...ENGINES.map(([n]) => n));
 const catalogue = () => JSON.parse(readFileSync(join(full.folder, 'catalogue.json'), 'utf8')), course = () => catalogue().hasPart.filter(p => p.isPartOf), title = (p, g = 'en-GB') => (p.name.find(n => n['@language'] === g) ?? p.name[0])['@value'];
 const plain = x => x.replace(/&(lt|gt|quot|apos|amp);/g, (_, n) => ({ lt: '<', gt: '>', quot: '"', apos: "'", amp: '&' })[n]);
 /** The right answer of each question of a list, by the text that the page shows. */
@@ -113,16 +113,15 @@ test('a course without full lists keeps its shelves by level', async t => {
 });
 
 test('a learner of the preview with progress in “At the market” finds it again at the top, with the same standing', async t => {
-  const log = answers(...all('market').slice(0, 8)), old = (await device(t, now, { log })).page, page = (await device(t, full, { log })).page;
-  const was = await old.locator('.book[data-l=market] .st').innerText();
-  assert.match(was, /8 of 12/);
+  const log = answers(...all('market').slice(0, 8)), { page } = await device(t, full, { log }), was = en('stepsn', { a: 8, b: 12 });
   assert.deepEqual(await idsOf(page, '.nowl'), ['market', 'hello']);
   assert.equal(await page.locator('#now h2').innerText(), en('now_on'));
   for (const css of ['.nowl', '.book']) assert.equal(await page.locator(`${css}[data-l=market] .st`).innerText(), was);
   await page.locator('.nowl[data-l=market]').click();
   assert.equal(await page.locator('#qn').innerText(), en('lesson_n', { n: 4 }));
-  for (const p of [old, page]) await view(p, 'share');
-  assert.equal(await page.locator('#fp').innerText(), await old.locator('#fp').innerText(), 'the check number is the same');
+  await view(page, 'share');
+  const before = String(parseInt(C.fingerprint(C.standing(log, lists.slice(0, 6))), 16) % 1e6).padStart(6, '0'); // worked out with the six lists of the preview alone
+  assert.equal((await page.locator('#fp').innerText()).replace(' ', ''), before, 'the check number is the same');
 });
 
 test('a list with reviews comes to the top, and the next list of the course stays beside it', async t => {

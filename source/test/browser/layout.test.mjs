@@ -24,7 +24,7 @@ for (const [width, height] of SCREENS) {
     await page.locator('#cog').click();
     await page.locator('#sh').waitFor();
     await page.locator('#nav a').first().click();
-    await page.locator('[data-l=market]').click();
+    await page.locator('.book[data-l=market]').click();
     await page.locator('.use summary').click();
     await look(page, 'a list');
     await page.locator('.learnt .tw').nth(1).click();
@@ -64,7 +64,7 @@ for (const [width, height] of SCREENS) {
 
   test(`${at}: each kind of step, with a right, an almost right and a wrong answer`, async t => {
     const { page } = await device2(t, width, height, { voices: ['nl-NL'] }), seen = new Set();
-    await page.locator('[data-l=market]').click();
+    await page.locator('.book[data-l=market]').click();
     await page.locator('#go').click();
     await page.locator('#act').waitFor();
     for (let i = 0; i < 12 && !await page.locator('.lesson h1').count(); i++) {
@@ -109,7 +109,7 @@ for (const [width, height] of SCREENS) {
 
 test('the Dutch keeps its own language and direction inside a page that runs from the right', async t => {
   const { page } = await device2(t, 390, 844), of = l => page.locator(l).first().evaluate(e => [e.lang, e.dir, getComputedStyle(e).direction]);
-  await page.locator('[data-l=market]').click();
+  await page.locator('.book[data-l=market]').click();
   assert.deepEqual(await of('.learnt b'), ['nl-NL', 'ltr', 'ltr']);
   await page.locator('#go').click();
   assert.deepEqual(await of('.say'), ['nl-NL', 'ltr', 'ltr']);

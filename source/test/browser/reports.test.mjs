@@ -53,7 +53,7 @@ async function address(t, root = release()) {
 const until = async (check, what) => { for (let i = 0; i < 160; i++) { if (await check()) return; await new Promise(ok => setTimeout(ok, 50)); } assert.fail(what); };
 const next = async page => { await page.locator('#nx').click(); await page.locator('#nx').waitFor({ state: 'detached' }); await page.locator('.lesson #act').waitFor(); };
 /** Goes to the step "Write this in Dutch: How much does this cost?" of a new device. */
-async function toWrite(page) { await page.locator('[data-l=market]').click(); await page.locator('#go').click(); for (let i = 0; i < 2; i++) { await page.locator('#sk').click(); await next(page); } assert.match(await page.locator('.say').innerText(), /How much does this cost/); }
+async function toWrite(page) { await page.locator('.book[data-l=market]').click(); await page.locator('#go').click(); for (let i = 0; i < 2; i++) { await page.locator('#sk').click(); await next(page); } assert.match(await page.locator('.say').innerText(), /How much does this cost/); }
 const stored = page => page.evaluate(() => new Promise(ok => { const r = indexedDB.open('vocabulator'); r.onsuccess = () => { const q = r.result.transaction('kv').objectStore('kv').get('sent'); q.onsuccess = () => { r.result.close(); ok(q.result ?? []); }; }; }));
 const number = async page => { await view(page, 'share'); return page.locator('#fp').innerText(); };
 const fix = (kind, more = {}) => ({ id: 'market-price', kind, list: 'market', step: 's1-write', course: COURSE, direction: 'write', ...(kind === 'accept' ? { answer: 'Wat is de prijs?' } : {}), ...more });
@@ -141,7 +141,7 @@ test('the learner sees each field before it goes, can leave the answer out, and 
 
 test('each kind of step has the button, after a right and after a wrong answer, and the server takes each item', async t => {
   const net = await address(t), { page } = await device(t, net, { voices: ['nl-NL'] });
-  await page.locator('[data-l=market]').click();
+  await page.locator('.book[data-l=market]').click();
   await page.locator('#go').click();
   for (let i = 0; i < 8; i++) {
     await page.locator('.lesson #act').waitFor();
@@ -157,7 +157,7 @@ test('each kind of step has the button, after a right and after a wrong answer, 
 
 test('a report waits after a full day and after a fault of the server, and any other refusal is told and dropped', async t => {
   const net = await address(t), { page } = await device(t, net, { setup: c => c.clock.setFixedTime(TODAY) }), send = async () => { await page.locator('#rp').click(); await page.locator('#rs').click(); await page.getByText(en('rp_done'), { exact: true }).waitFor(); };
-  await page.locator('[data-l=market]').click();
+  await page.locator('.book[data-l=market]').click();
   await page.locator('#go').click();
   for (const [how, state] of [[429, 'wait'], [503, 'wait'], [400, 'failed']]) { net.how = how; await page.locator('#sk').click(); await send(); const n = net.got.length; await until(() => net.got.length >= 1 && net.got.length >= n, 'it was tried'); await until(async () => { const e = (await stored(page)).at(-1); return e.state === state && (state === 'failed' || e.after > TODAY); }, `${how}`); await next(page); }
   await view(page, 'more');
@@ -188,7 +188,7 @@ test('a withdrawn question is asked no more, counts for nothing, and its report 
   await view(page, 'progress');
   assert.match(await page.locator('.nums').innerText(), /^1\s+answers?\s+100%/);
   await view(page, 'learn');
-  await page.locator('[data-l=market]').click();
+  await page.locator('.book[data-l=market]').click();
   const gone = lists[0].steps.filter(x => /^s1-(?!read)/.test(x)).length;
   assert.ok((await page.locator('main').innerText()).includes(`of ${lists[0].steps.length - gone} steps`));
   await page.locator('#go').click();

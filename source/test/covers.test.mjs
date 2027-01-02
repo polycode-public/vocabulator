@@ -36,6 +36,6 @@ test('the site build takes drafts for a folder of its own alone, and empties no 
   rmSync(join(folder, 'letter.txt'));
   run('--drafts', '--out', folder);
   const register = json('build/lists.json'), ids = p => new Set(JSON.parse(readFileSync(p, 'utf8')).hasPart.map(l => l.identifier)), here = ids(join(folder, 'catalogue.json')), live = ids(new URL('../dist/catalogue.json', import.meta.url));
-  assert.ok(register.some(e => e.draft && here.has(e.id)));
+  assert.deepEqual([...here].sort(), register.map(e => e.id).sort());
   assert.deepEqual(register.filter(e => e.draft && live.has(e.id)), []);
 });

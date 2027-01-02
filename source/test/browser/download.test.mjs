@@ -10,7 +10,7 @@ const s = site('chromium', 'firefox', 'webkit'), DAY = 864e5, all = page => page
 const plain = { context: { serviceWorkers: 'block' } }; // a service worker would answer in place of the pretended files
 const packs = asked => asked.filter(u => u.startsWith('packs/')), held = page => page.evaluate(async () => (await (await caches.open('vocabulator-packs')).keys()).map(r => r.url.replace(/.*\/(?=packs\/)/, '')));
 const finish = async page => { for (let i = 0; i < 16 && !await page.getByRole('heading', { name: en('donehead') }).count(); i++) { await page.locator('#sk').click(); await page.locator('#nx').click(); await page.locator('#nx').waitFor({ state: 'detached' }); await page.locator('.lesson h1, .lesson #act').first().waitFor(); } };
-const startLesson = async (page, id = 'market') => { await page.locator(`[data-l=${id}]`).click(); await page.locator('#go').click(); await page.locator('#sk').waitFor(); };
+const startLesson = async (page, id = 'market') => { await page.locator(`.book[data-l=${id}]`).click(); await page.locator('#go').click(); await page.locator('#sk').waitFor(); };
 
 /** Lets the first files through and holds the others until `open` is called. */
 async function gate(context, free) {
@@ -22,7 +22,7 @@ async function gate(context, free) {
 for (const [engine, absent] of ENGINES) {
   test(`${engine}: "Download all" goes on by itself after the connection was cut, and asks for no file twice`, { skip: absent }, async t => {
     const { page, context, asked } = await device(t, s, { engine, ...plain });
-    await page.locator('[data-l=market]').click();
+    await page.locator('.book[data-l=market]').click();
     await page.locator('#go').waitFor();
     await view(page, 'learn');
     await page.locator('#nav a').first().click();
@@ -55,14 +55,14 @@ for (const [engine, absent] of ENGINES) {
 
 test('a stored file that the browser has lost is fetched again, and the list opens', async t => {
   const { page, context } = await device(t, s, plain);
-  await page.locator('[data-l=market]').click();
+  await page.locator('.book[data-l=market]').click();
   await page.locator('#go').waitFor();
   await page.close();
   const again = await context.newPage();
   // The browser lists each file and then does not have the lessons of the list.
   await again.addInitScript(() => { const { match } = Cache.prototype, lost = new Set(); Cache.prototype.match = async function (u, ...a) { if (/market/.test(u) && !lost.has(u)) { lost.add(u); await this.delete(u); return undefined; } return match.call(this, u, ...a); }; });
   await again.goto(s.url);
-  await again.locator('[data-l=market]').click();
+  await again.locator('.book[data-l=market]').click();
   await again.locator('.learnt div').nth(5).waitFor();
 });
 
@@ -87,7 +87,7 @@ test('the download shows its progress, and a stop ends it for good', async t => 
   const open = await gate(context, 5);
   await all(page).click();
   await page.waitForFunction(() => +document.querySelector('#job [role=progressbar]')?.getAttribute('aria-valuenow') > 0);
-  assert.match(await page.locator('#job').innerText(), /\d+ kB of \d+ kB/);
+  assert.match(await page.locator('#job').innerText(), /\d+ kB of [\d.]+ [kM]B/);
   await page.locator('#dx').click();
   await all(page).waitFor();
   open();
@@ -125,7 +125,7 @@ test('a file with a wrong hash is refused, the others arrive, and the app says h
   await all(page).click();
   await page.locator('main').getByText(en('dl_bad', { n: 1 }), { exact: true }).waitFor({ timeout: 20000 });
   assert.equal((await held(page)).filter(u => u.includes('items-en-GB-nl-NL-late')).length, 0);
-  assert.equal((await held(page)).filter(u => u.includes('items-en-GB-nl-NL')).length, 5);
+  assert.equal((await held(page)).filter(u => u.includes('items-en-GB-nl-NL')).length, catalogue().hasPart.length - 1);
 });
 
 // No list has audio yet, so this catalogue names an invented file.
@@ -143,7 +143,7 @@ async function noisy(t, init) {
 test('opening a list fetches its text, and then its audio when data saver is off', async t => {
   for (const [saveData, n] of [[false, 1], [true, 0]]) {
     const { page, asked } = await noisy(t, saveData ? () => { Object.defineProperty(Navigator.prototype, 'connection', { get: () => ({ saveData: true }) }); } : undefined);
-    await page.locator('[data-l=market]').click();
+    await page.locator('.book[data-l=market]').click();
     await page.locator('#go').waitFor();
     await page.waitForTimeout(400);
     assert.equal(asked.filter(u => u === NAME).length, n, `data saver: ${saveData}`);
@@ -173,7 +173,7 @@ test('the storage page removes the audio alone, or one list with its audio, and 
 
 test('with no audio and no model in the catalogue, the storage page does not speak of them', async t => {
   const { page } = await device(t, s, plain);
-  await page.locator('[data-l=market]').click();
+  await page.locator('.book[data-l=market]').click();
   await page.locator('#go').waitFor();
   await view(page, 'storage');
   assert.doesNotMatch(await page.locator('main').innerText(), /audio|model/i);

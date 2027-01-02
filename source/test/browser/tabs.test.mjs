@@ -6,7 +6,7 @@ import { answers, device, en, ENGINES, site, view } from './helper.mjs';
 const s = site('chromium', 'firefox', 'webkit');
 const stored = page => page.evaluate(() => new Promise((ok, no) => { const r = indexedDB.open('vocabulator'); r.onerror = no; r.onsuccess = () => { const x = r.result.transaction(['log', 'text', 'kv']), all = ['log', 'text'].map(n => x.objectStore(n).count()), set = x.objectStore('kv').get('settings'); x.oncomplete = () => { r.result.close(); ok({ log: all[0].result, text: all[1].result, set: set.result }); }; }; }));
 const second = async (context, path = '') => { const page = await context.newPage(); page.setDefaultTimeout(10000); await page.goto(s.url + path); await page.locator('main h1').first().waitFor(); return page; };
-const start = async page => { await page.locator('[data-l=market]').click(); await page.locator('#go').click(); await page.locator('#sk').waitFor(); };
+const start = async page => { await page.locator('.book[data-l=market]').click(); await page.locator('#go').click(); await page.locator('#sk').waitFor(); };
 const skip = async page => { await page.locator('#sk').click(); await page.locator('#nx').waitFor(); };
 const answer = async (page, text = 'How much does this cost?') => { await page.locator('#ans').fill(text); await page.locator('#ok').click(); await page.locator('#nx').waitFor(); };
 const number = async page => { await view(page, 'share'); return page.locator('#fp').innerText(); };

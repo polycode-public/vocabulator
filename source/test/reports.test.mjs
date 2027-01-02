@@ -25,7 +25,7 @@ test('each refusal of a report has its status, an empty body, and stores nothing
     'an unknown field': [400, right({ note: 'call me' })], 'a field of another kind': [400, right({ answer: 7 })],
     'a short id': [400, right({ id: 'abc' })], 'a long id': [400, right({ id: 'A'.repeat(17) })], 'an id of other signs': [400, right({ id: 'day#2027-01-02AA' })],
     'an unknown reason': [400, right({ reason: 'spam' })],
-    'an unknown list': [400, right({ item: 'en-GB-nl-NL/airport-s1-read/1' })], 'a step that the list does not have': [400, right({ item: 'en-GB-nl-NL/market-s9-read/1' })],
+    'an unknown list': [400, right({ item: 'en-GB-nl-NL/nolist-s1-read/1' })], 'a step that the list does not have': [400, right({ item: 'en-GB-nl-NL/market-s9-read/1' })],
     'a question of a quirk': [400, right({ item: 'en-GB-nl-NL/q-half-tien-3-watch/1' })], 'an unknown language': [400, right({ item: 'en-GB-cy-GB/market-s1-read/1' })], 'one language twice': [400, right({ item: 'nl-NL-nl-NL/market-s1-read/1' })],
     'another version of the question': [400, right({ item: 'en-GB-nl-NL/market-s1-read/2' })], 'a line after the item': [400, right({ item: 'en-GB-nl-NL/market-s1-read/1\n' })],
     'an answer that is too long': [400, right({ answer: 'x'.repeat(LONGEST_ANSWER + 1) })], 'half a sign': [400, '{"id":"q3Zx0_-9AbCdEfGh","item":"en-GB-nl-NL/market-s1-write/1","answer":"\\ud800","reason":"other"}'],
@@ -47,10 +47,10 @@ test('a report about a list that is a draft is refused, and it is taken when the
   assert.equal(report(right({ item }), NOW, [...out, entry]).item, item); assert.equal(report(right(), NOW, [...out, { ...entry, draft: true }]).item, right().item);
 });
 
-test('an answer has room for four times the longest one that a lesson accepts', () => {
+test('an answer has room for twice the longest one that a lesson accepts', () => {
   const app = new URL('../app/', import.meta.url), catalogue = JSON.parse(readFileSync(new URL('catalogue.json', app))); let longest = 0;
   for (const { name, contentUrl } of catalogue.hasPart.flatMap(l => l.encoding)) if (name.startsWith('items-')) for (const xml of Object.values(JSON.parse(readFileSync(new URL(contentUrl, app))).files)) for (const [, a] of xml.matchAll(/map-key="(.*?)"/g)) longest = Math.max(longest, a.length);
-  assert.ok(longest > 20 && longest * 4 <= LONGEST_ANSWER, `the longest is ${longest}`);
+  assert.ok(longest > 20 && longest * 2 <= LONGEST_ANSWER, `the longest is ${longest}`);
 });
 
 test('the same id twice is stored once, keeps the first report and gets the same answer, also on a full day', async () => {

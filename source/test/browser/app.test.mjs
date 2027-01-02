@@ -14,7 +14,7 @@ test('the header, the preview mark and the sentence on the Dutch show in every a
 test('a lesson runs to its end with no model: notes show, the written rules mark speech, the file downloads, and nothing goes to /signal', async () => {
   const { c, page, seen, errors } = await visit('', () => { window.SpeechRecognition = window.webkitSpeechRecognition = class { start() { setTimeout(() => this.onresult({ results: [[{ transcript: window.heard }]] }), 0); } }; });
   await page.goto(home + '#more'); await page.locator('#on').check(); await page.getByText(en('ct_off')).waitFor(); await page.goto(home + '#learn');
-  await page.locator('[data-l=late]').click(); await page.getByText(en('unread', { t: en('nl') })).waitFor(); await page.locator('#go').click();
+  await page.locator('.book[data-l=late]').click(); await page.getByText(en('unread', { t: en('nl') })).waitFor(); await page.locator('#go').click();
   const next = async res => { await page.locator('.fb.' + res).waitFor(); await page.locator('#nx').click(); }, type = async (x, res) => { await page.locator('#ans').fill(x); await page.locator('#ok').click(); if (res) await next(res); };
   await type(said('s1', 'en'), 'ok');
   for (const w of said('s2', 'nl').replace(/[.,!?]/g, '').split(' ')) await page.locator('#pool button').getByText(w, { exact: true }).first().click(); await page.locator('#ok').click(); await next('ok');

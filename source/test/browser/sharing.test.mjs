@@ -19,7 +19,7 @@ const add = async page => { await page.locator('#ad').click(); await page.locato
 async function learn(page, n) {
   await view(page, 'learn');
   await page.locator('#nav a').first().click();
-  await page.locator('[data-l=market]').click();
+  await page.locator('.book[data-l=market]').click();
   await page.locator('#go').click();
   for (let i = 0; i < n; i++) {
     await page.locator('.lesson #act').waitFor();
