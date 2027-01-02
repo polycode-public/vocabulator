@@ -165,6 +165,7 @@
   "topic": "Topic",
   "alltopics": "All topics",
   "ab_n": "{n, plural, one {It has # list} other {It has # lists}} so far.",
+  "ab_a1": "It covers A1 in {n} lists.",
   "cr_words": "The choice of the words in the course, lists {a} to {b}, is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), licensed CC BY-NC-SA 4.0, for non-commercial use only. Changes: lists, articles and meanings of our own.",
   "all": "All",
   "due": "{n} to review",

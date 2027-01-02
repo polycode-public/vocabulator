@@ -165,6 +165,7 @@
   "topic": "Thème",
   "alltopics": "Tous les thèmes",
   "ab_n": "Il compte {n, plural, one {# liste} other {# listes}} pour l’instant.",
+  "ab_a1": "Il enseigne tout le niveau A1 en {n} listes.",
   "cr_words": "Le choix des mots du cours, listes {a} à {b}, est adapté de NT2Lex 1.0 (Tack, François, Desmet et Fairon, 2018), licence CC BY-NC-SA 4.0, pour un usage non commercial uniquement. Modifications : listes, articles et sens rédigés par nous.",
   "all": "Tout",
   "due": "{n} à revoir",

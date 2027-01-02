@@ -165,6 +165,7 @@
   "topic": "Onderwerp",
   "alltopics": "Alle onderwerpen",
   "ab_n": "Er {n, plural, one {is tot nu toe # lijst} other {zijn tot nu toe # lijsten}}.",
+  "ab_a1": "De cursus leert je het hele niveau A1 in {n} lijsten.",
   "cr_words": "De keuze van de woorden in de cursus, lijst {a} tot en met {b}, is bewerkt uit NT2Lex 1.0 (Tack, François, Desmet en Fairon, 2018), licentie CC BY-NC-SA 4.0, alleen voor niet-commercieel gebruik. Wijzigingen: eigen lijsten, lidwoorden en betekenissen.",
   "all": "Alles",
   "due": "{n} te herhalen",

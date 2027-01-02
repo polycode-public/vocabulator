@@ -165,6 +165,7 @@
   "topic": "Tema",
   "alltopics": "Todos los temas",
   "ab_n": "Por ahora tiene {n, plural, one {# lista} other {# listas}}.",
+  "ab_a1": "Enseña todo el nivel A1 en {n} listas.",
   "cr_words": "La selección de las palabras del curso, listas {a} a {b}, se adapta de NT2Lex 1.0 (Tack, François, Desmet y Fairon, 2018), con licencia CC BY-NC-SA 4.0, solo para uso no comercial. Cambios: listas, artículos y significados propios.",
   "all": "Todo",
   "due": "{n} por repasar",

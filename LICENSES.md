@@ -11,7 +11,7 @@ The code is under AGPL-3.0-only. The full text is in the file `LICENSE`. The exe
 | Word lists 7 to 34 (`lexicon-*` of these lists) | The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), [aclanthology.org/W18-0514](https://aclanthology.org/W18-0514). Our changes: the words at A1 in lists of our own, with an article, an English meaning, a word class and 12 more words | CC BY-NC-SA 4.0, non-commercial use only |
 | Spelling check | OpenTaal word list, version 2.20.23, [opentaal.org](https://opentaal.org). Our change: packed with gzip. Its licence text is beside it | CC BY 3.0 |
 | Sentences for writers, not on the site | [Tatoeba](https://tatoeba.org), each sentence with its number and its author. Our change: a choice of short sentences with the words of the course | CC BY 2.0 FR |
-| Exercises, posts, and the word lists 1 to 6 (`items-*`, `posts-*`, `lexicon-*`) | Written with Claude for the Vocabulator sample. Not yet reviewed by a native speaker | CC BY-SA 4.0 |
+| Exercises, posts, and the word lists 1 to 6 (`items-*`, `posts-*`, `lexicon-*`) | Written with Claude for Vocabulator. Not yet reviewed by a native speaker | CC BY-SA 4.0 |
 | Server code | Vocabulator | AGPL-3.0-only |
 | App, build and MCP server code | Vocabulator | AGPL-3.0-only |
 | QR codes (`qrcode.js`) | Kazuhiko Arase | MIT |

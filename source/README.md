@@ -1,6 +1,6 @@
 # Source
 
-The product. Nothing here writes outside this folder.
+The product. The course is Dutch from English: the whole of level A1 in the lists 7 to 34, and the six short lists 1 to 6. It is still a preview. Nothing here writes outside this folder.
 
 | Folder | What it holds |
 |---|---|
@@ -202,7 +202,7 @@ A report goes to `POST /signal/report`. It holds these four fields, each one a t
 |---|---|
 | `id` | A random number that the device makes for this report alone: 96 bits, as 16 characters of URL-safe base64 |
 | `item` | The question, in the form of `itemOf` in `app/core.js`: the course, the list, the step with its direction, and `1`. Example: `en-GB-nl-NL/market-s1-write/1` |
-| `answer` | What the learner typed, at most 200 characters. That is four times the longest answer of a lesson. It can be empty |
+| `answer` | What the learner typed, at most 200 characters. That is more than twice the longest answer of a lesson. It can be empty |
 | `reason` | `my-answer`: my answer should be right. `question`: the question or its answer is wrong. `other`: something else is wrong with it |
 
 The table `vocabulator-reports` keeps a report with two more fields:
