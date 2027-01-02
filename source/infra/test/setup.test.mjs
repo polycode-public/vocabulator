@@ -255,6 +255,8 @@ test('a budget that is not right is put right in its part alone', () => {
   assert.deepEqual(run(limit).writes, ['aws budgets update-budget']);
   const same = done(); same.budget.BudgetLimit.Amount = '10.0';
   assert.deepEqual(run(same).writes, []);
+  const dollars = done(); dollars.notifications[0].Notification.ThresholdType = 'ABSOLUTE_VALUE';
+  assert.deepEqual(run(dollars).writes, ['aws budgets create-notification']);
   const silent = done(); silent.notifications = [];
   assert.deepEqual(run(silent).writes, ['aws budgets create-notification']);
   assert.deepEqual(run(done(), '--budget-mail', 'other@example.com').writes, ['aws budgets create-subscriber']);
