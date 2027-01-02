@@ -10,7 +10,7 @@ const start = async page => { await page.locator('.book[data-l=market]').click()
 const skip = async page => { await page.locator('#sk').click(); await page.locator('#nx').waitFor(); };
 const answer = async (page, text = 'How much does this cost?') => { await page.locator('#ans').fill(text); await page.locator('#ok').click(); await page.locator('#nx').waitFor(); };
 const number = async page => { await view(page, 'share'); return page.locator('#fp').innerText(); };
-const erase = async page => { await view(page, 'storage'); await page.locator('#er').click(); await page.locator('#er').click(); await page.locator('#er:not([data-a])').waitFor(); };
+const erase = async page => { await view(page, 'storage'); await page.locator('#er').click(); await page.waitForTimeout(800); await page.locator('#er').click(); await page.locator('#er:not([data-a])').waitFor(); };
 const old = () => answers(['late-s1-read', 'ok'], ['late-s1-write', 'no', 'word']);
 
 for (const [engine, absent] of ENGINES) {

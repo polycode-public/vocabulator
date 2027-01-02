@@ -254,7 +254,7 @@
   "loading": "Cargando el catálogo.",
   "qr_alt": "Código QR",
   "fp_h": "Número de control",
-  "fp_t": "Dos dispositivos con el mismo progreso en este curso muestran el mismo número. Léelo en voz alta para compararlos. Después de un código los números son distintos, porque un código lleva menos. Un enlace o un archivo los iguala. Si has aprendido en los dos, envía uno en cada sentido.",
+  "fp_t": "Dos dispositivos con el mismo progreso en este curso muestran el mismo número. Léelo en voz alta para compararlos. Después de un código los números son distintos, porque un código lleva menos. Un enlace o un archivo los iguala. Si has aprendido en los dos, envía un enlace en cada sentido, o un archivo en cada sentido.",
   "app_t": "La app de tu pantalla de inicio guarda su propio progreso. Cópialo, abre la app, ve a «Compartir» y pégalo allí.",
   "app_copy": "Copiar para la app",
   "app_done": "Copiado. Ahora abre la app.",

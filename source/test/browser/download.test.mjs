@@ -184,6 +184,7 @@ test('the progress goes only after a second tap on its own button', async t => {
   const { page } = await device(t, s, { log: answers(['market-s1-read', 'ok']), path: '#storage' });
   await page.locator('#er').click();
   assert.equal(await page.locator('#er').innerText(), en('erasesure'));
+  await page.waitForTimeout(800); // a double tap is one tap
   assert.equal(await page.locator('.parts').getByText(en('st_log')).count(), 1);
   await page.locator('#er').click();
   await page.locator('.parts').getByText(en('st_log')).waitFor({ state: 'detached' });

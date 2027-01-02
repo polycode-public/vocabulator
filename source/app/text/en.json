@@ -254,7 +254,7 @@
   "loading": "Loading the catalogue.",
   "qr_alt": "QR code",
   "fp_h": "Check number",
-  "fp_t": "Two devices with the same progress in this course show the same number, so you can read it aloud to compare them. After a code the numbers differ, because a code carries less. A link or a file makes them the same. When you learned on both devices, send one each way.",
+  "fp_t": "Two devices with the same progress in this course show the same number, so you can read it aloud to compare them. After a code the numbers differ, because a code carries less. A link or a file makes them the same. When you learned on both devices, send a link each way, or a file each way.",
   "app_t": "The app on your Home Screen keeps its own progress. To add this there, copy it, open the app, go to “Share” and paste it.",
   "app_copy": "Copy for the app",
   "app_done": "Copied. Now open the app.",

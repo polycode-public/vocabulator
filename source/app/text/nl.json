@@ -254,7 +254,7 @@
   "loading": "De catalogus wordt geladen.",
   "qr_alt": "QR-code",
   "fp_h": "Controlegetal",
-  "fp_t": "Twee apparaten met dezelfde voortgang in deze cursus tonen hetzelfde getal. Lees het hardop voor om ze te vergelijken. Na een code verschillen de getallen, omdat een code minder meeneemt. Een link of een bestand maakt ze gelijk. Heb je op beide apparaten geleerd, stuur er dan één heen en één terug.",
+  "fp_t": "Twee apparaten met dezelfde voortgang in deze cursus tonen hetzelfde getal. Lees het hardop voor om ze te vergelijken. Na een code verschillen de getallen, omdat een code minder meeneemt. Een link of een bestand maakt ze gelijk. Heb je op beide apparaten geleerd, stuur dan een link heen en terug, of een bestand heen en terug.",
   "app_t": "De app op je beginscherm bewaart haar eigen voortgang. Kopieer dit, open de app, ga naar ‘Delen’ en plak het daar.",
   "app_copy": "Kopiëren voor de app",
   "app_done": "Gekopieerd. Open nu de app.",

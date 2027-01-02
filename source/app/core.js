@@ -104,10 +104,10 @@ function mend(ws, want, lang, known) {
 /* ---------- meaning, for the home language ---------- */
 const long = (w, X) => { if (Object.hasOwn(X.whole, w)) return X.whole[w]; for (const [e, full, after] of X.endings) { const stem = w.slice(0, -e.length); if (stem && w.endsWith(e) && (!after || after.has(stem))) return `${stem} ${full}`; } return w; };
 const loose = (text, lang) => { const X = lexicon(lang, false); return split(text).map(w => long(strip(w), X)).join(' ').replace(/['-]/g, ' ').split(' ').filter(Boolean); };
-function meaning(ts, X) {                          // the words that carry the meaning, and each person with its place among them
+function meaning(ts, X, apart = new Set()) {       // the words that carry the meaning, and each person with its place among them. apart: words that a comma parts from the one before
   const words = [], persons = []; ts.forEach((t, i) => { const next = ts[i + 1]?.k, k = t.k.replace(/^#x?/, '#').replace(/'+$/, '');
     if (X.pointers.has(t.k) && X.be.has(next)) persons.push({ who: [X.pointers.get(t.k)], roles: [X.pointers.get(t.k) + 0], at: words.length });
-    else if (X.persons.has(t.k)) { if (!X.idioms.some(([a, b]) => b === t.k && i && dist(ts[i - 1].k, a) <= 1)) persons.push({ ...X.persons.get(t.k), at: words.length, either: X.either.has(t.k) }); }
+    else if (X.persons.has(t.k)) { if (!X.idioms.some(([a, b]) => b === t.k && i && (ts[i - 1].k === a || (!apart.has(b) && dist(ts[i - 1].k, a) <= 1)))) persons.push({ ...X.persons.get(t.k), at: words.length, either: X.either.has(t.k) }); }
     else if (!X.small.has(t.k)) words.push({ k, hard: k[0] === '#' || X.hard.has(k) || X.parts.has(k) || /\d/.test(k) }); });
   return { words, persons }; }
 // An article can stand for "one" before the same word, and the other way round.
@@ -141,10 +141,10 @@ export function mark(answer, patterns, { side, lang, words = [] }) {
   const off = best.pairs.filter(p => !same(p)), out = (res, why) => ({ res, why, best: best.best, pairs: shown(best.pairs) });
 
   if (side === 'h') {
-    const slip = (a, b) => a.k === b.k || (!a.hard && !b.hard && dist(a.k, b.k) <= (b.k.length >= 7 ? 2 : b.k.length >= 4 ? 1 : 0)), wrote = loose(answer, lang); let fits = false;
+    const slip = (a, b) => a.k === b.k || (!a.hard && !b.hard && dist(a.k, b.k) <= (b.k.length >= 7 ? 2 : b.k.length >= 4 ? 1 : 0)), wrote = loose(answer, lang), apart = new Set(F.idioms.map(p => p[1]).filter(b => new RegExp(`[,.;:!?]\\s*${b}(?!\\p{L})`, 'iu').test(answer))); let fits = false; // "thanks you" is a slip of "thank you", and "thanks, you" is not
     for (const x of all) {
       const e = tokens(loose(x, lang), lang, true), E = meaning(e, F), who = e.map(t => t.k).filter(k => k.length >= 4 && F.persons.has(k)), typed = wrote.map(w => w.length < 3 || known.has(w) ? w : who.find(p => dist(w, p) <= 1) || w); // "yors" is "yours"
-      for (const t of [tokens(typed, lang, true), mend(typed, e, lang, known)]) { if (!t) continue; const a = article(t, e, F), G = meaning(a, F), left = [...G.words];
+      for (const t of [tokens(typed, lang, true), mend(typed, e, lang, known)]) { if (!t) continue; const a = article(t, e, F), G = meaning(a, F, apart), left = [...G.words];
         const every = E.words.every(w => { const i = left.findIndex(v => slip(v, w)); return i >= 0 && left.splice(i, 1); });
         const inOrder = G.words.length === E.words.length && G.words.every((w, i) => slip(w, E.words[i]));
         if (every && !left.length && (E.words.length || equal(a, e)) && samePersons(G.persons, E.persons, inOrder)) return { ...out('ok', 'meaning'), best: x };

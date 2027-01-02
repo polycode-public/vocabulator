@@ -254,7 +254,7 @@
   "loading": "Chargement du catalogue.",
   "qr_alt": "Code QR",
   "fp_h": "Numéro de contrôle",
-  "fp_t": "Deux appareils avec les mêmes progrès dans ce cours affichent le même numéro. Lisez-le à voix haute pour les comparer. Après un code, les numéros diffèrent, car un code transporte moins. Un lien ou un fichier les rend identiques. Si vous avez appris sur les deux, envoyez-en un dans chaque sens.",
+  "fp_t": "Deux appareils avec les mêmes progrès dans ce cours affichent le même numéro. Lisez-le à voix haute pour les comparer. Après un code, les numéros diffèrent, car un code transporte moins. Un lien ou un fichier les rend identiques. Si vous avez appris sur les deux, envoyez un lien dans chaque sens, ou un fichier dans chaque sens.",
   "app_t": "L’app de votre écran d’accueil garde ses propres progrès. Copiez ceci, ouvrez l’app, allez dans « Partager » et collez-le.",
   "app_copy": "Copier pour l’app",
   "app_done": "Copié. Ouvrez maintenant l’app.",

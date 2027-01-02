@@ -241,6 +241,7 @@ test('no link, code or file holds a report, and "Erase all progress" takes the a
   assert.match(await all(), /geheim antwoord/);
   await view(page, 'storage');
   await page.locator('#er').click();
+  await page.waitForTimeout(800); // a double tap is one tap
   await page.locator('#er').click();
   await page.waitForFunction(() => !document.querySelector('.parts .st_log'));
   const left = await all();
