@@ -1,4 +1,4 @@
-# Two ways to say you
+# Two ways to say “you”
 
 Length: 42 seconds. Leave two seconds of still picture at each pause, because the page stops the video there.
 
@@ -9,7 +9,7 @@ Length: 42 seconds. Leave two seconds of still picture at each pause, because th
 | 0:09 | Dank u wel voor uw antwoord. | Thank you for your reply, to a client. |  |
 | 0:16 | u, uw | Polite. |  |
 | 0:28 | je, jouw | Familiar. |  |
-| 0:33 | Zeg maar je. | “Just say je.” Now you can switch. |  |
+| 0:33 | Zeg maar je. | An offer to drop the “u”. Now you can switch. |  |
 
 ## Pauses
 

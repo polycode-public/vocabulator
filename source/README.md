@@ -7,6 +7,7 @@ The product. The course is Dutch from English: the whole of level A1 in the list
 | `accessibility/` | The checks of the app against WCAG 2.2 AA, and the text of the page on accessibility |
 | `app/` | The browser app: plain JavaScript modules, styles and brands. `languages/` holds the words of each language that marking needs, and `fsrs.js` the schedule of the reviews. The build adds `catalogue.json`, `packs/` and `preview/` |
 | `build/` | Quirk posts, and the scripts that turn the content into files. `lists.json` is the permanent register of lists and steps |
+| `quirks/` | The script of the quirk pages. The build writes each page of `/quirks/` from `build/posts.mjs`, and the site map |
 | `channel/` | Script, captions and description for each of six videos, written by the build |
 | `content/` | The lessons as records: lists, topics, channels, levels and corrections. [Its own README](content/README.md) says how to write them |
 | `dist/` | The site, made by `npm run site`. It holds everything that the address serves, and nothing else |

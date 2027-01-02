@@ -1,6 +1,6 @@
 // Turns LICENSES.md into a page. A page names its own character set, so the authors' names read right whatever type the server sends.
 // It knows headings, tables, lists and paragraphs, with code, links and bold inside them, which is all that file uses.
-const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+export const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const inline = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\((https:[^)\s]+)\)/g, '<a href="$2">$1</a>').replace(/&lt;(https:[^\s&]+)&gt;/g, '<a href="$1">$1</a>');
 const row = (l, tag) => `<tr>${l.replace(/^\||\|$/g, '').split('|').map(c => `<${tag}>${inline(c.trim())}</${tag}>`).join('')}</tr>`;
 const block = (b, under) => { const l = b.split('\n'), h = b.match(/^(#{1,3}) (.+)$/);
@@ -10,12 +10,15 @@ const block = (b, under) => { const l = b.split('\n'), h = b.match(/^(#{1,3}) (.
   return `<p>${inline(l.join(' '))}</p>`; };
 /** Each table is named by the heading above it. */
 const blocks = md => { let under = ''; return md.trim().split(/\n{2,}/).map(b => { under = b.match(/^#{1,3} (.+)$/)?.[1] ?? under; return block(b, under); }).join('\n'); };
-export const page = md => { const title = md.match(/^# (.+)$/m)[1]; return `<!DOCTYPE html>
+/** The frame of a page that is not the app. `up` is the way from its folder to the root of the site. */
+export const shell = ({ title, body, description = '', url = '', up = '', css = '', head = '' }) => `<!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><title>${esc(title)}: Polycode Vocabulator</title>
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="style.css">
-<style>.brand{color:inherit;text-decoration:none}main{max-width:900px;margin:auto;padding:28px 16px 60px;display:grid;gap:18px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-top:1px solid var(--line)}code{overflow-wrap:anywhere}</style></head><body>
-<header><div class="wrap"><div class="top"><a class="brand" href="./">Polycode Vocabulator</a><span class="preview">Preview</span></div></div></header>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">${description ? `<meta name="description" content="${esc(description)}">` : ''}${url ? `<link rel="canonical" href="${esc(url)}">` : ''}<link rel="icon" href="${up}favicon.ico" sizes="32x32"><link rel="icon" href="${up}favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${up}apple-touch-icon.png"><link rel="stylesheet" href="${up}theme.css"><link rel="stylesheet" href="${up}style.css">
+<style>.brand{color:inherit;text-decoration:none}main{max-width:900px;margin:auto;padding:28px 16px 60px;display:grid;gap:18px}${css}</style>${head}</head><body>
+<header><div class="wrap"><div class="top"><a class="brand" href="${up || './'}">Polycode Vocabulator</a><span class="preview">Preview</span></div></div></header>
 <main>
-${blocks(md)}
+${body}
 </main></body></html>
-`; };
+`;
+const TABLES = '.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-top:1px solid var(--line)}code{overflow-wrap:anywhere}';
+export const page = md => shell({ title: md.match(/^# (.+)$/m)[1], body: blocks(md), css: TABLES });

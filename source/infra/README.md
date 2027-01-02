@@ -127,6 +127,6 @@ A function's reserved runs come out of the account's limit in the region, and AW
 
 ## Settings
 
-- `lib/settings.mjs` holds the names, the regions, the tags and `PREVIEW`. Set `PREVIEW` to `false` when search engines can list the site.
+- `lib/settings.mjs` holds the names, the regions, the tags and `PREVIEW`. Set `PREVIEW` to `false` when search engines can list the site. The header, the `noindex` mark of each page and `robots.txt` then change together, and the 404 page and the stats page stay hidden.
 - `lib/headers.mjs` holds the content security policy. `'wasm-unsafe-eval'` is there for the speech model, and `worker-src 'self'` lets its worker start from our own address alone. When a partner goes live, its origin goes in `frame-ancestors`.
 - The stacks read each other's outputs with `Fn::GetStackOutput`. The CDK execution role needs `cloudformation:DescribeStacks` for that.

@@ -14,7 +14,7 @@ const app = readFileSync(new URL('../app/app.js', import.meta.url), 'utf8');
 /** The pages of the app, as app.js names them. A lesson has a walk of its own. */
 export const VIEWS = app.match(/const views = \{([^}]+)\}/)[1].split(',').map(v => v.split(':')[0].trim()).filter(v => v !== 'lesson');
 /** Each other page of the site. The stats page needs a server, so the test of that page brings its own. */
-export const PAGES = readdirSync(dist).filter(f => f.endsWith('.html') && f !== 'index.html');
+export const PAGES = readdirSync(dist, { recursive: true }).filter(f => f.endsWith('.html') && f !== 'index.html');
 /** Each list, also one that is still a draft. */
 export const LISTS = lists.map(l => l.id);
 export const KINDS = [...MODES, 'passage'];

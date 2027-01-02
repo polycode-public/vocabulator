@@ -181,3 +181,13 @@ A planted fault counts as named only when the judge puts its `n` at the right ki
 ### What the tests hold to
 
 `npm test` fails when a list of the content holds a planted question, and when a list is published with no two yeses for each question, or with judges that no trial has shown to be good enough. The six lists of the preview are the exception: they are older than the judges. `exceptions.json` names them.
+
+## The quirks
+
+Two judges check each quirk of `../build/posts.mjs` too, with the prompt `prompts/quirks.md`. They read the text beside the pages that it names as its sources, and give three marks: is it true, is the language right, and does it claim no more than is so.
+
+1. Save the text of each source in a folder outside the repository, as `<id>-<number>.txt`. We keep no copy of these pages, because they have owners.
+2. `node pipeline/quirks.mjs ask <folder>` writes a prompt for each judge, for the parts with no two yeses. Start both, as for a list.
+3. `node pipeline/quirks.mjs take <folder>` puts the verdicts in `quirks.json` and names each fault. Correct it in the record, and go back to step 2.
+
+With `--planted`, `ask` puts 12 known faults in the text, and `take` says how many each judge named. Do that for each new version of the prompt. `npm test` fails when a part has no two yeses for its present text.

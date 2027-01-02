@@ -70,6 +70,8 @@ test('a download takes what the app reads, the corrections too, and its button n
   const c = catalogue(), files = new Map([c, ...c.hasPart].flatMap(p => p.encoding).map(e => [e.contentUrl, e])), label = n => n > 1e6 ? `${(n / 1e6).toFixed(1)} MB` : `${Math.round(n / 1e3)} kB`;
   for (const [name, button, text] of [['learn', '#dl', 'dlall'], ['storage', '#ev', 'dlevery']]) {
     const { page, asked } = await device(t, s, plain);
+    // The corrections come by themselves after the first page, so the size on the button is read when they are here.
+    await page.waitForFunction(async () => (await (await caches.open('vocabulator-packs')).keys()).some(r => r.url.includes('/corrections.')));
     await view(page, name);
     const before = packs(asked).length, says = await page.locator(button).innerText();
     await page.locator(button).click();
