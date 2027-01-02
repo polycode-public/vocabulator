@@ -91,19 +91,19 @@
  {
   "name": "speech/whisper-base/onnx/encoder_model_uint8.onnx",
   "type": "application/octet-stream",
-  "size": 23201314,
-  "sha256": "5862993336bf33acd23736071aae2b32261d3b1b2f37780194460d4ef974dd46",
+  "size": 23145751,
+  "sha256": "71232365b62abbc8a7790f7cf518e668e064438c1967f45fe2edec8b1123631b",
   "licence": "Apache-2.0",
-  "from": "https://huggingface.co/onnx-community/whisper-base/resolve/27a07b4b52b3a4c5886134bb4320e93e1a4bbc7c/onnx/encoder_model_uint8.onnx",
-  "gzip": 14680533
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/speech-1/encoder_model_uint8.onnx",
+  "gzip": 12718797
  },
  {
   "name": "speech/whisper-base/onnx/decoder_model_merged_uint8.onnx",
   "type": "application/octet-stream",
-  "size": 53693343,
-  "sha256": "cd342d30d837133239a83d66b70dc080b474a1a730b5a858e96c00eb8ba87c01",
+  "size": 52780554,
+  "sha256": "f4582e95d4f15bd096ef779c7f436dc07eef21ed5e17eceba13ab0a91a4b6ce5",
   "licence": "Apache-2.0",
-  "from": "https://huggingface.co/onnx-community/whisper-base/resolve/27a07b4b52b3a4c5886134bb4320e93e1a4bbc7c/onnx/decoder_model_merged_uint8.onnx",
-  "gzip": 35461703
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/speech-1/decoder_model_merged_uint8.onnx",
+  "gzip": 32450131
  }
 ]

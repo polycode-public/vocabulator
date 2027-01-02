@@ -17,55 +17,77 @@ These files are too large for git. `manifest.json` names each one, and the deplo
 
 To add a file, add its entry. For the audio of the lists, make a GitHub release of this repository with the files as its assets, and give the address of each asset. To change a file, change its entry: the new one gets a new name, and the old one stays on the site.
 
-CloudFront packs no file over 10 MB. The runtime and the model are packed here, so a device takes 55 MB in place of 95 MB.
+CloudFront packs no file over 10 MB. The runtime and the model are packed here, so a device takes 53 MB in place of 94 MB.
 
 ## The speech model for Dutch
 
 Read at its source on 2 January 2027: [onnx-community](https://huggingface.co/onnx-community), [ggerganov/whisper.cpp](https://huggingface.co/ggerganov/whisper.cpp), [Transformers.js 4.4.0](https://www.npmjs.com/package/@huggingface/transformers), [ONNX Runtime Web 1.31.1](https://www.npmjs.com/package/onnxruntime-web).
 
-The choice is **Whisper base in 8 bits, with Transformers.js on ONNX Runtime Web, in WebAssembly with one thread**.
+The choice is **Whisper base with more Dutch in 8 bits, with Transformers.js on ONNX Runtime Web, in WebAssembly with one thread**. The model is [GerwinVanGiessen/whisper-base-nl-1](https://huggingface.co/GerwinVanGiessen/whisper-base-nl-1), which is Whisper base trained on the Dutch of Common Voice 17.0.
 
-Each model heard 40 short Dutch sentences of 2 to 3 seconds from [MInDS-14](https://huggingface.co/datasets/PolyAI/minds14) (CC BY 4.0). They are recordings of a telephone, so a good microphone gives a better result. The machine has 4 processors and no graphics card. A telephone is slower.
+Each model heard the 40 shortest Dutch sentences, of 2 to 3 seconds, from [MInDS-14](https://huggingface.co/datasets/PolyAI/minds14) (CC BY 4.0). They are recordings of a telephone, so a good microphone gives a better result. The machine has 4 processors and no graphics card. A telephone is slower.
 
 | Model, 8 bits | To download, packed | Seconds for a sentence | More memory, at most | Words wrong | Sentences whole |
 |---|---|---|---|---|---|
 | Whisper tiny | 32 MB | 1.5 | 626 MB | 111% | 0 of 40 |
-| **Whisper base** | **55 MB** | **2.9** | **653 MB** | **40%** | **7 of 40** |
+| Whisper base | 55 MB | 2.9 | 653 MB | 40% | 7 of 40 |
+| **Whisper base with more Dutch** | **53 MB** | **3.5** | **787 MB** | **28%** | **13 of 40** |
 | Whisper small | 169 MB | 9.4 | 1,130 MB | 28% | 12 of 40 |
 
-Words wrong can be over 100%, because tiny repeats words that nobody said. The sizes have the runtime in them.
+Words wrong can be over 100%, because tiny repeats words that nobody said. The sizes have the runtime in them. The chosen model ran on another day than the rest. On that day Whisper base took 3.4 seconds and 705 MB, so the two are as fast as each other.
 
 The chosen files, with `try.mjs`, under the policy of the site:
 
 | Engine | Ready in | Seconds for a sentence | More memory, at most | Words wrong | Sentences whole |
 |---|---|---|---|---|---|
-| Chromium 161 | 1.6 s | 2.9 | 729 MB | 40% | 8 of 40 |
-| Firefox 162 | 1.7 s | 2.9 | 841 MB | 40% | 8 of 40 |
-| WebKit 27.2 | 2.1 s | 2.9 | 758 MB | 40% | 8 of 40 |
+| Chromium 161 | 2.0 s | 3.5 | 787 MB | 28% | 13 of 40 |
+| Firefox 162 | 2.1 s | 3.7 | 710 MB | 28% | 13 of 40 |
+| WebKit 27.2 | 2.3 s | 3.4 | 738 MB | 28% | 13 of 40 |
 
 What it heard:
 
 | Said | Heard |
 |---|---|
 | Ik wil een rekening betalen | Ik wil een rekening betalen. |
-| Ik wil mijn adres wijzigen | Ik wil mijn adres wijzigen. |
-| Ik wil mijn saldo zien | Ik wil mijn soldo zien. |
-| blokkeer mijn kaart | Blokkeer m'n card. |
-| Ik wil graag mijn kaart blokkeren | Ik wil graag een kijk plakeren. |
+| Ik heb een vraag over een nieuwe lening | Ik heb een vraag over een nieuwe lening. |
+| Ik wil mijn adres wijzigen | Ik wil mijn alleres wijzigen. |
+| blokkeer mijn kaart | Bloqueer me kaart. |
+| Ik wil mijn saldo zien | Ik wil mijzelf dozen. |
 
-**This model is not good enough to mark a spoken answer as wrong.** It gets 4 words in 10 wrong, also when a native speaker talks. Use it to show what it heard, and let the learner decide.
+**This model is not good enough to mark a spoken answer as wrong.** It gets 3 words in 10 wrong, also when a native speaker talks. Use it to show what it heard, and let the learner decide.
 
-### A better model of the same size
+### Where the model comes from
 
-Whisper base that somebody trained on more Dutch gets fewer words wrong. These were tried in PyTorch, with the same sentences:
+Read at its source on 2 January 2027:
 
-| Model | Words wrong | Sentences whole |
-|---|---|---|
-| openai/whisper-base | 39% | 9 of 40 |
-| [GerwinVanGiessen/whisper-base-nl-1](https://huggingface.co/GerwinVanGiessen/whisper-base-nl-1), Apache-2.0 | 28% | 12 of 40 |
-| [renesteeman/whisper-base-dutch-25](https://huggingface.co/renesteeman/whisper-base-dutch-25), Apache-2.0 | 32% | 8 of 40 |
+- The card of [the model](https://huggingface.co/GerwinVanGiessen/whisper-base-nl-1) says Apache-2.0. It names Whisper base of OpenAI, Apache-2.0 too, and the data Common Voice 17.0. The card is short: it says nothing about how the data was chosen.
+- The [terms of Common Voice](https://commonvoice.mozilla.org/en/terms) put the recordings under CC0. Mozilla asks that nobody gives the recordings themselves to others. This site has none of them.
 
-The first one is as good as Whisper small and has the size of base. Nobody offers it as ONNX, so it has to be converted first. The result can be an asset of a release of this repository, and then only the entries of the manifest change.
+So we may give the model to the public, with the text of the Apache License and a word on what we changed. Both are in the release beside the files.
+
+Nobody offers the model as ONNX, so `convert.py` makes it. It takes the source at one commit, checks each file by its SHA-256, and gives the same two files each time on Linux with an x86 processor:
+
+```bash
+python3 -m venv <folder>
+```
+```bash
+<folder>/bin/pip install -r source/large/requirements.txt
+```
+```bash
+<folder>/bin/python source/large/convert.py <new folder for the files>
+```
+
+The files are the assets of the release `speech-1` of this repository. The word table and the settings are the same as those of Whisper base, so the other entries of the manifest stay.
+
+These forms were tried, each in Chromium:
+
+| Form of the weights | To download, packed | Words wrong | Sentences whole |
+|---|---|---|---|
+| 8 bits | 57 MB | 27% | 12 of 40 |
+| **7 of the 8 bits** | **53 MB** | **28%** | **13 of 40** |
+| 8 bits, with a scale for each channel | 69 MB | 27% | 13 of 40 |
+
+[renesteeman/whisper-base-dutch-25](https://huggingface.co/renesteeman/whisper-base-dutch-25), Apache-2.0, got 32% of the words wrong in PyTorch, so it was not converted.
 
 ### Why the others are not here
 
@@ -109,9 +131,9 @@ The price of CloudFront in Europe is $0.085 for a GB and $0.012 for 10,000 reque
 
 | For 1,000 learners | Transfer | At the list price |
 |---|---|---|
-| The speech model, one time | 55 GB | $4.66 |
+| The speech model, one time | 53 GB | $4.49 |
 | The audio of 106 lists, 32 MB | 32 GB | $2.69 |
 | About 120 requests each | | $0.14 |
-| Together | 87 GB | $7.49 |
+| Together | 85 GB | $7.32 |
 
 In a month with 1,000 new learners this is under the free 1 TB, so it costs nothing. The free part is enough for about 11,000 new learners in one month, when nothing else uses it.
