@@ -5,10 +5,10 @@ import { readFileSync } from 'node:fs';
 import { describe, test } from 'node:test';
 import { ready, scan } from '../../accessibility/axe.mjs';
 import { focusFaults, hear, heard, languageFaults, motionFaults, targetFaults, widthFaults } from '../../accessibility/looks.mjs';
-import { kindOf, lessons, next, PAGES, reach, start, used, VIEWS, walk } from '../../accessibility/walk.mjs';
-import { catalogue, device, en, site, view } from './helper.mjs';
+import { kindOf, lessons, LISTS, next, openList, PAGES, reach, sendings, shelves, start, used, VIEWS, walk } from '../../accessibility/walk.mjs';
+import { device, en, fullSite, view } from './helper.mjs';
 
-const s = site();
+const s = fullSite();
 const open = (t, more = {}) => device(t, s, { voices: ['nl-NL'], log: used(), ...more, context: { serviceWorkers: 'block', ...more.context } });
 // A person who needs more room between letters and lines sets these with a style of their own (WCAG 1.4.12).
 const SPACED = '*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}';
@@ -34,10 +34,10 @@ describe('each state of the app', () => {
     await page.setViewportSize({ width: 390, height: 844 });
   }
   test('the walk goes through the whole app', { timeout: 240000 }, async t => {
-    await Promise.all([walk, lessons].map(async go => { const { page } = await open(t); await go(page, where => look(page, where)); }));
+    await Promise.all([walk, lessons, sendings, ...[0, 1, 2].map(k => (page, look) => shelves(page, look, LISTS.filter((_, i) => i % 3 === k)))].map(async go => { const { page } = await open(t); await go(page, where => look(page, where)); }));
     const { page } = await open(t);
     for (const f of PAGES) { await page.goto(s.url + f); await page.locator('h1').waitFor(); await look(page, f); }
-    for (const x of [...VIEWS, ...PAGES, ...catalogue().hasPart.map(l => `the list ${l.identifier}`)]) assert.ok(states.includes(x), x);
+    for (const x of [...VIEWS, ...PAGES, ...LISTS.map(id => `the list ${id}`)]) assert.ok(states.includes(x), x);
   });
   test('each target has 24 by 24 pixels, and each main one is 44 high', () => assert.deepEqual(say('target'), []));
   test('at 400% nothing needs a scroll from side to side, and nothing is cut', () => assert.deepEqual(say('zoom'), []));
@@ -105,7 +105,7 @@ test('each control of each page is reached with the Tab key, in the order of the
       assert.deepEqual(seen, [...Array(want).keys()], `${where} ${width}`);
     };
     for (const v of VIEWS) { await view(page, v); if (v === 'words') await page.locator('.w').first().waitFor(); await all(v); }
-    await page.locator('#nav a').first().click(); await page.locator('[data-l=market]').click(); await page.locator('#go').waitFor(); await all('a list');
+    await openList(page, 'market'); await all('a short list'); await openList(page, 'hello'); await all('a list of the course');
     for (const f of PAGES) { await page.goto(s.url + f); await page.locator('h1').waitFor(); await all(f); }
   }
 });
@@ -114,8 +114,8 @@ test('a control that the page writes again keeps the focus, and a new page puts 
   const { page, context } = await open(t), enter = async selector => { await page.locator(selector).first().focus(); await page.keyboard.press('Enter'); };
   for (const v of ['words', 'quirks', 'progress', 'share', 'storage', 'learn']) { await enter(`#nav a[href="#${v}"]`); await page.waitForFunction(v => location.hash === `#${v}` && document.activeElement.matches('main h1'), v); }
   await enter('#nav a[href="#words"]'); await page.locator('.w').first().waitFor();
-  await enter('[data-v=corporate]'); await page.waitForFunction(() => document.activeElement.matches('[data-v=corporate][aria-pressed=true]'));
-  await context.setOffline(true); await page.locator('#offl').waitFor(); await page.waitForFunction(() => document.activeElement.matches('[data-v=corporate]')); await context.setOffline(false);
+  await enter('[data-v=speech]'); await page.waitForFunction(() => document.activeElement.matches('[data-v=speech][aria-pressed=true]'));
+  await context.setOffline(true); await page.locator('#offl').waitFor(); await page.waitForFunction(() => document.activeElement.matches('[data-v=speech]')); await context.setOffline(false);
   await view(page, 'more'); await page.locator('#su').focus(); await page.locator('#su').selectOption('nl'); await page.getByText('Instellingen').waitFor(); await page.waitForFunction(() => document.activeElement.matches('#su')); await page.locator('#su').selectOption('en');
   await page.getByRole('heading', { name: en('settings') }).waitFor();
   await view(page, 'progress'); await enter('[data-u]'); await page.getByText(en('undone')).waitFor(); assert.ok(await focused(page, 'main h1'));
@@ -123,7 +123,7 @@ test('a control that the page writes again keeps the focus, and a new page puts 
 });
 
 test('the definition of a word is a dialog: the keyboard stays in it, Escape closes it, and the focus goes back to the word', async t => {
-  const { page } = await open(t); await page.locator('[data-l=market]').click(); await page.locator('.learnt .tw').first().waitFor();
+  const { page } = await open(t); await openList(page, 'market'); await page.locator('.learnt .tw').first().waitFor();
   const word = page.locator('.learnt .tw').nth(1); await word.focus(); await page.keyboard.press('Enter');
   assert.equal(await page.getByRole('dialog').getAttribute('aria-labelledby'), 'sh'); assert.equal(await at(page), 'sx');
   for (let i = 0; i < 12; i++) { await page.keyboard.press('Tab'); assert.ok(await page.evaluate(() => document.activeElement === document.body || !!document.activeElement.closest('#sheet'))); }
