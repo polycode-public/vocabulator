@@ -5,8 +5,8 @@ import { join } from 'node:path';
 
 const json = p => JSON.parse(readFileSync(new URL('../../' + p, import.meta.url), 'utf8'));
 export const COUNT = 104; // and the six short lists
-/** Writes a folder for `build.mjs --data`. Each made list has 20 words of level A2, because the build
-    works out the level of a list from its words, and meanings that no other list has, such as "the table 41-3". */
+/** Writes a folder for `build.mjs --data`. Each made list has 20 words of level A2,
+    and meanings that no other list has, such as "the table 41-3". */
 export function manyLists() {
   const folder = mkdtempSync(join(tmpdir(), 'many-')), register = json('build/lists.json'), full = readdirSync(new URL('../../content/lists/', import.meta.url)).map(f => json(`content/lists/${f}`)).filter(l => l.kind === 'full'), steps = json('content/kinds.json').full.steps, words = Object.entries(json('levels/nl-NL.json').words).filter(([w, e]) => e.level === 'A2' && /^\p{L}+$/u.test(w)).map(([w]) => w);
   mkdirSync(join(folder, 'lists'));

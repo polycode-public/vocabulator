@@ -145,3 +145,15 @@ test('after a link, Progress shows no percentage until this device has an answer
   assert.match(await page.locator('.nums').innerText(), /%/);
   await page.locator('.day').waitFor();
 });
+
+test('a first visit asks for no file of levels, in the full course and in a short one, and each list stands under its level', async t => {
+  const { page, asked } = await device(t, s), levels = () => asked.filter(u => u.startsWith('packs/levels'));
+  await page.waitForTimeout(500);
+  assert.deepEqual(levels(), []);
+  await page.evaluate(() => new Promise((ok, no) => { const r = indexedDB.open('vocabulator'); r.onerror = no; r.onsuccess = () => { const x = r.result.transaction('kv', 'readwrite'), kv = x.objectStore('kv'), q = kv.get('settings'); q.onsuccess = () => kv.put({ ...q.result, home: 'es', target: 'nl' }, 'settings'); x.oncomplete = () => { r.result.close(); ok(); }; }; }));
+  await page.reload();
+  await page.locator('.book[data-l=late]').waitFor();
+  assert.deepEqual(await page.locator('section:has(> .lv):has([data-l=late]) h2').allInnerTexts(), ['A2']);
+  await page.waitForTimeout(500);
+  assert.deepEqual(levels(), []);
+});
