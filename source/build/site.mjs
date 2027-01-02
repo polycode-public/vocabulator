@@ -7,6 +7,7 @@ for (const f of readdirSync(here('app'))) if (!LEAVE.has(f) && !f.startsWith('.'
 // The operator's own page. The service worker leaves it out, so it is never one of the files that a learner's device stores.
 const OWN = new Set(readdirSync(here('stats')));
 for (const f of OWN) cpSync(here('stats/' + f), here('dist/' + f));
+cpSync(here('privacy/privacy.html'), here('dist/privacy.html'));
 writeFileSync(here('dist/LICENSES.html'), page(readFileSync(here('../LICENSES.md'), 'utf8')));
 // The service worker stores the app by this list. The lesson files are not in it: the page stores those that the learner opens.
 const names = readdirSync(here('dist'), { recursive: true, withFileTypes: true }).filter(f => f.isFile()).map(f => `${f.parentPath}/${f.name}`.slice(here('dist/').pathname.length).replace(/^\/+/, '')), hash = b => createHash('sha256').update(b).digest('hex');
