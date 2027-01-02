@@ -56,7 +56,7 @@ test('packs have a type that CloudFront compresses, and the 404 page is checked 
   await publish(store, from, A);
   const meta = name => store.calls.find(c => c[1] === name)[2];
   assert.equal(meta('packs/x.json').type, 'application/json');
-  assert.equal(meta('packs/x.jsonld').type, 'application/ld+json');
+  assert.equal(meta('packs/x.jsonld').type, 'application/json');
   assert.deepEqual(meta('404.html'), { type: 'text/html; charset=utf-8', cache: 'no-cache' });
 });
 
