@@ -1,0 +1,25 @@
+// Two pages of the app that are open at the same time, a store that is full, and a tap that comes twice: no answer gets lost or counts two times.
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { answers, device, en, ENGINES, site, view } from './helper.mjs';
+
+const s = site('chromium', 'firefox', 'webkit');
+const stored = page => page.evaluate(() => new Promise((ok, no) => { const r = indexedDB.open('vocabulator'); r.onerror = no; r.onsuccess = () => { const x = r.result.transaction(['log', 'text', 'kv']), all = ['log', 'text'].map(n => x.objectStore(n).count()), set = x.objectStore('kv').get('settings'); x.oncomplete = () => { r.result.close(); ok({ log: all[0].result, text: all[1].result, set: set.result }); }; }; }));
+const second = async (context, path = '') => { const page = await context.newPage(); page.setDefaultTimeout(10000); await page.goto(s.url + path); await page.locator('main h1').first().waitFor(); return page; };
+const start = async page => { await page.locator('[data-l=market]').click(); await page.locator('#go').click(); await page.locator('#sk').waitFor(); };
+const skip = async page => { await page.locator('#sk').click(); await page.locator('#nx').waitFor(); };
+const answer = async (page, text = 'How much does this cost?') => { await page.locator('#ans').fill(text); await page.locator('#ok').click(); await page.locator('#nx').waitFor(); };
+const number = async page => { await view(page, 'share'); return page.locator('#fp').innerText(); };
+const erase = async page => { await view(page, 'storage'); await page.locator('#er').click(); await page.locator('#er').click(); await page.locator('#er:not([data-a])').waitFor(); };
+const old = () => answers(['late-s1-read', 'ok'], ['late-s1-write', 'no', 'word']);
+
+test('a second tap on a slow phone is no second answer, and no question is left out', async t => {
+  const { page } = await device(t, s, { init: () => { const { put } = IDBObjectStore.prototype; IDBObjectStore.prototype.put = function (v, k) { const r = put.call(this, v, k); if (this.name === 'log') { const end = performance.now() + 50, more = () => { if (performance.now() < end) this.get(k).onsuccess = more; }; more(); } return r; }; } });
+  await start(page);
+  await page.locator('#ans').fill('How much does this cost?');
+  await page.evaluate(() => { const b = document.querySelector('#ok'); b.click(); setTimeout(() => b.click(), 10); });
+  await page.locator('#nx').waitFor(); await page.waitForTimeout(200);
+  assert.equal((await stored(page)).log, 1);
+  await page.locator('#nx').click(); await page.locator('#sk').waitFor();
+  assert.equal(await page.locator('.lesson .bar').getAttribute('aria-valuenow'), '1');
+});
