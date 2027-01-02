@@ -55,7 +55,7 @@ The build then puts the sound in the catalogue, and the deploy puts the files on
 
 ## What was understood
 
-105 of the 106 lists have their sound, 26.8 MB together. These have none yet: `dutchfood`. 1,761 of 1,774 sentences (99.3%) and 2,055 of 2,064 words are understood. `heard.json` has the numbers of each list, as the machine that made it heard them.
+106 of the 106 lists have their sound, 27.1 MB together. 1,779 of 1,792 sentences (99.3%) and 2,075 of 2,085 words are understood. `heard.json` has the numbers of each list, as the machine that made it heard them.
 
 A word or a sentence that is left out has no recording, and the app uses a voice of the device. A sentence of a passage is in, because the passage plays as one.
 
@@ -72,6 +72,7 @@ A word or a sentence that is left out has no recording, and the app uses a voice
 | chat | w.oh-well | och | Het woord is oog. | Left out |
 | chat | s8 | Ik versta Tom niet goed aan de telefoon. | Ik versta het dom niet goed aan de telefoon. | Left out |
 | goodnews | w.gosh | jee | Het woord is je. | Left out |
+| dutchfood | w.hunger | de honger | Het woord is, de hommer. | Left out |
 | knights | w.shield | het schild | Het woord is, het scheelt. | Left out |
 | treasure | s8 | De koning beloonde Roy met duizend goudstukken. | De koning beloonde rooi met 1000 goudstukken. | Left out |
 | ship | s2 | Het schip voer ’s nachts stil over zee. | Het schip voers nacht stil over zee. | Left out |

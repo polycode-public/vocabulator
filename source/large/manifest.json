@@ -675,6 +675,14 @@
   "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-worries.mp3"
  },
  {
+  "name": "audio/nl-NL-dutchfood.mp3",
+  "type": "audio/mpeg",
+  "size": 267060,
+  "sha256": "9caf60327a910ba952ec683e6dc49997a04dd9cc95db20f1d1feb76918345896",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-dutchfood.mp3"
+ },
+ {
   "name": "audio/nl-NL-news.mp3",
   "type": "audio/mpeg",
   "size": 274134,
