@@ -3,7 +3,7 @@ import { test, before, after } from 'node:test'; import assert from 'node:assert
 import { lists } from '../../build/content.mjs'; import { canonical } from '../../app/core.js'; import { make, UI } from '../../app/strings.js';
 
 /** A word among the tiles. The first word of a sentence stands there with no capital. */
-const tile = w => new RegExp(`^${w.replace(/[$.]/g, '\\$&')}$`, 'i');
+const tile = w => new RegExp(`^${RegExp.escape(w)}$`, 'i');
 const dist = new URL('../../dist/', import.meta.url), TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
 const late = lists.find(l => l.id === 'late'), said = (s, g) => canonical(late.sents.find(x => x.id === s).t[g]), en = make('en'); let server, browser, home;
 before(async () => { server = createServer(async (q, r) => { const p = new URL(q.url, 'http://x').pathname; try { const b = await readFile(new URL('.' + (p === '/' ? '/index.html' : p), dist)); r.writeHead(200, { 'content-type': TYPE[extname(p) || '.html'] || 'application/octet-stream' }).end(b); } catch { r.writeHead(404).end(); } });
@@ -24,7 +24,7 @@ test('a lesson runs to its end with no model: notes show, the written rules mark
   await type('ik laat'); await page.locator('.fb.no .tip').first().waitFor(); assert.equal(await page.locator('#ex').count(), 0); await next('no');
   await type(said('s3', 'en'), 'ok'); await type(said('s2', 'nl'), 'ok');
   const say = async x => { await page.evaluate(h => { window.heard = h; }, x); await page.locator('#mic').click(); };
-  await say('ik kom in tien minuten aan het station'); await page.locator('.fb.no').getByText(en('jd_none')).waitFor(); await next('no');
+  await say('ik kom in tien minuten aan het station'); await page.locator('#match').waitFor(); assert.equal(await page.locator('.fb').count(), 0, 'what was heard marks nothing as wrong'); await page.locator('#n').click(); await page.locator('.fb.no').waitFor(); await next('no');
   await type(said('s3', 'nl'), 'ok'); await page.locator('.opts button').getByText(late.read.o.en[0], { exact: true }).click(); await page.locator('#ok').click(); await next('ok');
   await type(said('s1', 'nl'), 'ok'); await say(said('s4', 'nl')); await next('ok'); await page.getByText(en('donehead')).waitFor();
   await page.goto(home + '#share'); const [d] = await Promise.all([page.waitForEvent('download'), page.locator('#sf').click()]); assert.equal(d.suggestedFilename(), 'vocabulator-progress.txt'); assert.equal((await readFile(await d.path(), 'utf8')).split('\n').length, 10);

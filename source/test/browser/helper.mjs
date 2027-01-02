@@ -42,7 +42,7 @@ function start(made, names) {
 }
 
 /** A word among the tiles. The first word of a sentence stands there with no capital. */
-export const tile = w => new RegExp(`^${w.replace(/[$.]/g, '\\$&')}$`, 'i');
+export const tile = w => new RegExp(`^${RegExp.escape(w)}$`, 'i');
 /** A log of answers. Each is [item, result, reason]. */
 export const answers = (...list) => list.reduce((log, [item, res, why = 'exact'], i) => C.append(log, '0a1b2c3d', C.answered({ item: `${COURSE}/${item}/1`, res, why }), Date.now() - 36e5 + i * 1000).log, []);
 

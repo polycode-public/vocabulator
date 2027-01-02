@@ -16,7 +16,7 @@ import { make as counter } from '../../signal/handler.mjs';
 import { isReportId, memory as queue, REASONS } from '../../signal/reports.mjs';
 
 /** A word among the tiles. The first word of a sentence stands there with no capital. */
-const tile = w => new RegExp(`^${w.replace(/[$.]/g, '\\$&')}$`, 'i');
+const tile = w => new RegExp(`^${RegExp.escape(w)}$`, 'i');
 
 const dist = new URL('../../dist/', import.meta.url), en = make('en'), market = lists.find(l => l.id === 'market'), TYPED = 'mijn buurvrouw Ana7 zegt ja';
 let browser;

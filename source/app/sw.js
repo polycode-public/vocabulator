@@ -40,5 +40,7 @@ addEventListener('fetch', event => {
   if (request.method !== 'GET' || !url.href.startsWith(scope)) return;
   const path = url.href.slice(scope.length).replace(/[?#].*/s, '') || 'index.html';
   if (Object.hasOwn(FILES, path)) event.respondWith(caches.open(CACHE).then(cache => cache.match(at(path))).then(file => file ?? fetch(request)));
+  // The speech model has its own store, and two of its files are programs, which a page can only import from an address.
+  else if (path.startsWith('large/speech/')) event.respondWith(caches.open('vocabulator-speech').then(cache => cache.match(at(path))).then(file => file ? new Response(file.body, { headers: { 'content-type': /\.m?js$/.test(path) ? 'text/javascript' : 'application/octet-stream' } }) : fetch(request)));
   else if (request.mode === 'navigate') event.respondWith(fetch(request).catch(async () => await (await caches.open(CACHE)).match(at('404.html')) ?? Response.error()));
 });

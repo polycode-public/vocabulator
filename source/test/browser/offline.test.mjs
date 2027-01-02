@@ -19,7 +19,7 @@ import { memory } from '../../signal/counts.mjs';
 import { make as counter } from '../../signal/handler.mjs';
 
 /** A word among the tiles. The first word of a sentence stands there with no capital. */
-const tile = w => new RegExp(`^${w.replace(/[$.]/g, '\\$&')}$`, 'i');
+const tile = w => new RegExp(`^${RegExp.escape(w)}$`, 'i');
 
 const dist = fileURLToPath(new URL('../../dist', import.meta.url)), en = make('en'), A = 'a'.repeat(40), B = 'b'.repeat(40);
 const market = lists.find(l => l.id === 'market'), said = (s, g) => canonical(market.sents.find(x => x.id === s).t[g]);

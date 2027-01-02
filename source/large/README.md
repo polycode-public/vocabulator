@@ -77,6 +77,19 @@ The first one is as good as Whisper small and has the size of base. Nobody offer
 
 ONNX Runtime Web needs WebAssembly SIMD, which Safari has from 16.4. For Safari below 26, Transformers.js itself chooses this same form of the runtime. Chrome 97, Firefox 102 and Safari 16 know `'wasm-unsafe-eval'`. The trial ran in the newest engines. Nobody has tried Safari 16.4 or a real telephone yet, and a telephone with little memory can close the page.
 
+### What the browsers do themselves
+
+Read on 2 January 2027. "Not stated" means that no page that was read settles it. The app uses the recogniser of the browser where there is one, and the model where there is none on the device.
+
+| | Chrome | Edge | Firefox | Safari |
+|---|---|---|---|---|
+| Has `SpeechRecognition` | [From 25, in part](https://caniuse.com/speech-recognition) | [No](https://caniuse.com/speech-recognition). A form of it is [behind a flag](https://learn.microsoft.com/en-us/microsoft-edge/web-platform/speech-recognition-api) | [Planned from 161, on a desktop](https://groups.google.com/a/mozilla.org/g/dev-platform/c/6f4l8P9hO6o) | [From 14.1, in part](https://caniuse.com/speech-recognition) |
+| Listens on the device | [From 139](https://caniuse.com/mdn-api_speechrecognition_processlocally), on a desktop [and not on Android](https://groups.google.com/a/chromium.org/g/blink-dev/c/P8P-x7AnC6I) | From 150 in Canary and Dev, behind that flag | Yes, and in no other way | Not stated |
+| Dutch on the device | Not stated | No. It has six other languages | Not stated | Not stated |
+| Who gets the sound otherwise | Not stated | Not stated | Nobody | Not stated |
+
+By [MDN](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition/processLocally), a browser can choose to send the sound away unless the page asks for the device alone. So the app says that the browser can send the voice to the company that makes it, and asks for a consent first.
+
 ### Try it again
 
 The folder has `x.wav` (one channel, 16,000 samples a second, 16 bits) and `x.txt` for each sentence.

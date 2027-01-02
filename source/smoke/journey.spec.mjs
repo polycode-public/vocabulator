@@ -4,7 +4,7 @@ import { filesIn } from '../publish/store.mjs';
 import { checkPage, expect, LOCAL, PROTOTYPE, SITE_DIR, test } from './site.mjs';
 
 /** A word among the tiles. The first word of a sentence stands there with no capital. */
-const tile = w => new RegExp(`^${w.replace(/[$.]/g, '\\$&')}$`, 'i');
+const tile = w => new RegExp(`^${RegExp.escape(w)}$`, 'i');
 
 async function answer(page, { heard, passage } = { heard: HEARD, passage: PASSAGE }) {
   const main = page.locator('#main'), title = await main.getByRole('heading', { level: 2 }).first().innerText();

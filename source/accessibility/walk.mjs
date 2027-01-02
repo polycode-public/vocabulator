@@ -8,7 +8,7 @@ import { MODES } from '../build/records.mjs';
 import { answers, COURSE, dist, lists, view } from '../test/browser/helper.mjs';
 
 /** A word among the tiles. The first word of a sentence stands there with no capital. */
-const tile = w => new RegExp(`^${w.replace(/[$.]/g, '\\$&')}$`, 'i');
+const tile = w => new RegExp(`^${RegExp.escape(w)}$`, 'i');
 
 const app = readFileSync(new URL('../app/app.js', import.meta.url), 'utf8');
 /** The pages of the app, as app.js names them. A lesson has a walk of its own. */

@@ -25,6 +25,6 @@ test('each page names its language, leads to the other three, and a translation 
 });
 test('the privacy page names the buttons and the pages of the app as the app does, in each language', () => {
   for (const l of UI) { const t = make(l), text = main(read(fileOf('privacy', l))).split(/<[^>]*>/).join('');
-    for (const k of ['erase', 'removeall', 'settings', 'storage']) assert.ok(text.includes(t(k)), `${l} ${k}: ${t(k)}`);
+    for (const k of ['erase', 'removeall', 'settings', 'storage', 'rec']) assert.ok(text.includes(t(k)), `${l} ${k}: ${t(k)}`);
     for (const k of ['ct_t', 'dlall']) { const name = t(k, { s: '' }).split(/\s?[:(]/)[0].trim(); assert.ok(text.includes(name), `${l} ${k}: ${name}`); } }
 });
