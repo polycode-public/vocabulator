@@ -20,10 +20,13 @@ export const ENGINES = ['chromium', 'firefox', 'webkit'].map(name => [name, exis
 /** Starts the site and the engines for one test file. */
 export const site = (...names) => start(() => fileURLToPath(dist), names);
 /** The same with the drafts of lists.json in it, in a folder that goes after the tests. */
-export function fullSite(...names) {
+export const fullSite = (...names) => madeSite(() => [], names);
+/** A site with the lists of a data folder too. `data` makes the folder. */
+export const bigSite = (data, ...names) => madeSite(() => ['--data', data()], names);
+function madeSite(more, names) {
   const folder = mkdtempSync(join(tmpdir(), 'full-'));
   after(() => rmSync(folder, { recursive: true, force: true }));
-  return start(() => { execFileSync(process.execPath, [fileURLToPath(new URL('../../build/site.mjs', import.meta.url)), '--drafts', '--out', folder]); return folder; }, names);
+  return start(() => { execFileSync(process.execPath, [fileURLToPath(new URL('../../build/site.mjs', import.meta.url)), '--drafts', ...more(), '--out', folder]); return folder; }, names);
 }
 function start(made, names) {
   const s = { url: '', folder: '', browsers: {} };
@@ -38,6 +41,8 @@ function start(made, names) {
   return s;
 }
 
+/** A word among the tiles. The first word of a sentence stands there with no capital. */
+export const tile = w => new RegExp(`^${w.replace(/[$.]/g, '\\$&')}$`, 'i');
 /** A log of answers. Each is [item, result, reason]. */
 export const answers = (...list) => list.reduce((log, [item, res, why = 'exact'], i) => C.append(log, '0a1b2c3d', C.answered({ item: `${COURSE}/${item}/1`, res, why }), Date.now() - 36e5 + i * 1000).log, []);
 

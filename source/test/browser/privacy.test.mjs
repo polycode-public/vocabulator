@@ -15,6 +15,9 @@ import { memory } from '../../signal/counts.mjs';
 import { make as counter } from '../../signal/handler.mjs';
 import { isReportId, memory as queue, REASONS } from '../../signal/reports.mjs';
 
+/** A word among the tiles. The first word of a sentence stands there with no capital. */
+const tile = w => new RegExp(`^${w.replace(/[$.]/g, '\\$&')}$`, 'i');
+
 const dist = new URL('../../dist/', import.meta.url), en = make('en'), market = lists.find(l => l.id === 'market'), TYPED = 'mijn buurvrouw Ana7 zegt ja';
 let browser;
 before(async () => { browser = await chromium.launch(); });
@@ -96,7 +99,7 @@ async function lesson(page) {
     const title = await page.locator('.lesson h2').first().innerText(), prompt = await page.locator('.say').count() ? await page.locator('.say').first().innerText() : '', s = market.sents.find(x => [x.t.en, x.t.nl].some(y => canonical(y) === prompt));
     let mark = 'ok';
     if (title === en('q_passage')) await page.locator('.opts button').getByText(market.read.o.en[0], { exact: true }).click();
-    else if (title === en('q_build', { t: 'Dutch' })) for (const w of canonical(s.t.nl).replace(/[.,!?]/g, '').split(' ')) await page.locator('#pool button').getByText(w, { exact: true }).first().click();
+    else if (title === en('q_build', { t: 'Dutch' })) for (const w of canonical(s.t.nl).replace(/[.,!?]/g, '').split(' ')) await page.locator('#pool button').getByText(tile(w)).first().click();
     else if (title === en('q_speak')) { await page.locator('#self').click(); await page.locator('#y').click(); }
     else if (!wrong && title === en('q_write', { t: 'Dutch' })) { wrong = true; mark = 'no'; await page.locator('#ans').fill(TYPED); }
     else await page.locator('#ans').fill(canonical(canonical(s.t.en) === prompt ? s.t.nl : s.t.en));

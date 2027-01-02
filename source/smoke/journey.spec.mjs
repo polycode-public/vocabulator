@@ -3,6 +3,9 @@ import { HEARD, HELLO, PASSAGE, WRITTEN } from './answers.mjs';
 import { filesIn } from '../publish/store.mjs';
 import { checkPage, expect, LOCAL, PROTOTYPE, SITE_DIR, test } from './site.mjs';
 
+/** A word among the tiles. The first word of a sentence stands there with no capital. */
+const tile = w => new RegExp(`^${w.replace(/[$.]/g, '\\$&')}$`, 'i');
+
 async function answer(page, { heard, passage } = { heard: HEARD, passage: PASSAGE }) {
   const main = page.locator('#main'), title = await main.getByRole('heading', { level: 2 }).first().innerText();
   const button = name => main.getByRole('button', { name, exact: true });
@@ -18,7 +21,7 @@ async function answer(page, { heard, passage } = { heard: HEARD, passage: PASSAG
       await expect(main.locator('.say').last()).toHaveText(right);
       return button('I said it right').click();
     }
-    if (title === 'Put the Dutch words in order') for (const word of right.replace(/[?.,!]/g, '').split(' ')) await main.locator('#pool').getByRole('button', { name: word, exact: true }).first().click();
+    if (title === 'Put the Dutch words in order') for (const word of right.replace(/[?.,!]/g, '').split(' ')) await main.locator('#pool').getByRole('button', { name: tile(word) }).first().click();
     else await main.getByRole('textbox').fill(right);
   }
   await button('Check').click();

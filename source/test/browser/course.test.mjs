@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { make, UI } from '../../app/strings.js';
 import * as C from '../../app/core.js';
-import { answers, COURSE, device, en, ENGINES, layoutFaults, lists, site, view } from './helper.mjs';
+import { answers, COURSE, device, en, ENGINES, layoutFaults, lists, site, view, tile } from './helper.mjs';
 
 const full = site(...ENGINES.map(([n]) => n));
 const catalogue = () => JSON.parse(readFileSync(join(full.folder, 'catalogue.json'), 'utf8')), course = () => catalogue().hasPart.filter(p => p.isPartOf), title = (p, g = 'en-GB') => (p.name.find(n => n['@language'] === g) ?? p.name[0])['@value'];
@@ -27,7 +27,7 @@ async function answer(page, by) {
     const right = by[await page.locator('.say').first().innerText()];
     assert.ok(right, await page.locator('.say').first().innerText());
     if (await page.locator('#self').count()) { await page.locator('#self').click(); await page.locator('#y').click(); }
-    else if (await page.locator('#pool').count()) for (const w of right.replace(/[¿?¡!.,]/g, '').split(/\s+/)) await page.locator('#pool').getByRole('button', { name: w, exact: true }).first().click();
+    else if (await page.locator('#pool').count()) for (const w of right.replace(/[¿?¡!.,]/g, '').split(/\s+/)) await page.locator('#pool').getByRole('button', { name: tile(w) }).first().click();
     else await page.locator('#ans').fill(right);
   }
   if (await page.locator('#ok').count()) await page.locator('#ok').click();
@@ -156,11 +156,11 @@ test('the code, the link and the file carry progress in lists of both kinds', as
 test('the words page filters by each topic of the course, and the credits name the source of its words', async t => {
   const { page } = await device(t, full);
   await view(page, 'words');
-  await page.waitForFunction(n => document.querySelectorAll('#wl section').length === n, catalogue().hasPart.length);
-  assert.match(await page.locator('#wl h2').first().innerText(), /^Hello/, 'the course goes before the short lists');
+  await page.waitForFunction(n => document.querySelectorAll('#wl .wl').length === n, catalogue().hasPart.length);
+  assert.match(await page.locator('#wl summary b').first().innerText(), /^Hello/, 'the course goes before the short lists');
   await page.locator('#tp').selectOption('travel');
   const want = catalogue().hasPart.filter(p => p.keywords[0] === 'travel').map(p => title(p));
-  await page.waitForFunction(n => document.querySelectorAll('#wl section').length === n, want.length);
+  await page.waitForFunction(n => document.querySelectorAll('#wl .wl').length === n, want.length);
   for (const w of want) assert.ok((await page.locator('#wl').innerText()).includes(w), w);
   await view(page, 'more');
   const text = await page.locator('#cred').innerText();
@@ -173,7 +173,7 @@ test('a topic that is chosen while the first words still come stays chosen', asy
   await view(page, 'words');
   await page.locator('#tp').selectOption('travel');
   await page.waitForTimeout(1500);
-  assert.equal(await page.locator('#wl section').count(), 2);
+  assert.equal(await page.locator('#wl .wl').count(), 2);
   assert.equal(await page.locator('#tp').inputValue(), 'travel');
 });
 

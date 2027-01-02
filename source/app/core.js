@@ -4,12 +4,15 @@ import { FSRS6Algorithm, FSRS6_DEFAULT_WEIGHTS, FSRS6_MODEL_BOUNDS, Rating } fro
 /* ---------- accepted-answer patterns ----------
    [a|b]  one of these, the first is the one shown to the learner ([please|] makes it optional but shown)
    {a}    optional, left out of the shown answer                                             */
-export function expand(p) {
-  const m = p.match(/\[([^\][{}]*)\]|\{([^\][{}]*)\}/);
-  if (!m) return [p.replace(/\s+/g, ' ').trim()];
-  const opts = m[1] !== undefined ? m[1].split('|') : ['', ...m[2].split('|')];
-  return opts.flatMap(o => expand(p.slice(0, m.index) + o + p.slice(m.index + m[0].length)));
+const GROUP = /\[([^\][{}]*)\]|\{([^\][{}]*)\}/, tight = s => s.replace(/\s+/g, ' ').trim(), expanded = new Map();
+function forms(p) {
+  const parts = p.split(new RegExp(GROUP, 'g')); if (parts.length === 1) return [tight(p)]; // [text, one of these, may, text, …]
+  if (parts.some((x, i) => i % 3 === 0 && /[\][{}]/.test(x))) { const m = p.match(GROUP); return (m[1] !== undefined ? m[1].split('|') : ['', ...m[2].split('|')]).flatMap(o => forms(p.slice(0, m.index) + o + p.slice(m.index + m[0].length))); } // a group in a group
+  let out = [parts[0]]; for (let i = 1; i < parts.length; i += 3) { const ways = parts[i] !== undefined ? parts[i].split('|') : ['', ...parts[i + 1].split('|')]; out = out.flatMap(x => ways.map(w => x + w + parts[i + 2])); }
+  return out.map(tight);
 }
+/** All the forms of a pattern, in the order of its parts. A check asks for the same pattern many times, so the forms are kept. */
+export function expand(p) { let out = expanded.get(p); if (!out) { if (expanded.size > 20000) expanded.clear(); expanded.set(p, out = forms(p)); } return [...out]; }
 export const canonical = patterns => expand(patterns[0])[0];
 
 /* ---------- normalising ---------- */
@@ -49,11 +52,15 @@ const same = ([a, b]) => !!a && !!b && a.k === b.k && !a.slip, shown = pairs => 
              negation, numbers, question words and persons are not. */
 /* The words of a language are data, in languages/<tag>.json. learnLanguage takes the parsed file, so this file needs no fetch.
    small: words left out when meaning is compared. hard: words that always count. real: words that are one slip away from a number.
+   needed: small words that count when they alone stand between a word of "after" and the end of a clause, because there they say what is: "you are here".
+   capital: words that have a capital in each place.
    numbers.names and numbers.ordinals: a word stands at its number, from 0 and from 1. "-" is a hyphen or a space, "|" parts two spellings
      of one form, and "/" parts forms that differ in grammar. times: the multiples. alone: those that need no count before them.
      one: an article that can also mean one. parts: halves and quarters. solid: numbers are written as one word.
    persons: subject/object/possessive for "1s", "2", "3m", "3f", "3n", "1p" and "3p". pointers: words that are a person before a word in be.
-     either: a word that is a person or a verb. idioms: two words of which the second is no person.
+     either: a word that is a person or a verb. idioms: two words of which the second is no person. fixed: whole phrases that say nothing of a person.
+   verbs: for a language that leaves the subject out, so that the verb says who. persons: whole forms, by the persons that they can have. endings and stems:
+     the regular ones, by class. after: a form that stands after one of these words is a noun, as in "el trabajo".
    contractions: whole words, endings, and the words that an ending has to follow. twin: a whole word that is another word too. */
 const languages = {}, codeOf = tag => tag.split('-')[0];
 export function learnLanguage(data) { const code = codeOf(data.tag); if (languages[code] && languages[code].tag !== data.tag) throw Error(`two languages for ${code}`); languages[code] = data; for (const f of [true, false]) delete lexicons[code + f]; }
@@ -64,10 +71,13 @@ function lexicon(lang, flat) {                     // flat: with the accents tak
     const put = (map, s, n) => s.split('/').forEach((forms, i) => forms.split('|').forEach(w => { w = f(w).replace(/-/g, ' '); if (!one.has(w)) map.set(w, { n, form: "'".repeat(i) }); }));
     wordsOf(L.names).forEach((s, n) => put(names, s, n)); for (const [n, s] of Object.entries(L.more || {})) put(names, s, +n); wordsOf(L.ordinals).forEach((s, i) => put(ordinals, s, i + 1));
     const persons = new Map(); for (const [who, s] of Object.entries(D.persons || {})) s.split('/').forEach((ws, role) => wordsOf(ws).forEach(w => { const p = persons.get(w) || { who: [], roles: [] }; persons.set(w, { who: [...new Set([...p.who, who])], roles: [...p.roles, who + role] }); }));
-    return { solid: L.solid, idioms: (D.idioms || []).map(p => p.split(' ')), whole: C.whole || {}, twin: set(C.twin), endings: Object.entries(C.endings || {}).map(([e, w]) => [e, w, C.after?.[e] && new Set(wordsOf(C.after[e]))]), real: set(D.real), names, ordinals, one, persons, times: new Map(Object.entries(L.times || {}).map(([w, n]) => [f(w), n])), alone: set(L.alone), article: set(L.article), and: set(L.and), parts: set(L.parts), suffix: set(L.suffix), small: set(D.small), hard: set(D.hard), be: set(D.be), either: set(D.either),
+    const V = D.verbs, verbs = new Map(), form = (who, w) => { const old = verbs.get(w) || []; verbs.set(w, [...new Set([...old, ...who.split(' ')])]); };
+    for (const [who, s] of Object.entries(V?.persons || {})) wordsOf(s).forEach(w => form(who, strip(w))); for (const [c, by] of Object.entries(V?.endings || {})) for (const [who, ends] of Object.entries(by)) for (const end of wordsOf(ends)) for (const stem of wordsOf(V.stems[c])) form(who, strip(stem + end));
+    return { needed: set(D.needed?.words), link: set(D.needed?.after), capital: set(D.capital), verbs, nounAfter: set(V?.after), fixed: (D.fixed || []).map(p => p.split(' ')).sort((a, b) => b.length - a.length), solid: L.solid, idioms: (D.idioms || []).map(p => p.split(' ')), whole: C.whole || {}, twin: set(C.twin), endings: Object.entries(C.endings || {}).map(([e, w]) => [e, w, C.after?.[e] && new Set(wordsOf(C.after[e]))]), real: set(D.real), names, ordinals, one, persons, times: new Map(Object.entries(L.times || {}).map(([w, n]) => [f(w), n])), alone: set(L.alone), article: set(L.article), and: set(L.and), parts: set(L.parts), suffix: set(L.suffix), small: set(D.small), hard: set(D.hard), be: set(D.be), either: set(D.either),
       pointers: new Map(Object.entries(D.pointers || {}).flatMap(([who, s]) => wordsOf(s).map(w => [w, who]))) }; })();
 }
-const phrase = (map, ws, i) => { for (let n = Math.min(4, ws.length - i); n > 0; n--) { const v = map.get(ws.slice(i, i + n).join(' ').replace(/-/g, ' ')); if (v) return { ...v, len: n }; } return null; };
+const begins = new WeakMap(), firstWords = map => { let s = begins.get(map); if (!s) begins.set(map, s = new Set([...map.keys()].map(k => k.split(' ')[0]))); return s; }; // most words begin no number
+const phrase = (map, ws, i) => { if (i >= ws.length || !firstWords(map).has(ws[i].split(/[ -]/)[0])) return null; for (let n = Math.min(4, ws.length - i); n > 0; n--) { const v = map.get(ws.slice(i, i + n).join(' ').replace(/-/g, ' ')); if (v) return { ...v, len: n }; } return null; };
 function solid(w, X) {                             // "tweehonderdvijftig" → twee, honderd, vijftig
   if (X.names.has(w) || X.times.has(w) || X.one.has(w)) return [w];
   for (const t of X.times.keys()) { const i = w.indexOf(t); if (i < 0) continue; const l = i ? solid(w.slice(0, i), X) : [], rest = w.slice(i + t.length); if (!l) continue;
@@ -107,26 +117,36 @@ const long = (w, X) => { if (Object.hasOwn(X.whole, w)) return X.whole[w]; for (
    accepted answer has it. */
 const loose = (text, lang, model) => { const X = lexicon(lang, false), ws = split(text).map(strip), left = (model === undefined ? ws : split(model).map(strip)).filter(w => X.twin.has(w)); return ws.map(w => { const i = left.indexOf(w); if (i < 0) return long(w, X); left.splice(i, 1); return w; }).join(' ').replace(/['-]/g, ' ').split(' ').filter(Boolean); };
 function meaning(ts, X, apart = new Set()) {       // the words that carry the meaning, and each person with its place among them. apart: words that a comma parts from the one before
-  const words = [], persons = []; ts.forEach((t, i) => { const next = ts[i + 1]?.k, k = t.k.replace(/^#x?/, '#').replace(/'+$/, '');
+  const words = [], persons = [], out = new Set(); ts.forEach((_, i) => { const p = X.fixed.find(p => p.every((w, j) => ts[i + j]?.k === w)); if (p && !out.has(i)) p.forEach((_, j) => out.add(i + j)); });
+  const subject = p => p.roles.some(r => r.endsWith('0')), add = p => { const last = persons.at(-1), both = X.verbs.size && last && subject(last) && subject(p) && !last.verb !== !p.verb ? last.who.filter(w => p.who.includes(w)) : []; // "yo trabajo" and "trabaja usted" have one person
+    if (both.length) persons[persons.length - 1] = { who: both, roles: both.map(w => w + 0), at: p.verb ? p.at : last.at, verb: true }; else persons.push(p); };
+  ts.forEach((t, i) => { if (out.has(i)) return; const next = ts[i + 1]?.k, k = t.k.replace(/^#x?/, '#').replace(/'+$/, '');
     if (X.pointers.has(t.k) && X.be.has(next)) persons.push({ who: [X.pointers.get(t.k)], roles: [X.pointers.get(t.k) + 0], at: words.length });
-    else if (X.persons.has(t.k)) { if (!X.idioms.some(([a, b]) => b === t.k && i && (ts[i - 1].k === a || (!apart.has(b) && dist(ts[i - 1].k, a) <= 1)))) persons.push({ ...X.persons.get(t.k), at: words.length, either: X.either.has(t.k) }); }
-    else if (!X.small.has(t.k)) words.push({ k, hard: k[0] === '#' || X.hard.has(k) || X.parts.has(k) || /\d/.test(k) }); });
+    else if (X.persons.has(t.k)) { if (!X.idioms.some(([a, b]) => b === t.k && i && (ts[i - 1].k === a || (!apart.has(b) && dist(ts[i - 1].k, a) <= 1)))) add({ ...X.persons.get(t.k), at: words.length, either: X.either.has(t.k) }); }
+    else { const who = X.verbs.get(t.k); if (who && !X.nounAfter.has(ts[i - 1]?.k)) add({ who, roles: who.map(w => w + 0), at: words.length, verb: true });
+      if (!X.small.has(t.k)) words.push({ k, hard: k[0] === '#' || X.hard.has(k) || X.parts.has(k) || /\d/.test(k) }); } });
   return { words, persons }; }
 // An article can stand for "one" before the same word, and the other way round.
 function article(ts, want, X) { const is = k => X.article.has(k) || X.one.has(k), before = (list, test) => new Set(list.flatMap((t, i) => test(t.k) && list[i + 1] ? [list[i + 1].k] : []));
   const ones = before(want, k => k === '#1'), arts = before(want, is); return ts.filter((t, i) => { const n = ts[i + 1]?.k; return !(t.k === '#1' && arts.has(n) && !ones.has(n)); }).map((t, i, l) => is(t.k) && ones.has(l[i + 1]?.k) ? { ...t, k: '#1' } : t); }
 /* A person left out is forgiven, and so is "my" for "the" beside "I". Any other difference says something about someone else.
    Someone who fills another place in the sentence is another person too: "you gave a book" for "he gave you a book". */
-function samePersons(g, e, inOrder) { const meet = (a, b) => a.some(x => b.includes(x)); if (g.length === e.length && g.every((x, i) => meet(x.who, e[i].who))) return true;
-  const own = x => x.either || x.who.includes('3n') || (x.roles.some(r => r.endsWith('2')) && e.some(y => meet(x.who, y.who)));
+function samePersons(g, e, inOrder, free) { const meet = (a, b) => a.some(x => b.includes(x)); if (g.length === e.length && g.every((x, i) => meet(x.who, e[i].who))) return true;
+  // Where the verb says who, a pronoun beside a verb that is not in the data is forgiven, unless another word says who it is.
+  const subjects = free ? e.filter(y => y.roles.some(r => r.endsWith('0'))) : [], own = x => (free && !x.verb && x.roles.some(r => r.endsWith('0')) && (!subjects.length || subjects.some(y => meet(x.who, y.who)))) || x.either || x.who.includes('3n') || (x.roles.some(r => r.endsWith('2')) && e.some(y => meet(x.who, y.who)));
   const walk = (i, j, extra, missed) => { if (extra && missed) return false; if (i === g.length) return !extra || e.slice(j).every(y => y.either);
     for (let k = j; k < e.length; k++) if (meet(g[i].roles, e[k].roles) && (!inOrder || g[i].at === e[k].at) && walk(i + 1, k + 1, extra, missed || e.slice(j, k).some(y => !y.either))) return true;
     return own(g[i]) && walk(i + 1, j, true, missed); };
   return walk(0, 0, false, false); }
 
+/* "You are here" says where, and "you are" says nothing. So in a clause that ends in a form of "be" and small words alone, the last small word counts.
+   "This", "that" and "it" stand for one another, and "here" and "there" do not. */
+function needs(x, lang, X) { return x.split(/[,.;:!?…]/).flatMap(c => { const ks = tokens(loose(c, lang), lang, true).map(t => t.k), b = ks.findLastIndex(k => X.link.has(k)), tail = ks.slice(b + 1).filter(k => !X.article.has(k)); return b >= 0 && tail.length && X.needed.has(tail.at(-1)) && tail.every(k => X.small.has(k) || X.persons.has(k) || X.pointers.has(k)) ? [tail.at(-1)] : []; }); }
+const has = (ks, n, X) => ks.some(k => k === n || (n.length > 3 && k.length > 3 && !X.small.has(k) && dist(k, n) <= 1)) || (X.pointers.has(n) && ks.some(k => X.pointers.has(k) || X.persons.get(k)?.who.includes('3n')));
+
 // Do the two say the same but for the hard words? One plain word may stand where a hard one is missing: "with" for "without".
-function restFits(g, e, slip) { const left = [...g.words]; let shared = 0; const lost = e.words.filter(w => { const i = left.findIndex(v => slip(v, w)); if (i >= 0) { left.splice(i, 1); if (!w.hard) shared++; } return i < 0; }), plain = left.filter(w => !w.hard).length;
-  return lost.every(w => w.hard) && (!plain || (shared > 0 && plain <= lost.length)) && samePersons(g.persons, e.persons, false); }
+function restFits(g, e, slip, free) { const left = [...g.words]; let shared = 0; const lost = e.words.filter(w => { const i = left.findIndex(v => slip(v, w)); if (i >= 0) { left.splice(i, 1); if (!w.hard) shared++; } return i < 0; }), plain = left.filter(w => !w.hard).length;
+  return lost.every(w => w.hard) && (!plain || (shared > 0 && plain <= lost.length)) && samePersons(g.persons, e.persons, false, free); }
 
 export function mark(answer, patterns, { side, lang, words = [] }) {
   const X = lexicon(lang, false), F = lexicon(lang, true), hard = t => hardKey(t.k) || X.hard.has(side === 'h' ? strip(t.k) : t.k) || X.parts.has(t.k);
@@ -145,12 +165,12 @@ export function mark(answer, patterns, { side, lang, words = [] }) {
   if (side === 'h') {
     const slip = (a, b) => a.k === b.k || (!a.hard && !b.hard && dist(a.k, b.k) <= (b.k.length >= 7 ? 2 : b.k.length >= 4 ? 1 : 0)), apart = new Set(F.idioms.map(p => p[1]).filter(b => new RegExp(`[,.;:!?]\\s*${b}(?!\\p{L})`, 'iu').test(answer))); let fits = false; // "thanks you" is a slip of "thank you", and "thanks, you" is not
     for (const x of all) {
-      const wrote = loose(answer, lang, x), e = tokens(loose(x, lang), lang, true), E = meaning(e, F), who = e.map(t => t.k).filter(k => k.length >= 4 && F.persons.has(k)), typed = wrote.map(w => w.length < 3 || known.has(w) ? w : who.find(p => dist(w, p) <= 1) || w); // "yors" is "yours"
+      const wrote = loose(answer, lang, x), e = tokens(loose(x, lang), lang, true), E = meaning(e, F), need = needs(x, lang, F), who = e.map(t => t.k).filter(k => k.length >= 4 && F.persons.has(k)), typed = wrote.map(w => w.length < 3 || known.has(w) ? w : who.find(p => dist(w, p) <= 1) || w); // "yors" is "yours"
       for (const t of [tokens(typed, lang, true), mend(typed, e, lang, known)]) { if (!t) continue; const a = article(t, e, F), G = meaning(a, F, apart), left = [...G.words];
         const every = E.words.every(w => { const i = left.findIndex(v => slip(v, w)); return i >= 0 && left.splice(i, 1); });
         const inOrder = G.words.length === E.words.length && G.words.every((w, i) => slip(w, E.words[i]));
-        if (every && !left.length && (E.words.length || equal(a, e)) && samePersons(G.persons, E.persons, inOrder)) return { ...out('ok', 'meaning'), best: x };
-        fits ||= restFits(G, E, slip); }
+        if (every && !left.length && need.every(n => has(a.map(t => t.k), n, F)) && (E.words.length || equal(a, e)) && samePersons(G.persons, E.persons, inOrder, F.verbs.size > 0)) return { ...out('ok', 'meaning'), best: x };
+        fits ||= restFits(G, E, slip, F.verbs.size > 0); }
     }
     // "firm" is for whoever may turn a no into a yes: a number, a negation or a question word differs, whatever the reason that the learner reads.
     const firm = off.some(([a, b]) => !(a && b && a.k === b.k) && ((a && hard(a)) || (b && hard(b)))); return { ...out('no', firm && fits ? 'sense' : 'meaning'), firm };
@@ -174,6 +194,19 @@ export function mark(answer, patterns, { side, lang, words = [] }) {
   }
   return out('no', 'word');
 }
+
+/** Is a quoted text in the language to learn? A note is written in the home language and quotes both. The words of the list and the small words of the two
+    languages say it, and a quote that neither knows is taken for the language to learn, because that is what a note is about. */
+export function isTarget(q, { target, home, targetWords, homeWords }) { const own = (lang, ws) => { const X = lexicon(lang, true), all = new Set(ws.flatMap(w => norm(w).split(' ')).map(strip)); return w => [X.small, X.hard, X.persons, X.pointers, X.verbs, X.names, X.one].some(s => s.has(w)) || all.has(w) || (w.length > 4 && [...all].some(a => a.length > 4 && a.slice(0, Math.max(4, w.length - 2)) === w.slice(0, Math.max(4, w.length - 2)))); };
+  const ws = norm(q).split(/[\s'-]+/).filter(Boolean).map(strip), count = f => ws.filter(f).length; return count(own(target, targetWords)) >= count(own(home, homeWords)); }
+
+/* ---------- the tiles of a word order step ---------- */
+const bare = s => s.replace(/[¿?¡!.,]/g, '').split(/\s+/).filter(Boolean), pieces = s => s.split(/(?<=[.?!])\s+/).map(bare).filter(p => p.length), isBig = w => /^\P{L}*\p{Lu}/u.test(w);
+/** The words of a sentence and two words of other sentences. A capital would say which word comes first, so a word loses it, unless it has one in the middle
+    of a sentence too, or the question has the same name. "texts" are sentences in the language of the tiles. */
+export function tilesOf(best, texts, prompt, lang) { const X = lexicon(lang, true), all = [best, ...texts].map(pieces), inside = new Set(all.flat().flatMap(ws => ws.slice(1))), asked = new Set(bare(prompt)), plain = w => strip(w.toLowerCase());
+  const name = w => X.capital.has(plain(w).split(/['’]/)[0]) || (inside.has(w) ? !inside.has(w.toLowerCase()) : asked.has(w) && !inside.has(w.toLowerCase()) && ![X.small, X.hard, X.persons, X.pointers, X.verbs].some(s => s.has(plain(w)))), show = ps => ps.flatMap(ws => ws.map((w, i) => i || !isBig(w) || name(w) ? w : w.replace(/\p{Lu}/u, c => c.toLowerCase())));
+  const base = show(all[0]), noise = [...new Set(all.slice(1).flatMap(show))].filter(w => !base.some(b => b.toLowerCase() === w.toLowerCase())).slice(1, 3); return { base, noise }; }
 
 /* ---------- progress log: xAPI statements (IEEE 9274.1.1) ----------
    A statement is never edited, and "voided" takes one back. Every field follows from a few small values
@@ -258,11 +291,16 @@ const stepIn = (x, day) => !x || !isStep(x) ? null : x.length === 4 ? { s: x[0],
 export function fold(log, lists) {                 // progress is always worked out from the log, in the order of time
   const days = {}, all = merge(log), gone = new Set(all.filter(e => e.verb.id === VERB.voided).map(e => e.object.id)), S = {}, items = {}; let right = 0, known = 0, total = 0;
   const stepsOf = k => listOf(lists, k.split('/')[1])?.steps || [], out = (k, i) => isOut(lists, k, i), at = k => (S[k] ??= stepsOf(k).map(() => null));
-  for (const e of all) { const day = dayOf(clockOf(e));
-    if (e.verb.id === VERB.progressed) { const k = e.object.id.slice((NS + 'list/').length), n = stepsOf(k).length, told = e.result?.extensions?.[STATE]; if (Array.isArray(told)) told.slice(0, n).forEach((x, i) => { const st = !out(k, i) && stepIn(x, day), old = S[k]?.[i]; if (st && (!old || newer(st, old))) at(k)[i] = st; }); continue; }
+  /* What a link brought can hold answers that come later as answers of their own, in a file. Where the clock of this device is behind, they stand after the link
+     in the log. So before a result from a link counts, the answers that it can hold go first, as many as it has more: then each counts one time. */
+  const early = new Set(), later = new Map(), stepKey = w => `${w.section}/${w.step}`, whereOf = new Map(), put = (w, res, day) => { const st = at(w.section); st[w.step] = nextState(st[w.step], res, day); };
+  if (all.some(e => e.verb.id === VERB.progressed)) all.forEach((e, n) => { if (e.verb.id !== VERB.answered || gone.has(e.id) || whyOf(e) === 'empty') return; const i = itemOf(e), w = whereOf.has(i) ? whereOf.get(i) : whereOf.set(i, where(i, lists)).get(i); if (w && !out(w.section, w.step)) { const k = stepKey(w); later.set(k, [...later.get(k) || [], { e, n, w }]); } });
+  const catchUp = (k, i, told, p, n) => { let missing = told.seen - (S[k]?.[i]?.seen || 0); for (const x of later.get(`${k}/${i}`) || []) { if (missing <= 0) return; const day = dayOf(clockOf(x.e)); if (x.n > n && day <= told.day && devOf(x.e) !== devOf(p) && !early.has(x.e.id)) { early.add(x.e.id); put(x.w, resOf(x.e), day); missing--; } } };
+  for (const [n, e] of all.entries()) { const day = dayOf(clockOf(e));
+    if (e.verb.id === VERB.progressed) { const k = e.object.id.slice((NS + 'list/').length), size = stepsOf(k).length, told = e.result?.extensions?.[STATE]; if (Array.isArray(told)) told.slice(0, size).forEach((x, i) => { const st = !out(k, i) && stepIn(x, day); if (st && !st.seed && (!S[k]?.[i] || newer(st, S[k][i]))) catchUp(k, i, st, e, n); const old = S[k]?.[i]; if (st && (!old || newer(st, old))) at(k)[i] = st; }); continue; }
     if (e.verb.id !== VERB.answered || gone.has(e.id)) continue;
     const res = resOf(e), item = itemOf(e), w = where(item, lists); if (w && out(w.section, w.step)) continue; if (whyOf(e) !== 'empty') { known++; if (res !== 'no') right++; } days[e.timestamp.slice(0, 10)] = (days[e.timestamp.slice(0, 10)] || 0) + 1;
-    items[item] = { last: res }; if (!w) total++; else if (whyOf(e) !== 'empty') { const st = at(w.section); st[w.step] = nextState(st[w.step], res, day); } }
+    items[item] = { last: res }; if (!w) total++; else if (whyOf(e) !== 'empty' && !early.has(e.id)) put(w, res, day); }
   const sections = {}; for (const [k, steps] of Object.entries(S)) { let mark = 0; while (steps[mark] || out(k, mark)) mark++; sections[k] = { steps, mark }; total += steps.reduce((a, x) => a + (x?.seen || 0), 0); }
   return { sections, items, days, right, known, total };
 }

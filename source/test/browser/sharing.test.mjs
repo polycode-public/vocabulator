@@ -6,7 +6,7 @@ import { devices } from 'playwright';
 import { qrcode } from '../../app/qrcode.js';
 import * as C from '../../app/core.js';
 import { PASSAGE, WRITTEN } from '../../smoke/answers.mjs';
-import { answers, COURSE, device, en, lists, site, view } from './helper.mjs';
+import { answers, COURSE, device, en, lists, site, view, tile } from './helper.mjs';
 
 const s = site('chromium', 'firefox', 'webkit'), pick = (...names) => names.find(n => s.browsers[n]);
 const profile = name => { const { defaultBrowserType: _, ...d } = devices[name]; return d; };
@@ -26,7 +26,7 @@ async function learn(page, n) {
     if (await page.locator('.opts').count()) await page.locator('.opts').getByRole('button', { name: PASSAGE, exact: true }).click();
     else { const right = WRITTEN[await page.locator('.say').first().innerText()];
       if (await page.locator('#self').count()) { await page.locator('#self').click(); await page.locator('#y').click(); }
-      else if (await page.locator('#pool').count()) for (const w of right.replace(/[?.,!]/g, '').split(' ')) await page.locator('#pool').getByRole('button', { name: w, exact: true }).first().click();
+      else if (await page.locator('#pool').count()) for (const w of right.replace(/[?.,!]/g, '').split(' ')) await page.locator('#pool').getByRole('button', { name: tile(w) }).first().click();
       else await page.locator('#ans').fill(right); }
     if (await page.locator('#ok').count()) await page.locator('#ok').click();
     await page.locator('#nx').click();

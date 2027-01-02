@@ -12,7 +12,7 @@ export const KNOWN = [
   ['p-as-heading', '#fp', 'The check number is big because people read it aloud. It is no heading.'],
   ['p-as-heading', '.nl', 'A line of the episode is big like a subtitle. It is no heading.'],
   ['hidden-content', '#main', 'The stats page hides its figures until the key is right. test/browser/accessibility.test.mjs scans them with a key.'],
-  ['hidden-content', /^details\[data-p="\d"\] > summary > \.names/, 'An open part of the course hides the line with the names of its lists, because the lists stand below it. The scan sees the line in the closed parts.'],
+  ['hidden-content', /^details\[data-p="[a-z]+"\] > summary > \.names/, 'An open part of the course hides the line with the names of its lists, because the lists stand below it. The scan sees the line in the closed parts.'],
   ['hidden-content', '#ask', 'The same page hides the question for the key after that. The scan of the other pages sees it.'],
 ];
 /** The screens of a scan: a phone of 320 pixels and a laptop, each in light and in dark. */

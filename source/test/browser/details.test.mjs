@@ -61,7 +61,7 @@ test('a new device shows words on Words, and asks for no more than one list', as
   const words = l => catalogue().hasPart.find(p => p.identifier === l).numberOfWords;
   assert.equal(await page.locator('#wl .w').count(), words('hello'));
   assert.deepEqual([...new Set(asked.filter(u => u.startsWith('packs/items-')).map(u => u.split('.')[0]))], [`packs/items-${COURSE}-hello`]);
-  await page.locator('[data-g=family]').click();
+  await page.locator('[data-w=family] summary').click();
   await page.locator('#wl .w').nth(words('hello') + words('family') - 1).waitFor();
 });
 

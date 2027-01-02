@@ -7,6 +7,9 @@ import { lists as written } from '../build/content.mjs';
 import { MODES } from '../build/records.mjs';
 import { answers, COURSE, dist, lists, view } from '../test/browser/helper.mjs';
 
+/** A word among the tiles. The first word of a sentence stands there with no capital. */
+const tile = w => new RegExp(`^${w.replace(/[$.]/g, '\\$&')}$`, 'i');
+
 const app = readFileSync(new URL('../app/app.js', import.meta.url), 'utf8');
 /** The pages of the app, as app.js names them. A lesson has a walk of its own. */
 export const VIEWS = app.match(/const views = \{([^}]+)\}/)[1].split(',').map(v => v.split(':')[0].trim()).filter(v => v !== 'lesson');
@@ -37,7 +40,7 @@ export async function answer(page, kind, want, look = async () => {}) {
   const act = page.locator('.lesson');
   if (kind === 'speak') { await act.locator('#self').click(); await look('the answer shown'); await act.locator(want === 'no' ? '#n' : '#y').click(); }
   else {
-    if (kind === 'build') for (const w of want === 'no' ? [/./] : plain(await solution(page, kind)).split(/\s+/)) await act.locator('#pool button').getByText(w, { exact: true }).first().click();
+    if (kind === 'build') for (const w of want === 'no' ? [/./] : plain(await solution(page, kind)).split(/\s+/).map(tile)) await act.locator('#pool button').getByText(w).first().click();
     else if (kind === 'passage') { const right = written.map(l => l.read.o.en[0]), all = await act.locator('.opts button').allInnerTexts(); await act.locator('.opts button').nth(all.findIndex(x => right.includes(x) === (want === 'ok'))).click(); }
     else { const x = await solution(page, kind); await act.locator('#ans').fill({ ok: x, near: spoiled(x), no: 'x' }[want]); }
     await look('answered');

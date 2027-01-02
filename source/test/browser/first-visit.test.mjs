@@ -7,6 +7,9 @@ import { make as language, UI } from '../../app/strings.js';
 import { HELLO, PASSAGE, WRITTEN } from '../../smoke/answers.mjs';
 import { serve } from '../../smoke/server.mjs';
 
+/** A word among the tiles. The first word of a sentence stands there with no capital. */
+const tile = w => new RegExp(`^${w.replace(/[$.]/g, '\\$&')}$`, 'i');
+
 const dist = new URL('../../dist', import.meta.url).pathname, en = language('en'), ANSWER = 'my own words 4711';
 const form = readFileSync(new URL('../../../.github/ISSUE_TEMPLATE/app-problem.yml', import.meta.url), 'utf8'), fields = [...form.matchAll(/^ {4}id: (\w+)$/gm)].map(m => m[1]);
 let server, browser;
@@ -37,7 +40,7 @@ async function answer(page, wrong = false) {
   else {
     const right = WRITTEN[await page.locator('.say').innerText()];
     if (title === en('q_speak')) { await button(page, en('reveal')).click(); return button(page, wrong ? en('missedit') : en('gotit')).click(); }
-    if (title === en('q_build', { t: en('nl') })) for (const word of (wrong ? 'kost' : right).replace(/[?.,!]/g, '').split(' ')) await page.locator('#pool').getByRole('button', { name: word, exact: true }).first().click();
+    if (title === en('q_build', { t: en('nl') })) for (const word of (wrong ? 'kost' : right).replace(/[?.,!]/g, '').split(' ')) await page.locator('#pool').getByRole('button', { name: tile(word) }).first().click();
     else await page.locator('#ans').fill(wrong ? ANSWER : right);
   }
   await button(page, en('check')).click();

@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import * as C from '../../app/core.js';
-import { COURSE, device, en, fullSite, lists, site } from './helper.mjs';
+import { COURSE, device, en, fullSite, lists, site, tile } from './helper.mjs';
 
 const now = site(), full = fullSite();
 /** Opens a lesson with these steps alone, such as ['s3', 'build'], at the step `i`. */
@@ -20,16 +20,16 @@ async function lesson(t, s, list, q, { home = 'en', target = 'nl', i = 0, ...mor
 
 test('the words to put in order have no empty one, also where a space stands before the question mark', async t => {
   const page = await lesson(t, now, 'market', [['s3', 'build']], { target: 'fr' }), tiles = await page.locator('#pool button').allInnerTexts();
-  assert.ok(tiles.includes('Avez-vous'), tiles.join('|'));
+  assert.ok(tiles.includes('avez-vous'), tiles.join('|'));
   assert.deepEqual(tiles.filter(w => !w.trim()), []);
-  for (const w of ['Avez-vous', 'un', 'sac']) await page.locator('#pool').getByRole('button', { name: w, exact: true }).click();
+  for (const w of ['Avez-vous', 'un', 'sac']) await page.locator('#pool').getByRole('button', { name: tile(w) }).click();
   await page.locator('#ok').click();
   await page.locator('.fb.ok h2').getByText(en('r_ok'), { exact: true }).waitFor();
 });
 
 test('the words to put in order never stand in the order of the sentence, at any place in a lesson', async t => {
   // Each of these two stood in order at some of the eight places.
-  for (const [sid, words] of [['s3', 'Hallo ben jij Paul'], ['s6', 'Dit is mijn collega Hans']]) for (let i = 0; i < 8; i++) {
+  for (const [sid, words] of [['s3', 'hallo ben jij Paul'], ['s6', 'dit is mijn collega Hans']]) for (let i = 0; i < 8; i++) {
     const page = await lesson(t, full, 'hello', Array(8).fill([sid, 'build']), { i }), own = words.split(' '), tiles = (await page.locator('#pool button').allInnerTexts()).filter(w => own.includes(w));
     assert.deepEqual(tiles.toSorted(), own.toSorted()); assert.notEqual(tiles.join(' '), words, `${sid} at ${i + 1}`);
     await page.close();
@@ -42,7 +42,7 @@ async function right(page) {
   const say = await page.locator('.say').first().innerText(), xml = Object.values(files).find(x => x.includes(`<p xml:lang="nl-NL">${say}</p>`) || x.includes(`<p xml:lang="en-GB">${say}</p>`)), best = xml?.match(/<qti-value>([^<]*)/)[1];
   if (await page.locator('.opts').count()) await page.locator('.opts').getByRole('button', { name: Object.values(files).find(x => x.includes('qti-choice')).match(/identifier="A">([^<]*)/)[1], exact: true }).click();
   else if (await page.locator('#self').count()) { await page.locator('#self').click(); await page.locator('#y').click(); }
-  else if (await page.locator('#pool').count()) for (const w of best.replace(/[?!.,]/g, '').split(' ')) await page.locator('#pool').getByRole('button', { name: w, exact: true }).first().click();
+  else if (await page.locator('#pool').count()) for (const w of best.replace(/[?!.,]/g, '').split(' ')) await page.locator('#pool').getByRole('button', { name: tile(w) }).first().click();
   else await page.locator('#ans').fill(best);
   if (await page.locator('#ok').count()) await page.locator('#ok').click();
   await page.locator('.fb.ok').waitFor();

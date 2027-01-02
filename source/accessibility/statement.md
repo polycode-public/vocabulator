@@ -41,7 +41,7 @@ A program finds only a part of the problems. It cannot say if something is easy 
 ## What we know of
 
 - **Dutch in notes.** A note quotes Dutch inside an English sentence. The app finds the Dutch with its dictionary, and it can miss a word.
-- **The Spanish and the French lessons** are a sample. A word of them inside a note is not marked.
+- **Spanish and French in notes.** The app finds these words by the words of the lesson, and it can take a word of your own language for one of them.
 - **The QR code** is a picture. The link beside it carries the same progress and more.
 - **The steps to listen to** need a voice on the device. They do not come when there is none.
 - **The visit figures** that only we use have thin bars. The table under them has the same figures.
