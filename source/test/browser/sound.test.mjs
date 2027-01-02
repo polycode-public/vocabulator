@@ -15,7 +15,8 @@ import { answers, bigSite, device, en, ENGINES, layoutFaults, lists, view } from
 const hello = records.find(l => l.id === 'hello'), parts = partsOf(hello), REAL = process.env.SOUND;
 // A frame of MPEG 2, layer 3, with 32 kbit/s in one channel at 22,050 samples a second. It lasts 576 samples, and all zeros after its head are silence.
 const FRAME = Buffer.concat([Buffer.from([0xff, 0xf3, 0x40, 0xc0]), Buffer.alloc(100)]), frames = i => 12 + i * 2;
-const made = fileOf(parts.map((p, i) => [p.id, Buffer.concat(Array(frames(i)).fill(FRAME))])), mp3 = REAL ? readFileSync(join(REAL, 'nl-NL-hello.mp3')) : made;
+const LEFT_OUT = parts[3]; // the voice says this word wrong, so the file has no sound of it
+const made = fileOf(parts.filter(p => p !== LEFT_OUT).map((p, i) => [p.id, Buffer.concat(Array(frames(i)).fill(FRAME))])), mp3 = REAL ? readFileSync(join(REAL, 'nl-NL-hello.mp3')) : made;
 const NAME = 'audio/nl-NL-hello.mp3', file = { name: NAME, type: 'audio/mpeg', size: mp3.length, sha256: createHash('sha256').update(mp3).digest('hex'), licence: 'CC-BY-NC-SA-4.0', from: 'https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-hello.mp3' };
 function data() { const folder = mkdtempSync(join(tmpdir(), 'sound-')); mkdirSync(join(folder, 'large/audio'), { recursive: true }); writeFileSync(join(folder, 'large.json'), JSON.stringify([file])); if (REAL) copyFileSync(join(REAL, 'nl-NL-hello.mp3'), join(folder, 'large', NAME)); else writeFileSync(join(folder, 'large', NAME), mp3); return folder; }
 const s = bigSite(data, ...ENGINES.map(([n]) => n)), sound = readSound(mp3);
@@ -141,4 +142,13 @@ test('the buttons fit beside the words and the sentences on a small phone', asyn
   await look('a sentence to read');
   await view(page, 'words'); await page.locator('#wl .hear').first().waitFor();
   await look('words');
+});
+
+test('a word with no sound in the file has the button of the voice of the device, or no button', { skip: REAL && 'the real file is another one' }, async t => {
+  for (const voices of [[], ['nl-NL']]) {
+    const { page } = await device(t, s, { voices, init: listen }); await open(page); await ready(page);
+    await page.waitForFunction(() => document.querySelectorAll('.learnt .hear:not([hidden])').length > 5);
+    const button = page.locator(`.learnt .hear[data-i="${LEFT_OUT.id}"]`); assert.equal(await button.isVisible(), voices.length > 0);
+    if (voices.length) { await button.click(); assert.deepEqual(await page.evaluate(() => [window.spoken.at(-1).text, window.played.length]), [LEFT_OUT.text, 0]); }
+  }
 });

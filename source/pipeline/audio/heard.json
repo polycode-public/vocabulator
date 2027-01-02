@@ -1,4 +1,88 @@
 {
+ "market": {
+  "sha256": "147026103fc111f8d8bb5c644804e8d17dd393a265d105c4ea5f12055dfedeea",
+  "text": "281ce39eba346745f561e6be93bb13e49e8418ddb372f947c783d25ab00345e0",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   6,
+   6
+  ],
+  "sentences": [
+   7,
+   7
+  ],
+  "doubts": []
+ },
+ "groceries": {
+  "sha256": "c2c9436cbd85d5bd0edaf3b92c42b6d0fcd7c8e007d7352b39cb8780dfb6a2d8",
+  "text": "70890878014e925f731807aebe566ebe1d94e07f2b9ce0fb10430f814ccab478",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   6,
+   6
+  ],
+  "sentences": [
+   8,
+   8
+  ],
+  "doubts": []
+ },
+ "firstday": {
+  "sha256": "067f2e7242557f5985b434124c7cc5a9222d7697da70062b966d62189e84b643",
+  "text": "6dc87e6a5630d4c8e63e582c1d2c28eb6ac624b87a2f4789de6dc2d3c5f0f04f",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   6,
+   6
+  ],
+  "sentences": [
+   8,
+   8
+  ],
+  "doubts": []
+ },
+ "client": {
+  "sha256": "a0779c4a42e2f6a0bd3aa63c76fdf8f5c13a65b1a45b035b277eefa4da93b103",
+  "text": "4c1d2b13667bad0d97f78e63a5ba59e760470e861dcda535ce0c05d1bda9b945",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   6,
+   6
+  ],
+  "sentences": [
+   10,
+   10
+  ],
+  "doubts": []
+ },
+ "returns": {
+  "sha256": "57de16d6f5ea65caea0fef21af70970253c82688dd62dda5a006bf70f373f1b7",
+  "text": "76f0f1cc453f8894e4fc496893c14d4932fb315d8cba61ebc3b33a3df5afe946",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   6,
+   6
+  ],
+  "sentences": [
+   10,
+   10
+  ],
+  "doubts": []
+ },
+ "late": {
+  "sha256": "2331aa318beeb49551536bfb22903e3ec4e59f0c6b16d06a9f4f02c921b6cfc8",
+  "text": "5f83deeea63995bb8c6a8f7467abc6e51872655fb3d2f31685140d77227c8c1e",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   6,
+   6
+  ],
+  "sentences": [
+   7,
+   7
+  ],
+  "doubts": []
+ },
  "hello": {
   "sha256": "31f7ae0bdf0ef22f33c7537adbaa23a0e904fbb8a89b607a98434b34737c15c5",
   "text": "a5957d6ccd1c34930be9bfda3337ffdce3e372470e8812851b9ea981d499bccd",
@@ -10,45 +94,6 @@
   "sentences": [
    15,
    15
-  ],
-  "doubts": []
- },
- "cafe": {
-  "sha256": "767e98964a45162fa5a18af72cbfd7926ed486c34babe4cdc1c8204f02cddee7",
-  "text": "1f7c1e890814f39ff862fa4a0a5f4250ad420d20650166766967170ce980c06e",
-  "voice": "nl_NL-pim-medium",
-  "words": [
-   20,
-   20
-  ],
-  "sentences": [
-   14,
-   15
-  ],
-  "doubts": [
-   {
-    "part": "p2",
-    "text": "Voor mij een thee, alsjeblieft.",
-    "heard": [
-     "Voormij een T alsjeblieft.",
-     "Voer mij een T alsjeblieft.",
-     "Voor mij een T, alsjeblieft.",
-     "Voer mij een thee alsjeblieft."
-    ]
-   }
-  ]
- },
- "clock": {
-  "sha256": "8e2c0b4e1cae609fc2071045ebb98fd083288c690149f216736eddd3b74dadcc",
-  "text": "bead567bcbb24415b85f801f12b7d40ca0f5f4f81e8012420e7f7ad039c2f57d",
-  "voice": "nl_NL-pim-medium",
-  "words": [
-   20,
-   20
-  ],
-  "sentences": [
-   16,
-   16
   ],
   "doubts": []
  },
@@ -66,8 +111,22 @@
   ],
   "doubts": []
  },
+ "cafe": {
+  "sha256": "fb11a5fa0c3dd09f12cbc576bd6ce85952ddc9e3ffeaf88ce47d34661508cf23",
+  "text": "1f7c1e890814f39ff862fa4a0a5f4250ad420d20650166766967170ce980c06e",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   20
+  ],
+  "sentences": [
+   15,
+   15
+  ],
+  "doubts": []
+ },
  "numbers": {
-  "sha256": "bca4f3af6e903999ad10709e6d046cb232e695eedc9c613411a7f41f2ba95049",
+  "sha256": "7c86665d1264ecbedf3a4a9762f4ce6864d5b3f11befd91b73682802de4789f8",
   "text": "d0f7a72d71fe4bba12b57343a8066acbe78ee27f90565022d558b2271db49c8d",
   "voice": "nl_NL-pim-medium",
   "words": [
@@ -83,8 +142,8 @@
     "part": "w.young",
     "text": "jong",
     "heard": [
-     "Het woord is jom.",
-     "Het woord is Jom."
+     "Het woord is Jom.",
+     "Het woord is jom."
     ]
    }
   ]
@@ -100,6 +159,1500 @@
   "sentences": [
    16,
    16
+  ],
+  "doubts": []
+ },
+ "clock": {
+  "sha256": "8e2c0b4e1cae609fc2071045ebb98fd083288c690149f216736eddd3b74dadcc",
+  "text": "bead567bcbb24415b85f801f12b7d40ca0f5f4f81e8012420e7f7ad039c2f57d",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   20
+  ],
+  "sentences": [
+   16,
+   16
+  ],
+  "doubts": []
+ },
+ "house": {
+  "sha256": "f411324286cd198126008d47779e2917e8b26d632d52f952d386e2e038692f6e",
+  "text": "4a15e993a18e3782e874025dc47d423513f876ebb276e10e161208a70e9bb6b6",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   20
+  ],
+  "sentences": [
+   14,
+   14
+  ],
+  "doubts": []
+ },
+ "room": {
+  "sha256": "f5dff75ec0e3559d3a78878eff38264d675a69481f4f6109f403a1db0a80e1c0",
+  "text": "47c92c47a27b0209e47afa66add51520359aa4af65b87aeb1aa14b76c79f5bd7",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   20
+  ],
+  "sentences": [
+   15,
+   15
+  ],
+  "doubts": []
+ },
+ "breakfast": {
+  "sha256": "9df220246fefe050684284cde754a6a62f7586236eaac487da866a4e0f10b46d",
+  "text": "7e7d8ee61088af96dc4f70b50b4ab632be9f6805f6a9eb24b9124a350216ff61",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   21,
+   21
+  ],
+  "sentences": [
+   14,
+   14
+  ],
+  "doubts": []
+ },
+ "shopping": {
+  "sha256": "ca345bb03299ed50d86f7e0a9e08ef2266dc623377c34f5b9c5332198c6d7236",
+  "text": "259263fef2d8a5d2b757eff5775123add523603636179186c2dcedbe4399a155",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   21,
+   21
+  ],
+  "sentences": [
+   15,
+   15
+  ],
+  "doubts": []
+ },
+ "people": {
+  "sha256": "f3f1bbde10eb3ad61f43119ae3dc8fb5f272f1df03b4508de01997544f3e7414",
+  "text": "e1c0f2e593d95824dc525be7df0864589eaf579a41db8b57bfc3e796f08fc107",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   18,
+   18
+  ],
+  "sentences": [
+   16,
+   16
+  ],
+  "doubts": []
+ },
+ "clothes": {
+  "sha256": "1d4686bb67ee95fb027fc9a07e0321f6acf428bbb494659132e4cb56c9e20af7",
+  "text": "9c66362748930df029e8195d1a62e5558858533ca3e1f87beb7ccb51719bac41",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   19,
+   20
+  ],
+  "sentences": [
+   15,
+   15
+  ],
+  "doubts": [
+   {
+    "part": "w.blouse",
+    "text": "de bloes",
+    "heard": [
+     "Het woord is de blues.",
+     "Het woord is The Blues."
+    ]
+   }
+  ]
+ },
+ "feelings": {
+  "sha256": "b186ad94463818c3510efed39ff3a3eae0f9984af99e65577709e58ebc1dad7f",
+  "text": "88c6f24b04181c805a9e81691e56f662395f103de49a6de076a25cfc395c4ecc",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   20
+  ],
+  "sentences": [
+   18,
+   18
+  ],
+  "doubts": []
+ },
+ "city": {
+  "sha256": "244755dc32e46220c583de79251edcaf1363097c508b37e5e8c6ca2181a5518c",
+  "text": "83e78faa40675df255187355feee2a536fa5b0928404f549ae807fd2ce79a629",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   21
+  ],
+  "sentences": [
+   16,
+   16
+  ],
+  "doubts": [
+   {
+    "part": "w.village",
+    "text": "het dorp",
+    "heard": [
+     "Het woord is het toorp."
+    ]
+   }
+  ]
+ },
+ "transport": {
+  "sha256": "8ea4f05d162f561f46621a603dca5a4b2184b8f34934a136c17f3de702359802",
+  "text": "a0fc787a5b97fbdfca73566a96586913288765d7cdf6a14232299b9b4a922169",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   19,
+   19
+  ],
+  "sentences": [
+   13,
+   13
+  ],
+  "doubts": []
+ },
+ "road": {
+  "sha256": "a3a90dd23a58a8e77741a55b623f4f93f681fe69d0c08a36c98bcfddc6ba6ba9",
+  "text": "803a0bd1196bcfea9667212e5ed06ddc115e63b15688cee959d3285a7b52737a",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   20
+  ],
+  "sentences": [
+   13,
+   13
+  ],
+  "doubts": []
+ },
+ "school": {
+  "sha256": "76fa4fb02d5eb9ca05529c339235bd3ffc6fcf379c803f05812557312bd940ef",
+  "text": "f53c78d15c8370f9468658e47bb3d0cd418b6af3ad42e134cf9e4a2e296ef14f",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   20
+  ],
+  "sentences": [
+   16,
+   16
+  ],
+  "doubts": []
+ },
+ "subjects": {
+  "sha256": "d6a7b5812f630db867c1c9864ba10e409270b994a86bf5896c25290014775f59",
+  "text": "9c84d27d4062a23268f5b7287f10e796cb4f6d718c5ac0675259f5ad8aabeeee",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   21,
+   21
+  ],
+  "sentences": [
+   16,
+   16
+  ],
+  "doubts": []
+ },
+ "office": {
+  "sha256": "c1160e333f8203ff72c202fe458b331c079a946146bbf7959a1d546f9cbfb9dd",
+  "text": "a9d74775fae146f9a897def562876ebffd834f77705da64a728accecf70c71f8",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   20
+  ],
+  "sentences": [
+   18,
+   18
+  ],
+  "doubts": []
+ },
+ "online": {
+  "sha256": "2c211498331f42a27a30e058af4d47aedd270c096b4199164f23e9a0ec101aa4",
+  "text": "a14b4170ce8c134473ad878f3a3425c34b8011894e54038526d0c09c80518875",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   20
+  ],
+  "sentences": [
+   16,
+   16
+  ],
+  "doubts": []
+ },
+ "sport": {
+  "sha256": "f7376074698bcbf50b2f63444d24344bb9ee2fcf4d8b2e820961f60ae1555d30",
+  "text": "e2ff9c29c29c3831eee2fd33c5545015b54bd8ff65b35eee20a073a8b1d1a7c8",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   19,
+   19
+  ],
+  "sentences": [
+   19,
+   19
+  ],
+  "doubts": []
+ },
+ "party": {
+  "sha256": "128592645acfaa7d4085ba2bf5d74382c850e3b1441927e2334ee48f8f45a32c",
+  "text": "7d77a55b245ee868b88f8087f64f70f3d594d1fe21fc87a69a47a3cb13daad07",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   19,
+   19
+  ],
+  "sentences": [
+   16,
+   16
+  ],
+  "doubts": []
+ },
+ "holiday": {
+  "sha256": "813d87aca2fd47c1ed719e11a5018ab5185e5a9c21b8c5fe2d91a3c92864f41e",
+  "text": "e414128d3775db48aa2ea88f51c5aed6cf4a45139d9535f785fc0b5d02189974",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   20
+  ],
+  "sentences": [
+   14,
+   15
+  ],
+  "doubts": [
+   {
+    "part": "p3",
+    "text": "Na twaalf uur schijnt de zon en gaan we naar het strand.",
+    "heard": [
+     "Na het 12 uur schijnt de zon en gaan we naar het strand."
+    ]
+   }
+  ]
+ },
+ "airport": {
+  "sha256": "6ad68b4cb7ffd2362392e6f73bf5b7b890816373abd5e3454a235250b0b38d09",
+  "text": "cc2d55ce1f33fa24971a9cb0fad298c6f4c6445b2ca188f164d47a77a4fb283a",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   23,
+   23
+  ],
+  "sentences": [
+   15,
+   15
+  ],
+  "doubts": []
+ },
+ "restaurant": {
+  "sha256": "25005c532936d720c9b605e542213f6713133da1ed0d3872f91c3c16e42e39d9",
+  "text": "c71a2d3d5caa2f4018d1e0b264c5a230233fda0d2aacbaba2f38ed3c8b5f0f46",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   20
+  ],
+  "sentences": [
+   15,
+   15
+  ],
+  "doubts": []
+ },
+ "neighbours": {
+  "sha256": "e4a9e99fa2582b1dfead511fb237156588ea2a8b34376b3847051198a7b2e41f",
+  "text": "3102bf65a607904a00470605ef0d5ebcd6bbbcb11184079d8d94097ed0da03f0",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   20
+  ],
+  "sentences": [
+   16,
+   16
+  ],
+  "doubts": []
+ },
+ "health": {
+  "sha256": "7461b997ea59419099fa38a37af0631cdec01abb525ddf19f96527a949b75ffc",
+  "text": "0cb5c7525c24117e6335754950b8bafe50713626cd6593bb0d3c4265c0c9576b",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   18,
+   18
+  ],
+  "sentences": [
+   15,
+   15
+  ],
+  "doubts": []
+ },
+ "kingsday": {
+  "sha256": "8459168c955bab785337cbf48b727ea28d10ac2f8a5820eacd844da87f80a105",
+  "text": "cc333907c7b4e0752e158058ea1d4e15507f242c04ef6b0031a4f23cb94da497",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   19,
+   19
+  ],
+  "sentences": [
+   19,
+   19
+  ],
+  "doubts": []
+ },
+ "seasons": {
+  "sha256": "4b946f825c0a36c8d72fae0c1d578b3b831e2c60d4921d4ef0ed1188c9693fd7",
+  "text": "60b8a585d7362598ef857995ab77d53d7a747f9f1be65818bc5f001db40549c8",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   20
+  ],
+  "sentences": [
+   16,
+   16
+  ],
+  "doubts": []
+ },
+ "colours": {
+  "sha256": "0cb0a484d72cbcec11d29eac4362b4a5391de498bb49565ee43a48798b95def6",
+  "text": "332abbaabad1afdcfeb1e56a4787ab7cd481ed03c3b6cb1d33cc8a9ef9d1b9ea",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   21,
+   21
+  ],
+  "sentences": [
+   15,
+   15
+  ],
+  "doubts": []
+ },
+ "visit": {
+  "sha256": "3f64a6588bd3a9bd7eee78b3e6899647c6e7fa18f538f3221b4e72c3eba94fa6",
+  "text": "d98e007bd2632da1a67ff6d6751a1b22f3679b449efebd076788acfbd0f505b1",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   20
+  ],
+  "sentences": [
+   19,
+   19
+  ],
+  "doubts": []
+ },
+ "bignumbers": {
+  "sha256": "24198334516a26ce38c479955003999b91fb98d1c5881a15444f09cd0929f379",
+  "text": "136512328ef60ec4c38bf4077da9f01f02bd3673f1ebf6112fc69be13256bb9d",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   23,
+   23
+  ],
+  "sentences": [
+   18,
+   18
+  ],
+  "doubts": []
+ },
+ "yesterday": {
+  "sha256": "cd2f9dd859124c7faee4e487f49e5343eb7c2592804e518574996bc4b315e72d",
+  "text": "a7e3bf5671bce3e6443c0f7ceec210ddb033f1d4cff8890fb4086fe392ec4313",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   20
+  ],
+  "sentences": [
+   16,
+   16
+  ],
+  "doubts": []
+ },
+ "backhome": {
+  "sha256": "711f1d7941b7a99882bcc2acd5884e71c5b334a5409fd80de7775f2ae1aa35ee",
+  "text": "18365b1dd612eccd7c20d3cdc16fdc0eca9b3d82fd3a9375d8af33ab786264fe",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   20
+  ],
+  "sentences": [
+   20,
+   20
+  ],
+  "doubts": []
+ },
+ "mornings": {
+  "sha256": "4385c33cfec8d461c0c5acef3cf5bac8cc9e171c3c76bd5ffd4117cde59c660e",
+  "text": "b6d31a16e1d34f25f58e3331205bc48e8d7ef46df69684c1cba20a39168e07be",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   19,
+   19
+  ],
+  "sentences": [
+   18,
+   18
+  ],
+  "doubts": []
+ },
+ "myself": {
+  "sha256": "62600e36b3d9bf0475adbba5537627b9126ca0f54ac7eca1cf04f8b21b1abcac",
+  "text": "3a8889d4dd7d128b170f6f44ae67afb02d96418dfec0539a2842b781b0f96889",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   19,
+   19
+  ],
+  "sentences": [
+   18,
+   18
+  ],
+  "doubts": []
+ },
+ "because": {
+  "sha256": "eaec0f9f218bee505669fc70e236fd56f6b03d71078f167a8042e088e53f8b43",
+  "text": "f42475a8002c604ed1c4b48870624f27c3ece27d15508149725009cf83fbda5b",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   20
+  ],
+  "sentences": [
+   16,
+   16
+  ],
+  "doubts": []
+ },
+ "compare": {
+  "sha256": "8a6a60cfeebd50e7daa6ef85fe6bd78a47431f1e6d00ed8eed0111ee8e69c4ac",
+  "text": "d37d435497b87392b552327af40f282288ccde32648f50173af359172901098a",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   21,
+   21
+  ],
+  "sentences": [
+   14,
+   15
+  ],
+  "doubts": [
+   {
+    "part": "s5",
+    "text": "Onze slaapkamer is smal, dus we willen het kleinste bed.",
+    "heard": [
+     "Onze slaapkamer is mal, dus we willen het kleinste bed."
+    ]
+   }
+  ]
+ },
+ "childhood": {
+  "sha256": "6dff22abfe842550dfe8f542f55517ebb222766ff72b290062b4648d69d8b118",
+  "text": "44fc8e84bc1921f0c6b16fd34a8e6b7d38370c680de6c6dc974b79b299f79515",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   21
+  ],
+  "sentences": [
+   18,
+   18
+  ],
+  "doubts": [
+   {
+    "part": "w.experience",
+    "text": "beleven",
+    "heard": [
+     "Het woord is, we leven."
+    ]
+   }
+  ]
+ },
+ "jobsearch": {
+  "sha256": "ad6e6a7f32f1d97ef25e233aa856848947eab9af8275fee820c99662440479d9",
+  "text": "5e1162ec4b2bab46bac794619ba789156633c4ccfcd55aadfb26b78394844e26",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   20
+  ],
+  "sentences": [
+   17,
+   17
+  ],
+  "doubts": []
+ },
+ "doctor": {
+  "sha256": "481330fc00720a5bac5537b2f20035433c029c41a9a7160894b2881d80ec9ba9",
+  "text": "cc1682542064a34c56b041438d89cdca354f1e6123e12349ac9ddc096b5c3872",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   20
+  ],
+  "sentences": [
+   16,
+   16
+  ],
+  "doubts": []
+ },
+ "kitchen": {
+  "sha256": "59030891a9cb3a00deb50d68dee5c7710e4bfd0184d9f74a77281a03c9804031",
+  "text": "e96f777ffad67f4a5ca7c6434642d93d73499c58f53c911327a11827207d888a",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   21,
+   21
+  ],
+  "sentences": [
+   17,
+   18
+  ],
+  "doubts": [
+   {
+    "part": "s10",
+    "text": "Eerst bak ik de kip, daarna doe ik de kruiden erover.",
+    "heard": [
+     "Eerst pak ik de kip, daarna doe ik de kruiden erover."
+    ]
+   }
+  ]
+ },
+ "worktask": {
+  "sha256": "0f5225c3e777833ceb1ab8a4636d8a66c1c7e070e56ecc0238df47b5864897b6",
+  "text": "661b5db887b96b25b21f5d77f488bf9f405995fbd88939befa4e1a4bbb397cb3",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   19,
+   19
+  ],
+  "sentences": [
+   18,
+   18
+  ],
+  "doubts": []
+ },
+ "schoolletter": {
+  "sha256": "9897b440bb96b3c5cc83e98a0d1cab7d82ccc4f96ab7d27b68414601f8a47d82",
+  "text": "19ea0a28e958edcefa3a3a4d938baa557b5d2f56ff634667106427d237578037",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   20
+  ],
+  "sentences": [
+   17,
+   17
+  ],
+  "doubts": []
+ },
+ "lost": {
+  "sha256": "f0b312562641e2c68915665b880516852333920b9934f5aa399a0da7769df13f",
+  "text": "e723768a35e401adca1937e6ddfc2957707cfe87223eaa9a9d79d5127fb3c856",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   21,
+   21
+  ],
+  "sentences": [
+   19,
+   19
+  ],
+  "doubts": []
+ },
+ "newhome": {
+  "sha256": "ae741327f550e8c244a3f63f6ffa37cfb0539c78f44480e9653e1e13104f6682",
+  "text": "25fd2aeb5997f0bfd4a82ca58f3235c41f923d2db09a9dc756e10326676f6ab1",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   20
+  ],
+  "sentences": [
+   16,
+   17
+  ],
+  "doubts": [
+   {
+    "part": "p7",
+    "text": "Met vriendelijke groet, Chidi Smit",
+    "heard": [
+     "Met vriendelijke groet, C.D. Smith.",
+     "Met vriendelijke groet, Sidi Smit.",
+     "Met vriendelijke groet, G.D. Smit.",
+     "Met vriendelijke groet, C.D. Smit."
+    ]
+   }
+  ]
+ },
+ "theft": {
+  "sha256": "00ff9073c7529384a9a9cfd1c127bcb6ba876f242f999469153762162dc62f62",
+  "text": "9e332a799bae9382f8298dd846328a8e9ef2fda62d9c8e7d053654b58777a3cd",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   20
+  ],
+  "sentences": [
+   19,
+   19
+  ],
+  "doubts": []
+ },
+ "weather": {
+  "sha256": "39e6b6921d337eaaf1ff918251658f2b1a9568b2c528d30290c4be7a6a3bfa0f",
+  "text": "c2be693276560250d3d9b0fff10acad995f285f9c916ac98031703b727b4ffa2",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   20
+  ],
+  "sentences": [
+   18,
+   18
+  ],
+  "doubts": []
+ },
+ "dinner": {
+  "sha256": "e03ae3530a5029cb926591a05d1c26e3263058c5735a6b280660548e390a381a",
+  "text": "4f1d46bf705643ef5ba3f7fc7389b0b3a9778dd2bac1ec57d1016eb1896f91a8",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   19,
+   19
+  ],
+  "sentences": [
+   19,
+   19
+  ],
+  "doubts": []
+ },
+ "faces": {
+  "sha256": "689e52514f094e8c0e1c8a469602d812cac407110abb478fb1b71c8e4e74931a",
+  "text": "a43362bd0916694e5641b61b529b33275ef1f65e4b1b32785d4c92daff015409",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   21,
+   21
+  ],
+  "sentences": [
+   16,
+   16
+  ],
+  "doubts": []
+ },
+ "parcel": {
+  "sha256": "0ee090b67d75963177d05cd1089f0e3d8be166857893e2b8bf21fb7f7c92ae35",
+  "text": "e9adc1975ecf36d498bc3743a6ea0f5d36aacd93c85ce9bd94d7a61fd1df51fe",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   20
+  ],
+  "sentences": [
+   17,
+   17
+  ],
+  "doubts": []
+ },
+ "forest": {
+  "sha256": "201c4e3e6c651c346d9c0f121d22cbbd12c3b12b5b8a84aa144bd6b6f25ed022",
+  "text": "f5120a3af25d33f77483e111d0ff3a6200f1d0fb3268f23fa253e08c9fb4e059",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   20
+  ],
+  "sentences": [
+   17,
+   17
+  ],
+  "doubts": []
+ },
+ "pharmacy": {
+  "sha256": "f5b6e1b77b737f5ba7b8b72d90eebe9e4f25fe2a54fda2b599b7ecd80111fac8",
+  "text": "bd46176d18d3a3805dbf03e3c4ceb0370a465d3e14eb810dd3045a3f7e57314c",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   21,
+   21
+  ],
+  "sentences": [
+   17,
+   17
+  ],
+  "doubts": []
+ },
+ "studies": {
+  "sha256": "75e60055c7e3fee5fafde6c6e444da06c8b5762978ae7b71c936b4d333432d98",
+  "text": "f043f3c28cb1f6c62edbf090d31e22d1934fa771c2caaad0c2cb388c9ac2e0b3",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   21,
+   21
+  ],
+  "sentences": [
+   16,
+   16
+  ],
+  "doubts": []
+ },
+ "chat": {
+  "sha256": "c500540383d32731c3081ef675acca484f43411c3e430f20deb13e05290d243c",
+  "text": "995d914709b887ca7d072e64682e86c9b94638ca53518a7894c4e76fc2f6593f",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   21
+  ],
+  "sentences": [
+   18,
+   19
+  ],
+  "doubts": [
+   {
+    "part": "w.oh-well",
+    "text": "och",
+    "heard": [
+     "Het woord is oog."
+    ]
+   },
+   {
+    "part": "s8",
+    "text": "Ik versta Tom niet goed aan de telefoon.",
+    "heard": [
+     "Ik versta het dom niet goed aan de telefoon."
+    ]
+   }
+  ]
+ },
+ "townhall": {
+  "sha256": "c3fccef68045e7fac0d65f50e1576f96e053341b8f57aab601f8bb7b5b331f19",
+  "text": "fc721fb63da1ca8c9658005dea6378e00e013163ece3e32e8bca23ba15e8a739",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   21,
+   21
+  ],
+  "sentences": [
+   17,
+   17
+  ],
+  "doubts": []
+ },
+ "repairs": {
+  "sha256": "0c9351eac68a0107306d804acbc9325809020d4d028ceb6e333336e1a01bf7a9",
+  "text": "2445ef23b545a41360b9b6da1924a95bdbddd712e3ecf47ebc7c0365009b8049",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   21,
+   21
+  ],
+  "sentences": [
+   17,
+   17
+  ],
+  "doubts": []
+ },
+ "goodnews": {
+  "sha256": "702afa747e0dc7a8886c3957ee4904d810805d057265fd4bc1265913d313e457",
+  "text": "2e8d0d76d6ab145ece1370c6e7774a56175e86e5907ab04207ca05dc2929e88a",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   21
+  ],
+  "sentences": [
+   19,
+   19
+  ],
+  "doubts": [
+   {
+    "part": "w.gosh",
+    "text": "jee",
+    "heard": [
+     "Het woord is je.",
+     "Het woord is j."
+    ]
+   }
+  ]
+ },
+ "trip": {
+  "sha256": "6dca84b190bf8ee8fd58becc13d05649d844f95c4bba95a77b2884c76a8a6904",
+  "text": "84d1462d21df136d9699f3828a8b29ceade779a802898db31921ef33abe4468c",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   23,
+   23
+  ],
+  "sentences": [
+   18,
+   18
+  ],
+  "doubts": []
+ },
+ "witch": {
+  "sha256": "e9135c6c5007b6132a3f473999bd0133947fdedfcdd9f3e85f78f9d041a0ea76",
+  "text": "2c54fafaaa1b211fb2fae8e4424cf94a4afa52d59ba7d87502e43920c8e099d6",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   19,
+   19
+  ],
+  "sentences": [
+   20,
+   20
+  ],
+  "doubts": []
+ },
+ "trades": {
+  "sha256": "48001bfcac473179fad06f63acf2f24c1b7f74030b4b91ebf37f9dbf1b87a7b4",
+  "text": "d7cf6943c6dd1a08d1231e31de4d724ba52078b96bfea645c07051e80dd1ae92",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   20
+  ],
+  "sentences": [
+   17,
+   17
+  ],
+  "doubts": []
+ },
+ "accident": {
+  "sha256": "b90e0286a6b1be5f37d35e84de631fbf476c2b96e49f0698bf9b3480eb6111fb",
+  "text": "bee48810cfe5f105624116a229d290b03358c0b1a5adcc392a8daa2bb37664d6",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   20
+  ],
+  "sentences": [
+   18,
+   18
+  ],
+  "doubts": []
+ },
+ "match": {
+  "sha256": "18699cd9ced11575739f67e508d95fa5eed07ea30006779e643aa24d7c547bbb",
+  "text": "eb69990fbdc7d3ef0a798e75d68c007e4858e83a8a80db39d4dc424d7eeee66e",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   21,
+   21
+  ],
+  "sentences": [
+   17,
+   17
+  ],
+  "doubts": []
+ },
+ "farm": {
+  "sha256": "d1293783add1e8484129e90cc7757ee8d4e474201807d72ba582c28c7a0afed0",
+  "text": "e33b5f25e67f722c9fe144efbab66a39dac79d2b497c9bca848ea132a7be98de",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   20
+  ],
+  "sentences": [
+   19,
+   19
+  ],
+  "doubts": []
+ },
+ "worries": {
+  "sha256": "219650d009effabc26c625c43ebaccb4d829e45d0f769e2aa84d10be91106ff4",
+  "text": "ccb8d0042beb4f074e2a84714710f80098eaa6a28485c88cc079bc382058bb86",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   20
+  ],
+  "sentences": [
+   18,
+   18
+  ],
+  "doubts": []
+ },
+ "news": {
+  "sha256": "d21f3e7f92f50ce2ea5961c0d77165919f2b705dbcf20f391947ee59b86c631c",
+  "text": "09312521c76262fdaeb6a717e0656eeeb02026c48153afe4840ebfa1fd07ba7d",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   21,
+   21
+  ],
+  "sentences": [
+   16,
+   16
+  ],
+  "doubts": []
+ },
+ "neighbourhood": {
+  "sha256": "7bebf83f65a1b136d4554adecf3d288d4cb9e7e49c9d6a15c15d55a42ff3e6c7",
+  "text": "14803302323b9eaf5014629ee1a088a8d810a07f8d5bb7cc22c48935df40eed3",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   20
+  ],
+  "sentences": [
+   19,
+   19
+  ],
+  "doubts": []
+ },
+ "music": {
+  "sha256": "76f46ef3fa7e2bbe01842dadf3a19fec0981c29afd5d8d86fc03eddc6ac4a90f",
+  "text": "e58a786679c79e17b43f9f27f942cd0ebcf83d08f4606bd2c220e8e4e64f8891",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   22,
+   22
+  ],
+  "sentences": [
+   17,
+   17
+  ],
+  "doubts": []
+ },
+ "castle": {
+  "sha256": "86da20a8e9b364b10dc99733dc03f33bc84892cb001cff01b2c376f26c8c0499",
+  "text": "ea92e5e6daa0107785e085567033486b764cf744ba7401cb617acf46d02b9c6e",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   20
+  ],
+  "sentences": [
+   17,
+   17
+  ],
+  "doubts": []
+ },
+ "money": {
+  "sha256": "32da5f0f1d3ed3bbb04e76dc8347f624116ffff991a6867b52204c09b426611c",
+  "text": "971f0b67daa681e45f83b2fa498d90655f298244eeec4f7d19a2aa9075d8d155",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   22,
+   22
+  ],
+  "sentences": [
+   19,
+   19
+  ],
+  "doubts": []
+ },
+ "quarrel": {
+  "sha256": "f4e1316c209a8253596d325bcfd75323106ffb256004dc51ca06218e5cc9299f",
+  "text": "30f9d4b90479d9d9edb7ed178e1971f253a41e9ffc060d4b89fdaf4f1bd91fa4",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   23,
+   23
+  ],
+  "sentences": [
+   18,
+   18
+  ],
+  "doubts": []
+ },
+ "zoo": {
+  "sha256": "12c2ea68de547d459f9c9cf6bec45aa26a8269478ea6e9fcd0f7b8dad9becb7a",
+  "text": "98e0f29a36066663d29a99e56f1da2809cc83320a24aedefd1ef89bb7d35f7f3",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   22,
+   22
+  ],
+  "sentences": [
+   19,
+   19
+  ],
+  "doubts": []
+ },
+ "beach": {
+  "sha256": "2e4201fcaeb1ff25e4e46c6fb5cf42426bfc53f4ea58dd3bd000fa3591162acc",
+  "text": "991ead5c9638fb16801eacc70418d4051521bb9557d459ec4da9f477489a0626",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   21,
+   21
+  ],
+  "sentences": [
+   18,
+   18
+  ],
+  "doubts": []
+ },
+ "laundry": {
+  "sha256": "f8c603afe9a056434a1a2bea02fb29a0bf4467b9a76d9cbd8c49c3406948d975",
+  "text": "71d5a663e8b9ebed6c30e47d75b50b731855f86befea195aef5bb90e177194c8",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   22,
+   22
+  ],
+  "sentences": [
+   20,
+   20
+  ],
+  "doubts": []
+ },
+ "palace": {
+  "sha256": "99f00dad2b9b8db80d6444dde25814ab6ae14ea17731cc9ffeff084797532829",
+  "text": "dee1ff674ede808e25d302db8c74badeb4763e0200e40af8a93d2a4ef8e2699b",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   21,
+   21
+  ],
+  "sentences": [
+   18,
+   18
+  ],
+  "doubts": []
+ },
+ "body": {
+  "sha256": "74a3f22160919349fb80143d99d00fb8931f7d9d26cf2caab5f82fbce9318d58",
+  "text": "c23710d4eabbd3044a83356720e5f31d5c3efce88bdf7e4722dd508ede4347a8",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   20
+  ],
+  "sentences": [
+   20,
+   20
+  ],
+  "doubts": []
+ },
+ "newyear": {
+  "sha256": "4136951efef3551bd5df49fe28798aff0573c4f73a95c5731e4dc082a9610a0d",
+  "text": "4c94f11a9a0727ba5bdb1cc8ca67b43688aef5033c9c9bc67ec28fded8647b26",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   19,
+   19
+  ],
+  "sentences": [
+   20,
+   20
+  ],
+  "doubts": []
+ },
+ "character": {
+  "sha256": "299e3822152f29495120852d3a27e2057e49d12496ec417048a64839a06bdd8d",
+  "text": "059b219f16c6320a359a46dfd693efdc39e196bf0f1480c5079633e44a0ef5b3",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   22,
+   22
+  ],
+  "sentences": [
+   19,
+   19
+  ],
+  "doubts": []
+ },
+ "pool": {
+  "sha256": "a0b87eef631e6f7bcc517b6e8a3c804f4708402b2d2d1b913b7d2047f379df26",
+  "text": "4adb5f0206751815f27b208c836047410fefbad6afd26b48d5cad759dd429221",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   19,
+   19
+  ],
+  "sentences": [
+   19,
+   19
+  ],
+  "doubts": []
+ },
+ "knights": {
+  "sha256": "cc7d20b4cfe9927fb33c442bc9f65717ffedda360125a48b261d9cc902df95d6",
+  "text": "429a2392add358e95310c705f7cb0d7e7ae3c030b245f73d8be254a6035d83d3",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   19,
+   20
+  ],
+  "sentences": [
+   18,
+   18
+  ],
+  "doubts": [
+   {
+    "part": "w.shield",
+    "text": "het schild",
+    "heard": [
+     "Het woord is, het scheelt."
+    ]
+   }
+  ]
+ },
+ "trouble": {
+  "sha256": "6c788a59c0d1b12e661f2d74a5f6ad44a1cd5a92ccf88d48a24a5616bf587cb2",
+  "text": "6b30f3935fcc6e9bc361386ac2644e80f2a132c561d060530f3e9f7aaf2cebd8",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   21,
+   21
+  ],
+  "sentences": [
+   20,
+   20
+  ],
+  "doubts": []
+ },
+ "love": {
+  "sha256": "38852753d7b01f3ddbcfd9f381810b7119eaf3b7dfc6cef52f65aa4877e84ca1",
+  "text": "daf66c395e014494a93b3d04c8162a4141db2a58194bc4e001f9d67832c727f7",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   20
+  ],
+  "sentences": [
+   20,
+   20
+  ],
+  "doubts": []
+ },
+ "religion": {
+  "sha256": "54c042c92390b3403599da66904ce8b15c2ea60570f61e9b63a322df11a488ab",
+  "text": "cee77687db417fc4d5e3e894fe15cbdb76155e3df25a13b5b89327ec2b1c1def",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   20
+  ],
+  "sentences": [
+   15,
+   15
+  ],
+  "doubts": []
+ },
+ "birds": {
+  "sha256": "014d0c62dc391c65e64f26d65d4e55c60391ca2b5dc8d3f13f967993ef772875",
+  "text": "1bb43428059e29d2b1b54b4c78237043865562429dc583964ebc3465351b3d5c",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   20
+  ],
+  "sentences": [
+   17,
+   17
+  ],
+  "doubts": []
+ },
+ "treasure": {
+  "sha256": "9f90a92acd2bf79ce4273186a13c9e8d09d7af117bc2aa336969400e569ca3c3",
+  "text": "d353395b63c5cfdcf0f42950c4769259d06f1fca0a932f7fa158b1bf42712afb",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   23,
+   23
+  ],
+  "sentences": [
+   19,
+   20
+  ],
+  "doubts": [
+   {
+    "part": "s8",
+    "text": "De koning beloonde Roy met duizend goudstukken.",
+    "heard": [
+     "De koning beloonde rooi met 1000 goudstukken.",
+     "De koning beloonde Rooi met 1000 goudstukken.",
+     "De koning beloonde rooi met duizend goudstukken."
+    ]
+   }
+  ]
+ },
+ "sewing": {
+  "sha256": "d386b9a9e1f7b16e8ed4d6c89f75937175a7cae653ddf788a79f67ac3d56d12a",
+  "text": "72585e421b41715b8275380f5b280be983afe09bd666993e33608abd330ac293",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   22,
+   22
+  ],
+  "sentences": [
+   16,
+   16
+  ],
+  "doubts": []
+ },
+ "crime": {
+  "sha256": "7280405d42b6495e6cdf5fc3e16b3eb1119df31fc2ac90fdd1d9e7c81264385c",
+  "text": "d9fe75bb752ada015600ac4efbc7cb08a207f7483d8fcf62686b60e3d8c5132b",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   21,
+   21
+  ],
+  "sentences": [
+   16,
+   16
+  ],
+  "doubts": []
+ },
+ "relatives": {
+  "sha256": "6f6e43a6498988e96a0c5c35c662e6c288fbf701a254f91468593aba5fc61597",
+  "text": "f96acd1761d03a55fe4a37fbe555c6dbf3e9dad3f97c3bec2b00357ba5d97875",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   20
+  ],
+  "sentences": [
+   24,
+   24
+  ],
+  "doubts": []
+ },
+ "ship": {
+  "sha256": "2a837215ff6d26f958beefeda93d673259ee0a6855bbc6a579cb2e6a328ade7d",
+  "text": "86e8fadb85c6e695b098fdc0134f1a8803a362b9fecb780a9414435202f2f7ad",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   21,
+   21
+  ],
+  "sentences": [
+   19,
+   20
+  ],
+  "doubts": [
+   {
+    "part": "s2",
+    "text": "Het schip voer ’s nachts stil over zee.",
+    "heard": [
+     "Het schip voers nacht stil over zee.",
+     "Het schip voer s'nacht stil over zee."
+    ]
+   }
+  ]
+ },
+ "hallway": {
+  "sha256": "04da6757e32d907d96990e06fbc378533fd2f7ba1313a02c319ea7cd3a685c33",
+  "text": "db8bed164bd2088362199e7bbd7ea3a4036247d0edfa71915ec155afc2c6cfdb",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   21
+  ],
+  "sentences": [
+   19,
+   20
+  ],
+  "doubts": [
+   {
+    "part": "w.plate-noun",
+    "text": "het bord",
+    "heard": [
+     "Het woord is het boord.",
+     "Het woord is, het boord."
+    ]
+   },
+   {
+    "part": "p8",
+    "text": "Het is van ijzer en het ligt in de gang, omdat het buiten regent.",
+    "heard": [
+     "Het is van ijzer en het licht in de gang, omdat het buiten regent."
+    ]
+   }
+  ]
+ },
+ "sadnews": {
+  "sha256": "37bdccade08395fe5260d8f9da28d0035bbc259396c43fcac63502f129b78317",
+  "text": "feab69207e8c490a85e5e4be89e660f565020835778be0c5f54c4b709e01887e",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   19,
+   19
+  ],
+  "sentences": [
+   19,
+   20
+  ],
+  "doubts": [
+   {
+    "part": "p1",
+    "text": "Beste mevrouw Visser, Gisteren hoorde ik het droevige bericht dat uw man is gestorven.",
+    "heard": [
+     "Beste mevrouw Visser, gisteren hoorde ik het toevige bericht dat uw man is gestorven.",
+     "Beste mevrouw Visser, gisteren hoorde ik het troevige bericht dat uw man is gestorven."
+    ]
+   }
+  ]
+ },
+ "monastery": {
+  "sha256": "aa538e72c859b1d349abe6c0e103d1d1240f1aff04d5c746209ee65679f8ef2a",
+  "text": "519bd970f9ff5eb386a4271a22d872e46315b7f624bcecdb026b7ebdcdb25bfa",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   19,
+   19
+  ],
+  "sentences": [
+   17,
+   18
+  ],
+  "doubts": [
+   {
+    "part": "p2",
+    "text": "Elke dag kookte ze soep voor de bedelaars.",
+    "heard": [
+     "Elke dag kookten ze soep voor de bedelaars."
+    ]
+   }
+  ]
+ },
+ "carriage": {
+  "sha256": "fbc989c62ce091ebdced5a8e4b1baa471e3155c4b11854b8b1ea220a1b82be4b",
+  "text": "b2d625cafc7daf7e2e7786ae6e1fa2458cdb71b1c06be54b6ce29ef765dbe610",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   20
+  ],
+  "sentences": [
+   18,
+   19
+  ],
+  "doubts": [
+   {
+    "part": "p3",
+    "text": "Terwijl de koetsier een lied zong, maakte het paard een lelijke val.",
+    "heard": [
+     "Terwijl de koetsier een lietsom maakte het paard een lelijke val.",
+     "Terwijl de koetsier een lied som, maakte het paard een lelijke val."
+    ]
+   }
+  ]
+ },
+ "war": {
+  "sha256": "9c09b7a152baebfff267633782e420c041399014dbdcabc63176640a35a8b2e4",
+  "text": "e6eb0294576ad77eac538766dd5c1a78013cf4d191f200c9b0c5f03bab8379a9",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   21,
+   21
+  ],
+  "sentences": [
+   16,
+   16
+  ],
+  "doubts": []
+ },
+ "tears": {
+  "sha256": "1a94cdfe9d930c1c46550b5f94cdcf556e53cf8ce6efd0b29f702d5e202ed0a0",
+  "text": "abb0c4b95b356ff398d323e54c6f6bc23a630f16d237ca57e340178973bfdf54",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   19,
+   19
+  ],
+  "sentences": [
+   18,
+   18
+  ],
+  "doubts": []
+ },
+ "dream": {
+  "sha256": "ab55a003b7adc40f8908dc308a3cf4989176786d0eebd6cdc2a9433ff005e81d",
+  "text": "36c291427d47fe12270ea5d58cf746ebf94342f8ecd326729c81b279465e5bc8",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   20
+  ],
+  "sentences": [
+   21,
+   22
+  ],
+  "doubts": [
+   {
+    "part": "s4",
+    "text": "Een gouden straal verlichtte de donkere kamer.",
+    "heard": [
+     "Een gouden straal verlichte de donkere kamer."
+    ]
+   }
+  ]
+ },
+ "marsh": {
+  "sha256": "b1d7f640021bc0073d0183fb79db01075a81f5f8cbccd27a63f0e1fae4bdae24",
+  "text": "359b000fab9a23c8e1f4a57e567307315bcf0fc3e88890c0b9ed1626b615f0d1",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   21,
+   22
+  ],
+  "sentences": [
+   19,
+   19
+  ],
+  "doubts": [
+   {
+    "part": "w.peer",
+    "text": "turen",
+    "heard": [
+     "Het woord is duren."
+    ]
+   }
+  ]
+ },
+ "vampire": {
+  "sha256": "52d7cd57bf855e6ca088462d8fec11b0a5ced254a689e41f5926b20a9f950b35",
+  "text": "a0d67c47850bc4506b9223b9b340508a2be3beadc63e775f4297345cbcf570db",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   22,
+   22
+  ],
+  "sentences": [
+   22,
+   23
+  ],
+  "doubts": [
+   {
+    "part": "s10",
+    "text": "De ridder sprong naar voren en onthoofdde het monster.",
+    "heard": [
+     "De ridders sprongen naar voren en onthoofden het monster.",
+     "De ridder sprong naar voren en onthoofde het monster."
+    ]
+   }
+  ]
+ },
+ "caliph": {
+  "sha256": "85dab717f1d1571965fe184263b7043e9dac1d4a049c83597a757b6bf731e29f",
+  "text": "50b04f078f5a1fee88da487e264c3183c3aaeee83736c7987f26f1833005cfd8",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   21,
+   21
+  ],
+  "sentences": [
+   17,
+   17
   ],
   "doubts": []
  }

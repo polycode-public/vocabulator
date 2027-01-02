@@ -53,6 +53,7 @@ test('a name keeps its capital, and so does “I”', () => {
   assert.deepEqual(tilesOf('Lisa werkt hier.', ['Waar is de winkel?'], 'Lisa works here.', 'nl-NL').base, ['Lisa', 'werkt', 'hier']);
   assert.deepEqual(tilesOf('I’m late.', ['We have bread.'], 'Ik ben te laat.', 'en-GB'), { base: ['I’m', 'late'], noise: ['have', 'bread'] });
   assert.deepEqual(tilesOf('’s Nachts is het stil.', [], 'It is quiet at night.', 'nl-NL').base, ['’s', 'nachts', 'is', 'het', 'stil']);
+  assert.deepEqual(tilesOf('’s Avonds kook ik.', ['’s Nachts regent het vaak.'], 'In the evening I cook.', 'nl-NL'), { base: ['’s', 'avonds', 'kook', 'ik'], noise: ['regent', 'het'] });
   assert.deepEqual(tilesOf('Jan wil betalen. Laat hem maar!', [], 'Jan wants to pay. Let him!', 'nl-NL').base, ['Jan', 'wil', 'betalen', 'laat', 'hem', 'maar']);
 });
 

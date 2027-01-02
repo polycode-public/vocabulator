@@ -132,8 +132,8 @@ The price of CloudFront in Europe is $0.085 for a GB and $0.012 for 10,000 reque
 | For 1,000 learners | Transfer | At the list price |
 |---|---|---|
 | The speech model, one time | 53 GB | $4.49 |
-| The audio of 106 lists, 32 MB | 32 GB | $2.69 |
+| The audio of 105 lists, 27 MB | 27 GB | $2.30 |
 | About 120 requests each | | $0.14 |
-| Together | 85 GB | $7.32 |
+| Together | 80 GB | $6.93 |
 
-In a month with 1,000 new learners this is under the free 1 TB, so it costs nothing. The free part is enough for about 11,000 new learners in one month, when nothing else uses it.
+In a month with 1,000 new learners this is under the free 1 TB, so it costs nothing. The free part is enough for about 12,500 new learners in one month, when nothing else uses it.

@@ -72,6 +72,16 @@ test('the way back and a release without the file leave it on the site', async t
   assert.ok((await filesIn(root)).includes(siteName(entry())));
 });
 
+test('the catalogue can name a large file, and the release stops when the manifest has no such file or another hash', async t => {
+  await source(t, { 'model.onnx': BYTES });
+  const e = entry(), root = await folder(), web = await site(1), at = join(web, 'catalogue.json'), c = JSON.parse(await readFile(at, 'utf8')), name = sha256 => writeFile(at, JSON.stringify({ ...c, hasPart: [{ encoding: [{ contentUrl: siteName(e), sha256 }] }] }));
+  await name(e.sha256);
+  await assert.rejects(publish(folderStore(root), web, A), /the catalogue names large\/speech\/model\.[0-9a-f]{10}\.onnx, which is not in/);
+  assert.equal((await publish(folderStore(root), web, A, { large: [e] })).large, 1);
+  await name('f'.repeat(64));
+  await assert.rejects(publish(folderStore(root), web, B, { large: [e] }), /which is not in/);
+});
+
 test('a download that is cut goes on from where it stopped', async t => {
   const server = await source(t, { 'model.onnx': BYTES }, { cuts: [100000, 50000] }), kept = [];
   const parts = await download(`${FROM}model.onnx`, { pause: 1, keep: (p, at) => { kept.push([at, p.length]); } });

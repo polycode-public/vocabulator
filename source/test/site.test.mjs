@@ -1,11 +1,13 @@
 import { test } from 'node:test'; import assert from 'node:assert/strict'; import { createHash } from 'node:crypto'; import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import * as K from '../app/count.js'; import { strings, UI } from '../app/strings.js';
+import { readManifest, siteName } from '../large/files.mjs'; import * as K from '../app/count.js'; import { strings, UI } from '../app/strings.js';
 const dist = new URL('../dist/', import.meta.url), read = f => readFileSync(new URL(f, dist), 'utf8'), files = readdirSync(dist, { recursive: true, withFileTypes: true }).filter(f => f.isFile()).map(f => `${f.parentPath}/${f.name}`.slice(dist.pathname.length).replace(/^\/+/, ''));
 const privacy = () => readFileSync(new URL('../privacy/privacy.html', import.meta.url), 'utf8');
 const cat = JSON.parse(read('catalogue.json')), named = [cat, ...cat.hasPart].flatMap(p => p.encoding);
-test('the site holds every file that the catalogue names, with the right hash and size, and no other pack', () => {
-  assert.ok(named.length > 0); for (const m of named) { const b = readFileSync(new URL(m.contentUrl, dist)), h = createHash('sha256').update(b).digest('hex'); assert.equal(h, m.sha256, m.name); assert.equal(b.length, m.contentSize, m.name); assert.ok(m.contentUrl.includes(`.${h.slice(0, 10)}.`), m.contentUrl); }
-  assert.deepEqual(files.filter(f => f.startsWith('packs/')).sort(), named.map(m => m.contentUrl).sort()); });
+test('the site holds every file that the catalogue names, with the right hash and size, and no other pack', async () => {
+  // The sound of the lists is not in git, so no folder of the build has it. The manifest of the large files says what the deploy brings.
+  const large = await readManifest(), here = named.filter(m => !m.contentUrl.startsWith('large/')); for (const m of named.filter(m => !here.includes(m))) assert.ok(large.some(e => siteName(e) === m.contentUrl && e.sha256 === m.sha256 && e.size === m.contentSize && e.type === m.encodingFormat), m.name);
+  assert.ok(here.length > 0); for (const m of here) { const b = readFileSync(new URL(m.contentUrl, dist)), h = createHash('sha256').update(b).digest('hex'); assert.equal(h, m.sha256, m.name); assert.equal(b.length, m.contentSize, m.name); assert.ok(m.contentUrl.includes(`.${h.slice(0, 10)}.`), m.contentUrl); }
+  assert.deepEqual(files.filter(f => f.startsWith('packs/')).sort(), here.map(m => m.contentUrl).sort()); });
 test('the site holds every file that its pages, scripts and brands ask for', () => { const want = new Set(['index.html']), local = u => !/^(https?:|data:|#|\.\/$)/.test(u);
   for (const f of want) { const s = read(f), found = f.endsWith('.html') ? [...s.matchAll(/(?:src|href)="([^"]+)"/g)].map(m => m[1]) : f.endsWith('.js') ? [...s.matchAll(/from '\.\/([^']+)'/g)].map(m => m[1]) : f.endsWith('.css') ? [...s.matchAll(/url\("?([^")]+)"?\)/g)].map(m => m[1]) : f.endsWith('.webmanifest') ? JSON.parse(s).icons.map(i => i.src) : []; for (const u of found.filter(local)) want.add(u); }
   for (const b of JSON.parse(read('brands/brands.json'))) for (const u of [b.logo, b.banner]) if (u) want.add(u);

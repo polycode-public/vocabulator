@@ -16,7 +16,7 @@ const finished = (lists, ago = 30) => { let log = []; const from = Date.now() - 
 const ids = (page, css) => page.locator(css).evaluateAll(all => all.map(b => b.dataset.l)), open = page => page.locator('#parts details[open]').evaluateAll(all => all.map(d => d.dataset.p));
 const due = lists => lists.reduce((a, p) => a + p.steps.length, 0), kept = page => page.evaluate(async () => (await (await caches.open('vocabulator-packs')).keys()).map(r => r.url.replace(/.*\/packs\//, '')));
 /** Puts files on the device as a download does. */
-const fetched = (page, parts) => page.evaluate(async urls => { const c = await caches.open('vocabulator-packs'); for (const u of urls) await c.put(new URL(u, document.baseURI), await fetch(u)); }, parts.flatMap(p => p.encoding.filter(e => !e.about || (e.inLanguage === 'en-GB' && e.about.alternateName === 'nl-NL')).map(e => e.contentUrl)));
+const fetched = (page, parts) => page.evaluate(async urls => { const c = await caches.open('vocabulator-packs'); for (const u of urls) await c.put(new URL(u, document.baseURI), await fetch(u)); }, parts.flatMap(p => p.encoding.filter(e => e.contentUrl.startsWith('packs/')).filter(e => !e.about || (e.inLanguage === 'en-GB' && e.about.alternateName === 'nl-NL')).map(e => e.contentUrl)));
 
 test('Learn opens at the level and the part of the next list, and the rest is closed', async t => {
   const all = course(), { page } = await device(t, big, { log: finished(all.slice(0, 50), 1) });

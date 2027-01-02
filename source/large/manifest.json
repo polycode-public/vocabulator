@@ -105,5 +105,845 @@
   "licence": "Apache-2.0",
   "from": "https://github.com/polycode-public/vocabulator/releases/download/speech-1/decoder_model_merged_uint8.onnx",
   "gzip": 32450131
+ },
+ {
+  "name": "audio/nl-NL-market.mp3",
+  "type": "audio/mpeg",
+  "size": 77116,
+  "sha256": "147026103fc111f8d8bb5c644804e8d17dd393a265d105c4ea5f12055dfedeea",
+  "licence": "CC-BY-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-market.mp3"
+ },
+ {
+  "name": "audio/nl-NL-groceries.mp3",
+  "type": "audio/mpeg",
+  "size": 71167,
+  "sha256": "c2c9436cbd85d5bd0edaf3b92c42b6d0fcd7c8e007d7352b39cb8780dfb6a2d8",
+  "licence": "CC-BY-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-groceries.mp3"
+ },
+ {
+  "name": "audio/nl-NL-firstday.mp3",
+  "type": "audio/mpeg",
+  "size": 90934,
+  "sha256": "067f2e7242557f5985b434124c7cc5a9222d7697da70062b966d62189e84b643",
+  "licence": "CC-BY-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-firstday.mp3"
+ },
+ {
+  "name": "audio/nl-NL-client.mp3",
+  "type": "audio/mpeg",
+  "size": 102362,
+  "sha256": "a0779c4a42e2f6a0bd3aa63c76fdf8f5c13a65b1a45b035b277eefa4da93b103",
+  "licence": "CC-BY-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-client.mp3"
+ },
+ {
+  "name": "audio/nl-NL-returns.mp3",
+  "type": "audio/mpeg",
+  "size": 91907,
+  "sha256": "57de16d6f5ea65caea0fef21af70970253c82688dd62dda5a006bf70f373f1b7",
+  "licence": "CC-BY-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-returns.mp3"
+ },
+ {
+  "name": "audio/nl-NL-late.mp3",
+  "type": "audio/mpeg",
+  "size": 82337,
+  "sha256": "2331aa318beeb49551536bfb22903e3ec4e59f0c6b16d06a9f4f02c921b6cfc8",
+  "licence": "CC-BY-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-late.mp3"
+ },
+ {
+  "name": "audio/nl-NL-hello.mp3",
+  "type": "audio/mpeg",
+  "size": 186169,
+  "sha256": "31f7ae0bdf0ef22f33c7537adbaa23a0e904fbb8a89b607a98434b34737c15c5",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-hello.mp3"
+ },
+ {
+  "name": "audio/nl-NL-family.mp3",
+  "type": "audio/mpeg",
+  "size": 205822,
+  "sha256": "e13960f311df599ef48e237ba982bd11ac36db6afb715a620338189054cd418f",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-family.mp3"
+ },
+ {
+  "name": "audio/nl-NL-cafe.mp3",
+  "type": "audio/mpeg",
+  "size": 197873,
+  "sha256": "fb11a5fa0c3dd09f12cbc576bd6ce85952ddc9e3ffeaf88ce47d34661508cf23",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-cafe.mp3"
+ },
+ {
+  "name": "audio/nl-NL-numbers.mp3",
+  "type": "audio/mpeg",
+  "size": 233048,
+  "sha256": "7c86665d1264ecbedf3a4a9762f4ce6864d5b3f11befd91b73682802de4789f8",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-numbers.mp3"
+ },
+ {
+  "name": "audio/nl-NL-week.mp3",
+  "type": "audio/mpeg",
+  "size": 243759,
+  "sha256": "b86c4fb7279a10c22ebba7db2d056ab3bdbaf934c0eb395d63bd1dcd20c5ce15",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-week.mp3"
+ },
+ {
+  "name": "audio/nl-NL-clock.mp3",
+  "type": "audio/mpeg",
+  "size": 216947,
+  "sha256": "8e2c0b4e1cae609fc2071045ebb98fd083288c690149f216736eddd3b74dadcc",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-clock.mp3"
+ },
+ {
+  "name": "audio/nl-NL-house.mp3",
+  "type": "audio/mpeg",
+  "size": 194944,
+  "sha256": "f411324286cd198126008d47779e2917e8b26d632d52f952d386e2e038692f6e",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-house.mp3"
+ },
+ {
+  "name": "audio/nl-NL-room.mp3",
+  "type": "audio/mpeg",
+  "size": 215316,
+  "sha256": "f5dff75ec0e3559d3a78878eff38264d675a69481f4f6109f403a1db0a80e1c0",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-room.mp3"
+ },
+ {
+  "name": "audio/nl-NL-breakfast.mp3",
+  "type": "audio/mpeg",
+  "size": 210108,
+  "sha256": "9df220246fefe050684284cde754a6a62f7586236eaac487da866a4e0f10b46d",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-breakfast.mp3"
+ },
+ {
+  "name": "audio/nl-NL-shopping.mp3",
+  "type": "audio/mpeg",
+  "size": 227898,
+  "sha256": "ca345bb03299ed50d86f7e0a9e08ef2266dc623377c34f5b9c5332198c6d7236",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-shopping.mp3"
+ },
+ {
+  "name": "audio/nl-NL-people.mp3",
+  "type": "audio/mpeg",
+  "size": 214778,
+  "sha256": "f3f1bbde10eb3ad61f43119ae3dc8fb5f272f1df03b4508de01997544f3e7414",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-people.mp3"
+ },
+ {
+  "name": "audio/nl-NL-clothes.mp3",
+  "type": "audio/mpeg",
+  "size": 201493,
+  "sha256": "1d4686bb67ee95fb027fc9a07e0321f6acf428bbb494659132e4cb56c9e20af7",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-clothes.mp3"
+ },
+ {
+  "name": "audio/nl-NL-feelings.mp3",
+  "type": "audio/mpeg",
+  "size": 232733,
+  "sha256": "b186ad94463818c3510efed39ff3a3eae0f9984af99e65577709e58ebc1dad7f",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-feelings.mp3"
+ },
+ {
+  "name": "audio/nl-NL-city.mp3",
+  "type": "audio/mpeg",
+  "size": 218052,
+  "sha256": "244755dc32e46220c583de79251edcaf1363097c508b37e5e8c6ca2181a5518c",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-city.mp3"
+ },
+ {
+  "name": "audio/nl-NL-transport.mp3",
+  "type": "audio/mpeg",
+  "size": 203778,
+  "sha256": "8ea4f05d162f561f46621a603dca5a4b2184b8f34934a136c17f3de702359802",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-transport.mp3"
+ },
+ {
+  "name": "audio/nl-NL-road.mp3",
+  "type": "audio/mpeg",
+  "size": 200242,
+  "sha256": "a3a90dd23a58a8e77741a55b623f4f93f681fe69d0c08a36c98bcfddc6ba6ba9",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-road.mp3"
+ },
+ {
+  "name": "audio/nl-NL-school.mp3",
+  "type": "audio/mpeg",
+  "size": 233972,
+  "sha256": "76fa4fb02d5eb9ca05529c339235bd3ffc6fcf379c803f05812557312bd940ef",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-school.mp3"
+ },
+ {
+  "name": "audio/nl-NL-subjects.mp3",
+  "type": "audio/mpeg",
+  "size": 291083,
+  "sha256": "d6a7b5812f630db867c1c9864ba10e409270b994a86bf5896c25290014775f59",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-subjects.mp3"
+ },
+ {
+  "name": "audio/nl-NL-office.mp3",
+  "type": "audio/mpeg",
+  "size": 253340,
+  "sha256": "c1160e333f8203ff72c202fe458b331c079a946146bbf7959a1d546f9cbfb9dd",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-office.mp3"
+ },
+ {
+  "name": "audio/nl-NL-online.mp3",
+  "type": "audio/mpeg",
+  "size": 224155,
+  "sha256": "2c211498331f42a27a30e058af4d47aedd270c096b4199164f23e9a0ec101aa4",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-online.mp3"
+ },
+ {
+  "name": "audio/nl-NL-sport.mp3",
+  "type": "audio/mpeg",
+  "size": 227924,
+  "sha256": "f7376074698bcbf50b2f63444d24344bb9ee2fcf4d8b2e820961f60ae1555d30",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-sport.mp3"
+ },
+ {
+  "name": "audio/nl-NL-party.mp3",
+  "type": "audio/mpeg",
+  "size": 245657,
+  "sha256": "128592645acfaa7d4085ba2bf5d74382c850e3b1441927e2334ee48f8f45a32c",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-party.mp3"
+ },
+ {
+  "name": "audio/nl-NL-holiday.mp3",
+  "type": "audio/mpeg",
+  "size": 231728,
+  "sha256": "813d87aca2fd47c1ed719e11a5018ab5185e5a9c21b8c5fe2d91a3c92864f41e",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-holiday.mp3"
+ },
+ {
+  "name": "audio/nl-NL-airport.mp3",
+  "type": "audio/mpeg",
+  "size": 276986,
+  "sha256": "6ad68b4cb7ffd2362392e6f73bf5b7b890816373abd5e3454a235250b0b38d09",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-airport.mp3"
+ },
+ {
+  "name": "audio/nl-NL-restaurant.mp3",
+  "type": "audio/mpeg",
+  "size": 237600,
+  "sha256": "25005c532936d720c9b605e542213f6713133da1ed0d3872f91c3c16e42e39d9",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-restaurant.mp3"
+ },
+ {
+  "name": "audio/nl-NL-neighbours.mp3",
+  "type": "audio/mpeg",
+  "size": 227262,
+  "sha256": "e4a9e99fa2582b1dfead511fb237156588ea2a8b34376b3847051198a7b2e41f",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-neighbours.mp3"
+ },
+ {
+  "name": "audio/nl-NL-health.mp3",
+  "type": "audio/mpeg",
+  "size": 210266,
+  "sha256": "7461b997ea59419099fa38a37af0631cdec01abb525ddf19f96527a949b75ffc",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-health.mp3"
+ },
+ {
+  "name": "audio/nl-NL-kingsday.mp3",
+  "type": "audio/mpeg",
+  "size": 258547,
+  "sha256": "8459168c955bab785337cbf48b727ea28d10ac2f8a5820eacd844da87f80a105",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-kingsday.mp3"
+ },
+ {
+  "name": "audio/nl-NL-seasons.mp3",
+  "type": "audio/mpeg",
+  "size": 259998,
+  "sha256": "4b946f825c0a36c8d72fae0c1d578b3b831e2c60d4921d4ef0ed1188c9693fd7",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-seasons.mp3"
+ },
+ {
+  "name": "audio/nl-NL-colours.mp3",
+  "type": "audio/mpeg",
+  "size": 223615,
+  "sha256": "0cb0a484d72cbcec11d29eac4362b4a5391de498bb49565ee43a48798b95def6",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-colours.mp3"
+ },
+ {
+  "name": "audio/nl-NL-visit.mp3",
+  "type": "audio/mpeg",
+  "size": 260062,
+  "sha256": "3f64a6588bd3a9bd7eee78b3e6899647c6e7fa18f538f3221b4e72c3eba94fa6",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-visit.mp3"
+ },
+ {
+  "name": "audio/nl-NL-bignumbers.mp3",
+  "type": "audio/mpeg",
+  "size": 298037,
+  "sha256": "24198334516a26ce38c479955003999b91fb98d1c5881a15444f09cd0929f379",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-bignumbers.mp3"
+ },
+ {
+  "name": "audio/nl-NL-yesterday.mp3",
+  "type": "audio/mpeg",
+  "size": 223762,
+  "sha256": "cd2f9dd859124c7faee4e487f49e5343eb7c2592804e518574996bc4b315e72d",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-yesterday.mp3"
+ },
+ {
+  "name": "audio/nl-NL-backhome.mp3",
+  "type": "audio/mpeg",
+  "size": 256948,
+  "sha256": "711f1d7941b7a99882bcc2acd5884e71c5b334a5409fd80de7775f2ae1aa35ee",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-backhome.mp3"
+ },
+ {
+  "name": "audio/nl-NL-mornings.mp3",
+  "type": "audio/mpeg",
+  "size": 278154,
+  "sha256": "4385c33cfec8d461c0c5acef3cf5bac8cc9e171c3c76bd5ffd4117cde59c660e",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-mornings.mp3"
+ },
+ {
+  "name": "audio/nl-NL-myself.mp3",
+  "type": "audio/mpeg",
+  "size": 263243,
+  "sha256": "62600e36b3d9bf0475adbba5537627b9126ca0f54ac7eca1cf04f8b21b1abcac",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-myself.mp3"
+ },
+ {
+  "name": "audio/nl-NL-because.mp3",
+  "type": "audio/mpeg",
+  "size": 253649,
+  "sha256": "eaec0f9f218bee505669fc70e236fd56f6b03d71078f167a8042e088e53f8b43",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-because.mp3"
+ },
+ {
+  "name": "audio/nl-NL-compare.mp3",
+  "type": "audio/mpeg",
+  "size": 275947,
+  "sha256": "8a6a60cfeebd50e7daa6ef85fe6bd78a47431f1e6d00ed8eed0111ee8e69c4ac",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-compare.mp3"
+ },
+ {
+  "name": "audio/nl-NL-childhood.mp3",
+  "type": "audio/mpeg",
+  "size": 296646,
+  "sha256": "6dff22abfe842550dfe8f542f55517ebb222766ff72b290062b4648d69d8b118",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-childhood.mp3"
+ },
+ {
+  "name": "audio/nl-NL-jobsearch.mp3",
+  "type": "audio/mpeg",
+  "size": 282607,
+  "sha256": "ad6e6a7f32f1d97ef25e233aa856848947eab9af8275fee820c99662440479d9",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-jobsearch.mp3"
+ },
+ {
+  "name": "audio/nl-NL-doctor.mp3",
+  "type": "audio/mpeg",
+  "size": 227998,
+  "sha256": "481330fc00720a5bac5537b2f20035433c029c41a9a7160894b2881d80ec9ba9",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-doctor.mp3"
+ },
+ {
+  "name": "audio/nl-NL-kitchen.mp3",
+  "type": "audio/mpeg",
+  "size": 254569,
+  "sha256": "59030891a9cb3a00deb50d68dee5c7710e4bfd0184d9f74a77281a03c9804031",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-kitchen.mp3"
+ },
+ {
+  "name": "audio/nl-NL-worktask.mp3",
+  "type": "audio/mpeg",
+  "size": 282818,
+  "sha256": "0f5225c3e777833ceb1ab8a4636d8a66c1c7e070e56ecc0238df47b5864897b6",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-worktask.mp3"
+ },
+ {
+  "name": "audio/nl-NL-schoolletter.mp3",
+  "type": "audio/mpeg",
+  "size": 318558,
+  "sha256": "9897b440bb96b3c5cc83e98a0d1cab7d82ccc4f96ab7d27b68414601f8a47d82",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-schoolletter.mp3"
+ },
+ {
+  "name": "audio/nl-NL-lost.mp3",
+  "type": "audio/mpeg",
+  "size": 302352,
+  "sha256": "f0b312562641e2c68915665b880516852333920b9934f5aa399a0da7769df13f",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-lost.mp3"
+ },
+ {
+  "name": "audio/nl-NL-newhome.mp3",
+  "type": "audio/mpeg",
+  "size": 272469,
+  "sha256": "ae741327f550e8c244a3f63f6ffa37cfb0539c78f44480e9653e1e13104f6682",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-newhome.mp3"
+ },
+ {
+  "name": "audio/nl-NL-theft.mp3",
+  "type": "audio/mpeg",
+  "size": 273109,
+  "sha256": "00ff9073c7529384a9a9cfd1c127bcb6ba876f242f999469153762162dc62f62",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-theft.mp3"
+ },
+ {
+  "name": "audio/nl-NL-weather.mp3",
+  "type": "audio/mpeg",
+  "size": 263380,
+  "sha256": "39e6b6921d337eaaf1ff918251658f2b1a9568b2c528d30290c4be7a6a3bfa0f",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-weather.mp3"
+ },
+ {
+  "name": "audio/nl-NL-dinner.mp3",
+  "type": "audio/mpeg",
+  "size": 266076,
+  "sha256": "e03ae3530a5029cb926591a05d1c26e3263058c5735a6b280660548e390a381a",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-dinner.mp3"
+ },
+ {
+  "name": "audio/nl-NL-faces.mp3",
+  "type": "audio/mpeg",
+  "size": 255605,
+  "sha256": "689e52514f094e8c0e1c8a469602d812cac407110abb478fb1b71c8e4e74931a",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-faces.mp3"
+ },
+ {
+  "name": "audio/nl-NL-parcel.mp3",
+  "type": "audio/mpeg",
+  "size": 287423,
+  "sha256": "0ee090b67d75963177d05cd1089f0e3d8be166857893e2b8bf21fb7f7c92ae35",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-parcel.mp3"
+ },
+ {
+  "name": "audio/nl-NL-forest.mp3",
+  "type": "audio/mpeg",
+  "size": 248073,
+  "sha256": "201c4e3e6c651c346d9c0f121d22cbbd12c3b12b5b8a84aa144bd6b6f25ed022",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-forest.mp3"
+ },
+ {
+  "name": "audio/nl-NL-pharmacy.mp3",
+  "type": "audio/mpeg",
+  "size": 271842,
+  "sha256": "f5b6e1b77b737f5ba7b8b72d90eebe9e4f25fe2a54fda2b599b7ecd80111fac8",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-pharmacy.mp3"
+ },
+ {
+  "name": "audio/nl-NL-studies.mp3",
+  "type": "audio/mpeg",
+  "size": 288921,
+  "sha256": "75e60055c7e3fee5fafde6c6e444da06c8b5762978ae7b71c936b4d333432d98",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-studies.mp3"
+ },
+ {
+  "name": "audio/nl-NL-chat.mp3",
+  "type": "audio/mpeg",
+  "size": 261119,
+  "sha256": "c500540383d32731c3081ef675acca484f43411c3e430f20deb13e05290d243c",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-chat.mp3"
+ },
+ {
+  "name": "audio/nl-NL-townhall.mp3",
+  "type": "audio/mpeg",
+  "size": 292145,
+  "sha256": "c3fccef68045e7fac0d65f50e1576f96e053341b8f57aab601f8bb7b5b331f19",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-townhall.mp3"
+ },
+ {
+  "name": "audio/nl-NL-repairs.mp3",
+  "type": "audio/mpeg",
+  "size": 272251,
+  "sha256": "0c9351eac68a0107306d804acbc9325809020d4d028ceb6e333336e1a01bf7a9",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-repairs.mp3"
+ },
+ {
+  "name": "audio/nl-NL-goodnews.mp3",
+  "type": "audio/mpeg",
+  "size": 269900,
+  "sha256": "702afa747e0dc7a8886c3957ee4904d810805d057265fd4bc1265913d313e457",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-goodnews.mp3"
+ },
+ {
+  "name": "audio/nl-NL-trip.mp3",
+  "type": "audio/mpeg",
+  "size": 331689,
+  "sha256": "6dca84b190bf8ee8fd58becc13d05649d844f95c4bba95a77b2884c76a8a6904",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-trip.mp3"
+ },
+ {
+  "name": "audio/nl-NL-witch.mp3",
+  "type": "audio/mpeg",
+  "size": 296413,
+  "sha256": "e9135c6c5007b6132a3f473999bd0133947fdedfcdd9f3e85f78f9d041a0ea76",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-witch.mp3"
+ },
+ {
+  "name": "audio/nl-NL-trades.mp3",
+  "type": "audio/mpeg",
+  "size": 253238,
+  "sha256": "48001bfcac473179fad06f63acf2f24c1b7f74030b4b91ebf37f9dbf1b87a7b4",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-trades.mp3"
+ },
+ {
+  "name": "audio/nl-NL-accident.mp3",
+  "type": "audio/mpeg",
+  "size": 256911,
+  "sha256": "b90e0286a6b1be5f37d35e84de631fbf476c2b96e49f0698bf9b3480eb6111fb",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-accident.mp3"
+ },
+ {
+  "name": "audio/nl-NL-match.mp3",
+  "type": "audio/mpeg",
+  "size": 241340,
+  "sha256": "18699cd9ced11575739f67e508d95fa5eed07ea30006779e643aa24d7c547bbb",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-match.mp3"
+ },
+ {
+  "name": "audio/nl-NL-farm.mp3",
+  "type": "audio/mpeg",
+  "size": 277173,
+  "sha256": "d1293783add1e8484129e90cc7757ee8d4e474201807d72ba582c28c7a0afed0",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-farm.mp3"
+ },
+ {
+  "name": "audio/nl-NL-worries.mp3",
+  "type": "audio/mpeg",
+  "size": 288353,
+  "sha256": "219650d009effabc26c625c43ebaccb4d829e45d0f769e2aa84d10be91106ff4",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-worries.mp3"
+ },
+ {
+  "name": "audio/nl-NL-news.mp3",
+  "type": "audio/mpeg",
+  "size": 274134,
+  "sha256": "d21f3e7f92f50ce2ea5961c0d77165919f2b705dbcf20f391947ee59b86c631c",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-news.mp3"
+ },
+ {
+  "name": "audio/nl-NL-neighbourhood.mp3",
+  "type": "audio/mpeg",
+  "size": 328964,
+  "sha256": "7bebf83f65a1b136d4554adecf3d288d4cb9e7e49c9d6a15c15d55a42ff3e6c7",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-neighbourhood.mp3"
+ },
+ {
+  "name": "audio/nl-NL-music.mp3",
+  "type": "audio/mpeg",
+  "size": 280755,
+  "sha256": "76f46ef3fa7e2bbe01842dadf3a19fec0981c29afd5d8d86fc03eddc6ac4a90f",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-music.mp3"
+ },
+ {
+  "name": "audio/nl-NL-castle.mp3",
+  "type": "audio/mpeg",
+  "size": 306331,
+  "sha256": "86da20a8e9b364b10dc99733dc03f33bc84892cb001cff01b2c376f26c8c0499",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-castle.mp3"
+ },
+ {
+  "name": "audio/nl-NL-money.mp3",
+  "type": "audio/mpeg",
+  "size": 315088,
+  "sha256": "32da5f0f1d3ed3bbb04e76dc8347f624116ffff991a6867b52204c09b426611c",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-money.mp3"
+ },
+ {
+  "name": "audio/nl-NL-quarrel.mp3",
+  "type": "audio/mpeg",
+  "size": 284489,
+  "sha256": "f4e1316c209a8253596d325bcfd75323106ffb256004dc51ca06218e5cc9299f",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-quarrel.mp3"
+ },
+ {
+  "name": "audio/nl-NL-zoo.mp3",
+  "type": "audio/mpeg",
+  "size": 257988,
+  "sha256": "12c2ea68de547d459f9c9cf6bec45aa26a8269478ea6e9fcd0f7b8dad9becb7a",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-zoo.mp3"
+ },
+ {
+  "name": "audio/nl-NL-beach.mp3",
+  "type": "audio/mpeg",
+  "size": 276141,
+  "sha256": "2e4201fcaeb1ff25e4e46c6fb5cf42426bfc53f4ea58dd3bd000fa3591162acc",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-beach.mp3"
+ },
+ {
+  "name": "audio/nl-NL-laundry.mp3",
+  "type": "audio/mpeg",
+  "size": 293169,
+  "sha256": "f8c603afe9a056434a1a2bea02fb29a0bf4467b9a76d9cbd8c49c3406948d975",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-laundry.mp3"
+ },
+ {
+  "name": "audio/nl-NL-palace.mp3",
+  "type": "audio/mpeg",
+  "size": 299461,
+  "sha256": "99f00dad2b9b8db80d6444dde25814ab6ae14ea17731cc9ffeff084797532829",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-palace.mp3"
+ },
+ {
+  "name": "audio/nl-NL-body.mp3",
+  "type": "audio/mpeg",
+  "size": 304586,
+  "sha256": "74a3f22160919349fb80143d99d00fb8931f7d9d26cf2caab5f82fbce9318d58",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-body.mp3"
+ },
+ {
+  "name": "audio/nl-NL-newyear.mp3",
+  "type": "audio/mpeg",
+  "size": 304398,
+  "sha256": "4136951efef3551bd5df49fe28798aff0573c4f73a95c5731e4dc082a9610a0d",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-newyear.mp3"
+ },
+ {
+  "name": "audio/nl-NL-character.mp3",
+  "type": "audio/mpeg",
+  "size": 311308,
+  "sha256": "299e3822152f29495120852d3a27e2057e49d12496ec417048a64839a06bdd8d",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-character.mp3"
+ },
+ {
+  "name": "audio/nl-NL-pool.mp3",
+  "type": "audio/mpeg",
+  "size": 282310,
+  "sha256": "a0b87eef631e6f7bcc517b6e8a3c804f4708402b2d2d1b913b7d2047f379df26",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-pool.mp3"
+ },
+ {
+  "name": "audio/nl-NL-knights.mp3",
+  "type": "audio/mpeg",
+  "size": 277143,
+  "sha256": "cc7d20b4cfe9927fb33c442bc9f65717ffedda360125a48b261d9cc902df95d6",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-knights.mp3"
+ },
+ {
+  "name": "audio/nl-NL-trouble.mp3",
+  "type": "audio/mpeg",
+  "size": 309042,
+  "sha256": "6c788a59c0d1b12e661f2d74a5f6ad44a1cd5a92ccf88d48a24a5616bf587cb2",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-trouble.mp3"
+ },
+ {
+  "name": "audio/nl-NL-love.mp3",
+  "type": "audio/mpeg",
+  "size": 274817,
+  "sha256": "38852753d7b01f3ddbcfd9f381810b7119eaf3b7dfc6cef52f65aa4877e84ca1",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-love.mp3"
+ },
+ {
+  "name": "audio/nl-NL-religion.mp3",
+  "type": "audio/mpeg",
+  "size": 264250,
+  "sha256": "54c042c92390b3403599da66904ce8b15c2ea60570f61e9b63a322df11a488ab",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-religion.mp3"
+ },
+ {
+  "name": "audio/nl-NL-birds.mp3",
+  "type": "audio/mpeg",
+  "size": 255803,
+  "sha256": "014d0c62dc391c65e64f26d65d4e55c60391ca2b5dc8d3f13f967993ef772875",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-birds.mp3"
+ },
+ {
+  "name": "audio/nl-NL-treasure.mp3",
+  "type": "audio/mpeg",
+  "size": 301917,
+  "sha256": "9f90a92acd2bf79ce4273186a13c9e8d09d7af117bc2aa336969400e569ca3c3",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-treasure.mp3"
+ },
+ {
+  "name": "audio/nl-NL-sewing.mp3",
+  "type": "audio/mpeg",
+  "size": 249068,
+  "sha256": "d386b9a9e1f7b16e8ed4d6c89f75937175a7cae653ddf788a79f67ac3d56d12a",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-sewing.mp3"
+ },
+ {
+  "name": "audio/nl-NL-crime.mp3",
+  "type": "audio/mpeg",
+  "size": 289604,
+  "sha256": "7280405d42b6495e6cdf5fc3e16b3eb1119df31fc2ac90fdd1d9e7c81264385c",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-crime.mp3"
+ },
+ {
+  "name": "audio/nl-NL-relatives.mp3",
+  "type": "audio/mpeg",
+  "size": 331435,
+  "sha256": "6f6e43a6498988e96a0c5c35c662e6c288fbf701a254f91468593aba5fc61597",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-relatives.mp3"
+ },
+ {
+  "name": "audio/nl-NL-ship.mp3",
+  "type": "audio/mpeg",
+  "size": 331026,
+  "sha256": "2a837215ff6d26f958beefeda93d673259ee0a6855bbc6a579cb2e6a328ade7d",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-ship.mp3"
+ },
+ {
+  "name": "audio/nl-NL-hallway.mp3",
+  "type": "audio/mpeg",
+  "size": 283374,
+  "sha256": "04da6757e32d907d96990e06fbc378533fd2f7ba1313a02c319ea7cd3a685c33",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-hallway.mp3"
+ },
+ {
+  "name": "audio/nl-NL-sadnews.mp3",
+  "type": "audio/mpeg",
+  "size": 304132,
+  "sha256": "37bdccade08395fe5260d8f9da28d0035bbc259396c43fcac63502f129b78317",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-sadnews.mp3"
+ },
+ {
+  "name": "audio/nl-NL-monastery.mp3",
+  "type": "audio/mpeg",
+  "size": 295571,
+  "sha256": "aa538e72c859b1d349abe6c0e103d1d1240f1aff04d5c746209ee65679f8ef2a",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-monastery.mp3"
+ },
+ {
+  "name": "audio/nl-NL-carriage.mp3",
+  "type": "audio/mpeg",
+  "size": 300399,
+  "sha256": "fbc989c62ce091ebdced5a8e4b1baa471e3155c4b11854b8b1ea220a1b82be4b",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-carriage.mp3"
+ },
+ {
+  "name": "audio/nl-NL-war.mp3",
+  "type": "audio/mpeg",
+  "size": 294394,
+  "sha256": "9c09b7a152baebfff267633782e420c041399014dbdcabc63176640a35a8b2e4",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-war.mp3"
+ },
+ {
+  "name": "audio/nl-NL-tears.mp3",
+  "type": "audio/mpeg",
+  "size": 272966,
+  "sha256": "1a94cdfe9d930c1c46550b5f94cdcf556e53cf8ce6efd0b29f702d5e202ed0a0",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-tears.mp3"
+ },
+ {
+  "name": "audio/nl-NL-dream.mp3",
+  "type": "audio/mpeg",
+  "size": 282365,
+  "sha256": "ab55a003b7adc40f8908dc308a3cf4989176786d0eebd6cdc2a9433ff005e81d",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-dream.mp3"
+ },
+ {
+  "name": "audio/nl-NL-marsh.mp3",
+  "type": "audio/mpeg",
+  "size": 289972,
+  "sha256": "b1d7f640021bc0073d0183fb79db01075a81f5f8cbccd27a63f0e1fae4bdae24",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-marsh.mp3"
+ },
+ {
+  "name": "audio/nl-NL-vampire.mp3",
+  "type": "audio/mpeg",
+  "size": 302482,
+  "sha256": "52d7cd57bf855e6ca088462d8fec11b0a5ced254a689e41f5926b20a9f950b35",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-vampire.mp3"
+ },
+ {
+  "name": "audio/nl-NL-caliph.mp3",
+  "type": "audio/mpeg",
+  "size": 302978,
+  "sha256": "85dab717f1d1571965fe184263b7043e9dac1d4a049c83597a757b6bf731e29f",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-caliph.mp3"
  }
 ]

@@ -30,7 +30,7 @@ async function open(t, { refuse, init, path = '', together = 1 } = {}) {
       return r.writeHead(statusCode).end();
     }
     if (pathname === '/brands/brands.json') { if (++waiting >= together) start(); await all; }
-    try { r.writeHead(200, { 'content-type': TYPE[extname(pathname) || '.html'] ?? 'application/octet-stream' }).end(await readFile(new URL(`.${pathname === '/' ? '/index.html' : pathname}`, dist))); } catch { r.writeHead(404).end(); }
+    try { const body = await readFile(new URL(`.${pathname === '/' ? '/index.html' : pathname}`, dist)); r.writeHead(200, { 'content-type': TYPE[extname(pathname) || '.html'] ?? 'application/octet-stream' }).end(body); } catch { r.writeHead(404).end(); }
   });
   await new Promise(ok => server.listen(0, '127.0.0.1', ok));
   const home = `http://localhost:${server.address().port}/`, context = await browser.newContext({ locale: 'en-GB' });

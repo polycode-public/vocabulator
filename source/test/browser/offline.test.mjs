@@ -42,7 +42,7 @@ async function serve(root, change = () => null, count = null) {
   return { root, asked, home: `http://localhost:${port}/`, start: () => start(port), stop: () => new Promise(ok => { server.close(ok); server.closeAllConnections(); }) };
 }
 
-// Gives each file of a release a mark, and makes its service worker name the marked files.
+// Gives each file of a release a mark, leaves out the sound, which the deploy takes from another address, and makes its service worker name the marked files.
 function release(mark) {
   const root = folder();
   cpSync(dist, root, { recursive: true });
@@ -50,7 +50,7 @@ function release(mark) {
   edit('index.html', s => s.replace('<html ', `<html data-page="${mark}" `));
   edit('app.js', s => `${s}\ndocument.documentElement.dataset.script = '${mark}';\n`);
   edit('style.css', s => `${s}\n:root{--release:${mark}}\n`);
-  edit('catalogue.json', s => { const c = JSON.parse(s); c.hasPart[0].name[0]['@value'] = `Market ${mark}`; return JSON.stringify(c); });
+  edit('catalogue.json', s => { const c = JSON.parse(s); c.hasPart[0].name[0]['@value'] = `Market ${mark}`; for (const l of c.hasPart) l.encoding = l.encoding.filter(e => !e.contentUrl.startsWith('large/')); return JSON.stringify(c); });
   edit('sw.js', s => { const [, list] = s.match(/FILES = (\{.*?\n\});/s), files = Object.fromEntries(Object.keys(JSON.parse(list)).map(n => [n, hash(n)])); return s.replace(/VERSION = '\w+'/, `VERSION = '${mark}'`).replace(list, JSON.stringify(files, null, 1)); });
   return root;
 }

@@ -13,7 +13,7 @@ const nameOf = (cat, name) => [cat, ...cat.hasPart].flatMap(p => p.encoding).fin
 function later(change = () => {}) {
   const cat = JSON.parse(read('catalogue.json')), files = new Map(), put = (e, text) => { const b = Buffer.from(text), sha256 = hex(b); Object.assign(e, { sha256, contentSize: b.length, contentUrl: `packs/${e.name}.${sha256.slice(0, 10)}.${e.contentUrl.split('.').at(-1)}` }); files.set(e.contentUrl, b); };
   const late = nameOf(cat, 'items-en-GB-nl-NL-late'); put(late, read(late.contentUrl).toString().replaceAll('mijn trein', 'mijn bus').replaceAll('Mijn trein', 'Mijn bus'));
-  const brand = structuredClone(cat.hasPart.find(l => l.identifier === 'market')); Object.assign(brand, { identifier: 'brand', position: 900 });
+  const brand = structuredClone(cat.hasPart.find(l => l.identifier === 'market')); Object.assign(brand, { identifier: 'brand', position: 900, encoding: brand.encoding.filter(e => !e.contentUrl.startsWith('large/')) });
   for (const e of brand.encoding) { const text = read(e.contentUrl).toString().replaceAll('market-', 'brand-'); e.name = e.name.replace(/market$/, 'brand'); put(e, text); }
   cat.hasPart.push(brand); change(cat, files);
   return { cat, files };

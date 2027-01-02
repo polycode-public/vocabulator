@@ -24,8 +24,10 @@ export const test = base.extend({
     await context.addInitScript(() => Object.defineProperty(Navigator.prototype, 'globalPrivacyControl', { get: () => true }));
     context.on('request', r => asked.push(r.url()));
     context.on('requestfailed', r => wrong.push(`request failed: ${r.url()} ${r.failure()?.errorText}`));
-    context.on('response', r => { if (r.status() >= 400) wrong.push(`status ${r.status()}: ${r.url()}`); });
-    context.on('console', m => { if (m.type() === 'error') wrong.push(`console error: ${m.text()} ${m.location().url}`); });
+    // The sound of the lists is not in git, so a folder of the build has none. On the real address it must be there.
+    const absent = url => LOCAL && new URL(url).pathname.startsWith('/large/audio/');
+    context.on('response', r => { if (r.status() >= 400 && !absent(r.url())) wrong.push(`status ${r.status()}: ${r.url()}`); });
+    context.on('console', m => { if (m.type() === 'error' && !(m.location().url && absent(m.location().url))) wrong.push(`console error: ${m.text()} ${m.location().url}`); });
     context.on('weberror', e => wrong.push(`script error: ${e.error()}`));
     await use(asked);
     expect(wrong, 'errors in the browser').toEqual([]);

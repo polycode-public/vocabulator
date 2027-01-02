@@ -23,9 +23,11 @@ export function checkCommit(commit) {
 }
 
 // A pack can never be corrected after it is published, so a wrong one stops the release before the first write.
-async function checkPacks(site, names) {
+// A large file is not in the folder: it comes from the manifest, and its hash is checked when it is taken.
+async function checkPacks(site, names, large) {
   const catalogue = JSON.parse(await readFile(join(site, CATALOGUE), 'utf8'));
   for (const { contentUrl, sha256 } of [catalogue, ...catalogue.hasPart].flatMap(part => part.encoding)) {
+    if (large.some(e => siteName(e) === contentUrl && e.sha256 === sha256)) continue;
     if (!names.includes(contentUrl)) throw new Error(`the catalogue names ${contentUrl}, which is not in ${site}`);
     if (createHash('sha256').update(await readFile(join(site, contentUrl))).digest('hex') !== sha256) throw new Error(`${contentUrl} does not have the SHA-256 that the catalogue gives`);
   }
@@ -49,7 +51,7 @@ export async function publish(store, site, commit, { large = [], ...options } = 
   const names = await filesIn(site), packs = names.filter(n => n.startsWith('packs/')), files = names.filter(n => !n.startsWith('packs/'));
   if (!files.includes(CATALOGUE)) throw new Error(`${site} has no ${CATALOGUE}`);
   names.forEach(typeOf);
-  await checkPacks(site, names);
+  await checkPacks(site, names, large);
 
   let fetched = 0;
   for (const [name, bytes] of await takeLarge(store, large, options)) if (await store.create(name, bytes, meta(name))) fetched++;

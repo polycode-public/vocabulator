@@ -51,7 +51,7 @@ for (const [engine, skip] of ENGINES) test(`${engine}: a Dutch sentence is recog
   await page.evaluate(async () => { const { active } = await navigator.serviceWorker.ready; if (active.state !== 'activated') await new Promise(ok => active.addEventListener('statechange', ok, { once: true })); });
   await page.reload(); await page.locator('.book').first().waitFor();
   await speakStep(page);
-  assert.deepEqual(asked.filter(u => u.startsWith('large/')), [], 'nothing of the model comes before the learner asks');
+  assert.deepEqual(asked.filter(u => u.startsWith('large/speech/')), [], 'nothing of the model comes before the learner asks');
   assert.match(await page.locator('#sp').textContent(), /download of [\d.]+ [kM]B.*1 GB of free memory/);
   await getModel(page);
   // With no network the server is gone. Firefox under test refuses each request of a page that is told to be offline, those to the service worker too.

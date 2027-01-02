@@ -91,7 +91,7 @@ test('a learner finishes a lesson of the full course and gets all of it with "Do
   await checkPage(page);
   await page.getByRole('button', { name: 'All lists', exact: true }).click();
   await page.getByRole('button', { name: /^Download all/ }).click();
-  await expect(page.locator('#job')).toHaveText('All lists are on this device', { timeout: 90_000 });
+  await expect(page.locator('#job').getByText('All lists are on this device', { exact: true })).toBeVisible({ timeout: 90_000 });
   const held = new Set(await page.evaluate(async () => (await (await caches.open('vocabulator-packs')).keys()).map(r => new URL(r.url).pathname.slice(1))));
   const needed = catalogue.hasPart.flatMap(l => l.encoding).filter(e => /^(items-en-GB-nl-NL|lexicon-(en-GB|nl-NL))-/.test(e.name)).map(e => e.contentUrl);
   expect(needed.length).toBe(catalogue.hasPart.length * 3);
@@ -99,7 +99,7 @@ test('a learner finishes a lesson of the full course and gets all of it with "Do
 });
 
 test('each lesson file has the SHA-256 that the catalogue gives', async ({ request, site }) => {
-  const catalogue = await (await request.get(new URL('catalogue.json', site).href)).json(), files = [catalogue, ...catalogue.hasPart].flatMap(part => part.encoding), wrong = [];
+  const catalogue = await (await request.get(new URL('catalogue.json', site).href)).json(), files = [catalogue, ...catalogue.hasPart].flatMap(part => part.encoding).filter(f => !LOCAL || !f.contentUrl.startsWith('large/')), wrong = [];
   expect(files.length).toBeGreaterThan(0);
   for (const { contentUrl, sha256 } of files) {
     const response = await request.get(new URL(contentUrl, site).href);
