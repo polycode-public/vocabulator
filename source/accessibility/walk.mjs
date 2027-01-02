@@ -68,6 +68,9 @@ export async function openList(page, id) {
 /** Each of these lists, with the use of its words open. */
 export async function shelves(page, look, ids) { for (const id of ids) { await openList(page, id); await page.locator('.use summary').click(); await look(`the list ${id}`); } }
 
+/** Waits until the page has not been written for a second. Settings is written again when a message has gone, and a scan needs a page that stands still. */
+const still = page => page.evaluate(() => new Promise(ok => { let end; const wait = () => { clearTimeout(end); end = setTimeout(() => { see.disconnect(); ok(); }, 1000); }, see = new MutationObserver(wait); see.observe(document.querySelector('main'), { childList: true, subtree: true }); wait(); }));
+
 /** What a learner sends: a report with and without the answer, a request for a language, the list of them, and what became of them. */
 export async function sendings(page, look) {
   await page.context().route('**/signal/re*', r => r.fulfill({ status: 204 }));
@@ -76,8 +79,8 @@ export async function sendings(page, look) {
   await page.locator('#rs').click(); await page.locator('#rb [role=status]').waitFor(); await look('a report that is sent');
   await view(page, 'more'); await page.locator('#ls2').selectOption('cy'); await page.locator('#lg2').waitFor(); await look('a request for a language');
   await page.locator('#lg2').click(); await page.locator('#bx .li').nth(1).waitFor();
-  // The page is written again when a message has gone, and a scan needs a page that stands still.
-  await page.waitForFunction(() => new Promise(ok => { const r = indexedDB.open('vocabulator'); r.onsuccess = () => { const q = r.result.transaction('kv').objectStore('kv').get('sent'); q.onsuccess = () => { r.result.close(); ok(q.result.length === 2 && q.result.every(e => e.state === 'sent')); }; }; })); await page.waitForTimeout(300); await look('the list of reports and requests');
+  await page.waitForFunction(() => new Promise(ok => { const r = indexedDB.open('vocabulator'); r.onsuccess = () => { const q = r.result.transaction('kv').objectStore('kv').get('sent'); q.onsuccess = () => { r.result.close(); ok(q.result.length === 2 && q.result.every(e => e.state === 'sent')); }; }; }));
+  await still(page); await look('the list of reports and requests');
   await page.evaluate(() => new Promise((ok, no) => { const r = indexedDB.open('vocabulator'); r.onerror = no; r.onsuccess = () => { const x = r.result.transaction('kv', 'readwrite'), kv = x.objectStore('kv'); kv.get('sent').onsuccess = e => kv.put(e.target.result.map((s, i) => i ? { ...s, state: 'failed' } : { ...s, state: 'sent', outcome: 'accept' }), 'sent'); x.oncomplete = () => { r.result.close(); ok(); }; }; }));
   await view(page, 'learn'); await page.locator('#news').waitFor(); await look('what became of a report');
 }
