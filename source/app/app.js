@@ -3,7 +3,8 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const TAG = {}, main = $('#main');
 /* A text to learn keeps its own language and direction inside a page that runs the other way. Not each browser tells the direction of a language. */
-const dirOf = tag => { try { const l = new Intl.Locale(tag), i = l.getTextInfo?.() ?? l.textInfo; if (i?.direction) return i.direction; } catch {} return /^(ar|arc|ckb|dv|fa|he|ks|ps|sd|syr|ug|ur|yi)(-|$)/.test(tag) ? 'rtl' : 'ltr'; };
+const directions = new Map(), findDir = tag => { try { const l = new Intl.Locale(tag), i = l.getTextInfo?.() ?? l.textInfo; if (i?.direction) return i.direction; } catch {} return /^(ar|arc|ckb|dv|fa|he|ks|ps|sd|syr|ug|ur|yi)(-|$)/.test(tag) ? 'rtl' : 'ltr'; };
+const dirOf = tag => directions.get(tag) ?? (directions.set(tag, findDir(tag)), directions.get(tag));
 const lg = g => `lang="${TAG[g]}" dir="${dirOf(TAG[g])}"`;
 
 /* ---------- storage on the device: IndexedDB, with memory as the fallback ---------- */
@@ -11,6 +12,7 @@ const mem = { packs: new Map(), log: new Map(), kv: new Map(), text: new Map() }
 const idb = await new Promise(ok => { try { const r = indexedDB.open('vocabulator', 2); r.onupgradeneeded = () => ['packs', 'log', 'kv', 'text'].forEach(s => r.result.objectStoreNames.contains(s) || r.result.createObjectStore(s)); r.onsuccess = () => ok(r.result); r.onerror = r.onblocked = () => ok(null); } catch { ok(null); } });
 const tx = (s, mode, f) => new Promise((ok, no) => { const t = idb.transaction(s, mode), r = f(t.objectStore(s)); t.oncomplete = () => ok(r?.result); t.onerror = t.onabort = () => no(t.error); });
 const db = { get: (s, k) => idb ? tx(s, 'readonly', o => o.get(k)) : mem[s].get(k), put: (s, k, v) => idb ? tx(s, 'readwrite', o => o.put(v, k)) : mem[s].set(k, v), del: (s, k) => idb ? tx(s, 'readwrite', o => o.delete(k)) : mem[s].delete(k),
+  count: s => idb ? tx(s, 'readonly', o => o.count()) : mem[s].size,
   keys: s => idb ? tx(s, 'readonly', o => o.getAllKeys()) : [...mem[s].keys()], all: s => idb ? tx(s, 'readonly', o => o.getAll()) : [...mem[s].values()] };
 /* Lesson files are in Cache Storage, by address. A private window or a page inside another site can refuse it, and then they are in the store above. */
 const shelf = await (async () => { try { return await caches.open('vocabulator-packs'); } catch { return null; } })(), packUrl = u => new URL(u, document.baseURI).href, packBase = packUrl('.');
@@ -50,7 +52,7 @@ const LISTS = cat.hasPart.map(p => ({ id: p.identifier, course: !!p.isPartOf, le
 /* The corrections that this device has applied. They come with a release, as a lesson file, and the last ones stay when there is no connection. */
 let fixes = await db.get('kv', 'fixes') || {}, changes = C.changesIn(fixes); C.withdraw(LISTS, changes);
 const outOf = (l, h, g) => l.withdrawn?.[course(h, g)] ?? new Set(), live = l => l.steps.length - outOf(l).size, doneOf = (l, mark) => l.steps.filter((_, i) => i < mark && !outOf(l).has(i)).length; // a withdrawn step keeps its place and is not counted
-const inCourse = (h, g) => LISTS.filter(l => l.enc.some(e => courseOf(e) === course(h, g))).sort((a, b) => b.course - a.course); // the lists that exist in the open course: the ones of the course in the order of their numbers, then the short ones
+const inEach = new Map(), inCourse = (h, g) => { const c = course(h, g); if (!inEach.has(c)) inEach.set(c, Object.freeze(LISTS.filter(l => l.enc.some(e => courseOf(e) === c)).sort((a, b) => b.course - a.course))); return inEach.get(c); }; // the lists that exist in the open course: the ones of the course in the order of their numbers, then the short ones
 let log = await db.all('log'), have = new Set(await packs.keys()), lesson = await db.get('kv', 'lesson') || null;
 // A file that the catalogue replaced goes when the new one is here, so a list that was on the device comes back by itself. A file with no successor goes now.
 const stem = u => u.replace(/\.[0-9a-f]+\.\w+$/, ''), listed = new Map([cat, ...cat.hasPart].flatMap(p => p.encoding.map(e => [e.contentUrl, e]))), heir = new Map([...listed.values()].map(e => [stem(e.contentUrl), e]));
@@ -71,8 +73,9 @@ const colon = () => set.ui === 'fr' ? '\u00a0: ' : ': ';
 /* Answers that are not in the store yet. A store can be full: the lesson then goes on, the app says so, and each next answer tries to store all of them. */
 const pending = new Map();
 const write = async es => { for (const e of es) pending.set(e.id, e); try { for (const [id, e] of pending) { await db.put('log', id, e); pending.delete(id); } } catch { toast(t('st_full')); } };
-/** Another open page of the app has the same store. This takes what it added or erased since, and says whether there was any. */
-async function sync() { const ids = await db.keys('log'), mine = new Set(log.map(e => e.id)); for (const id of pending.keys()) if (!ids.includes(id)) mine.delete(id); if (ids.length === mine.size && ids.every(id => mine.has(id))) return false; log = C.merge(await db.all('log'), [...pending.values()]); return true; }
+/** Another open page of the app has the same store. This takes what it added or erased since, and says whether there was any.
+    A page that is drawn asks for the number of answers alone, because a year has thousands. A page that comes back to the front compares each of them. */
+async function sync(each) { if (!each && !pending.size && await db.count('log') === log.length) return false; const ids = await db.keys('log'), mine = new Set(log.map(e => e.id)); for (const id of pending.keys()) if (!ids.includes(id)) mine.delete(id); if (ids.length === mine.size && ids.every(id => mine.has(id))) return false; log = C.merge(await db.all('log'), [...pending.values()]); return true; }
 const keepText = async (id, x) => { try { await db.put('text', id, x); } catch {} };
 async function record(body) { const r = C.append(log, set.dev, body); log = r.log; await write([r.event]); if (HOST) parent.postMessage({ source: 'vocabulator', statement: r.event }, HOST); return r.event; }
 /* What a screen reader is told. One region stays on the page for all of it, because a region that arrives together with its text is often not read.
@@ -236,21 +239,31 @@ function nowOf(lists) { const begun = lists.map(l => [l, place(l)]).filter(([, p
 /** How many reviews wait in all lists. It stands there when more than one list has some, or when nothing new is left. */
 function waiting(lists) { const due = lists.map(l => place(l)).filter(p => p.due.length), n = due.reduce((a, p) => a + p.due.length, 0), all = lists.every(l => isDone(l)), next = all && !n ? Math.min(...lists.map(l => place(l).next ?? Infinity)) : Infinity;
   return `${all ? `<p id="every"><b>${t('alldone')}</b></p>` : ''}${n && (all || due.length > 1) ? `<p id="wait">${t('due_all', { n, l: due.length })}</p>` : next < Infinity ? `<p id="wait">${t('nextrev', { x: whenText(next) })}.</p>` : ''}`; }
+const closed = new Map(); // what each closed level and part holds, as a function that writes it
 function longShelf() { const lists = inCourse(), short = lists.filter(l => !l.course), { now, next, fresh } = nowOf(lists), all = stages(), many = all.length > 1, tongue = lg(lists[0].lang(set.ui));
   const sum = ls => { const due = ls.reduce((a, l) => a + place(l).due.length, 0); return `<span class="cnt">${t('part_n', { a: ls.filter(l => isDone(l)).length, b: ls.length })}${due ? `. ${t('due', { n: due })}` : ''}</span>`; }, isOpen = (key, ls) => parts.get(key) ?? ls.includes(next) ? 'open' : '';
   const wide = l => { const [ground, svg] = cover(l), p = place(l); return `<button class="nowl" data-l="${l.id}" ${ground}>${svg}<div><b ${lg(l.lang(set.ui))}>${esc(l.title(set.ui))}</b>${l.can(set.ui) ? `<span ${lg(l.lang(set.ui))}>${esc(l.can(set.ui))}</span>` : ''}<small class="st">${stateOf(l, p)}</small></div></button>`; };
-  const part = p => `<details class="part" data-p="${p.lists[0].id}" ${isOpen(p.lists[0].id, p.lists)}><summary><b>${t('part', { n: p.n })}</b>${sum(p.lists)}<span class="names" ${tongue}>${esc(p.lists.map(l => l.title(set.ui)).join(', '))}</span></summary><div class="shelf">${p.lists.map(l => book(l, next)).join('')}</div></details>`;
+  // What is in a closed level or part is drawn when it opens. Its summary has the names of the lists and how far they are.
+  closed.clear(); const inside = (key, ls, html) => { if (isOpen(key, ls)) return html(); closed.set(key, html); return ''; };
+  const part = p => `<details class="part" data-p="${p.lists[0].id}" ${isOpen(p.lists[0].id, p.lists)}><summary><b>${t('part', { n: p.n })}</b>${sum(p.lists)}<span class="names" ${tongue}>${esc(p.lists.map(l => l.title(set.ui)).join(', '))}</span></summary>${inside(p.lists[0].id, p.lists, () => `<div class="shelf">${p.lists.map(l => book(l, next)).join('')}</div>`)}</details>`;
   return `${now.length ? `<section id="now"><h2>${t(fresh ? 'now_start' : 'now_on')}</h2>${waiting(lists)}<div class="nows">${now.map(wide).join('')}</div></section>` : waiting(lists)}
-  <section id="parts">${all.map(s => many && s.level ? `<details class="level" data-p="${s.level}" ${isOpen(s.level, s.lists)}><summary><h2>${s.level}</h2><span>${LEVEL_TEXT.includes(s.level) ? t('lv_' + s.level) : ''}</span>${sum(s.lists)}</summary>${s.parts.map(part).join('')}</details>` : levelHead(s.level) + s.parts.map(part).join('')).join('')}</section>
+  <section id="parts">${all.map(s => many && s.level ? `<details class="level" data-p="${s.level}" ${isOpen(s.level, s.lists)}><summary><h2>${s.level}</h2><span>${LEVEL_TEXT.includes(s.level) ? t('lv_' + s.level) : ''}</span>${sum(s.lists)}</summary>${inside(s.level, s.lists, () => s.parts.map(part).join(''))}</details>` : levelHead(s.level) + s.parts.map(part).join('')).join('')}</section>
   ${short.length ? `<section id="short"><div class="lv"><h2>${t('short_h')}</h2><span>${t('short_t')}</span></div><div class="shelf">${short.map(l => book(l)).join('')}</div></section>` : ''}`; }
 const levelShelves = () => waiting(inCourse()) + [...CEFR, ''].filter(v => inCourse().some(l => levelOf(l) === v)).map(v => `<section>${levelHead(v)}<div class="shelf">${inCourse().filter(l => levelOf(l) === v).map(l => book(l)).join('')}</div></section>`).join('');
 let openId = null, from = 0; // the list on the page, and how far down the shelf the learner was
 async function learn() { const cur = openId && inCourse().find(l => l.id === openId); if (cur) { try { await ensure(cur); return openList(cur); } catch { openId = null; toast(t('missing')); } } const news = await boxNews(); if (route() !== 'learn') return;
   main.innerHTML = `${brand.banner ? `<img class="banner" src="${esc(brand.banner)}" alt="${esc(brand.alt || '')}">` : ''}<div class="row"><h1 class="grow">${courseName()}</h1>${lesson ? `<button class="btn go" id="res">${t('resume')}</button>` : ''}${jobBox(scopeNow())}</div>${news}${fileReminder()}<p class="note">${t('ab_note', { t: name(set.target), x: `<a href="#about">${t('ab_link')}</a>` })}</p>
   ${isLong() ? longShelf() : levelShelves()}`;
-  drawJob(); wireReminder(); $('#nc')?.addEventListener('click', () => $('#news').remove()); $$('.part > summary, .level > summary').forEach(s => s.onclick = () => { const d = s.parentElement; parts.set(d.dataset.p, !d.open); });
+  drawJob(); wireReminder(); $('#nc')?.addEventListener('click', () => $('#news').remove()); wireShelf(main);
   if (stages().some(s => !s.level) && inCourse().length > 4 * PART + 6 && !LEV[set.target]) levels().then(() => { if (LEV[set.target] && route() === 'learn' && !openId) { const y = scrollY; draw().then(() => scrollTo(0, y)); } });
-  $('#res')?.addEventListener('click', () => location.hash = 'lesson'); $$('.book, .nowl').forEach(b => b.onclick = () => { from = scrollY; openList(LISTS.find(l => l.id === b.dataset.l)); }); }
+  $('#res')?.addEventListener('click', () => location.hash = 'lesson'); }
+/** The tap comes before the part opens, and "toggle" comes also when the browser opens it by itself. */
+function wireShelf(root) {
+  for (const d of $$('.part, .level', root)) {
+    const fill = () => { const html = closed.get(d.dataset.p); closed.set(d.dataset.p, null); if (html) { d.insertAdjacentHTML('beforeend', html()); wireShelf(d); } };
+    $('summary', d).onclick = () => { parts.set(d.dataset.p, !d.open); fill(); }; d.ontoggle = () => { if (d.open) fill(); };
+  }
+  $$('.book, .nowl', root).forEach(b => b.onclick = () => { from = scrollY; openList(LISTS.find(l => l.id === b.dataset.l)); }); }
 
 /* A view waits for files and for the store, and the learner can go on meanwhile. So each view looks again before it writes: a slow one never lies over a newer one. */
 // A list of the course has some twenty words, so its button stands above them, where a phone shows it.
@@ -605,7 +618,7 @@ function signs() { const o = $('#offl'), f = $('#fresh'); if (fresh && !told) sa
   f.hidden = !fresh; f.innerHTML = fresh ? `<button class="btn sm go">${t('fresh')}</button>` : ''; if (fresh) $('#fresh button').onclick = () => reg.waiting ? reg.waiting.postMessage('change') : location.reload(); }
 for (const e of ['online', 'offline']) addEventListener(e, () => { signs(); wireIssue(); if (['learn', 'words', 'storage'].includes(route())) draw(); if (e === 'online') renew(); });
 // A learner who comes back to this page sees what the other page did. A lesson, an open list and a link that waits stay as they are.
-document.addEventListener('visibilitychange', async () => { if (document.visibilityState === 'visible' && await sync() && ['learn', 'progress', 'share', 'storage'].includes(route()) && !openId && !inbox) draw(); });
+document.addEventListener('visibilitychange', async () => { if (document.visibilityState === 'visible' && await sync(true) && ['learn', 'progress', 'share', 'storage'].includes(route()) && !openId && !inbox) draw(); });
 // The browser is asked one time to keep the data, when there is something to lose. Some browsers put the question to the learner.
 async function guard() { if (set.guarded) return; set.guarded = true; await save(); await navigator.storage?.persist?.().catch(() => false); }
 /* The page keeps the release that it opened with. A new one waits until every page is closed or the learner asks for it, and then each open page starts again: the lesson and its draft are stored.

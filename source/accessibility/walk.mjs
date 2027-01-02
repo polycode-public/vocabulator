@@ -5,7 +5,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import * as C from '../app/core.js';
 import { lists as written } from '../build/content.mjs';
 import { MODES } from '../build/records.mjs';
-import { answers, COURSE, dist, lists, view } from '../test/browser/helper.mjs';
+import { answers, COURSE, dist, lists, unfold, view } from '../test/browser/helper.mjs';
 
 /** A word among the tiles. The first word of a sentence stands there with no capital. */
 const tile = w => new RegExp(`^${RegExp.escape(w)}$`, 'i');
@@ -62,8 +62,9 @@ export async function reach(page, kind) {
 /** Opens a list from the page Learn. A level and a part of the course that are closed open first. */
 export async function openList(page, id) {
   await page.locator('#nav a').first().click();
-  const book = page.locator(`.book[data-l=${id}]`), around = page.locator('details', { has: book });
-  await book.waitFor({ state: 'attached' });
+  const book = page.locator(`.book[data-l=${id}]`), around = page.locator('#parts details', { has: book });
+  await page.locator('.book').first().waitFor();
+  if (!await book.count()) { const fold = await unfold(page), keys = await around.evaluateAll(all => all.map(d => d.dataset.p)); await fold(); for (const k of keys) { const d = page.locator(`#parts details[data-p="${k}"]`); if (!await d.evaluate(x => x.open)) await d.locator('> summary').click(); } }
   for (let i = 0, n = await around.count(); i < n; i++) if (!await around.nth(i).evaluate(d => d.open)) await around.nth(i).locator('> summary').click();
   await book.click();
   await page.locator('#go').waitFor();

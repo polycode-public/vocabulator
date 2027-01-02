@@ -77,6 +77,30 @@ export async function view(page, name) {
   await page.locator('#main h1:not([data-old])').first().waitFor();
 }
 
+/** Opens each closed level and part of Learn, because what is in them is drawn then. Gives a function that closes the same ones again. */
+export async function unfold(page) {
+  const keys = await page.evaluate(() => { const opened = []; for (let d; d = document.querySelector('#parts details:not([open])');) { d.querySelector(':scope > summary').click(); opened.push(d.dataset.p); } return opened; });
+  return () => page.evaluate(all => { for (const k of all.reverse()) document.querySelector(`#parts details[data-p="${k}"] > summary`).click(); }, keys);
+}
+
+/** How long Learn takes to draw on a slow phone, in milliseconds and as a share of a piece of work that is always the same: 2,000 elements with text, put on the page and measured.
+    A limit in milliseconds says how fast the machine of the test is. GitHub's machine needs about four times as long as a new laptop, and both have to find a slower Learn. So the two are
+    measured one after the other in each round, and the share is judged. Learn takes about 1.0, and it took 2.0 when it drew each closed part too. So 1.6 finds that again. */
+export async function timeOfLearn(t, page, context, rounds = 9) {
+  const cdp = await context.newCDPSession(page), all = [], middle = list => [...list].sort((a, b) => a - b)[list.length >> 1];
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+  for (let i = 0; i < rounds; i++) {
+    await view(page, 'about');
+    all.push(await page.evaluate(async () => {
+      const box = document.createElement('div'), t0 = performance.now(); box.innerHTML = Array.from({ length: 500 }, (_, i) => `<p><b>${i}</b> <i>a word</i> <span>and a few more words of text</span></p>`).join(''); document.body.append(box); box.getBoundingClientRect(); const same = performance.now() - t0; box.remove();
+      return [same, await new Promise(ok => { const t0 = performance.now(), see = new MutationObserver(() => { if (document.querySelector('#parts')) { see.disconnect(); document.body.getBoundingClientRect(); ok(performance.now() - t0); } }); see.observe(document.querySelector('#main'), { childList: true }); location.hash = 'learn'; })];
+    }));
+  }
+  const same = middle(all.map(x => x[0])), learn = middle(all.map(x => x[1]));
+  t.diagnostic(`Learn ${Math.round(learn)} ms, the same work ${Math.round(same)} ms, share ${(learn / same).toFixed(2)}`);
+  return { learn, same, share: learn / same };
+}
+
 /** What is wrong with the layout of the page as it stands: text that is cut, covered or off the screen. */
 export const layoutFaults = page => page.evaluate(() => {
   const W = document.documentElement.clientWidth, faults = new Set(), say = (what, e, more = '') => faults.add(`${what}: <${e.tagName.toLowerCase()}${e.id ? ` #${e.id}` : ''}${e.className?.baseVal ?? (e.className ? ` .${e.className}` : '')}> ${(e.innerText ?? e.textContent ?? '').replace(/[\u202C\u202E\s]+/g, ' ').trim().slice(0, 40)} ${more}`.trim());

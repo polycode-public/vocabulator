@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { make, UI } from '../../app/strings.js';
 import * as C from '../../app/core.js';
-import { answers, COURSE, device, en, ENGINES, layoutFaults, lists, site, view, tile } from './helper.mjs';
+import { answers, COURSE, device, en, ENGINES, layoutFaults, lists, site, timeOfLearn, view, tile, unfold } from './helper.mjs';
 
 const full = site(...ENGINES.map(([n]) => n));
 const catalogue = () => JSON.parse(readFileSync(join(full.folder, 'catalogue.json'), 'utf8')), course = () => catalogue().hasPart.filter(p => p.isPartOf), title = (p, g = 'en-GB') => (p.name.find(n => n['@language'] === g) ?? p.name[0])['@value'];
@@ -85,10 +85,12 @@ for (const [engine, skip] of ENGINES) test(`${engine}: a new learner opens the a
 test('the course stands in the order of its numbers, in parts of seven, and the short lists come after it', async t => {
   const { page } = await device(t, full), want = course().map(p => p.identifier);
   assert.ok(want.length > 10);
-  assert.deepEqual(await idsOf(page, '#parts .book'), want);
+  await page.locator('#parts .book').first().waitFor(); assert.ok(await page.locator('#parts .book').count() <= 7, 'a closed level or part holds no tile yet');
+  const fold = await unfold(page); assert.deepEqual(await idsOf(page, '#parts .book'), want);
   assert.deepEqual(await idsOf(page, '#short .book'), lists.slice(0, 6).map(l => l.id));
   assert.ok((await page.locator('#parts').boundingBox()).y < (await page.locator('#short').boundingBox()).y);
   for (const n of await page.locator('.part').evaluateAll(all => all.map(d => d.querySelectorAll('.book').length))) assert.ok(n >= 1 && n <= 7);
+  await fold();
   assert.equal(await page.locator('.part[open]').count(), 1, 'the part to learn now is open');
   // A part that the learner opened is open after a look at a list, at the same place.
   await page.locator('.level > summary').last().click();
@@ -187,18 +189,11 @@ test('“Download all” names its size, and that is the size of the files that 
   assert.equal(said, en('dlall', { s: `${(bytes / 1e6).toFixed(1)} MB` }));
 });
 
-test('Learn draws in under 200 ms on a slow phone, with the full course and a year of answers', async t => {
+test('Learn draws fast on a slow phone, with the full course and a year of answers', async t => {
   let log = []; for (const p of course()) for (const s of p.steps) log = C.append(log, '0a1b2c3d', C.answered({ item: `${COURSE}/${p.identifier}-${s}/1`, res: 'ok', why: 'exact' }), Date.now() - 30 * 864e5 + log.length * 1000).log;
-  const { page, context } = await device(t, full, { log }), cdp = await context.newCDPSession(page);
-  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
-  const times = [];
-  for (let i = 0; i < 5; i++) {
-    await view(page, 'about');
-    times.push(await page.evaluate(() => new Promise(ok => { const t0 = performance.now(), see = new MutationObserver(() => { if (document.querySelector('#parts')) { see.disconnect(); document.body.getBoundingClientRect(); ok(performance.now() - t0); } }); see.observe(document.querySelector('#main'), { childList: true }); location.hash = 'learn'; })));
-  }
-  times.sort((a, b) => a - b);
-  t.diagnostic(`${times.map(Math.round).join(', ')} ms`);
-  assert.ok(times[2] < 200, `${times.map(Math.round)} ms`);
+  const { page, context } = await device(t, full, { log });
+  const { learn, same, share } = await timeOfLearn(t, page, context);
+  assert.ok(share < 1.6, `Learn takes ${Math.round(learn)} ms, ${share.toFixed(2)} times the same work of ${Math.round(same)} ms`);
 });
 
 for (const ui of UI) test(`${ui}: the pages of the course fit on a phone and on a wide screen`, async t => {

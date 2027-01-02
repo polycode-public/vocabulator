@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { after, test } from 'node:test';
 import * as C from '../../app/core.js';
 import { make, UI } from '../../app/strings.js';
-import { bigSite, COURSE, device, en, layoutFaults, view } from './helper.mjs';
+import { bigSite, COURSE, device, en, layoutFaults, timeOfLearn, unfold, view } from './helper.mjs';
 import { COUNT, manyLists } from './many.mjs';
 
 let data; const big = bigSite(() => data = manyLists());
@@ -26,8 +26,9 @@ test('Learn opens at the level and the part of the next list, and the rest is cl
   assert.deepEqual(await page.locator('.level > summary h2').allInnerTexts(), ['A1', 'A2']);
   assert.match(await page.locator('.level .cnt').first().innerText(), /^28 of 28 lists done/);
   assert.deepEqual(await open(page), ['A2', all[49].identifier], 'the level, and the part that holds the next list');
-  assert.deepEqual(await ids(page, '#parts .book'), all.map(p => p.identifier), 'each list stands there one time, in the order of the course');
+  const fold = await unfold(page); assert.deepEqual(await ids(page, '#parts .book'), all.map(p => p.identifier), 'each list stands there one time, in the order of the course');
   for (const n of await page.locator('.part').evaluateAll(all => all.map(d => d.querySelectorAll('.book').length))) assert.ok(n >= 1 && n <= 7);
+  await fold();
   await page.locator('.level > summary').first().click();
   await page.locator('.level .part summary').nth(2).click();
   const list = page.locator(`.book[data-l=${all[14].identifier}]`);
@@ -43,18 +44,11 @@ test('a new learner sees the first list at once, and the levels when their file 
   assert.deepEqual(await open(page), ['A1', 'hello']);
 });
 
-test('Learn draws in under 200 ms on a slow phone, for a learner who has finished 50 of 104 lists', async t => {
-  const { page, context } = await device(t, big, { log: finished(course().slice(0, 50)) }), cdp = await context.newCDPSession(page);
+test('Learn draws fast on a slow phone, for a learner who has finished 50 of 104 lists', async t => {
+  const { page, context } = await device(t, big, { log: finished(course().slice(0, 50)) });
   await page.locator('.level').nth(1).waitFor();
-  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
-  const times = [];
-  for (let i = 0; i < 5; i++) {
-    await view(page, 'about');
-    times.push(await page.evaluate(() => new Promise(ok => { const t0 = performance.now(), see = new MutationObserver(() => { if (document.querySelector('#parts')) { see.disconnect(); document.body.getBoundingClientRect(); ok(performance.now() - t0); } }); see.observe(document.querySelector('#main'), { childList: true }); location.hash = 'learn'; })));
-  }
-  times.sort((a, b) => a - b);
-  t.diagnostic(`${times.map(Math.round).join(', ')} ms`);
-  assert.ok(times[2] < 200, `${times.map(Math.round)} ms`);
+  const { learn, same, share } = await timeOfLearn(t, page, context);
+  assert.ok(share < 1.6, `Learn takes ${Math.round(learn)} ms, ${share.toFixed(2)} times the same work of ${Math.round(same)} ms`);
 });
 
 test('a learner who has finished everything sees how many reviews wait in all, and when none waits, the day of the next', async t => {
