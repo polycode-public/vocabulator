@@ -81,7 +81,7 @@ let quiet = 0;
 const say = (...parts) => { $('#live').replaceChildren(...bits(parts)); clearTimeout(quiet); quiet = setTimeout(() => $('#live').replaceChildren(), 4000); };
 /** A text with something of another language in the place of {x}. */
 const around = (key, x, g) => { const [a, b] = t(key, { x: '\u0000' }).split('\u0000'); return [a, [x, g], b]; };
-function toast(...m) { $('.toast')?.remove(); const d = document.createElement('div'); d.className = 'toast'; d.append(...bits(m)); document.body.append(d); say(...m); setTimeout(() => d.remove(), 3200); }
+function toast(...m) { $('.toast')?.remove(); const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('aria-hidden', 'true'); d.append(...bits(m)); document.body.append(d); say(...m); setTimeout(() => d.remove(), 3200); }
 
 /* ---------- the focus, and the title of the page ----------
    Each view writes its part of the page anew, and a browser then drops the focus to the top. So this watches the page: on a new place the focus goes
