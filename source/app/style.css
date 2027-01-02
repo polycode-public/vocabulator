@@ -68,3 +68,4 @@ main .sw input:checked{background:var(--blue)}#sheet .grow{flex:1 1 0}
 .parts{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:10px}.parts i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:7px}.meter .st_lessons,.parts .st_lessons{background:var(--blue)}.meter .st_audio,.parts .st_audio{background:var(--soft)}.meter .st_model,.parts .st_model{background:var(--ink)}.meter .st_log,.parts .st_log{background:var(--pink)}
 [dir=rtl] .sw input:checked::after{translate:-20px}[dir=rtl] .book{box-shadow:inset -9px 0 0 #0002,0 3px 0 #0003}
 body{overflow-wrap:break-word}.book div{hyphens:auto}
+.fp{display:grid;gap:10px;justify-items:start}.fp h2{margin:0}#fp{font-variant-numeric:tabular-nums;letter-spacing:.04em}
