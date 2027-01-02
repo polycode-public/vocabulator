@@ -1,12 +1,13 @@
 // What a learner sends by hand: reports of a question, and requests for a language. They wait on the device and go out one time.
-// An entry is { key, kind, text, state, after }. `text` is the message letter by letter, as the learner saw it. `state` is "wait", "sent" or "failed".
+// An entry is { key, kind, text, state, after, lost, busy }. `text` is the message letter by letter, as the learner saw it. `state` is "wait", "sent" or "failed".
 const MINUTE = 6e4, DAY = 864e5, TO = { report: '/signal/report', request: '/signal/request' };
 /** 96 random bits as 16 characters. The number says nothing about the device or the learner. */
 export const newId = () => btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(12)))).replace(/\+/g, '-').replace(/\//g, '_');
 /** What an answer of the server means for an entry. No answer at all is a status of 0. */
 export function after(entry, status, now = Date.now()) {
   if (status >= 200 && status < 300) return { ...entry, state: 'sent' };
-  if (status === 429) return { ...entry, after: (Math.floor(now / DAY) + 1) * DAY, lost: false };  // the day is full, and a new one begins at midnight UTC
+  // The first 429 can come from the throttle of one second, so the entry is tried again soon. A second one in a row means that the day is full, and a new day begins at midnight UTC.
+  if (status === 429) return { ...entry, after: entry.busy ? (Math.floor(now / DAY) + 1) * DAY : now + 5 * MINUTE, busy: !entry.busy, lost: false };
   if (status === 0) return { ...entry, after: now + .5 * MINUTE, lost: true };
   if (status >= 500) return { ...entry, after: now + 5 * MINUTE, lost: false };
   return { ...entry, state: 'failed' }; }

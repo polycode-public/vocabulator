@@ -1,0 +1,27 @@
+name: Something wrong with the app
+description: A page that does not work, a text that is not right, or progress that is not there. For a question in a lesson, use the button in the app.
+title: "The app: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Please leave out names and contact details.
+
+        Is a question or an answer in a lesson wrong? Then use **Report this question** in the app, after your answer. It needs no account.
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong?
+      description: What did you do, and what did you see?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+  - type: input
+    id: device
+    attributes:
+      label: Your device and your browser
+      placeholder: An iPhone with Safari

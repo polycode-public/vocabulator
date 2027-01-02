@@ -6,7 +6,9 @@ It is a preview. The page [About this preview](https://vocabulator.polycode.co.u
 
 ## Something wrong?
 
-A wrong answer in the app has a link that opens an issue with the question filled in. You can also [open one yourself](https://github.com/polycode-public/vocabulator/issues/new?template=wrong-question.yml). An issue is public, and you need a GitHub account.
+**A question or an answer in a lesson:** tap **Report this question** in the app, after your answer. The app shows the message before it goes, and you need no account.
+
+**The app itself:** [open an issue](https://github.com/polycode-public/vocabulator/issues/new?template=app-problem.yml). An issue is public, and you need a GitHub account.
 
 ## Where things are
 

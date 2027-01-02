@@ -3,7 +3,7 @@ import { setTimeout as wait } from 'node:timers/promises';
 import { serve } from './http.mjs';
 import { countsOf, report, request } from './reports.mjs';
 
-/** The device keeps a report after 429 and sends it again on another day. */
+/** The device keeps a report after 429. It tries again after a few minutes, because the throttle gives 429 too, and then on another day. */
 export const make = ({ store, now = () => new Date() }) => serve({
   'POST /signal/report': { read: message => report(message, now()), act: async r => await store.keep(r) ? 204 : 429 },
   'POST /signal/request': { read: request, act: async pair => { await store.ask(pair); return 204; } },

@@ -8,7 +8,7 @@ import { PASSAGE, WRITTEN } from '../../smoke/answers.mjs';
 import { serve } from '../../smoke/server.mjs';
 
 const dist = new URL('../../dist', import.meta.url).pathname, en = language('en'), ANSWER = 'my own words 4711';
-const form = readFileSync(new URL('../../../.github/ISSUE_TEMPLATE/wrong-question.yml', import.meta.url), 'utf8'), fields = [...form.matchAll(/^ {4}id: (\w+)$/gm)].map(m => m[1]);
+const form = readFileSync(new URL('../../../.github/ISSUE_TEMPLATE/app-problem.yml', import.meta.url), 'utf8'), fields = [...form.matchAll(/^ {4}id: (\w+)$/gm)].map(m => m[1]);
 let server, browser;
 before(async () => { [server, browser] = await Promise.all([serve(dist), chromium.launch()]); });
 after(async () => { await browser?.close(); await server?.close(); });
@@ -210,7 +210,8 @@ test('the link on the page about the preview opens the choice of issues on GitHu
 });
 
 test('the issue form sets its label and asks for no name and no mail address', () => {
-  assert.match(form, /^labels: \["question"\]$/m);
-  assert.deepEqual(fields, ['question', 'list', 'course', 'wrong', 'better']);
-  assert.deepEqual([...form.matchAll(/^ {6}label: (.+)$/gm)].map(m => m[1]), ['The question', 'The list', 'The course', 'What is wrong?', 'A better answer']);
+  assert.match(form, /^labels: \["bug"\]$/m);
+  assert.deepEqual(fields, ['wrong', 'expected', 'device']);
+  assert.deepEqual([...form.matchAll(/^ {6}label: (.+)$/gm)].map(m => m[1]), ['What is wrong?', 'What did you expect?', 'Your device and your browser']);
+  assert.ok(form.includes(`**${en('rp_btn')}**`), 'a question goes by the button of the app, under its own name'); assert.ok(readFileSync(new URL('../../../README.md', import.meta.url), 'utf8').includes(`**${en('rp_btn')}**`));
 });
