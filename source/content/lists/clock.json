@@ -62,7 +62,7 @@
     },
     {
       "id": "s6",
-      "en": ["What time is it? [It is|It's] {a} quarter to eleven."],
+      "en": ["[What time is it|What's the time|What is the time]? [It is|It's] {a} quarter to eleven.", "[What time is it|What's the time|What is the time]? [It is|It's] ten forty-five."],
       "nl": ["Hoe laat is het? Het is kwart voor elf."],
       "tips": { "en-nl": "“Hoe laat is het?” is “How late is it?”, word for word. “Kwart voor” is “quarter to”, and “kwart over” is “quarter past”." }
     },

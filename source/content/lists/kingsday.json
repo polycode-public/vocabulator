@@ -74,7 +74,7 @@
     },
     {
       "id": "s8",
-      "en": ["Have you ever been [to|in] the Netherlands?"],
+      "en": ["Have you ever been [to|in] [the Netherlands|Holland]?"],
       "nl": ["[Bent u|Ben je|Ben jij|Zijn jullie] [weleens|wel eens|ooit] in Nederland geweest?"],
       "tips": { "en-nl": "Dutch says “bent u geweest”, with “zijn” and not “hebben”. You have been “in” a country, not “to” it." }
     },

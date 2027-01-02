@@ -60,12 +60,13 @@
     },
     {
       "id": "s3",
-      "en": ["I [eat|have] two [slices of bread|pieces of bread|sandwiches] in the [morning|mornings]."],
+      "en": ["I [eat|have] two [slices|pieces] of bread in the [morning|mornings].", "I [eat|have] two sandwiches in the [morning|mornings]."],
       "nl": [
         "Ik eet [’s morgens|’s ochtends|in de ochtend] twee [boterhammen|sneetjes brood|sneeën brood].",
-        "[’s Morgens|’s Ochtends|In de ochtend] eet ik twee [boterhammen|sneetjes brood|sneeën brood]."
+        "[’s Morgens|’s Ochtends|In de ochtend] eet ik twee [boterhammen|sneetjes brood|sneeën brood].",
+        "Ik eet twee [boterhammen|sneetjes brood|sneeën brood] [’s morgens|’s ochtends|in de ochtend]."
       ],
-      "tips": { "en-nl": "A “boterham” is a slice of bread, with or without something on it. “Sneetje brood” is also right." }
+      "tips": { "en-nl": "A “boterham” is a slice of bread, and also the simple sandwich that you make with it. “Sneetje brood” is the slice alone." }
     },
     {
       "id": "s4",

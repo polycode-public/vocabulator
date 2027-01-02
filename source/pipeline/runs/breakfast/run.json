@@ -149,7 +149,7 @@
  },
  "prompts": {
   "writer": 4,
-  "judge": 2,
+  "judge": 3,
   "corrector": 3
  },
  "models": {
@@ -278,6 +278,48 @@
    "with": [
     "road",
     "city"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 24485,
+   "seconds": 7,
+   "prompt": 3,
+   "with": [
+    "kingsday",
+    "clock"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 24241,
+   "seconds": 5,
+   "prompt": 3,
+   "with": [
+    "kingsday",
+    "clock"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 36044,
+   "seconds": 6,
+   "prompt": 3,
+   "with": [
+    "clock"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 36153,
+   "seconds": 7,
+   "prompt": 3,
+   "with": [
+    "clock"
    ]
   }
  ],
@@ -782,6 +824,31 @@
        "marks": "yyyyy"
       }
      }
+    },
+    {
+     "hash": "e72e871ad1305d00",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The accepted “sandwiches” is wrong for “boterhammen/sneetjes brood”: to a British speaker two sandwiches are not two slices of bread. It must be removed, leaving “slices of bread” or “pieces of bread”."
+      }
+     }
+    },
+    {
+     "hash": "c2c53d594bbdbfc1",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
     }
    ]
   },
@@ -983,6 +1050,14 @@
    "text": "A word (adjective). Level A1, channel speech.\nDutch: mager\nEnglish: thin, skinny, lean (of people and of food)",
    "reasons": [
     "“low-fat” is missing: for food it is the usual English for “mager” (magere yoghurt, magere kwark), while “thin” and “skinny” do not describe food in this sense and “lean” is used mainly of meat."
+   ]
+  },
+  {
+   "item": "s3",
+   "life": 1,
+   "text": "A sentence pair. Level A1, channel speech.\nDutch:\n  - Ik eet [’s morgens|’s ochtends|in de ochtend] twee [boterhammen|sneetjes brood|sneeën brood].\n  - [’s Morgens|’s Ochtends|In de ochtend] eet ik twee [boterhammen|sneetjes brood|sneeën brood].\n  - Ik eet twee [boterhammen|sneetjes brood|sneeën brood] [’s morgens|’s ochtends|in de ochtend].\nEnglish:\n  - I [eat|have] two [slices of bread|pieces of bread|sandwiches] in the [morning|mornings].\nTip for the learner: A “boterham” is a slice of bread, with or without something on it. “Sneetje brood” is also right.",
+   "reasons": [
+    "The accepted “sandwiches” is wrong for “boterhammen/sneetjes brood”: to a British speaker two sandwiches are not two slices of bread. It must be removed, leaving “slices of bread” or “pieces of bread”."
    ]
   }
  ]

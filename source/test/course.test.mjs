@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { learnLanguage, mark } from '../app/core.js';
 import { around, readAllotment, recordOf } from '../build/allotment.mjs';
 import { lists, shape } from '../build/content.mjs';
 import { contentWords } from '../build/words.mjs';
@@ -43,3 +44,9 @@ test('a tap on each word of a lesson opens something, or the word is named as on
 });
 
 test('the README of the allotment has the table that the command prints', () => { const table = execFileSync(process.execPath, [at('build/allotment.mjs'), 'table'], { encoding: 'utf8' }).trim(); assert.ok(readFileSync(at('levels/allotment/README.md'), 'utf8').includes(table)); });
+
+test('answers that many English speakers give first are right in the course', () => {
+  for (const tag of ['en-GB', 'nl-NL']) learnLanguage(json(`app/languages/${tag}.json`)); const ok = (id, sid, side, text) => mark(text, records.get(id).pairs.find(p => p.id === sid)[side === 'h' ? 'en' : 'nl'], { side, lang: side === 'h' ? 'en' : 'nl' }).res;
+  for (const [id, sid, side, text] of [['breakfast', 's3', 't', 'Ik eet twee boterhammen in de ochtend.'], ['breakfast', 's3', 'h', 'I eat two sandwiches in the morning.'], ['clock', 's6', 'h', 'What time is it? It’s 10:45.'], ['kingsday', 's8', 'h', 'Have you ever been to Holland?']]) assert.equal(ok(id, sid, side, text), 'ok', text);
+  for (const [id, sid, side, text] of [['breakfast', 's3', 't', 'Ik twee boterhammen eet in de ochtend.'], ['health', 's2', 'h', 'How long have you been?']]) assert.equal(ok(id, sid, side, text), 'no', text);
+});

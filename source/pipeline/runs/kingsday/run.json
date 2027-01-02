@@ -255,6 +255,28 @@
     "people",
     "sport"
    ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 24485,
+   "seconds": 7,
+   "prompt": 3,
+   "with": [
+    "breakfast",
+    "clock"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 24241,
+   "seconds": 5,
+   "prompt": 3,
+   "with": [
+    "breakfast",
+    "clock"
+   ]
   }
  ],
  "items": {
@@ -745,6 +767,18 @@
    "tries": [
     {
      "hash": "a5fa69f589d61540",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "d06d1393762c7638",
      "life": 1,
      "verdicts": {
       "a": {

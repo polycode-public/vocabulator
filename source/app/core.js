@@ -54,7 +54,7 @@ const same = ([a, b]) => !!a && !!b && a.k === b.k && !a.slip, shown = pairs => 
      one: an article that can also mean one. parts: halves and quarters. solid: numbers are written as one word.
    persons: subject/object/possessive for "1s", "2", "3m", "3f", "3n", "1p" and "3p". pointers: words that are a person before a word in be.
      either: a word that is a person or a verb. idioms: two words of which the second is no person.
-   contractions: whole words, endings, and the words that an ending has to follow. */
+   contractions: whole words, endings, and the words that an ending has to follow. twin: a whole word that is another word too. */
 const languages = {}, codeOf = tag => tag.split('-')[0];
 export function learnLanguage(data) { const code = codeOf(data.tag); if (languages[code] && languages[code].tag !== data.tag) throw Error(`two languages for ${code}`); languages[code] = data; for (const f of [true, false]) delete lexicons[code + f]; }
 const wordsOf = s => (s || '').split(' ').filter(Boolean), strips = f => s => f ? strip(s) : s;
@@ -64,7 +64,7 @@ function lexicon(lang, flat) {                     // flat: with the accents tak
     const put = (map, s, n) => s.split('/').forEach((forms, i) => forms.split('|').forEach(w => { w = f(w).replace(/-/g, ' '); if (!one.has(w)) map.set(w, { n, form: "'".repeat(i) }); }));
     wordsOf(L.names).forEach((s, n) => put(names, s, n)); for (const [n, s] of Object.entries(L.more || {})) put(names, s, +n); wordsOf(L.ordinals).forEach((s, i) => put(ordinals, s, i + 1));
     const persons = new Map(); for (const [who, s] of Object.entries(D.persons || {})) s.split('/').forEach((ws, role) => wordsOf(ws).forEach(w => { const p = persons.get(w) || { who: [], roles: [] }; persons.set(w, { who: [...new Set([...p.who, who])], roles: [...p.roles, who + role] }); }));
-    return { solid: L.solid, idioms: (D.idioms || []).map(p => p.split(' ')), whole: C.whole || {}, endings: Object.entries(C.endings || {}).map(([e, w]) => [e, w, C.after?.[e] && new Set(wordsOf(C.after[e]))]), real: set(D.real), names, ordinals, one, persons, times: new Map(Object.entries(L.times || {}).map(([w, n]) => [f(w), n])), alone: set(L.alone), article: set(L.article), and: set(L.and), parts: set(L.parts), suffix: set(L.suffix), small: set(D.small), hard: set(D.hard), be: set(D.be), either: set(D.either),
+    return { solid: L.solid, idioms: (D.idioms || []).map(p => p.split(' ')), whole: C.whole || {}, twin: set(C.twin), endings: Object.entries(C.endings || {}).map(([e, w]) => [e, w, C.after?.[e] && new Set(wordsOf(C.after[e]))]), real: set(D.real), names, ordinals, one, persons, times: new Map(Object.entries(L.times || {}).map(([w, n]) => [f(w), n])), alone: set(L.alone), article: set(L.article), and: set(L.and), parts: set(L.parts), suffix: set(L.suffix), small: set(D.small), hard: set(D.hard), be: set(D.be), either: set(D.either),
       pointers: new Map(Object.entries(D.pointers || {}).flatMap(([who, s]) => wordsOf(s).map(w => [w, who]))) }; })();
 }
 const phrase = (map, ws, i) => { for (let n = Math.min(4, ws.length - i); n > 0; n--) { const v = map.get(ws.slice(i, i + n).join(' ').replace(/-/g, ' ')); if (v) return { ...v, len: n }; } return null; };
@@ -103,7 +103,9 @@ function mend(ws, want, lang, known) {
 }
 /* ---------- meaning, for the home language ---------- */
 const long = (w, X) => { if (Object.hasOwn(X.whole, w)) return X.whole[w]; for (const [e, full, after] of X.endings) { const stem = w.slice(0, -e.length); if (stem && w.endsWith(e) && (!after || after.has(stem))) return `${stem} ${full}`; } return w; };
-const loose = (text, lang) => { const X = lexicon(lang, false); return split(text).map(w => long(strip(w), X)).join(' ').replace(/['-]/g, ' ').split(' ').filter(Boolean); };
+/* "ill" is a word, and it is "I'll" with no apostrophe. In an accepted answer it is the word. In what a learner typed it is the word as often as the
+   accepted answer has it. */
+const loose = (text, lang, model) => { const X = lexicon(lang, false), ws = split(text).map(strip), left = (model === undefined ? ws : split(model).map(strip)).filter(w => X.twin.has(w)); return ws.map(w => { const i = left.indexOf(w); if (i < 0) return long(w, X); left.splice(i, 1); return w; }).join(' ').replace(/['-]/g, ' ').split(' ').filter(Boolean); };
 function meaning(ts, X, apart = new Set()) {       // the words that carry the meaning, and each person with its place among them. apart: words that a comma parts from the one before
   const words = [], persons = []; ts.forEach((t, i) => { const next = ts[i + 1]?.k, k = t.k.replace(/^#x?/, '#').replace(/'+$/, '');
     if (X.pointers.has(t.k) && X.be.has(next)) persons.push({ who: [X.pointers.get(t.k)], roles: [X.pointers.get(t.k) + 0], at: words.length });
@@ -141,9 +143,9 @@ export function mark(answer, patterns, { side, lang, words = [] }) {
   const off = best.pairs.filter(p => !same(p)), out = (res, why) => ({ res, why, best: best.best, pairs: shown(best.pairs) });
 
   if (side === 'h') {
-    const slip = (a, b) => a.k === b.k || (!a.hard && !b.hard && dist(a.k, b.k) <= (b.k.length >= 7 ? 2 : b.k.length >= 4 ? 1 : 0)), wrote = loose(answer, lang), apart = new Set(F.idioms.map(p => p[1]).filter(b => new RegExp(`[,.;:!?]\\s*${b}(?!\\p{L})`, 'iu').test(answer))); let fits = false; // "thanks you" is a slip of "thank you", and "thanks, you" is not
+    const slip = (a, b) => a.k === b.k || (!a.hard && !b.hard && dist(a.k, b.k) <= (b.k.length >= 7 ? 2 : b.k.length >= 4 ? 1 : 0)), apart = new Set(F.idioms.map(p => p[1]).filter(b => new RegExp(`[,.;:!?]\\s*${b}(?!\\p{L})`, 'iu').test(answer))); let fits = false; // "thanks you" is a slip of "thank you", and "thanks, you" is not
     for (const x of all) {
-      const e = tokens(loose(x, lang), lang, true), E = meaning(e, F), who = e.map(t => t.k).filter(k => k.length >= 4 && F.persons.has(k)), typed = wrote.map(w => w.length < 3 || known.has(w) ? w : who.find(p => dist(w, p) <= 1) || w); // "yors" is "yours"
+      const wrote = loose(answer, lang, x), e = tokens(loose(x, lang), lang, true), E = meaning(e, F), who = e.map(t => t.k).filter(k => k.length >= 4 && F.persons.has(k)), typed = wrote.map(w => w.length < 3 || known.has(w) ? w : who.find(p => dist(w, p) <= 1) || w); // "yors" is "yours"
       for (const t of [tokens(typed, lang, true), mend(typed, e, lang, known)]) { if (!t) continue; const a = article(t, e, F), G = meaning(a, F, apart), left = [...G.words];
         const every = E.words.every(w => { const i = left.findIndex(v => slip(v, w)); return i >= 0 && left.splice(i, 1); });
         const inOrder = G.words.length === E.words.length && G.words.every((w, i) => slip(w, E.words[i]));

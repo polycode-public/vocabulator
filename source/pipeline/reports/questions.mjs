@@ -1,7 +1,7 @@
 // The questions of the published lists, as a report and a correction name them, with the answers that are right now.
 import { readdirSync, readFileSync } from 'node:fs';
 import { canonical, expand, learnLanguage, mark, norm, where } from '../../app/core.js';
-import { answersOf, lists, readCorrections } from '../../build/content.mjs';
+import { answersOf, lists, readCorrections, written } from '../../build/content.mjs';
 import { readRegister } from '../../build/lists.mjs';
 
 const folder = new URL('../../app/languages/', import.meta.url), TAGS = readdirSync(folder).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5));
@@ -35,7 +35,7 @@ export function textOf(question, fixes = []) {
   const added = id => fixes.filter(c => c.kind === 'accept' && questionOfFix(c).id === id).map(c => c.answer), idOf = s => `${question.course}/${question.list}-${s.id}-${question.direction}`;
   const of = s => [...answersOf(s, h, t, to), ...added(idOf(s))], words = [...l.words.flatMap(w => w.t[t].split(' ')), ...l.sents.flatMap(s => answersOf(s, h, t, t).flatMap(expand).flatMap(a => a.split(' ')))];
   const how = { side: read ? 'h' : 't', lang: to, words }, own = l.sents.find(s => s.id === sid);
-  return { ...base, prompt: canonical(answersOf(own, h, t, from)), answers: [...new Set(of(own).flatMap(expand))], patterns: of(own), how, lang: read ? speakTag : learnTag,
+  return { ...base, prompt: written(answersOf(own, h, t, from)[0])[0], answers: [...new Set(of(own).flatMap(p => written(p)))], patterns: of(own), how, lang: read ? speakTag : learnTag,
     // The other questions of the list that a learner can mix up with this one.
     near: l.sents.filter(s => s !== own).map(s => ({ id: idOf(s), prompt: canonical(answersOf(s, h, t, from)), patterns: of(s) })) };
 }

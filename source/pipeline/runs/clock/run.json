@@ -143,8 +143,8 @@
  },
  "prompts": {
   "writer": 3,
-  "judge": 2,
-  "corrector": 2
+  "judge": 3,
+  "corrector": 3
  },
  "models": {
   "writer": "claude-opus-5-6",
@@ -250,6 +250,48 @@
    "prompt": 2,
    "with": [
     "numbers"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 24485,
+   "seconds": 7,
+   "prompt": 3,
+   "with": [
+    "breakfast",
+    "kingsday"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 24241,
+   "seconds": 5,
+   "prompt": 3,
+   "with": [
+    "breakfast",
+    "kingsday"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 36044,
+   "seconds": 6,
+   "prompt": 3,
+   "with": [
+    "breakfast"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 36153,
+   "seconds": 7,
+   "prompt": 3,
+   "with": [
+    "breakfast"
    ]
   }
  ],
@@ -786,6 +828,32 @@
     },
     {
      "hash": "a3b6fd16a94ff2db",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "bc3fe15d29ac7609",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The English answers lack “What's the time?”, which many British speakers would give first for “Hoe laat is het?”; it must be accepted beside “What time is it?”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“What time is it?” is the only accepted question; “What's the time?”, which many British speakers would give first for “Hoe laat is het?”, is missing and must be added."
+      }
+     }
+    },
+    {
+     "hash": "2e2db5b8b59b7eb9",
      "life": 1,
      "verdicts": {
       "a": {
