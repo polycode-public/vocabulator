@@ -1,0 +1,913 @@
+{
+ "list": "party",
+ "plan": {
+  "kind": "full",
+  "level": "A1",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "leisure",
+  "channel": "letters",
+  "title": {
+   "en": "The party",
+   "nl": "Het feest"
+  },
+  "can": {
+   "en": "I can invite people to a party and thank them for a present.",
+   "nl": "Ik kan mensen voor een feest uitnodigen en voor een cadeau bedanken."
+  },
+  "words": [
+   {
+    "concept": "party",
+    "pos": "noun",
+    "en": "the party",
+    "nl": "het feest"
+   },
+   {
+    "concept": "dance-party",
+    "pos": "noun",
+    "en": "the dance party",
+    "nl": "het dansfeest"
+   },
+   {
+    "concept": "present",
+    "pos": "noun",
+    "en": "the present",
+    "nl": "het cadeau"
+   },
+   {
+    "concept": "cake",
+    "pos": "noun",
+    "en": "the cake",
+    "nl": "de taart"
+   },
+   {
+    "concept": "chocolate",
+    "pos": "noun",
+    "en": "the chocolate",
+    "nl": "de chocola"
+   },
+   {
+    "concept": "kiss",
+    "pos": "noun",
+    "en": "the kiss",
+    "nl": "de kus"
+   },
+   {
+    "concept": "relationship",
+    "pos": "noun",
+    "en": "the relationship",
+    "nl": "de relatie"
+   },
+   {
+    "concept": "farewell",
+    "pos": "noun",
+    "en": "the goodbye, the farewell",
+    "nl": "het afscheid"
+   },
+   {
+    "concept": "invite",
+    "pos": "verb",
+    "en": "to invite",
+    "nl": "uitnodigen"
+   },
+   {
+    "concept": "marry",
+    "pos": "verb",
+    "en": "to marry",
+    "nl": "trouwen"
+   },
+   {
+    "concept": "thank-someone",
+    "pos": "verb",
+    "en": "to thank (somebody)",
+    "nl": "bedanken"
+   },
+   {
+    "concept": "bring",
+    "pos": "verb",
+    "en": "to bring",
+    "nl": "brengen"
+   },
+   {
+    "concept": "all",
+    "pos": "pronoun",
+    "en": "all (of them)",
+    "nl": "allemaal"
+   },
+   {
+    "concept": "everyone",
+    "pos": "pronoun",
+    "en": "everyone",
+    "nl": "iedereen"
+   },
+   {
+    "concept": "you-plural",
+    "pos": "pronoun",
+    "en": "you (more than one person)",
+    "nl": "jullie"
+   },
+   {
+    "concept": "each-other",
+    "pos": "pronoun",
+    "en": "each other",
+    "nl": "elkaar"
+   },
+   {
+    "concept": "for",
+    "pos": "preposition",
+    "en": "for, before",
+    "nl": "voor"
+   },
+   {
+    "concept": "perfect",
+    "pos": "adjective",
+    "en": "perfect",
+    "nl": "perfect"
+   },
+   {
+    "concept": "oh",
+    "pos": "interjection",
+    "en": "oh",
+    "nl": "o"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 4,
+  "judge": 3,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 90220,
+   "seconds": 86,
+   "prompt": 4
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 66748,
+   "seconds": 43,
+   "prompt": 2,
+   "with": [
+    "office",
+    "subjects"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 66926,
+   "seconds": 44,
+   "prompt": 2,
+   "with": [
+    "office",
+    "subjects"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 12468,
+   "seconds": 6,
+   "prompt": 2,
+   "with": [
+    "health",
+    "restaurant"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 12891,
+   "seconds": 9,
+   "prompt": 2,
+   "with": [
+    "health",
+    "restaurant"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29614,
+   "seconds": 10,
+   "prompt": 2,
+   "with": [
+    "restaurant",
+    "sport"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29827,
+   "seconds": 11,
+   "prompt": 2,
+   "with": [
+    "restaurant",
+    "sport"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 12565,
+   "seconds": 5,
+   "prompt": 2,
+   "with": [
+    "kingsday",
+    "sport"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 12541,
+   "seconds": 4,
+   "prompt": 2,
+   "with": [
+    "kingsday",
+    "sport"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 7034,
+   "seconds": 2,
+   "prompt": 3,
+   "with": [
+    "airport",
+    "city",
+    "feelings",
+    "health",
+    "house",
+    "kingsday",
+    "office",
+    "online",
+    "people",
+    "sport"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 7084,
+   "seconds": 2,
+   "prompt": 3,
+   "with": [
+    "airport",
+    "city",
+    "feelings",
+    "health",
+    "house",
+    "kingsday",
+    "office",
+    "online",
+    "people",
+    "sport"
+   ]
+  }
+ ],
+ "items": {
+  "w:party": {
+   "tries": [
+    {
+     "hash": "cf629b373a8d1f83",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:dance-party": {
+   "tries": [
+    {
+     "hash": "aa4d66a040cd97f6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:present": {
+   "tries": [
+    {
+     "hash": "2c2355d708454748",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:cake": {
+   "tries": [
+    {
+     "hash": "18d0999b3a31f2a3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:chocolate": {
+   "tries": [
+    {
+     "hash": "9d39a000f5eed6df",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“de chocolade” is missing; many natives would give it first for “the chocolate”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "0ddccc417cc23f8f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:kiss": {
+   "tries": [
+    {
+     "hash": "62cae94500993014",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:relationship": {
+   "tries": [
+    {
+     "hash": "3d6e06ff409f9c9c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:farewell": {
+   "tries": [
+    {
+     "hash": "3e6d38ffc827ce96",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:invite": {
+   "tries": [
+    {
+     "hash": "82957d7e8e016740",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:marry": {
+   "tries": [
+    {
+     "hash": "164596891cddc771",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:thank-someone": {
+   "tries": [
+    {
+     "hash": "b3cdd532cd6b9ee6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:bring": {
+   "tries": [
+    {
+     "hash": "e5ace800a48d28e0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:all": {
+   "tries": [
+    {
+     "hash": "42617ee3b82fc77e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:everyone": {
+   "tries": [
+    {
+     "hash": "7979b512fb1909b5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:you-plural": {
+   "tries": [
+    {
+     "hash": "4800a0c6c75084ff",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:each-other": {
+   "tries": [
+    {
+     "hash": "ebde00f31412aa0c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:for": {
+   "tries": [
+    {
+     "hash": "13411effc4e883d3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:perfect": {
+   "tries": [
+    {
+     "hash": "b6d0520f5bee4e41",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:oh": {
+   "tries": [
+    {
+     "hash": "4ea1709ba8fdf251",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“oh” is missing as a Dutch spelling; many natives write it first (q27 accepts “O” and “Oh”)."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "d5c2b085ec162cf5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "nyyyy",
+       "reason": "The English side “oh (also written “oh”)” is garbled; it must be just “oh”, with any note saying that the Dutch is also written “oh”."
+      }
+     }
+    },
+    {
+     "hash": "af1e1d1400b8970e",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "4fd2202bae2d5d00",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "196d088eb763f348",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "726e21f23bc0abf7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The English accepts “I am inviting you all to my party”, but no Dutch pattern accepts “allemaal”; “Ik nodig jullie allemaal uit voor mijn feest” must be accepted."
+      }
+     }
+    },
+    {
+     "hash": "45f74ed854af8871",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "16c858122e3bdb7f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "ae7872e44fba2538",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "10b630fd6fdeda29",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“We zullen de taart morgen naar uw huis brengen” accepts only “uw”; “je”, “jouw” and “jullie” must be accepted too."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The form “We zullen de taart morgen naar uw huis brengen” accepts only “uw”; “je”, “jouw” and “jullie” must be accepted there too, as in the other two forms."
+      }
+     }
+    },
+    {
+     "hash": "4fc16e7aa1a5a6d8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "Missing the very common “bij u/je/jullie thuis” (“We brengen de taart morgen bij u thuis”), and “bezorgen” although English accepts “deliver”."
+      }
+     }
+    },
+    {
+     "hash": "fc1222944d8c34f9",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "ynyyy",
+       "reason": "“papa” and “pa” are family talk, out of place in a polite letter to someone you do not know well; only “vader” fits."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "189a80a83fcd3f16",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "dc1248ee1ea66a9a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "6b22e43efec9c77b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“We would like to thank all of you for the presents/gifts” is missing; “all of you” is accepted only with “want”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“We would like to thank all of you for the presents/gifts” is missing: the “all of you” form must accept “would like” as well as “want”."
+      }
+     }
+    },
+    {
+     "hash": "34c204d7ab07b5e7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "6b68be864af7ee65",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "2bbc43a2a5c63a30",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The Dutch accepts “gaan afscheid nemen”, but the English lacks the common “We are going to say goodbye/farewell to a colleague on Friday”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "92cbc1b57d901ed8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "903222747ecdc04c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "537485baf92f7070",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "w:oh",
+   "life": 1,
+   "text": "A word (interjection). Level A1, channel letters.\nDutch: o\nEnglish: oh (also written “oh”)",
+   "reasons": [
+    "The English side “oh (also written “oh”)” is garbled; it must be just “oh”, with any note saying that the Dutch is also written “oh”."
+   ]
+  },
+  {
+   "item": "s6",
+   "life": 1,
+   "text": "A sentence pair. Level A1, channel letters.\nDutch:\n  - [We|Wij] brengen [de taart morgen|morgen de taart] naar [uw|je|jouw|jullie] huis.\n  - Morgen brengen [we|wij] de taart naar [uw|je|jouw|jullie] huis.\n  - [We|Wij] zullen de taart morgen naar [uw|je|jouw|jullie] huis brengen.\nEnglish:\n  - [We will bring|We are bringing|We bring|We will take|We are taking|We will deliver|We are delivering] the cake to your [house|home] tomorrow.",
+   "reasons": [
+    "Missing the very common “bij u/je/jullie thuis” (“We brengen de taart morgen bij u thuis”), and “bezorgen” although English accepts “deliver”."
+   ]
+  }
+ ]
+}

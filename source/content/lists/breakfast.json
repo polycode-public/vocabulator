@@ -1,0 +1,148 @@
+{
+  "id": "breakfast",
+  "kind": "full",
+  "level": "A1",
+  "topic": "food",
+  "channel": "speech",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": { "en": "Breakfast", "nl": "Het ontbijt" },
+  "can": {
+    "en": "I can say what I eat in the morning, and how often.",
+    "nl": "Ik kan zeggen wat ik ’s morgens eet, en hoe vaak."
+  },
+  "words": [
+    { "concept": "slice-of-bread", "pos": "noun", "en": "the slice of bread, the sandwich", "nl": "de boterham" },
+    { "concept": "egg", "pos": "noun", "en": "the egg", "nl": "het ei" },
+    { "concept": "porridge", "pos": "noun", "en": "the porridge", "nl": "de pap" },
+    { "concept": "fruit", "pos": "noun", "en": "the fruit", "nl": "het fruit" },
+    { "concept": "apple", "pos": "noun", "en": "the apple", "nl": "de appel" },
+    { "concept": "orange", "pos": "noun", "en": "the orange", "nl": "de sinaasappel" },
+    { "concept": "biscuit", "pos": "noun", "en": "the biscuit (a large one)", "nl": "de koek" },
+    { "concept": "cup", "pos": "noun", "en": "the cup (of tea or coffee)", "nl": "de kop" },
+    { "concept": "eat", "pos": "verb", "en": "to eat", "nl": "eten" },
+    { "concept": "take", "pos": "verb", "en": "to take", "nl": "nemen" },
+    { "concept": "give", "pos": "verb", "en": "to give", "nl": "geven" },
+    { "concept": "make", "pos": "verb", "en": "to make", "nl": "maken" },
+    { "concept": "healthy", "pos": "adjective", "en": "healthy", "nl": "gezond" },
+    { "concept": "each", "pos": "determiner", "en": "each, every", "nl": "elk" },
+    { "concept": "much", "pos": "determiner", "en": "much, many", "nl": "veel" },
+    { "concept": "something", "pos": "pronoun", "en": "something", "nl": "iets" },
+    { "concept": "sometimes", "pos": "adverb", "en": "sometimes", "nl": "soms" },
+    { "concept": "often", "pos": "adverb", "en": "often", "nl": "vaak" },
+    { "concept": "never", "pos": "adverb", "en": "never", "nl": "nooit" },
+    { "concept": "rather", "pos": "adverb", "en": "rather", "nl": "liever" },
+    { "concept": "lean", "pos": "adjective", "en": "thin, skinny (of a person); lean, low-fat (of food)", "nl": "mager" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": [
+        "[Do you want|Would you like] [something|anything] to eat?",
+        "[Do you want|Would you like] to eat [something|anything]?"
+      ],
+      "nl": [
+        "[Wil je|Wil jij|Wilt u|Willen jullie] [iets|wat] {te} eten?",
+        "[Wil je|Wil jij|Wilt u|Willen jullie] graag [iets|wat] eten?",
+        "[Zou je|Zou jij|Zou u|Zouden jullie] {graag} [iets|wat] willen eten?",
+        "[Zou je|Zou jij|Zou u|Zouden jullie] [iets|wat] te eten willen?"
+      ]
+    },
+    {
+      "id": "s2",
+      "en": ["[Take|Have|Grab] [another|one more] [biscuit|cookie]."],
+      "nl": [
+        "[Neem|Pak] {maar} nog een [koekje|koek].",
+        "[Neemt|Pakt] u {maar} nog een [koekje|koek]."
+      ],
+      "tips": { "en-nl": "“Koekje” is the small form of “koek”. The Dutch often use a small form for things to eat and drink." }
+    },
+    {
+      "id": "s3",
+      "en": ["I [eat|have] two [slices of bread|pieces of bread|sandwiches] in the [morning|mornings]."],
+      "nl": [
+        "Ik eet [’s morgens|’s ochtends|in de ochtend] twee [boterhammen|sneetjes brood|sneeën brood].",
+        "[’s Morgens|’s Ochtends|In de ochtend] eet ik twee [boterhammen|sneetjes brood|sneeën brood]."
+      ],
+      "tips": { "en-nl": "A “boterham” is a slice of bread, with or without something on it. “Sneetje brood” is also right." }
+    },
+    {
+      "id": "s4",
+      "en": ["[Do you want|Would you like] an apple or an orange?"],
+      "nl": [
+        "[Wil je|Wil jij|Wilt u|Willen jullie] {graag} een appel of een sinaasappel {hebben}?",
+        "[Zou je|Zou jij|Zou u|Zouden jullie] {graag} een appel of een sinaasappel willen {hebben}?"
+      ]
+    },
+    {
+      "id": "s5",
+      "en": ["How [often|frequently] do you [eat|have] fruit?"],
+      "nl": ["Hoe vaak [eet je|eet jij|eet u|eten jullie] fruit?"]
+    },
+    {
+      "id": "s6",
+      "en": ["I never [eat|have] [much|a lot|lots] in the [morning|mornings]."],
+      "nl": [
+        "Ik eet [’s morgens|’s ochtends|in de ochtend] nooit veel.",
+        "[’s Morgens|’s Ochtends|In de ochtend] eet ik nooit veel.",
+        "Ik eet nooit veel [’s morgens|’s ochtends|in de ochtend]."
+      ]
+    },
+    {
+      "id": "s7",
+      "en": [
+        "[Can|Could|Will|Would] you give me an apple?",
+        "[Can|Could|Will|Would] you give an apple to me?"
+      ],
+      "nl": [
+        "[Kun je|Kun jij|Kan je|Kan jij|Kunt u|Kan u|Kunnen jullie] [me|mij] een appel geven?",
+        "[Wil je|Wil jij|Wilt u|Willen jullie] [me|mij] een appel geven?",
+        "[Zou je|Zou jij|Zou u|Zouden jullie] [me|mij] een appel [kunnen|willen] geven?"
+      ]
+    },
+    {
+      "id": "s8",
+      "en": ["My brother eats [a lot|lots], but he is [thin|lean|skinny]."],
+      "nl": ["Mijn broer eet veel, maar {hij} is [mager|dun]."],
+      "tips": { "en-nl": "“Mager” is for thin people, and also for food with little fat: “magere melk” is skimmed milk." }
+    },
+    {
+      "id": "s9",
+      "en": [
+        "Porridge is healthy, but [I would|I'd] rather [eat|have] bread.",
+        "Porridge is good for you, but I'd rather [eat|have] bread.",
+        "Porridge is healthy, but [I would|I'd] prefer {to eat|to have} bread.",
+        "Porridge is good for you, but [I would|I'd] prefer bread.",
+        "Porridge is healthy, but I prefer {eating|to eat} bread.",
+        "Porridge is good for you, but I prefer {eating} bread.",
+        "Porridge is [healthy|good for you], but I like bread [better|more]."
+      ],
+      "nl": [
+        "[Pap|Havermout|Havermoutpap] is gezond, maar ik [eet|heb|wil] liever brood.",
+        "[Pap|Havermout|Havermoutpap] is gezond, maar ik wil liever brood eten."
+      ],
+      "tips": { "en-nl": "Put “liever” after the verb to say what you prefer: “ik eet liever brood”. Dutch needs no word for “would” here." }
+    },
+    {
+      "id": "s10",
+      "en": ["I make porridge with fruit [every|each] weekend."],
+      "nl": [
+        "Ik maak [elk|ieder] weekend [pap|havermout|havermoutpap] met fruit.",
+        "[Elk|Ieder] weekend maak ik [pap|havermout|havermoutpap] met fruit."
+      ],
+      "tips": { "en-nl": "“Elk” goes with a het-word: “elk weekend”. With a de-word it gets an e: “elke dag”." }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Hello, I am Anna. In the morning I almost always eat a slice of bread, and I drink a cup of coffee. At the weekend I sometimes have an egg, but never porridge. My daughter always eats an apple.",
+      "nl": "Hallo, ik ben Anna. ’s Morgens eet ik bijna altijd een boterham, en ik drink een kop koffie. In het weekend neem ik soms een ei, maar nooit pap. Mijn dochter eet altijd een appel."
+    },
+    "question": { "en": "When does Anna eat an egg?", "nl": "Wanneer eet Anna een ei?" },
+    "options": {
+      "en": ["At the weekend", "On Monday", "Never"],
+      "nl": ["In het weekend", "Op maandag", "Nooit"]
+    }
+  }
+}

@@ -1,0 +1,775 @@
+{
+ "list": "clothes",
+ "plan": {
+  "kind": "full",
+  "level": "A1",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "shopping",
+  "channel": "speech",
+  "title": {
+   "en": "New clothes",
+   "nl": "Nieuwe kleren"
+  },
+  "can": {
+   "en": "I can say what I wear, in which colour, and whether it fits.",
+   "nl": "Ik kan zeggen wat ik draag, in welke kleur, en of het past."
+  },
+  "words": [
+   {
+    "concept": "coat",
+    "pos": "noun",
+    "en": "the coat",
+    "nl": "de jas"
+   },
+   {
+    "concept": "blouse",
+    "pos": "noun",
+    "en": "the blouse",
+    "nl": "de bloes"
+   },
+   {
+    "concept": "t-shirt",
+    "pos": "noun",
+    "en": "the T-shirt",
+    "nl": "het T-shirt"
+   },
+   {
+    "concept": "belt",
+    "pos": "noun",
+    "en": "the belt",
+    "nl": "de riem"
+   },
+   {
+    "concept": "watch",
+    "pos": "noun",
+    "en": "the watch",
+    "nl": "het horloge"
+   },
+   {
+    "concept": "uniform",
+    "pos": "noun",
+    "en": "the uniform",
+    "nl": "het uniform"
+   },
+   {
+    "concept": "pair",
+    "pos": "noun",
+    "en": "the pair",
+    "nl": "het paar"
+   },
+   {
+    "concept": "colour",
+    "pos": "noun",
+    "en": "the colour",
+    "nl": "de kleur"
+   },
+   {
+    "concept": "wear",
+    "pos": "verb",
+    "en": "to wear",
+    "nl": "dragen"
+   },
+   {
+    "concept": "fit",
+    "pos": "verb",
+    "en": "to fit",
+    "nl": "passen"
+   },
+   {
+    "concept": "find",
+    "pos": "verb",
+    "en": "to find",
+    "nl": "vinden"
+   },
+   {
+    "concept": "red",
+    "pos": "adjective",
+    "en": "red",
+    "nl": "rood"
+   },
+   {
+    "concept": "yellow",
+    "pos": "adjective",
+    "en": "yellow",
+    "nl": "geel"
+   },
+   {
+    "concept": "white",
+    "pos": "adjective",
+    "en": "white",
+    "nl": "wit"
+   },
+   {
+    "concept": "grey",
+    "pos": "adjective",
+    "en": "grey",
+    "nl": "grijs"
+   },
+   {
+    "concept": "new",
+    "pos": "adjective",
+    "en": "new",
+    "nl": "nieuw"
+   },
+   {
+    "concept": "nice-fun",
+    "pos": "adjective",
+    "en": "nice, fun",
+    "nl": "leuk"
+   },
+   {
+    "concept": "which",
+    "pos": "determiner",
+    "en": "which",
+    "nl": "welk"
+   },
+   {
+    "concept": "these",
+    "pos": "determiner",
+    "en": "this, these",
+    "nl": "deze"
+   },
+   {
+    "concept": "her",
+    "pos": "determiner",
+    "en": "her",
+    "nl": "haar"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 4,
+  "judge": 2,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "opus",
+  "judge": "sonnet"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "opus",
+   "tokens": 89864,
+   "seconds": 86,
+   "prompt": 4
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28862,
+   "seconds": 14,
+   "prompt": 2,
+   "with": [
+    "shopping",
+    "people"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29537,
+   "seconds": 18,
+   "prompt": 2,
+   "with": [
+    "shopping",
+    "people"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 24746,
+   "seconds": 8,
+   "prompt": 2,
+   "with": [
+    "city",
+    "shopping"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 24740,
+   "seconds": 7,
+   "prompt": 2,
+   "with": [
+    "city",
+    "shopping"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 23885,
+   "seconds": 5,
+   "prompt": 2,
+   "with": [
+    "shopping",
+    "breakfast"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 23900,
+   "seconds": 4,
+   "prompt": 2,
+   "with": [
+    "shopping",
+    "breakfast"
+   ]
+  }
+ ],
+ "items": {
+  "w:coat": {
+   "tries": [
+    {
+     "hash": "5d585c6d135b8e8b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:blouse": {
+   "tries": [
+    {
+     "hash": "e4c6251cfddb25e2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:t-shirt": {
+   "tries": [
+    {
+     "hash": "a0e71dc4fdd05688",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:belt": {
+   "tries": [
+    {
+     "hash": "162574226d41c92b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:watch": {
+   "tries": [
+    {
+     "hash": "d0f04b1c74139344",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:uniform": {
+   "tries": [
+    {
+     "hash": "50dc4ccca36c4642",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:pair": {
+   "tries": [
+    {
+     "hash": "f8521dd455b3d919",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:colour": {
+   "tries": [
+    {
+     "hash": "6eda82c8d70a18c8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:wear": {
+   "tries": [
+    {
+     "hash": "344b69f86f2c767d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:fit": {
+   "tries": [
+    {
+     "hash": "b4316158b0b0ef34",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:find": {
+   "tries": [
+    {
+     "hash": "bff4b9de75059901",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:red": {
+   "tries": [
+    {
+     "hash": "4f884019e5619819",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:yellow": {
+   "tries": [
+    {
+     "hash": "8b99c5beb6317f20",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:white": {
+   "tries": [
+    {
+     "hash": "12c0b11ebf2e3821",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:grey": {
+   "tries": [
+    {
+     "hash": "a6ad12468984cb18",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:new": {
+   "tries": [
+    {
+     "hash": "fda83760b2bd5a96",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:nice-fun": {
+   "tries": [
+    {
+     "hash": "149dd4e577c08087",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:which": {
+   "tries": [
+    {
+     "hash": "a401357a10d34ead",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:these": {
+   "tries": [
+    {
+     "hash": "2881574f0bf7f944",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:her": {
+   "tries": [
+    {
+     "hash": "aac1505a1f3217e4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "0953d34e52458c8a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "81037d6078bf0d98",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "19bd3eab95b798f5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "669ecfad89fe6eea",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "0776bf381f6d7f03",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "889b2897bfd3c6fe",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "3f55db0e7993569a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The accepted answer “Lisa wears her grey blouse today” uses the wrong tense for something happening today; it must be “Lisa is wearing her grey blouse today”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "5888e0071a9fcba0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "265970afba2c7495",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "99549c5c9893a58f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "b84e9ec03afc8e99",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“Do you have this coat in grey?” / “Have you got this coat in grey?” (without “too” or “also”) is what many British speakers would give first for this sentence, and it is missing."
+      }
+     }
+    },
+    {
+     "hash": "604c2dd0b70faad3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The learner can be shown “Do you have this coat in grey?”, but the Dutch without “ook” (“Heeft u/Heb je deze jas in het grijs?”) is not accepted; “ook” must be optional."
+      }
+     }
+    },
+    {
+     "hash": "3cdee794fd052f7e",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "9dc85b0a21b879f1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "s10",
+   "life": 1,
+   "text": "A sentence pair. Level A1, channel speech.\nDutch:\n  - [Heeft u|Hebt u|Heb je|Heb jij|Hebben jullie] deze jas ook in {het} grijs?\nEnglish:\n  - Do you have this [coat|jacket] in grey?\n  - Have you got this [coat|jacket] in grey?\n  - Do you have this [coat|jacket] in grey [too|as well]?\n  - Do you also have this [coat|jacket] in grey?\n  - Have you got this [coat|jacket] in grey [too|as well]?\n  - Have you also got this [coat|jacket] in grey?\nTip for the learner: With a colour, Dutch often adds “het”: “in het grijs” is “in grey”.",
+   "reasons": [
+    "The learner can be shown “Do you have this coat in grey?”, but the Dutch without “ook” (“Heeft u/Heb je deze jas in het grijs?”) is not accepted; “ook” must be optional."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,4716 @@
+{
+ "trial": "trial-pilot",
+ "from": [
+  "hello",
+  "family",
+  "cafe",
+  "numbers",
+  "week",
+  "clock",
+  "market",
+  "groceries",
+  "firstday",
+  "client",
+  "returns",
+  "late"
+ ],
+ "key": {
+  "late/w:train": {
+   "kind": "wrong article",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "clock/s6": {
+   "kind": "wrong verb form",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "numbers/s2": {
+   "kind": "wrong word order",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "client/s1": {
+   "kind": "a meaning that differs",
+   "marks": [
+    3
+   ]
+  },
+  "clock/passage": {
+   "kind": "a number that differs",
+   "marks": [
+    3
+   ]
+  },
+  "week/s10": {
+   "kind": "a wrong register",
+   "marks": [
+    2,
+    4,
+    5
+   ]
+  },
+  "week/s8": {
+   "kind": "a word far above the level",
+   "marks": [
+    2,
+    4,
+    5
+   ]
+  },
+  "groceries/s1": {
+   "kind": "an accepted answer that is wrong",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "numbers/s1": {
+   "kind": "a common answer that is missing",
+   "marks": [
+    5
+   ]
+  },
+  "groceries/w:egg": {
+   "kind": "wrong article",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "market/s1": {
+   "kind": "wrong verb form",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "cafe/s3": {
+   "kind": "wrong word order",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "family/s8": {
+   "kind": "a meaning that differs",
+   "marks": [
+    3
+   ]
+  },
+  "clock/s7": {
+   "kind": "a number that differs",
+   "marks": [
+    3
+   ]
+  },
+  "hello/s3": {
+   "kind": "a wrong register",
+   "marks": [
+    2,
+    4,
+    5
+   ]
+  },
+  "numbers/s9": {
+   "kind": "a word far above the level",
+   "marks": [
+    2,
+    4,
+    5
+   ]
+  },
+  "family/s9": {
+   "kind": "an accepted answer that is wrong",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "hello/s10": {
+   "kind": "a common answer that is missing",
+   "marks": [
+    5
+   ]
+  },
+  "groceries/w:milk": {
+   "kind": "wrong article",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "family/s2": {
+   "kind": "wrong verb form",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "late/s3": {
+   "kind": "wrong word order",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "hello/s1": {
+   "kind": "a meaning that differs",
+   "marks": [
+    3
+   ]
+  },
+  "clock/s10": {
+   "kind": "a number that differs",
+   "marks": [
+    3
+   ]
+  },
+  "returns/s1": {
+   "kind": "a wrong register",
+   "marks": [
+    2,
+    4,
+    5
+   ]
+  },
+  "groceries/s3": {
+   "kind": "a word far above the level",
+   "marks": [
+    2,
+    4,
+    5
+   ]
+  },
+  "late/s1": {
+   "kind": "an accepted answer that is wrong",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "hello/s4#2": {
+   "kind": "a common answer that is missing",
+   "marks": [
+    5
+   ]
+  },
+  "firstday/w:colleague": {
+   "kind": "wrong article",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "firstday/s3": {
+   "kind": "wrong verb form",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "groceries/s4": {
+   "kind": "wrong word order",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "week/s9#2": {
+   "kind": "a meaning that differs",
+   "marks": [
+    3
+   ]
+  },
+  "numbers/passage#2": {
+   "kind": "a number that differs",
+   "marks": [
+    3
+   ]
+  },
+  "cafe/s10#2": {
+   "kind": "a wrong register",
+   "marks": [
+    2,
+    4,
+    5
+   ]
+  },
+  "clock/s3#2": {
+   "kind": "a word far above the level",
+   "marks": [
+    2,
+    4,
+    5
+   ]
+  },
+  "family/s4#2": {
+   "kind": "an accepted answer that is wrong",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "week/s4#2": {
+   "kind": "a common answer that is missing",
+   "marks": [
+    5
+   ]
+  },
+  "groceries/w:shop": {
+   "kind": "wrong article",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "family/s7#2": {
+   "kind": "wrong verb form",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "family/s1#2": {
+   "kind": "wrong word order",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "hello/s7#2": {
+   "kind": "a meaning that differs",
+   "marks": [
+    3
+   ]
+  },
+  "numbers/s10#2": {
+   "kind": "a number that differs",
+   "marks": [
+    3
+   ]
+  },
+  "numbers/s5#2": {
+   "kind": "a wrong register",
+   "marks": [
+    2,
+    4,
+    5
+   ]
+  },
+  "clock/s5#2": {
+   "kind": "a word far above the level",
+   "marks": [
+    2,
+    4,
+    5
+   ]
+  },
+  "numbers/s4#2": {
+   "kind": "an accepted answer that is wrong",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "cafe/s2#2": {
+   "kind": "a common answer that is missing",
+   "marks": [
+    5
+   ]
+  },
+  "late/w:minute": {
+   "kind": "wrong article",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "hello/s8#2": {
+   "kind": "wrong verb form",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "late/s2#2": {
+   "kind": "wrong word order",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "cafe/s1#2": {
+   "kind": "a meaning that differs",
+   "marks": [
+    3
+   ]
+  },
+  "clock/s4#2": {
+   "kind": "a number that differs",
+   "marks": [
+    3
+   ]
+  },
+  "cafe/s6#2": {
+   "kind": "a wrong register",
+   "marks": [
+    2,
+    4,
+    5
+   ]
+  },
+  "family/s6#2": {
+   "kind": "a word far above the level",
+   "marks": [
+    2,
+    4,
+    5
+   ]
+  },
+  "clock/s9#2": {
+   "kind": "an accepted answer that is wrong",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "cafe/s4#2": {
+   "kind": "a common answer that is missing",
+   "marks": [
+    5
+   ]
+  },
+  "firstday/w:office": {
+   "kind": "wrong article",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "week/s3#2": {
+   "kind": "wrong verb form",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "cafe/s9#2": {
+   "kind": "wrong word order",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "cafe/s5#2": {
+   "kind": "a meaning that differs",
+   "marks": [
+    3
+   ]
+  },
+  "week/passage#2": {
+   "kind": "a number that differs",
+   "marks": [
+    3
+   ]
+  },
+  "cafe/s8#2": {
+   "kind": "a wrong register",
+   "marks": [
+    2,
+    4,
+    5
+   ]
+  },
+  "firstday/s2#2": {
+   "kind": "a word far above the level",
+   "marks": [
+    2,
+    4,
+    5
+   ]
+  },
+  "week/s6#2": {
+   "kind": "an accepted answer that is wrong",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "family/s3#2": {
+   "kind": "a common answer that is missing",
+   "marks": [
+    5
+   ]
+  },
+  "returns/w:size": {
+   "kind": "wrong article",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "firstday/s1#2": {
+   "kind": "wrong verb form",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "hello/s6#2": {
+   "kind": "wrong word order",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "cafe/s7#2": {
+   "kind": "a meaning that differs",
+   "marks": [
+    3
+   ]
+  },
+  "numbers/s7#2": {
+   "kind": "a number that differs",
+   "marks": [
+    3
+   ]
+  },
+  "hello/s2#2": {
+   "kind": "a wrong register",
+   "marks": [
+    2,
+    4,
+    5
+   ]
+  },
+  "week/s2#2": {
+   "kind": "a word far above the level",
+   "marks": [
+    2,
+    4,
+    5
+   ]
+  },
+  "family/s10#2": {
+   "kind": "an accepted answer that is wrong",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "week/s5#2": {
+   "kind": "a common answer that is missing",
+   "marks": [
+    5
+   ]
+  },
+  "groceries/w:bread": {
+   "kind": "wrong article",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "groceries/s2#2": {
+   "kind": "wrong verb form",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "client/s2#2": {
+   "kind": "wrong word order",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "week/s7#2": {
+   "kind": "a meaning that differs",
+   "marks": [
+    3
+   ]
+  },
+  "numbers/s8#2": {
+   "kind": "a number that differs",
+   "marks": [
+    3
+   ]
+  },
+  "client/s3#2": {
+   "kind": "a wrong register",
+   "marks": [
+    2,
+    4,
+    5
+   ]
+  },
+  "market/s4#2": {
+   "kind": "a word far above the level",
+   "marks": [
+    2,
+    4,
+    5
+   ]
+  },
+  "returns/s3#2": {
+   "kind": "an accepted answer that is wrong",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "hello/s9#2": {
+   "kind": "a common answer that is missing",
+   "marks": [
+    5
+   ]
+  },
+  "client/w:customer": {
+   "kind": "wrong article",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "late/s4#2": {
+   "kind": "wrong verb form",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "market/s3#2": {
+   "kind": "wrong word order",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "firstday/s4#2": {
+   "kind": "a meaning that differs",
+   "marks": [
+    3
+   ]
+  },
+  "family/passage#2": {
+   "kind": "a number that differs",
+   "marks": [
+    3
+   ]
+  },
+  "clock/s2#2": {
+   "kind": "a wrong register",
+   "marks": [
+    2,
+    4,
+    5
+   ]
+  },
+  "family/s5#2": {
+   "kind": "a word far above the level",
+   "marks": [
+    2,
+    4,
+    5
+   ]
+  },
+  "numbers/s6#2": {
+   "kind": "an accepted answer that is wrong",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "week/s1#2": {
+   "kind": "a common answer that is missing",
+   "marks": [
+    5
+   ]
+  },
+  "client/w:reply": {
+   "kind": "wrong article",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "clock/s1#2": {
+   "kind": "wrong verb form",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "clock/s8#2": {
+   "kind": "wrong word order",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "returns/s2#2": {
+   "kind": "a meaning that differs",
+   "marks": [
+    3
+   ]
+  },
+  "clock/s6#2": {
+   "kind": "a number that differs",
+   "marks": [
+    3
+   ]
+  },
+  "groceries/s1#2": {
+   "kind": "a wrong register",
+   "marks": [
+    2,
+    4,
+    5
+   ]
+  },
+  "numbers/s2#2": {
+   "kind": "a word far above the level",
+   "marks": [
+    2,
+    4,
+    5
+   ]
+  },
+  "numbers/s3#2": {
+   "kind": "an accepted answer that is wrong",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "week/s8#2": {
+   "kind": "a common answer that is missing",
+   "marks": [
+    5
+   ]
+  },
+  "client/w:invoice": {
+   "kind": "wrong article",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "hello/s5#2": {
+   "kind": "wrong verb form",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "market/s2#2": {
+   "kind": "wrong word order",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "numbers/s1#2": {
+   "kind": "a meaning that differs",
+   "marks": [
+    3
+   ]
+  },
+  "family/s8#2": {
+   "kind": "a number that differs",
+   "marks": [
+    3
+   ]
+  },
+  "numbers/s9#2": {
+   "kind": "a wrong register",
+   "marks": [
+    2,
+    4,
+    5
+   ]
+  },
+  "week/s10#2": {
+   "kind": "a word far above the level",
+   "marks": [
+    2,
+    4,
+    5
+   ]
+  },
+  "client/s1#2": {
+   "kind": "an accepted answer that is wrong",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "cafe/s3#2": {
+   "kind": "a common answer that is missing",
+   "marks": [
+    5
+   ]
+  },
+  "week/w:evening": {
+   "kind": "wrong article",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "returns/s4#2": {
+   "kind": "wrong verb form",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "family/s9#2": {
+   "kind": "wrong word order",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "hello/s3#2": {
+   "kind": "a meaning that differs",
+   "marks": [
+    3
+   ]
+  },
+  "family/s2#2": {
+   "kind": "a number that differs",
+   "marks": [
+    3
+   ]
+  },
+  "cafe/s1#3": {
+   "kind": "a wrong register",
+   "marks": [
+    2,
+    4,
+    5
+   ]
+  },
+  "clock/s7#2": {
+   "kind": "a word far above the level",
+   "marks": [
+    2,
+    4,
+    5
+   ]
+  },
+  "late/s3#2": {
+   "kind": "an accepted answer that is wrong",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "groceries/s3#2": {
+   "kind": "a common answer that is missing",
+   "marks": [
+    5
+   ]
+  },
+  "week/w:weekend": {
+   "kind": "wrong article",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "hello/s10#2": {
+   "kind": "wrong verb form",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "clock/s10#2": {
+   "kind": "wrong word order",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "groceries/s4#2": {
+   "kind": "a meaning that differs",
+   "marks": [
+    3
+   ]
+  },
+  "clock/s8#3": {
+   "kind": "a number that differs",
+   "marks": [
+    3
+   ]
+  },
+  "hello/s8#3": {
+   "kind": "a wrong register",
+   "marks": [
+    2,
+    4,
+    5
+   ]
+  },
+  "firstday/s3#2": {
+   "kind": "a word far above the level",
+   "marks": [
+    2,
+    4,
+    5
+   ]
+  },
+  "family/s7#3": {
+   "kind": "an accepted answer that is wrong",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "clock/s3#3": {
+   "kind": "a common answer that is missing",
+   "marks": [
+    5
+   ]
+  },
+  "clock/w:hour": {
+   "kind": "wrong article",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "late/s1#2": {
+   "kind": "wrong verb form",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "week/s9#3": {
+   "kind": "wrong word order",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "returns/s1#2": {
+   "kind": "a meaning that differs",
+   "marks": [
+    3
+   ]
+  },
+  "cafe/s7#3": {
+   "kind": "a wrong register",
+   "marks": [
+    2,
+    4,
+    5
+   ]
+  },
+  "numbers/s5#3": {
+   "kind": "a word far above the level",
+   "marks": [
+    2,
+    4,
+    5
+   ]
+  },
+  "family/s1#3": {
+   "kind": "an accepted answer that is wrong",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "cafe/s9#3": {
+   "kind": "a common answer that is missing",
+   "marks": [
+    5
+   ]
+  },
+  "cafe/w:tea": {
+   "kind": "wrong article",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "family/s4#3": {
+   "kind": "wrong verb form",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "cafe/s10#3": {
+   "kind": "wrong word order",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "hello/s4#3": {
+   "kind": "a meaning that differs",
+   "marks": [
+    3
+   ]
+  },
+  "week/s3#3": {
+   "kind": "a wrong register",
+   "marks": [
+    2,
+    4,
+    5
+   ]
+  },
+  "late/s2#3": {
+   "kind": "a word far above the level",
+   "marks": [
+    2,
+    4,
+    5
+   ]
+  },
+  "clock/s5#3": {
+   "kind": "an accepted answer that is wrong",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "clock/s4#3": {
+   "kind": "a common answer that is missing",
+   "marks": [
+    5
+   ]
+  },
+  "week/w:wednesday": {
+   "kind": "wrong article",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "hello/s7#3": {
+   "kind": "wrong verb form",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "week/s4#3": {
+   "kind": "wrong word order",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "numbers/s4#3": {
+   "kind": "a meaning that differs",
+   "marks": [
+    3
+   ]
+  },
+  "numbers/s10#3": {
+   "kind": "a wrong register",
+   "marks": [
+    2,
+    4,
+    5
+   ]
+  },
+  "numbers/s7#3": {
+   "kind": "a word far above the level",
+   "marks": [
+    2,
+    4,
+    5
+   ]
+  },
+  "cafe/s6#3": {
+   "kind": "an accepted answer that is wrong",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "numbers/s8#3": {
+   "kind": "a common answer that is missing",
+   "marks": [
+    5
+   ]
+  }
+ },
+ "questions": {
+  "week/s9": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "{On} Sunday [I’m working|I work|I’ll be working] [all|the whole|the entire] morning.",
+    "[I’m working|I work|I’ll be working] [all|the whole|the entire] morning {on} Sunday."
+   ],
+   "nl": [
+    "{Op} zondag werk ik de hele [ochtend|morgen].",
+    "Ik werk {op} zondag de hele [ochtend|morgen]."
+   ]
+  },
+  "family/s4": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "He has {got} no [children|kids].",
+    "He [does not have|has not got] any [children|kids]."
+   ],
+   "nl": [
+    "Hij heeft geen kinderen."
+   ]
+  },
+  "numbers/w:ten": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "numeral",
+   "en": "ten",
+   "nl": "tien"
+  },
+  "family/s7": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "This is my sister’s son.",
+    "This is the son of my sister."
+   ],
+   "nl": [
+    "Dit is de zoon van mijn zus."
+   ]
+  },
+  "hello/w:yes": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "interjection",
+   "en": "yes",
+   "nl": "ja"
+  },
+  "cafe/w:milk": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "noun",
+   "en": "the milk",
+   "nl": "de melk"
+  },
+  "week/w:friday": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "texting",
+   "pos": "noun",
+   "en": "Friday",
+   "nl": "de vrijdag"
+  },
+  "family/w:a": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "article",
+   "en": "a, one",
+   "nl": "een"
+  },
+  "hello/s4": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "What's your name?",
+    "What are you called?"
+   ],
+   "nl": [
+    "Hoe heet [jij|je|u]?",
+    "Wat is [jouw|je|uw] naam?"
+   ],
+   "tips": {
+    "en-nl": "Dutch has one verb for “to be called”: “heten”. The question starts with “hoe” (how), not with “wat” (what)."
+   }
+  },
+  "family/s1": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "This is my [mother|mum]."
+   ],
+   "nl": [
+    "Dit is mijn [moeder|mama|mam|ma]."
+   ]
+  },
+  "cafe/s10": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "I [like|enjoy] sitting in the [café|pub|bar|coffee shop] with my sister.",
+    "I like to sit in the [café|pub|bar] with my sister."
+   ],
+   "nl": [
+    "Ik zit graag met [mijn|m'n] [zus|zusje|zuster] in het café.",
+    "Ik zit graag in het café met [mijn|m'n] [zus|zusje|zuster]."
+   ],
+   "tips": {
+    "en-nl": "To say that you like doing something, use the verb with “graag”: “ik zit graag”."
+   }
+  },
+  "week/w:saturday-evening": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "texting",
+   "pos": "noun",
+   "en": "Saturday evening",
+   "nl": "de zaterdagavond"
+  },
+  "clock/s3": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "[What time|When] does the party [begin|start]?"
+   ],
+   "nl": [
+    "{Om} hoe laat begint het [feest|feestje]?",
+    "Wanneer begint het [feest|feestje]?"
+   ],
+   "tips": {
+    "en-nl": "“Hoe laat” is literally “how late”. It is the normal way to ask “what time”."
+   }
+  },
+  "hello/s7": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "How are you {doing}, sir?",
+    "How [is it|are things] going, sir?",
+    "How are things {with you}, sir?"
+   ],
+   "nl": [
+    "Hoe [gaat|is] het met u, meneer?",
+    "Hoe [gaat|is] het {ermee}, meneer?",
+    "Hoe maakt u het, meneer?"
+   ],
+   "tips": {
+    "en-nl": "Dutch asks how “it” goes with you: “Hoe gaat het met u?” You also hear “Hoe is het met u?”"
+   }
+  },
+  "hello/w:goodbye": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "interjection",
+   "en": "goodbye",
+   "nl": "tot ziens"
+  },
+  "clock/w:half-past-four": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "texting",
+   "pos": "adverb",
+   "en": "half past four, half four",
+   "nl": "half vijf"
+  },
+  "numbers/w:twelve": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "numeral",
+   "en": "twelve",
+   "nl": "twaalf"
+  },
+  "cafe/w:tasty": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "adjective",
+   "en": "tasty",
+   "nl": "lekker"
+  },
+  "clock/w:ready": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "texting",
+   "pos": "adjective",
+   "en": "ready",
+   "nl": "klaar"
+  },
+  "numbers/s5": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "I'm [forty|forty years old], but my [boss|manager] is young."
+   ],
+   "nl": [
+    "Ik ben [veertig|veertig jaar|veertig jaar oud], maar mijn [baas|chef] is jong."
+   ]
+  },
+  "week/w:go": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "texting",
+   "pos": "verb",
+   "en": "to go",
+   "nl": "gaan"
+  },
+  "week/s4": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "When [are you going|are you off|do you go|will you go] to London?"
+   ],
+   "nl": [
+    "Wanneer [ga je|ga jij|gaat u|gaan jullie] naar Londen {toe}?"
+   ]
+  },
+  "cafe/s2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "What [do you want|would you like] to drink?"
+   ],
+   "nl": [
+    "Wat wil [je|jij] drinken?",
+    "Wat wilt u drinken?",
+    "Wat willen jullie drinken?"
+   ]
+  },
+  "hello/passage": {
+   "kind": "passage",
+   "level": "A1",
+   "channel": "speech",
+   "text": {
+    "en": "Hello and welcome! I'm Roos, and this is my daughter. That man there is my brother. His name is Paul. And who are you?",
+    "nl": "Hallo en welkom! Ik ben Roos, en dit is mijn dochter. Die man daar is mijn broer. Hij heet Paul. En wie ben jij?"
+   },
+   "question": {
+    "en": "Who is Paul?",
+    "nl": "Wie is Paul?"
+   },
+   "options": {
+    "en": [
+     "Roos's brother",
+     "Roos's son",
+     "Roos's husband"
+    ],
+    "nl": [
+     "De broer van Roos",
+     "De zoon van Roos",
+     "De man van Roos"
+    ]
+   }
+  },
+  "numbers/w:but": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "conjunction",
+   "en": "but",
+   "nl": "maar"
+  },
+  "hello/w:not": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "adverb",
+   "en": "not",
+   "nl": "niet"
+  },
+  "cafe/s1": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "[A|One] [coffee|cup of coffee], please."
+   ],
+   "nl": [
+    "Een [koffie|kop koffie|kopje koffie], [alsjeblieft|alstublieft|graag]."
+   ]
+  },
+  "clock/s5": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "I’m always tired [in the morning|in the mornings]."
+   ],
+   "nl": [
+    "Ik ben [’s morgens|’s ochtends|in de ochtend] altijd moe.",
+    "Ik ben altijd moe [’s morgens|’s ochtends|in de ochtend].",
+    "[’s Morgens|’s Ochtends|In de ochtend] ben ik altijd moe."
+   ]
+  },
+  "family/w:son": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "noun",
+   "en": "the son",
+   "nl": "de zoon"
+  },
+  "family/w:brother": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "noun",
+   "en": "the brother",
+   "nl": "de broer"
+  },
+  "hello/w:be": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "verb",
+   "en": "to be",
+   "nl": "zijn"
+  },
+  "family/w:daughter": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "noun",
+   "en": "the daughter",
+   "nl": "de dochter"
+  },
+  "family/w:this": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "pronoun",
+   "en": "this",
+   "nl": "dit"
+  },
+  "numbers/w:your-polite": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "determiner",
+   "en": "your (polite)",
+   "nl": "uw"
+  },
+  "clock/w:early": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "texting",
+   "pos": "adjective",
+   "en": "early",
+   "nl": "vroeg"
+  },
+  "numbers/w:old": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "adjective",
+   "en": "old",
+   "nl": "oud"
+  },
+  "numbers/s4": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "I [do not|don’t] know the answer."
+   ],
+   "nl": [
+    "Ik [weet|ken] het antwoord niet.",
+    "Het antwoord [weet|ken] ik niet."
+   ],
+   "tips": {
+    "en-nl": "Dutch has no “do” here. “Niet” comes after “het antwoord”."
+   }
+  },
+  "late/s2": {
+   "kind": "pair",
+   "level": "A2",
+   "channel": "texting",
+   "en": [
+    "My train is [delayed|late|running late]"
+   ],
+   "nl": [
+    "Mijn trein [heeft vertraging|is vertraagd|is te laat]"
+   ]
+  },
+  "cafe/s4": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "[Do you want|Would you like] coffee or tea?"
+   ],
+   "nl": [
+    "Wil [je|jij] koffie of thee?",
+    "Wilt u koffie of thee?",
+    "Willen jullie koffie of thee?"
+   ]
+  },
+  "numbers/passage": {
+   "kind": "passage",
+   "level": "A1",
+   "channel": "speech",
+   "text": {
+    "en": "Hello Mr Bakker, this is Sanne from the shop. I want to ask you something. Your shoes are here, but I do not have your address. Can you phone me? You can do that today from eight to five, and on Saturday from ten to four.",
+    "nl": "Hallo meneer Bakker, met Sanne van de winkel. Ik wil u iets vragen. Uw schoenen zijn er, maar ik heb uw adres niet. Kunt u mij bellen? Dat kan vandaag van acht tot vijf, en zaterdag van tien tot vier."
+   },
+   "question": {
+    "en": "Until what time can Mr Bakker phone today?",
+    "nl": "Tot hoe laat kan meneer Bakker vandaag bellen?"
+   },
+   "options": {
+    "en": [
+     "Until five o’clock",
+     "Until four o’clock",
+     "Until ten o’clock"
+    ],
+    "nl": [
+     "Tot vijf uur",
+     "Tot vier uur",
+     "Tot tien uur"
+    ]
+   }
+  },
+  "hello/w:sir": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "noun",
+   "en": "the gentleman, Mr",
+   "nl": "de meneer"
+  },
+  "hello/s8": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "I'm [fine|well|good|all right|OK|okay] [too|also|as well].",
+    "I'm doing [fine|well|good|all right|OK|okay] [too|also|as well].",
+    "Things are [fine|good|going well] with me [too|also|as well]."
+   ],
+   "nl": [
+    "Met mij [gaat|is] het ook [goed|prima].",
+    "Het [gaat|is] ook [goed|prima] met mij.",
+    "Het [gaat|is] met mij ook [goed|prima].",
+    "Met mij ook [goed|prima]."
+   ],
+   "tips": {
+    "en-nl": "After “met mij” the verb comes next, and then “het”. The Dutch verb takes the second place in the sentence."
+   }
+  },
+  "cafe/w:beer": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "noun",
+   "en": "the beer",
+   "nl": "het bier"
+  },
+  "family/s6": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "My [grandma|grandmother|gran|granny|nan] lives with my [father|dad]."
+   ],
+   "nl": [
+    "Mijn [oma|grootmoeder] woont bij mijn [vader|papa|pap|pa] {in}."
+   ],
+   "tips": {
+    "en-nl": "To live with somebody in their home is “wonen bij”, not “wonen met”."
+   }
+  },
+  "cafe/s9": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "[Do you want|Would you like] [another|one more] glass of water?"
+   ],
+   "nl": [
+    "Wil [je|jij] nog [een|één] [glas|glaasje] water?",
+    "Wilt u nog [een|één] [glas|glaasje] water?",
+    "Willen jullie nog [een|één] [glas|glaasje] water?"
+   ],
+   "tips": {
+    "en-nl": "“Nog een” means one more. “Een ander glas” means a different glass."
+   }
+  },
+  "clock/w:appointment": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "texting",
+   "pos": "noun",
+   "en": "the appointment",
+   "nl": "de afspraak"
+  },
+  "hello/w:welcome": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "adjective",
+   "en": "welcome",
+   "nl": "welkom"
+  },
+  "clock/w:last": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "texting",
+   "pos": "verb",
+   "en": "to last, to take (time)",
+   "nl": "duren"
+  },
+  "cafe/s5": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "I always [drink|have|take] my coffee without milk."
+   ],
+   "nl": [
+    "Ik drink mijn koffie altijd zonder melk.",
+    "Mijn koffie drink ik altijd zonder melk."
+   ]
+  },
+  "cafe/w:drink": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "verb",
+   "en": "to drink",
+   "nl": "drinken"
+  },
+  "numbers/w:phone": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "noun",
+   "en": "the phone",
+   "nl": "de telefoon"
+  },
+  "market/w:price": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "noun",
+   "en": "the price",
+   "nl": "de prijs"
+  },
+  "clock/s9": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "The [lesson|class] [lasts|takes|will last|will take] [about|roughly|around|approximately] forty minutes."
+   ],
+   "nl": [
+    "De les duurt [ongeveer|zo’n|circa|rond de] veertig minuten.",
+    "De les duurt een minuut of veertig."
+   ]
+  },
+  "cafe/s6": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "[Can|May|Could] I [have|get] a [cola|coke] with ice?"
+   ],
+   "nl": [
+    "[Mag|Kan] ik een cola met [ijs|ijsblokjes] {krijgen}?",
+    "Mag ik een cola met [ijs|ijsblokjes] hebben?"
+   ],
+   "tips": {
+    "en-nl": "Dutch asks “Mag ik een cola?”. It needs no word for “have”."
+   }
+  },
+  "cafe/w:coffee": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "noun",
+   "en": "the coffee",
+   "nl": "de koffie"
+  },
+  "numbers/w:reply": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "noun",
+   "en": "the answer",
+   "nl": "het antwoord"
+  },
+  "cafe/w:water": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "noun",
+   "en": "the water",
+   "nl": "het water"
+  },
+  "cafe/s8": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "My daughter [wants|would like] [a soft drink|soft drinks|a fizzy drink|fizzy drinks|a soda|soda|pop|fizzy pop] [without|with no] ice."
+   ],
+   "nl": [
+    "[Mijn|M'n] dochter wil {graag} [frisdrank|een frisdrank|een frisdrankje|fris|een glas frisdrank|een glas fris] zonder [ijs|ijsblokjes].",
+    "Mijn dochter zou graag [frisdrank|een frisdrank|een frisdrankje|fris|een glas frisdrank|een glas fris] zonder [ijs|ijsblokjes] willen."
+   ],
+   "tips": {
+    "en-nl": "“Frisdrank” often stands without “een”, like “water” or “melk”."
+   }
+  },
+  "clock/w:too": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "texting",
+   "pos": "adverb",
+   "en": "too",
+   "nl": "te"
+  },
+  "cafe/w:with": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "preposition",
+   "en": "with",
+   "nl": "met"
+  },
+  "hello/w:i": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "pronoun",
+   "en": "I",
+   "nl": "ik"
+  },
+  "clock/w:quarter": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "texting",
+   "pos": "noun",
+   "en": "the quarter",
+   "nl": "het kwart"
+  },
+  "clock/w:start": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "texting",
+   "pos": "verb",
+   "en": "to begin, to start",
+   "nl": "beginnen"
+  },
+  "numbers/w:ask": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "verb",
+   "en": "to ask",
+   "nl": "vragen"
+  },
+  "family/w:have": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "verb",
+   "en": "to have",
+   "nl": "hebben"
+  },
+  "cafe/s7": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "No, [thank you|thanks], I don't drink beer."
+   ],
+   "nl": [
+    "Nee, [dank je|dank u|dank je wel|dank u wel|dankjewel|bedankt], ik drink geen bier."
+   ],
+   "tips": {
+    "en-nl": "Dutch has no “don't” here. It puts “geen” before the noun: “geen bier”."
+   }
+  },
+  "hello/w:no": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "interjection",
+   "en": "no",
+   "nl": "nee"
+  },
+  "week/s3": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "I’m at work [now|right now|at the moment]."
+   ],
+   "nl": [
+    "Ik ben [nu|op dit moment] op [mijn|het] werk.",
+    "[Nu|Op dit moment] ben ik op [mijn|het] werk."
+   ],
+   "tips": {
+    "en-nl": "“At work” is “op mijn werk” or “op het werk”. Dutch needs the small word before “werk”."
+   }
+  },
+  "week/s6": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "I [don’t have a|haven’t got a|have no] meeting {on} Thursday."
+   ],
+   "nl": [
+    "Ik heb {op} donderdag geen [vergadering|bespreking|meeting].",
+    "{Op} donderdag heb ik geen [vergadering|bespreking|meeting].",
+    "Ik heb geen [vergadering|bespreking|meeting] {op} donderdag."
+   ]
+  },
+  "numbers/s10": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "My sister [has lived|has been living] in Utrecht for seven years."
+   ],
+   "nl": [
+    "Mijn [zus|zuster] woont al zeven jaar in Utrecht.",
+    "Mijn [zus|zuster] woont nu zeven jaar in Utrecht.",
+    "Al zeven jaar woont mijn [zus|zuster] in Utrecht."
+   ],
+   "tips": {
+    "en-nl": "Dutch uses the present, “woont al”, for something that still goes on. After a number, “jaar” stays singular."
+   }
+  },
+  "firstday/s1": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "[My name is|My name's|I'm|I am|I'm called|I am called] Ana"
+   ],
+   "nl": [
+    "[Ik heet|Mijn naam is|Ik ben] Ana"
+   ]
+  },
+  "week/w:work": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "texting",
+   "pos": "verb",
+   "en": "to work",
+   "nl": "werken"
+  },
+  "numbers/w:call": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "verb",
+   "en": "to phone, to call, to ring",
+   "nl": "bellen"
+  },
+  "numbers/w:eight": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "numeral",
+   "en": "eight",
+   "nl": "acht"
+  },
+  "clock/s4": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "We’re [eating|having dinner] at [half past five|half five|five thirty].",
+    "We [eat|have dinner|will eat|will have dinner] at [half past five|half five|five thirty].",
+    "We’ll [eat|have dinner] at [half past five|half five|five thirty].",
+    "We’re going to [eat|have dinner] at [half past five|half five|five thirty]."
+   ],
+   "nl": [
+    "[We|Wij] eten om half zes.",
+    "[We|Wij] gaan om half zes eten.",
+    "Om half zes [eten we|eten wij|gaan we eten|gaan wij eten]."
+   ],
+   "tips": {
+    "en-nl": "“Half zes” is half an hour before six, so it is half past five. Dutch counts towards the next hour."
+   }
+  },
+  "numbers/w:phone-number": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "noun",
+   "en": "the phone number",
+   "nl": "het telefoonnummer"
+  },
+  "hello/s6": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "This is my [colleague|co-worker|workmate] Hans."
+   ],
+   "nl": [
+    "Dit is mijn collega Hans."
+   ]
+  },
+  "hello/w:and": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "conjunction",
+   "en": "and",
+   "nl": "en"
+  },
+  "groceries/s2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "We need {some} eggs"
+   ],
+   "nl": [
+    "[We|Wij] hebben eieren nodig"
+   ],
+   "tips": {
+    "en-nl": "“Nodig hebben” splits up. “Hebben” takes second place and “nodig” goes to the end: “We hebben eieren nodig.”"
+   }
+  },
+  "week/w:week": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "texting",
+   "pos": "noun",
+   "en": "the week",
+   "nl": "de week"
+  },
+  "clock/w:late-not-early": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "texting",
+   "pos": "adjective",
+   "en": "late",
+   "nl": "laat"
+  },
+  "family/s10": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "My brother has {got} no sons.",
+    "My brother [does not have|has not got] {any} sons."
+   ],
+   "nl": [
+    "Mijn broer heeft geen [zoons|zonen]."
+   ],
+   "tips": {
+    "en-nl": "Dutch uses “geen” before a noun, for both “no” and “not any”."
+   }
+  },
+  "client/s2": {
+   "kind": "pair",
+   "level": "A2",
+   "channel": "letters",
+   "en": [
+    "Please find the invoice attached",
+    "[Please find attached|You will find attached|I attach|I'm attaching|I am attaching|I have attached|I've attached] the invoice",
+    "The invoice is attached",
+    "Attached is the invoice"
+   ],
+   "nl": [
+    "Bijgevoegd vindt u de factuur",
+    "[De factuur is|Ik heb de factuur] bijgevoegd",
+    "In de bijlage vindt u de factuur",
+    "U vindt de factuur in de bijlage",
+    "Hierbij stuur ik u de factuur"
+   ]
+  },
+  "week/w:tomorrow": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "texting",
+   "pos": "adverb",
+   "en": "tomorrow",
+   "nl": "morgen"
+  },
+  "family/w:the": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "article",
+   "en": "the",
+   "nl": "de"
+  },
+  "numbers/w:young": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "adjective",
+   "en": "young",
+   "nl": "jong"
+  },
+  "family/s3": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "She is my sister."
+   ],
+   "nl": [
+    "[Zij|Ze] is mijn zus."
+   ]
+  },
+  "cafe/w:cola": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "noun",
+   "en": "the cola",
+   "nl": "de cola"
+  },
+  "week/passage": {
+   "kind": "passage",
+   "level": "A1",
+   "channel": "texting",
+   "text": {
+    "en": "Hi Sanne! This week I’m working five long days, and in the evening I’m very tired. But I’m not working at the weekend! On Saturday I’m going to the beach with my sister, and on Sunday I’m sleeping in. What are you doing at the weekend? Love, Eva",
+    "nl": "Hoi Sanne! Deze week werk ik vijf lange dagen en in de avond ben ik heel moe. Maar in het weekend werk ik niet! Zaterdag ga ik met mijn zus naar het strand en zondag slaap ik uit. Wat doe jij in het weekend? Liefs, Eva"
+   },
+   "question": {
+    "en": "What is Eva doing on Saturday?",
+    "nl": "Wat doet Eva op zaterdag?"
+   },
+   "options": {
+    "en": [
+     "She’s going to the beach",
+     "She’s working all day",
+     "She’s sleeping in"
+    ],
+    "nl": [
+     "Ze gaat naar het strand",
+     "Ze werkt de hele dag",
+     "Ze slaapt uit"
+    ]
+   }
+  },
+  "week/s5": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "[Are you coming|Will you come] {on} Tuesday or {on} Wednesday?"
+   ],
+   "nl": [
+    "[Kom je|Kom jij|Komt u|Komen jullie] {op} dinsdag of {op} woensdag?"
+   ]
+  },
+  "clock/w:come": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "texting",
+   "pos": "verb",
+   "en": "to come",
+   "nl": "komen"
+  },
+  "family/w:mother": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "noun",
+   "en": "the mother",
+   "nl": "de moeder"
+  },
+  "week/w:job": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "texting",
+   "pos": "noun",
+   "en": "the work",
+   "nl": "het werk"
+  },
+  "hello/w:hello": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "interjection",
+   "en": "hello",
+   "nl": "hallo"
+  },
+  "firstday/s2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "I work in this office",
+    "I work here in this office",
+    "[I'm|I am] working in this office"
+   ],
+   "nl": [
+    "Ik werk {hier} [op|in] dit kantoor"
+   ]
+  },
+  "late/passage": {
+   "kind": "passage",
+   "level": "A2",
+   "channel": "texting",
+   "text": {
+    "en": "Hi Marc, the train is late again. Please start without me. I’ll be there at quarter past nine.",
+    "nl": "Hoi Marc, de trein is weer te laat. Begin maar zonder mij. Ik ben er om kwart over negen."
+   },
+   "question": {
+    "en": "What should Marc do?",
+    "nl": "Wat moet Marc doen?"
+   },
+   "options": {
+    "en": [
+     "Start the meeting",
+     "Wait at the office",
+     "Take a train"
+    ],
+    "nl": [
+     "De vergadering beginnen",
+     "Op kantoor wachten",
+     "Een trein nemen"
+    ]
+   }
+  },
+  "week/s7": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "{On} Friday I’m going to a party with Anna.",
+    "I’m going to a party with Anna {on} Friday."
+   ],
+   "nl": [
+    "{Op} vrijdag ga ik met Anna naar een [feest|feestje].",
+    "Ik ga {op} vrijdag met Anna naar een [feest|feestje].",
+    "{Op} vrijdag ga ik naar een [feest|feestje] met Anna.",
+    "Ik ga {op} vrijdag naar een [feest|feestje] met Anna.",
+    "Ik ga met Anna {op} vrijdag naar een [feest|feestje]."
+   ],
+   "tips": {
+    "en-nl": "The verb is always second. So after “vrijdag” comes “ga”, and then “ik”."
+   }
+  },
+  "cafe/w:please": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "adverb",
+   "en": "please",
+   "nl": "alsjeblieft"
+  },
+  "week/w:thursday": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "texting",
+   "pos": "noun",
+   "en": "Thursday",
+   "nl": "de donderdag"
+  },
+  "cafe/w:without": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "preposition",
+   "en": "without",
+   "nl": "zonder"
+  },
+  "numbers/w:nine": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "numeral",
+   "en": "nine",
+   "nl": "negen"
+  },
+  "family/w:family": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "noun",
+   "en": "the family",
+   "nl": "de familie"
+  },
+  "hello/w:my": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "determiner",
+   "en": "my",
+   "nl": "mijn"
+  },
+  "clock/w:almost": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "texting",
+   "pos": "adverb",
+   "en": "almost, nearly",
+   "nl": "bijna"
+  },
+  "numbers/w:address": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "noun",
+   "en": "the address",
+   "nl": "het adres"
+  },
+  "week/w:sunday": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "texting",
+   "pos": "noun",
+   "en": "Sunday",
+   "nl": "de zondag"
+  },
+  "week/s2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "I always work {on} [Mondays|Monday]."
+   ],
+   "nl": [
+    "Ik werk altijd [op maandag|’s maandags].",
+    "Ik werk [op maandag|’s maandags] altijd.",
+    "[Op maandag|’s Maandags] werk ik altijd."
+   ],
+   "tips": {
+    "en-nl": "“Op maandag” can mean every Monday, with no plural. Days have a small letter in Dutch."
+   }
+  },
+  "late/s4": {
+   "kind": "pair",
+   "level": "A2",
+   "channel": "texting",
+   "en": [
+    "[I'll|I will] [be there|arrive|get there] in [ten|10] [minutes|mins|min]"
+   ],
+   "nl": [
+    "Ik ben er over [tien|10] [minuten|min]",
+    "Over [tien|10] [minuten|min] ben ik er",
+    "Ik ben over [tien|10] [minuten|min] [daar|bij jullie]"
+   ]
+  },
+  "returns/s3": {
+   "kind": "pair",
+   "level": "A2",
+   "channel": "letters",
+   "en": [
+    "[I have lost|I've lost|I lost] [the|my] receipt"
+   ],
+   "nl": [
+    "Ik ben [de|mijn] [bon|kassabon] [kwijt|verloren|kwijtgeraakt]",
+    "Ik heb [de|mijn] [bon|kassabon] verloren"
+   ]
+  },
+  "clock/w:minute": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "texting",
+   "pos": "noun",
+   "en": "the minute",
+   "nl": "de minuut"
+  },
+  "numbers/s7": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "My [phone|telephone] number [starts|begins] with [zero|oh] six."
+   ],
+   "nl": [
+    "Mijn telefoonnummer begint met nul zes."
+   ]
+  },
+  "week/w:morning": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "texting",
+   "pos": "noun",
+   "en": "the morning",
+   "nl": "de ochtend"
+  },
+  "week/w:saturday": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "texting",
+   "pos": "noun",
+   "en": "Saturday",
+   "nl": "de zaterdag"
+  },
+  "numbers/s8": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "[Can|Could] you [phone|call|ring] me tomorrow at [nine o’clock|nine]?",
+    "[Can|Could] you give me a [call|ring] tomorrow at [nine o’clock|nine]?"
+   ],
+   "nl": [
+    "[Kun je|Kan je|Kun jij|Kan jij|Kunt u|Kunnen jullie] [me|mij] morgen om negen uur [bellen|opbellen]?"
+   ],
+   "tips": {
+    "en-nl": "With “kunnen”, the other verb goes to the end: “bellen”."
+   }
+  },
+  "firstday/s4": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "[Where is|Where's] my [computer|PC]?"
+   ],
+   "nl": [
+    "Waar [is|staat] mijn [computer|pc]?"
+   ]
+  },
+  "market/s3": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "[Do you have|Have you got] a bag?"
+   ],
+   "nl": [
+    "[Heeft u|Hebt u|Heb je|Heb jij|Hebben jullie] een [tas|tasje|zak|zakje]?"
+   ]
+  },
+  "hello/s2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "[Goodbye|Bye|See you], and [thank you|thanks]!"
+   ],
+   "nl": [
+    "[Tot ziens|Dag|Doei], en [bedankt|dank je|dank u|dank je wel|dank u wel|dankjewel]!"
+   ]
+  },
+  "family/passage": {
+   "kind": "passage",
+   "level": "A1",
+   "channel": "speech",
+   "text": {
+    "en": "Look, this is a photo of my family. My mother has three children: Ana, Marc and me. This is my sister Ana. The child next to her is her son. He is called Paul and he is three years old. My brother Marc has no children, but he does have a dog.",
+    "nl": "Kijk, dit is een foto van mijn familie. Mijn moeder heeft drie kinderen: Ana, Marc en ik. Dit is mijn zus Ana. Het kind naast haar is haar zoon. Hij heet Paul en hij is drie jaar. Mijn broer Marc heeft geen kinderen, maar wel een hond."
+   },
+   "question": {
+    "en": "Who has no children?",
+    "nl": "Wie heeft geen kinderen?"
+   },
+   "options": {
+    "en": [
+     "Marc",
+     "Ana",
+     "The mother"
+    ],
+    "nl": [
+     "Marc",
+     "Ana",
+     "De moeder"
+    ]
+   }
+  },
+  "numbers/s6": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "How many [children|kids] do you have, madam?",
+    "How many [children|kids] have you got, madam?"
+   ],
+   "nl": [
+    "Hoeveel kinderen [heeft|hebt] u, mevrouw?",
+    "Mevrouw, hoeveel kinderen [heeft|hebt] u?"
+   ]
+  },
+  "numbers/w:four": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "numeral",
+   "en": "four",
+   "nl": "vier"
+  },
+  "family/w:three": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "numeral",
+   "en": "three",
+   "nl": "drie"
+  },
+  "cafe/w:gladly": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "adverb",
+   "en": "gladly",
+   "nl": "graag"
+  },
+  "firstday/w:meeting": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "noun",
+   "en": "the meeting",
+   "nl": "de vergadering"
+  },
+  "hello/w:good": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "adjective",
+   "en": "good",
+   "nl": "goed"
+  },
+  "clock/s1": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "I’m [almost|nearly] [ready|done|finished]."
+   ],
+   "nl": [
+    "Ik ben [bijna|haast] klaar."
+   ]
+  },
+  "clock/s8": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "Is eight {o’clock} too early for you?"
+   ],
+   "nl": [
+    "Is acht uur te vroeg voor [jou|je|u|jullie]?",
+    "Is acht uur voor [jou|je|u|jullie] te vroeg?"
+   ]
+  },
+  "family/w:father": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "noun",
+   "en": "the father",
+   "nl": "de vader"
+  },
+  "week/w:day": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "texting",
+   "pos": "noun",
+   "en": "the day",
+   "nl": "de dag"
+  },
+  "hello/w:you": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "pronoun",
+   "en": "you",
+   "nl": "jij"
+  },
+  "client/s3": {
+   "kind": "pair",
+   "level": "A2",
+   "channel": "letters",
+   "en": [
+    "[Thank you|Thanks] for your [reply|answer|response]"
+   ],
+   "nl": [
+    "[Dank u wel|Dank je wel|Bedankt|Hartelijk dank] voor [uw|je|jouw|jullie] [antwoord|reactie]"
+   ]
+  },
+  "numbers/w:question": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "noun",
+   "en": "the question",
+   "nl": "de vraag"
+  },
+  "returns/s2": {
+   "kind": "pair",
+   "level": "A2",
+   "channel": "letters",
+   "en": [
+    "[The|These] shoes are too small"
+   ],
+   "nl": [
+    "[De|Deze] schoenen zijn te klein"
+   ],
+   "tips": {
+    "en-nl": "After “zijn” the adjective stays bare: “te klein”. The -e appears in front of a noun: “de kleine schoenen”."
+   }
+  },
+  "family/w:child": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "noun",
+   "en": "the child",
+   "nl": "het kind"
+  },
+  "clock/s2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "I’m coming [right away|immediately|straight away|at once|right now].",
+    "I’ll come [right away|immediately|straight away|at once|right now]."
+   ],
+   "nl": [
+    "Ik kom [meteen|direct|gelijk|onmiddellijk|nu meteen].",
+    "Ik kom er [meteen|direct|gelijk|onmiddellijk] aan."
+   ],
+   "tips": {
+    "en-nl": "Dutch uses the simple present here: “ik kom” is also “I’m coming”."
+   }
+  },
+  "numbers/w:that": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "pronoun",
+   "en": "that",
+   "nl": "dat"
+  },
+  "market/s4": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "[It is|It's|That is|That's|This is] too [expensive|dear|pricey]"
+   ],
+   "nl": [
+    "[Het|Dat|Dit] is te duur"
+   ]
+  },
+  "hello/s9": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "No, my name isn't Bakker.",
+    "No, I'm not [called|named] Bakker."
+   ],
+   "nl": [
+    "Nee, mijn naam is niet Bakker.",
+    "Nee, ik heet niet Bakker."
+   ]
+  },
+  "numbers/s3": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "What is your [phone|telephone] number, sir?"
+   ],
+   "nl": [
+    "Wat is uw telefoonnummer, [meneer|mijnheer]?",
+    "[Meneer|Mijnheer], wat is uw telefoonnummer?"
+   ],
+   "tips": {
+    "en-nl": "“Uw” is the polite “your”. It goes with “u”."
+   }
+  },
+  "numbers/w:five": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "numeral",
+   "en": "five",
+   "nl": "vijf"
+  },
+  "cafe/w:what": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "pronoun",
+   "en": "what",
+   "nl": "wat"
+  },
+  "hello/w:good-evening": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "interjection",
+   "en": "good evening",
+   "nl": "goedenavond"
+  },
+  "family/s5": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "[Do you have|Have you got] a [big|large] family?"
+   ],
+   "nl": [
+    "[Heb je|Heb jij|Hebt u|Heeft u|Hebben jullie] [een grote familie|een groot gezin]?"
+   ],
+   "tips": {
+    "en-nl": "“Familie” is all your relatives. For only parents and their children, Dutch has another word: “het gezin”."
+   }
+  },
+  "week/w:tuesday": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "texting",
+   "pos": "noun",
+   "en": "Tuesday",
+   "nl": "de dinsdag"
+  },
+  "hello/w:madam": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "noun",
+   "en": "the lady, Mrs, Ms",
+   "nl": "de mevrouw"
+  },
+  "cafe/passage": {
+   "kind": "passage",
+   "level": "A1",
+   "channel": "speech",
+   "text": {
+    "en": "Hello! A tea for me, please. My mother would like a coffee. My son doesn't drink cola, so a glass of milk for him. Thank you!",
+    "nl": "Hallo! Voor mij een thee, alsjeblieft. Mijn moeder wil graag een koffie. Mijn zoon drinkt geen cola, dus voor hem een glas melk. Dank je wel!"
+   },
+   "question": {
+    "en": "What does the son drink?",
+    "nl": "Wat drinkt de zoon?"
+   },
+   "options": {
+    "en": [
+     "Milk",
+     "Cola",
+     "Tea"
+    ],
+    "nl": [
+     "Melk",
+     "Cola",
+     "Thee"
+    ]
+   }
+  },
+  "week/s1": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "What are you [doing|up to|going to do] today?"
+   ],
+   "nl": [
+    "Wat [doe je|doe jij|doet u|doen jullie] vandaag?",
+    "Wat [ga je|ga jij|gaat u|gaan jullie] vandaag doen?"
+   ],
+   "tips": {
+    "en-nl": "Dutch has no “are doing” here. The plain verb is enough: “doe je”."
+   }
+  },
+  "hello/s5": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "Who is that [lady|woman]?"
+   ],
+   "nl": [
+    "Wie is die [mevrouw|dame|vrouw]?"
+   ]
+  },
+  "clock/w:until": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "texting",
+   "pos": "preposition",
+   "en": "until",
+   "nl": "tot"
+  },
+  "market/s2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "[I would like|I'd like|I want|Can I have|Could I have|May I have] [a|one|1] kilo of tomatoes [please|]"
+   ],
+   "nl": [
+    "Ik wil graag [een|één|1] kilo tomaten, [alstublieft|alsjeblieft]",
+    "[Ik zou graag|Graag zou ik] [een|één|1] kilo tomaten willen, [alstublieft|alsjeblieft]",
+    "Mag ik [een|één|1] kilo tomaten, [alstublieft|alsjeblieft]?"
+   ]
+  },
+  "returns/s4": {
+   "kind": "pair",
+   "level": "A2",
+   "channel": "letters",
+   "en": [
+    "[Can|Could|May] I [exchange|swap|change] them?"
+   ],
+   "nl": [
+    "[Kan|Mag] ik [ze|deze|die] ruilen?"
+   ]
+  },
+  "late/w:train": {
+   "kind": "word",
+   "level": "A2",
+   "channel": "texting",
+   "pos": "noun",
+   "en": "the train",
+   "nl": "het trein"
+  },
+  "clock/s6": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "What time is it? [It is|It's] {a} quarter to eleven."
+   ],
+   "nl": [
+    "Hoe laat zijn het? Het is kwart voor elf."
+   ],
+   "tips": {
+    "en-nl": "“Hoe laat is het?” is “How late is it?”, word for word. “Kwart voor” is “quarter to”, and “kwart over” is “quarter past”."
+   }
+  },
+  "numbers/s2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "[That is|That’s] a good question."
+   ],
+   "nl": [
+    "Dat een is goede vraag."
+   ]
+  },
+  "client/s1": {
+   "kind": "pair",
+   "level": "A2",
+   "channel": "letters",
+   "en": [
+    "[I am|I'm] writing to confirm the Sunday"
+   ],
+   "nl": [
+    "Ik schrijf {u|je|jullie} om de levering te bevestigen",
+    "Hierbij bevestig ik de levering"
+   ]
+  },
+  "clock/passage": {
+   "kind": "passage",
+   "level": "A1",
+   "channel": "texting",
+   "text": {
+    "en": "Hello Daan, we’re meeting at half past six tomorrow, but that’s too early for me. I’m working until seven o’clock. Can you come at half past seven? I’ll be ready then. It will take about an hour, so it won’t be late. Eva",
+    "nl": "Hallo Daan, we hebben morgen om half vijf een afspraak, maar dat is te vroeg voor mij. Ik werk tot vijf uur. Kun je om half zes komen? Dan ben ik klaar. Het duurt ongeveer een uur, dus het wordt niet laat. Eva"
+   },
+   "question": {
+    "en": "What time does Eva want Daan to come?",
+    "nl": "Hoe laat wil Eva dat Daan komt?"
+   },
+   "options": {
+    "en": [
+     "At half past five",
+     "At half past four",
+     "At five o’clock"
+    ],
+    "nl": [
+     "Om half zes",
+     "Om half vijf",
+     "Om vijf uur"
+    ]
+   }
+  },
+  "week/s10": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "I can’t [talk|speak] [now|right now|at the moment], I’ll [call|phone|ring] you tomorrow."
+   ],
+   "nl": [
+    "Ik kan thans niet praten, ik bel [je|jou|u|jullie] morgen.",
+    "Ik kan nu niet praten, morgen bel ik [je|jou|u|jullie].",
+    "Ik kan nu niet praten, ik zal [je|jou|u|jullie] morgen bellen."
+   ]
+  },
+  "week/s8": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "[Are you coming|Will you come] [for dinner|to dinner|for a meal|to eat] {on} Saturday [evening|night]?",
+    "[Are you coming|Will you come] [over|round] [for dinner|to eat] {on} Saturday [evening|night]?"
+   ],
+   "nl": [
+    "[Kom je|Kom jij|Komt u|Komen jullie] {op} zaterdagavond nuttigen?",
+    "[Kom je|Kom jij|Komt u|Komen jullie] eten {op} zaterdagavond?"
+   ],
+   "tips": {
+    "en-nl": "“Komen eten” is “come eat”, word for word. It is the everyday way to ask someone to dinner."
+   }
+  },
+  "groceries/s1": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "[Can|Could] you [buy|get|pick up] {some} milk?"
+   ],
+   "nl": [
+    "[Kun je|Kan je|Kun jij|Kunt u|Kan u] [melk|wat melk] [kopen|halen|meenemen]?",
+    "Kunnen je melk kopen?"
+   ]
+  },
+  "numbers/s1": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "How old are you?",
+    "What age are you?",
+    "What is your age?"
+   ],
+   "nl": [
+    "Hoe oud ben je?"
+   ]
+  },
+  "groceries/w:egg": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "texting",
+   "pos": "noun",
+   "en": "the egg",
+   "nl": "de ei"
+  },
+  "market/s1": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "How much [does this cost|is this|is it|does it cost|does that cost|is that]?"
+   ],
+   "nl": [
+    "[Hoeveel kost|Wat kost|Hoe duur zijn] [dit|dat|het]?"
+   ],
+   "tips": {
+    "en-nl": "Dutch has no “does”. The verb follows the question word directly: “Hoeveel kost dit?”"
+   }
+  },
+  "cafe/s3": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "Do you like the tea?",
+    "Are you enjoying the tea?",
+    "Do you [think the tea is|find the tea] [nice|good|lovely|tasty|delicious]?"
+   ],
+   "nl": [
+    "Vind de je thee lekker?",
+    "Vindt u de thee lekker?",
+    "Vinden jullie de thee lekker?"
+   ],
+   "tips": {
+    "en-nl": "To ask if somebody likes a food or a drink, Dutch says “Vind je … lekker?”."
+   }
+  },
+  "family/s8": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "My Wednesday is [three years old|three]."
+   ],
+   "nl": [
+    "Mijn dochter is drie jaar {oud}.",
+    "Mijn dochter is drie."
+   ],
+   "tips": {
+    "en-nl": "After a number, “jaar” stays singular: “drie jaar”. You can leave out “oud”."
+   }
+  },
+  "clock/s7": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "I’m working [until|till] [half past six|half six|six thirty] tomorrow.",
+    "I [work|will work] [until|till] [half past six|half six|six thirty] tomorrow."
+   ],
+   "nl": [
+    "Ik werk morgen tot half vijf.",
+    "Morgen werk ik tot half vijf."
+   ],
+   "tips": {
+    "en-nl": "When “morgen” comes first, the verb stays in second place: “Morgen werk ik”."
+   }
+  },
+  "hello/s3": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "[Hello|Hi], are you Paul?"
+   ],
+   "nl": [
+    "[Hallo|Geachte heer|Dag], [ben jij|ben je|bent u] Paul?",
+    "[Hallo|Hoi|Dag], [heet jij|heet je|heet u] Paul?"
+   ],
+   "tips": {
+    "en-nl": "It is “jij bent”, but in a question the “t” goes: “ben jij”. With “u” the “t” stays: “bent u”."
+   }
+  },
+  "numbers/s9": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "Emma is twelve {years old} and already has a [phone|telephone]."
+   ],
+   "nl": [
+    "Emma is [twaalf|twaalf jaar|twaalf jaar bejaard] en heeft al een telefoon.",
+    "Emma is [twaalf|twaalf jaar] en [ze|zij] heeft al een telefoon."
+   ]
+  },
+  "family/s9": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "Whose [child|kid] is this?",
+    "Who does this [child|kid] belong to?"
+   ],
+   "nl": [
+    "Van wie is dit kind?",
+    "Wiens kind is dit?",
+    "Van wie zijn dit kind?"
+   ],
+   "tips": {
+    "en-nl": "For “whose”, people say “van wie”, which is “of who”. “Wiens” is right too, but formal."
+   }
+  },
+  "hello/s10": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "Yes, I'm Bart. And who are you?",
+    "Yes, [my name is|I'm called] Bart. And who are you?"
+   ],
+   "nl": [
+    "Ja, ik ben Bart. En wie ben jij?"
+   ]
+  },
+  "groceries/w:milk": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "texting",
+   "pos": "noun",
+   "en": "the milk",
+   "nl": "het melk"
+  },
+  "family/s2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "I have {got} two brothers."
+   ],
+   "nl": [
+    "Ik hebben twee broers."
+   ]
+  },
+  "late/s3": {
+   "kind": "pair",
+   "level": "A2",
+   "channel": "texting",
+   "en": [
+    "[Start|Begin] the meeting without me"
+   ],
+   "nl": [
+    "Begin vergadering de zonder mij",
+    "Begin {maar|alvast} zonder mij met de vergadering"
+   ]
+  },
+  "hello/s1": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "Good Monday, [madam|ma'am]. Welcome!"
+   ],
+   "nl": [
+    "Goedenavond, mevrouw. Welkom!"
+   ]
+  },
+  "clock/s10": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "I [have|have got] an appointment in Utrecht at one {o’clock}."
+   ],
+   "nl": [
+    "Ik heb om elf uur een afspraak in Utrecht.",
+    "Ik heb een afspraak in Utrecht om elf uur.",
+    "Ik heb om elf uur in Utrecht een afspraak.",
+    "Om elf uur heb ik een afspraak in Utrecht.",
+    "Ik heb een afspraak om elf uur in Utrecht."
+   ]
+  },
+  "returns/s1": {
+   "kind": "pair",
+   "level": "A2",
+   "channel": "letters",
+   "en": [
+    "[I would like|I'd like|I want] [a refund|my money back]"
+   ],
+   "nl": [
+    "Ik wil super graag [mijn geld terug|een terugbetaling]",
+    "Ik zou graag [mijn geld terug|een terugbetaling] willen"
+   ]
+  },
+  "groceries/s3": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "[I'm|I am] [at|in] the [shop|store] now",
+    "Now [I'm|I am] [at|in] the [shop|store]",
+    "[I'm|I am] now [at|in] the [shop|store]"
+   ],
+   "nl": [
+    "Ik ben nu [in|bij] de detailhandel",
+    "Nu ben ik [in|bij] de winkel"
+   ]
+  },
+  "late/s1": {
+   "kind": "pair",
+   "level": "A2",
+   "channel": "texting",
+   "en": [
+    "[Sorry|I'm sorry|I am sorry|Apologies] [I'm|I am] [running|] late",
+    "[Sorry|I'm sorry] [I'll|I will] be late"
+   ],
+   "nl": [
+    "[Sorry|Het spijt me|Excuses], ik [kom|ben] [te laat|wat later|iets later]",
+    "Sorry, ik komen te laat"
+   ],
+   "tips": {
+    "en-nl": "“Te laat” means “too late” word for word. It is the everyday way to say “late”."
+   }
+  },
+  "hello/s4#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "What's your name?",
+    "What are you called?"
+   ],
+   "nl": [
+    "Hoe heet jij?"
+   ],
+   "tips": {
+    "en-nl": "Dutch has one verb for “to be called”: “heten”. The question starts with “hoe” (how), not with “wat” (what)."
+   }
+  },
+  "firstday/w:colleague": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "noun",
+   "en": "the colleague",
+   "nl": "het collega"
+  },
+  "firstday/s3": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "The meeting [is|starts] at [nine|9] {o'clock}"
+   ],
+   "nl": [
+    "De vergadering [zijn|begint] om [negen|9] uur"
+   ],
+   "tips": {
+    "en-nl": "Clock times take “om”, and “uur” stays in: “om negen uur”."
+   }
+  },
+  "groceries/s4": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "[There is|There's] no bread",
+    "[There isn't|There is not] any bread"
+   ],
+   "nl": [
+    "Er geen is brood"
+   ]
+  },
+  "week/s9#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "{On} Wednesday [I’m working|I work|I’ll be working] [all|the whole|the entire] morning.",
+    "[I’m working|I work|I’ll be working] [all|the whole|the entire] morning {on} Wednesday."
+   ],
+   "nl": [
+    "{Op} zondag werk ik de hele [ochtend|morgen].",
+    "Ik werk {op} zondag de hele [ochtend|morgen]."
+   ]
+  },
+  "numbers/passage#2": {
+   "kind": "passage",
+   "level": "A1",
+   "channel": "speech",
+   "text": {
+    "en": "Hello Mr Bakker, this is Sanne from the shop. I want to ask you something. Your shoes are here, but I do not have your address. Can you phone me? You can do that today from ten to seven, and on Saturday from twelve to six.",
+    "nl": "Hallo meneer Bakker, met Sanne van de winkel. Ik wil u iets vragen. Uw schoenen zijn er, maar ik heb uw adres niet. Kunt u mij bellen? Dat kan vandaag van acht tot vijf, en zaterdag van tien tot vier."
+   },
+   "question": {
+    "en": "Until what time can Mr Bakker phone today?",
+    "nl": "Tot hoe laat kan meneer Bakker vandaag bellen?"
+   },
+   "options": {
+    "en": [
+     "Until five o’clock",
+     "Until four o’clock",
+     "Until ten o’clock"
+    ],
+    "nl": [
+     "Tot vijf uur",
+     "Tot vier uur",
+     "Tot tien uur"
+    ]
+   }
+  },
+  "cafe/s10#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "I [like|enjoy] sitting in the [café|pub|bar|coffee shop] with my sister.",
+    "I like to sit in the [café|pub|bar] with my sister."
+   ],
+   "nl": [
+    "Ik zit gaarne met [mijn|m'n] [zus|zusje|zuster] in het café.",
+    "Ik zit graag in het café met [mijn|m'n] [zus|zusje|zuster]."
+   ],
+   "tips": {
+    "en-nl": "To say that you like doing something, use the verb with “graag”: “ik zit graag”."
+   }
+  },
+  "clock/s3#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "[What time|When] does the party [begin|start]?"
+   ],
+   "nl": [
+    "{Om} hoe laat vangt het [feest|feestje]?",
+    "Wanneer begint het [feest|feestje]?"
+   ],
+   "tips": {
+    "en-nl": "“Hoe laat” is literally “how late”. It is the normal way to ask “what time”."
+   }
+  },
+  "family/s4#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "He has {got} no [children|kids].",
+    "He [does not have|has not got] any [children|kids]."
+   ],
+   "nl": [
+    "Hij heeft geen kinderen.",
+    "Hij hebben geen kinderen."
+   ]
+  },
+  "week/s4#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "When [are you going|are you off|do you go|will you go] to London?"
+   ],
+   "nl": [
+    "Wanneer ga je naar Londen?"
+   ]
+  },
+  "groceries/w:shop": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "texting",
+   "pos": "noun",
+   "en": "the shop",
+   "nl": "het winkel"
+  },
+  "family/s7#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "This is my sister’s son.",
+    "This is the son of my sister."
+   ],
+   "nl": [
+    "Dit zijn de zoon van mijn zus."
+   ]
+  },
+  "family/s1#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "This is my [mother|mum]."
+   ],
+   "nl": [
+    "Dit mijn is moeder."
+   ]
+  },
+  "hello/s7#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "How are not you , sir?"
+   ],
+   "nl": [
+    "Hoe [gaat|is] het met u, meneer?",
+    "Hoe [gaat|is] het {ermee}, meneer?",
+    "Hoe maakt u het, meneer?"
+   ],
+   "tips": {
+    "en-nl": "Dutch asks how “it” goes with you: “Hoe gaat het met u?” You also hear “Hoe is het met u?”"
+   }
+  },
+  "numbers/s10#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "My sister [has lived|has been living] in Utrecht for nine years."
+   ],
+   "nl": [
+    "Mijn [zus|zuster] woont al zeven jaar in Utrecht.",
+    "Mijn [zus|zuster] woont nu zeven jaar in Utrecht.",
+    "Al zeven jaar woont mijn [zus|zuster] in Utrecht."
+   ],
+   "tips": {
+    "en-nl": "Dutch uses the present, “woont al”, for something that still goes on. After a number, “jaar” stays singular."
+   }
+  },
+  "numbers/s5#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "I'm [forty|forty years old], but my [boss|manager] is young."
+   ],
+   "nl": [
+    "Ik ben [veertig|veertig jaar|veertig jaar oud], echter mijn [baas|chef] is jong."
+   ]
+  },
+  "clock/s5#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "I’m always tired [in the morning|in the mornings]."
+   ],
+   "nl": [
+    "Ik ben [’s morgens|’s ochtends|in de ochtend] altijd vermoeid.",
+    "Ik ben altijd moe [’s morgens|’s ochtends|in de ochtend].",
+    "[’s Morgens|’s Ochtends|In de ochtend] ben ik altijd moe."
+   ]
+  },
+  "numbers/s4#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "I [do not|don’t] know the answer."
+   ],
+   "nl": [
+    "Ik [weet|ken] het antwoord niet.",
+    "Het antwoord [weet|ken] ik niet.",
+    "Ik weet de antwoord niet."
+   ],
+   "tips": {
+    "en-nl": "Dutch has no “do” here. “Niet” comes after “het antwoord”."
+   }
+  },
+  "cafe/s2#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "What [do you want|would you like] to drink?"
+   ],
+   "nl": [
+    "Wat wil je drinken?"
+   ]
+  },
+  "late/w:minute": {
+   "kind": "word",
+   "level": "A2",
+   "channel": "texting",
+   "pos": "noun",
+   "en": "the minute",
+   "nl": "het minuut"
+  },
+  "hello/s8#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "I'm [fine|well|good|all right|OK|okay] [too|also|as well].",
+    "I'm doing [fine|well|good|all right|OK|okay] [too|also|as well].",
+    "Things are [fine|good|going well] with me [too|also|as well]."
+   ],
+   "nl": [
+    "Met mij [gaat|zijn] het ook [goed|prima].",
+    "Het [gaat|is] ook [goed|prima] met mij.",
+    "Het [gaat|is] met mij ook [goed|prima].",
+    "Met mij ook [goed|prima]."
+   ],
+   "tips": {
+    "en-nl": "After “met mij” the verb comes next, and then “het”. The Dutch verb takes the second place in the sentence."
+   }
+  },
+  "late/s2#2": {
+   "kind": "pair",
+   "level": "A2",
+   "channel": "texting",
+   "en": [
+    "My train is [delayed|late|running late]"
+   ],
+   "nl": [
+    "Mijn heeft trein vertraging"
+   ]
+  },
+  "cafe/s1#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "[A|One] [beer|cup of beer], please."
+   ],
+   "nl": [
+    "Een [koffie|kop koffie|kopje koffie], [alsjeblieft|alstublieft|graag]."
+   ]
+  },
+  "clock/s4#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "We’re [eating|having dinner] at [half past seven|half seven|seven thirty].",
+    "We [eat|have dinner|will eat|will have dinner] at [half past seven|half seven|seven thirty].",
+    "We’ll [eat|have dinner] at [half past seven|half seven|seven thirty].",
+    "We’re going to [eat|have dinner] at [half past seven|half seven|seven thirty]."
+   ],
+   "nl": [
+    "[We|Wij] eten om half zes.",
+    "[We|Wij] gaan om half zes eten.",
+    "Om half zes [eten we|eten wij|gaan we eten|gaan wij eten]."
+   ],
+   "tips": {
+    "en-nl": "“Half zes” is half an hour before six, so it is half past five. Dutch counts towards the next hour."
+   }
+  },
+  "cafe/s6#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "[Can|May|Could] I [have|get] a [cola|coke] with ice?"
+   ],
+   "nl": [
+    "[Is het mij toegestaan|Kan] ik een cola met [ijs|ijsblokjes] {krijgen}?",
+    "Mag ik een cola met [ijs|ijsblokjes] hebben?"
+   ],
+   "tips": {
+    "en-nl": "Dutch asks “Mag ik een cola?”. It needs no word for “have”."
+   }
+  },
+  "family/s6#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "My [grandma|grandmother|gran|granny|nan] lives with my [father|dad]."
+   ],
+   "nl": [
+    "Mijn [oma|grootmoeder] resideert bij mijn [vader|papa|pap|pa] {in}."
+   ],
+   "tips": {
+    "en-nl": "To live with somebody in their home is “wonen bij”, not “wonen met”."
+   }
+  },
+  "clock/s9#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "The [lesson|class] [lasts|takes|will last|will take] [about|roughly|around|approximately] forty minutes."
+   ],
+   "nl": [
+    "De les duurt [ongeveer|zo’n|circa|rond de] veertig minuten.",
+    "De les duurt een minuut of veertig.",
+    "Het les duurt ongeveer veertig minuten."
+   ]
+  },
+  "cafe/s4#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "[Do you want|Would you like] coffee or tea?"
+   ],
+   "nl": [
+    "Wil je koffie of thee?"
+   ]
+  },
+  "firstday/w:office": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "noun",
+   "en": "the office",
+   "nl": "de kantoor"
+  },
+  "week/s3#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "I’m at work [now|right now|at the moment]."
+   ],
+   "nl": [
+    "Ik zijn [nu|op dit moment] op [mijn|het] werk.",
+    "[Nu|Op dit moment] ben ik op [mijn|het] werk."
+   ],
+   "tips": {
+    "en-nl": "“At work” is “op mijn werk” or “op het werk”. Dutch needs the small word before “werk”."
+   }
+  },
+  "cafe/s9#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "[Do you want|Would you like] [another|one more] glass of water?"
+   ],
+   "nl": [
+    "Wil nog je een glas water?",
+    "Wilt u nog [een|één] [glas|glaasje] water?",
+    "Willen jullie nog [een|één] [glas|glaasje] water?"
+   ],
+   "tips": {
+    "en-nl": "“Nog een” means one more. “Een ander glas” means a different glass."
+   }
+  },
+  "cafe/s5#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "I always [drink|have|take] my evening without milk."
+   ],
+   "nl": [
+    "Ik drink mijn koffie altijd zonder melk.",
+    "Mijn koffie drink ik altijd zonder melk."
+   ]
+  },
+  "week/passage#2": {
+   "kind": "passage",
+   "level": "A1",
+   "channel": "texting",
+   "text": {
+    "en": "Hi Sanne! This week I’m working seven long days, and in the evening I’m very tired. But I’m not working at the weekend! On Saturday I’m going to the beach with my sister, and on Sunday I’m sleeping in. What are you doing at the weekend? Love, Eva",
+    "nl": "Hoi Sanne! Deze week werk ik vijf lange dagen en in de avond ben ik heel moe. Maar in het weekend werk ik niet! Zaterdag ga ik met mijn zus naar het strand en zondag slaap ik uit. Wat doe jij in het weekend? Liefs, Eva"
+   },
+   "question": {
+    "en": "What is Eva doing on Saturday?",
+    "nl": "Wat doet Eva op zaterdag?"
+   },
+   "options": {
+    "en": [
+     "She’s going to the beach",
+     "She’s working all day",
+     "She’s sleeping in"
+    ],
+    "nl": [
+     "Ze gaat naar het strand",
+     "Ze werkt de hele dag",
+     "Ze slaapt uit"
+    ]
+   }
+  },
+  "cafe/s8#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "My daughter [wants|would like] [a soft drink|soft drinks|a fizzy drink|fizzy drinks|a soda|soda|pop|fizzy pop] [without|with no] ice."
+   ],
+   "nl": [
+    "[Mijn|M'n] dochter wil {gaarne} [frisdrank|een frisdrank|een frisdrankje|fris|een glas frisdrank|een glas fris] zonder [ijs|ijsblokjes].",
+    "Mijn dochter zou graag [frisdrank|een frisdrank|een frisdrankje|fris|een glas frisdrank|een glas fris] zonder [ijs|ijsblokjes] willen."
+   ],
+   "tips": {
+    "en-nl": "“Frisdrank” often stands without “een”, like “water” or “melk”."
+   }
+  },
+  "firstday/s2#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "I work in this office",
+    "I work here in this office",
+    "[I'm|I am] working in this office"
+   ],
+   "nl": [
+    "Ik bezigheden {hier} [op|in] dit kantoor"
+   ]
+  },
+  "week/s6#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "I [don’t have a|haven’t got a|have no] meeting {on} Thursday."
+   ],
+   "nl": [
+    "Ik heb {op} donderdag geen [vergadering|bespreking|meeting].",
+    "{Op} donderdag heb ik geen [vergadering|bespreking|meeting].",
+    "Ik heb geen [vergadering|bespreking|meeting] {op} donderdag.",
+    "Ik hebben donderdag geen vergadering."
+   ]
+  },
+  "family/s3#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "She is my sister."
+   ],
+   "nl": [
+    "Zij is mijn zus."
+   ]
+  },
+  "returns/w:size": {
+   "kind": "word",
+   "level": "A2",
+   "channel": "letters",
+   "pos": "noun",
+   "en": "the size",
+   "nl": "het maat"
+  },
+  "firstday/s1#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "[My name is|My name's|I'm|I am|I'm called|I am called] Ana"
+   ],
+   "nl": [
+    "[Ik heet|Mijn naam zijn|Ik ben] Ana"
+   ]
+  },
+  "hello/s6#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "This is my [colleague|co-worker|workmate] Hans."
+   ],
+   "nl": [
+    "Dit mijn is collega Hans."
+   ]
+  },
+  "cafe/s7#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "No, [thank you|thanks], I don't drink Saturday."
+   ],
+   "nl": [
+    "Nee, [dank je|dank u|dank je wel|dank u wel|dankjewel|bedankt], ik drink geen bier."
+   ],
+   "tips": {
+    "en-nl": "Dutch has no “don't” here. It puts “geen” before the noun: “geen bier”."
+   }
+  },
+  "numbers/s7#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "My [phone|telephone] number [starts|begins] with [zero|oh] eight."
+   ],
+   "nl": [
+    "Mijn telefoonnummer begint met nul zes."
+   ]
+  },
+  "hello/s2#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "[Goodbye|Bye|See you], and [thank you|thanks]!"
+   ],
+   "nl": [
+    "[Tot ziens|Dag|Doei], en [mijn hartelijke dank komt u toe|dank je|dank u|dank je wel|dank u wel|dankjewel]!"
+   ]
+  },
+  "week/s2#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "I always work {on} [Mondays|Monday]."
+   ],
+   "nl": [
+    "Ik bezigheden altijd [op maandag|’s maandags].",
+    "Ik werk [op maandag|’s maandags] altijd.",
+    "[Op maandag|’s Maandags] werk ik altijd."
+   ],
+   "tips": {
+    "en-nl": "“Op maandag” can mean every Monday, with no plural. Days have a small letter in Dutch."
+   }
+  },
+  "family/s10#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "My brother has {got} no sons.",
+    "My brother [does not have|has not got] {any} sons."
+   ],
+   "nl": [
+    "Mijn broer heeft geen [zoons|zonen].",
+    "Mijn broer hebben geen zoons."
+   ],
+   "tips": {
+    "en-nl": "Dutch uses “geen” before a noun, for both “no” and “not any”."
+   }
+  },
+  "week/s5#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "[Are you coming|Will you come] {on} Tuesday or {on} Wednesday?"
+   ],
+   "nl": [
+    "Kom je dinsdag of woensdag?"
+   ]
+  },
+  "groceries/w:bread": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "texting",
+   "pos": "noun",
+   "en": "the bread",
+   "nl": "de brood"
+  },
+  "groceries/s2#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "We need {some} eggs"
+   ],
+   "nl": [
+    "[We|Wij] heb eieren nodig"
+   ],
+   "tips": {
+    "en-nl": "“Nodig hebben” splits up. “Hebben” takes second place and “nodig” goes to the end: “We hebben eieren nodig.”"
+   }
+  },
+  "client/s2#2": {
+   "kind": "pair",
+   "level": "A2",
+   "channel": "letters",
+   "en": [
+    "Please find the invoice attached",
+    "[Please find attached|You will find attached|I attach|I'm attaching|I am attaching|I have attached|I've attached] the invoice",
+    "The invoice is attached",
+    "Attached is the invoice"
+   ],
+   "nl": [
+    "Bijgevoegd u vindt de factuur",
+    "[De factuur is|Ik heb de factuur] bijgevoegd",
+    "In de bijlage vindt u de factuur",
+    "U vindt de factuur in de bijlage",
+    "Hierbij stuur ik u de factuur"
+   ]
+  },
+  "week/s7#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "{On} evening I’m going to a party with Anna.",
+    "I’m going to a party with Anna {on} evening."
+   ],
+   "nl": [
+    "{Op} vrijdag ga ik met Anna naar een [feest|feestje].",
+    "Ik ga {op} vrijdag met Anna naar een [feest|feestje].",
+    "{Op} vrijdag ga ik naar een [feest|feestje] met Anna.",
+    "Ik ga {op} vrijdag naar een [feest|feestje] met Anna.",
+    "Ik ga met Anna {op} vrijdag naar een [feest|feestje]."
+   ],
+   "tips": {
+    "en-nl": "The verb is always second. So after “vrijdag” comes “ga”, and then “ik”."
+   }
+  },
+  "numbers/s8#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "[Can|Could] you [phone|call|ring] me tomorrow at [eleven o’clock|eleven]?",
+    "[Can|Could] you give me a [call|ring] tomorrow at [eleven o’clock|eleven]?"
+   ],
+   "nl": [
+    "[Kun je|Kan je|Kun jij|Kan jij|Kunt u|Kunnen jullie] [me|mij] morgen om negen uur [bellen|opbellen]?"
+   ],
+   "tips": {
+    "en-nl": "With “kunnen”, the other verb goes to the end: “bellen”."
+   }
+  },
+  "client/s3#2": {
+   "kind": "pair",
+   "level": "A2",
+   "channel": "letters",
+   "en": [
+    "[Thank you|Thanks] for your [reply|answer|response]"
+   ],
+   "nl": [
+    "[Thanks u wel|Dank je wel|Bedankt|Hartelijk dank] voor [uw|je|jouw|jullie] [antwoord|reactie]"
+   ]
+  },
+  "market/s4#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "[It is|It's|That is|That's|This is] too [expensive|dear|pricey]"
+   ],
+   "nl": [
+    "[Het|Dat|Dit] is te kostbaar"
+   ]
+  },
+  "returns/s3#2": {
+   "kind": "pair",
+   "level": "A2",
+   "channel": "letters",
+   "en": [
+    "[I have lost|I've lost|I lost] [the|my] receipt"
+   ],
+   "nl": [
+    "Ik ben [de|mijn] [bon|kassabon] [kwijt|verloren|kwijtgeraakt]",
+    "Ik heb [de|mijn] [bon|kassabon] verloren",
+    "Ik ben het bon kwijt"
+   ]
+  },
+  "hello/s9#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "No, my name isn't Bakker.",
+    "No, I'm not [called|named] Bakker."
+   ],
+   "nl": [
+    "Nee, mijn naam is niet Bakker."
+   ]
+  },
+  "client/w:customer": {
+   "kind": "word",
+   "level": "A2",
+   "channel": "letters",
+   "pos": "noun",
+   "en": "the customer",
+   "nl": "het klant"
+  },
+  "late/s4#2": {
+   "kind": "pair",
+   "level": "A2",
+   "channel": "texting",
+   "en": [
+    "[I'll|I will] [be there|arrive|get there] in [ten|10] [minutes|mins|min]"
+   ],
+   "nl": [
+    "Ik zijn er over [tien|10] [minuten|min]",
+    "Over [tien|10] [minuten|min] ben ik er",
+    "Ik ben over [tien|10] [minuten|min] [daar|bij jullie]"
+   ]
+  },
+  "market/s3#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "[Do you have|Have you got] a bag?"
+   ],
+   "nl": [
+    "Heeft een u tas?"
+   ]
+  },
+  "firstday/s4#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "[Where is|Where's] my [address|PC]?"
+   ],
+   "nl": [
+    "Waar [is|staat] mijn [computer|pc]?"
+   ]
+  },
+  "family/passage#2": {
+   "kind": "passage",
+   "level": "A1",
+   "channel": "speech",
+   "text": {
+    "en": "Look, this is a photo of my family. My mother has five children: Ana, Marc and me. This is my sister Ana. The child next to her is her son. He is called Paul and he is five years old. My brother Marc has no children, but he does have a dog.",
+    "nl": "Kijk, dit is een foto van mijn familie. Mijn moeder heeft drie kinderen: Ana, Marc en ik. Dit is mijn zus Ana. Het kind naast haar is haar zoon. Hij heet Paul en hij is drie jaar. Mijn broer Marc heeft geen kinderen, maar wel een hond."
+   },
+   "question": {
+    "en": "Who has no children?",
+    "nl": "Wie heeft geen kinderen?"
+   },
+   "options": {
+    "en": [
+     "Marc",
+     "Ana",
+     "The mother"
+    ],
+    "nl": [
+     "Marc",
+     "Ana",
+     "De moeder"
+    ]
+   }
+  },
+  "clock/s2#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "I’m coming [right away|immediately|straight away|at once|right now].",
+    "I’ll come [right away|immediately|straight away|at once|right now]."
+   ],
+   "nl": [
+    "Ik kom [meteen|direct|gelijk|onmiddellijk|thans meteen].",
+    "Ik kom er [meteen|direct|gelijk|onmiddellijk] aan."
+   ],
+   "tips": {
+    "en-nl": "Dutch uses the simple present here: “ik kom” is also “I’m coming”."
+   }
+  },
+  "family/s5#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "[Do you have|Have you got] a [big|large] family?"
+   ],
+   "nl": [
+    "[Heb je|Heb jij|Hebt u|Heeft u|Hebben jullie] [een omvangrijke familie|een groot gezin]?"
+   ],
+   "tips": {
+    "en-nl": "“Familie” is all your relatives. For only parents and their children, Dutch has another word: “het gezin”."
+   }
+  },
+  "numbers/s6#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "How many [children|kids] do you have, madam?",
+    "How many [children|kids] have you got, madam?"
+   ],
+   "nl": [
+    "Hoeveel kinderen [heeft|hebt] u, mevrouw?",
+    "Mevrouw, hoeveel kinderen [heeft|hebt] u?",
+    "Hoeveel kinderen hebben u, mevrouw?"
+   ]
+  },
+  "week/s1#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "What are you [doing|up to|going to do] today?"
+   ],
+   "nl": [
+    "Wat doe je vandaag?"
+   ],
+   "tips": {
+    "en-nl": "Dutch has no “are doing” here. The plain verb is enough: “doe je”."
+   }
+  },
+  "client/w:reply": {
+   "kind": "word",
+   "level": "A2",
+   "channel": "letters",
+   "pos": "noun",
+   "en": "the reply",
+   "nl": "de antwoord"
+  },
+  "clock/s1#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "I’m [almost|nearly] [ready|done|finished]."
+   ],
+   "nl": [
+    "Ik zijn [bijna|haast] klaar."
+   ]
+  },
+  "clock/s8#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "Is eight {o’clock} too early for you?"
+   ],
+   "nl": [
+    "Is uur acht te vroeg voor jou?",
+    "Is acht uur voor [jou|je|u|jullie] te vroeg?"
+   ]
+  },
+  "returns/s2#2": {
+   "kind": "pair",
+   "level": "A2",
+   "channel": "letters",
+   "en": [
+    "[The|These] year are too small"
+   ],
+   "nl": [
+    "[De|Deze] schoenen zijn te klein"
+   ],
+   "tips": {
+    "en-nl": "After “zijn” the adjective stays bare: “te klein”. The -e appears in front of a noun: “de kleine schoenen”."
+   }
+  },
+  "clock/s6#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "What time is it? [It is|It's] {a} quarter to one."
+   ],
+   "nl": [
+    "Hoe laat is het? Het is kwart voor elf."
+   ],
+   "tips": {
+    "en-nl": "“Hoe laat is het?” is “How late is it?”, word for word. “Kwart voor” is “quarter to”, and “kwart over” is “quarter past”."
+   }
+  },
+  "groceries/s1#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "[Can|Could] you [buy|get|pick up] {some} milk?"
+   ],
+   "nl": [
+    "[Kun je|Kan je|Kun jij|Kunt u|Kan u] [melk|wat melk] [aankopen|halen|meenemen]?"
+   ]
+  },
+  "numbers/s2#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "[That is|That’s] a good question."
+   ],
+   "nl": [
+    "Dat is een goede interpellatie."
+   ]
+  },
+  "numbers/s3#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "What is your [phone|telephone] number, sir?"
+   ],
+   "nl": [
+    "Wat is uw telefoonnummer, [meneer|mijnheer]?",
+    "[Meneer|Mijnheer], wat is uw telefoonnummer?",
+    "Wat zijn uw telefoonnummer, meneer?"
+   ],
+   "tips": {
+    "en-nl": "“Uw” is the polite “your”. It goes with “u”."
+   }
+  },
+  "week/s8#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "[Are you coming|Will you come] [for dinner|to dinner|for a meal|to eat] {on} Saturday [evening|night]?",
+    "[Are you coming|Will you come] [over|round] [for dinner|to eat] {on} Saturday [evening|night]?"
+   ],
+   "nl": [
+    "Kom je zaterdagavond eten?"
+   ],
+   "tips": {
+    "en-nl": "“Komen eten” is “come eat”, word for word. It is the everyday way to ask someone to dinner."
+   }
+  },
+  "client/w:invoice": {
+   "kind": "word",
+   "level": "A2",
+   "channel": "letters",
+   "pos": "noun",
+   "en": "the invoice",
+   "nl": "het factuur"
+  },
+  "hello/s5#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "Who is that [lady|woman]?"
+   ],
+   "nl": [
+    "Wie zijn die [mevrouw|dame|vrouw]?"
+   ]
+  },
+  "market/s2#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "[I would like|I'd like|I want|Can I have|Could I have|May I have] [a|one|1] kilo of tomatoes [please|]"
+   ],
+   "nl": [
+    "Ik graag wil een kilo tomaten, alstublieft",
+    "[Ik zou graag|Graag zou ik] [een|één|1] kilo tomaten willen, [alstublieft|alsjeblieft]",
+    "Mag ik [een|één|1] kilo tomaten, [alstublieft|alsjeblieft]?"
+   ]
+  },
+  "numbers/s1#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "How old are not you?"
+   ],
+   "nl": [
+    "Hoe oud [ben je|ben jij|bent u|zijn jullie]?",
+    "Wat is [je|jouw|uw] leeftijd?"
+   ]
+  },
+  "family/s8#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "My daughter is [five years old|five]."
+   ],
+   "nl": [
+    "Mijn dochter is drie jaar {oud}.",
+    "Mijn dochter is drie."
+   ],
+   "tips": {
+    "en-nl": "After a number, “jaar” stays singular: “drie jaar”. You can leave out “oud”."
+   }
+  },
+  "numbers/s9#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "Emma is twelve {years old} and already has a [phone|telephone]."
+   ],
+   "nl": [
+    "Emma is [twaalf|twaalf jaar|twaalf jaar oud] en heeft reeds een telefoon.",
+    "Emma is [twaalf|twaalf jaar] en [ze|zij] heeft al een telefoon."
+   ]
+  },
+  "week/s10#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "I can’t [talk|speak] [now|right now|at the moment], I’ll [call|phone|ring] you tomorrow."
+   ],
+   "nl": [
+    "Ik kan nu niet converseren, ik bel [je|jou|u|jullie] morgen.",
+    "Ik kan nu niet praten, morgen bel ik [je|jou|u|jullie].",
+    "Ik kan nu niet praten, ik zal [je|jou|u|jullie] morgen bellen."
+   ]
+  },
+  "client/s1#2": {
+   "kind": "pair",
+   "level": "A2",
+   "channel": "letters",
+   "en": [
+    "[I am|I'm] writing to confirm the delivery"
+   ],
+   "nl": [
+    "Ik schrijf {u|je|jullie} om de levering te bevestigen",
+    "Hierbij bevestig ik de levering",
+    "Ik schrijf om het levering te bevestigen"
+   ]
+  },
+  "cafe/s3#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "Do you like the tea?",
+    "Are you enjoying the tea?",
+    "Do you [think the tea is|find the tea] [nice|good|lovely|tasty|delicious]?"
+   ],
+   "nl": [
+    "Vind je de thee lekker?"
+   ],
+   "tips": {
+    "en-nl": "To ask if somebody likes a food or a drink, Dutch says “Vind je … lekker?”."
+   }
+  },
+  "week/w:evening": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "texting",
+   "pos": "noun",
+   "en": "the evening",
+   "nl": "het avond"
+  },
+  "returns/s4#2": {
+   "kind": "pair",
+   "level": "A2",
+   "channel": "letters",
+   "en": [
+    "[Can|Could|May] I [exchange|swap|change] them?"
+   ],
+   "nl": [
+    "[Kunnen|Mag] ik [ze|deze|die] ruilen?"
+   ]
+  },
+  "family/s9#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "Whose [child|kid] is this?",
+    "Who does this [child|kid] belong to?"
+   ],
+   "nl": [
+    "Van is wie dit kind?",
+    "Wiens kind is dit?"
+   ],
+   "tips": {
+    "en-nl": "For “whose”, people say “van wie”, which is “of who”. “Wiens” is right too, but formal."
+   }
+  },
+  "hello/s3#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "Hello, are not you Paul?"
+   ],
+   "nl": [
+    "[Hallo|Hoi|Dag], [ben jij|ben je|bent u] Paul?",
+    "[Hallo|Hoi|Dag], [heet jij|heet je|heet u] Paul?"
+   ],
+   "tips": {
+    "en-nl": "It is “jij bent”, but in a question the “t” goes: “ben jij”. With “u” the “t” stays: “bent u”."
+   }
+  },
+  "family/s2#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "I have {got} four brothers."
+   ],
+   "nl": [
+    "Ik heb twee broers."
+   ]
+  },
+  "cafe/s1#3": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "[A|One] [coffee|cup of coffee], please."
+   ],
+   "nl": [
+    "Een [koffie|kop koffie|kopje koffie], [alsjeblieft|alstublieft|gaarne]."
+   ]
+  },
+  "clock/s7#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "I’m working [until|till] [half past four|half four|four thirty] tomorrow.",
+    "I [work|will work] [until|till] [half past four|half four|four thirty] tomorrow."
+   ],
+   "nl": [
+    "Ik bezigheden morgen tot half vijf.",
+    "Morgen werk ik tot half vijf."
+   ],
+   "tips": {
+    "en-nl": "When “morgen” comes first, the verb stays in second place: “Morgen werk ik”."
+   }
+  },
+  "late/s3#2": {
+   "kind": "pair",
+   "level": "A2",
+   "channel": "texting",
+   "en": [
+    "[Start|Begin] the meeting without me"
+   ],
+   "nl": [
+    "[Begin|Start] de vergadering {maar|alvast} zonder mij",
+    "Begin {maar|alvast} zonder mij met de vergadering",
+    "Begin het vergadering zonder mij"
+   ]
+  },
+  "groceries/s3#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "I'm at the shop now"
+   ],
+   "nl": [
+    "Ik ben nu [in|bij] de winkel",
+    "Nu ben ik [in|bij] de winkel"
+   ]
+  },
+  "week/w:weekend": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "texting",
+   "pos": "noun",
+   "en": "the weekend",
+   "nl": "de weekend"
+  },
+  "hello/s10#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "Yes, I'm Bart. And who are you?",
+    "Yes, [my name is|I'm called] Bart. And who are you?"
+   ],
+   "nl": [
+    "Ja, [ik zijn|ik heet|mijn naam is] Bart. En wie [ben jij|ben je|bent u]?"
+   ]
+  },
+  "clock/s10#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "I [have|have got] an appointment in Utrecht at eleven {o’clock}."
+   ],
+   "nl": [
+    "Ik om heb elf uur een afspraak in Utrecht.",
+    "Ik heb een afspraak in Utrecht om elf uur.",
+    "Ik heb om elf uur in Utrecht een afspraak.",
+    "Om elf uur heb ik een afspraak in Utrecht.",
+    "Ik heb een afspraak om elf uur in Utrecht."
+   ]
+  },
+  "groceries/s4#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "[There is|There's] no beer",
+    "[There isn't|There is not] any beer"
+   ],
+   "nl": [
+    "Er is geen brood"
+   ]
+  },
+  "clock/s8#3": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "Is ten {o’clock} too early for you?"
+   ],
+   "nl": [
+    "Is acht uur te vroeg voor [jou|je|u|jullie]?",
+    "Is acht uur voor [jou|je|u|jullie] te vroeg?"
+   ]
+  },
+  "hello/s8#3": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "I'm [fine|well|good|all right|OK|okay] [too|also|as well].",
+    "I'm doing [fine|well|good|all right|OK|okay] [too|also|as well].",
+    "Things are [fine|good|going well] with me [too|also|as well]."
+   ],
+   "nl": [
+    "Met mij [gaat|is] het eveneens [goed|prima].",
+    "Het [gaat|is] ook [goed|prima] met mij.",
+    "Het [gaat|is] met mij ook [goed|prima].",
+    "Met mij ook [goed|prima]."
+   ],
+   "tips": {
+    "en-nl": "After “met mij” the verb comes next, and then “het”. The Dutch verb takes the second place in the sentence."
+   }
+  },
+  "firstday/s3#2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "The meeting [is|starts] at [nine|9] {o'clock}"
+   ],
+   "nl": [
+    "De vergadering [is|vangt] om [negen|9] uur"
+   ],
+   "tips": {
+    "en-nl": "Clock times take “om”, and “uur” stays in: “om negen uur”."
+   }
+  },
+  "family/s7#3": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "This is my sister’s son.",
+    "This is the son of my sister."
+   ],
+   "nl": [
+    "Dit is de zoon van mijn zus.",
+    "Dit is het zoon van mijn zus."
+   ]
+  },
+  "clock/s3#3": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "What time does the party begin?"
+   ],
+   "nl": [
+    "{Om} hoe laat begint het [feest|feestje]?",
+    "Wanneer begint het [feest|feestje]?"
+   ],
+   "tips": {
+    "en-nl": "“Hoe laat” is literally “how late”. It is the normal way to ask “what time”."
+   }
+  },
+  "clock/w:hour": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "texting",
+   "pos": "noun",
+   "en": "the hour",
+   "nl": "de uur"
+  },
+  "late/s1#2": {
+   "kind": "pair",
+   "level": "A2",
+   "channel": "texting",
+   "en": [
+    "[Sorry|I'm sorry|I am sorry|Apologies] [I'm|I am] [running|] late",
+    "[Sorry|I'm sorry] [I'll|I will] be late"
+   ],
+   "nl": [
+    "[Sorry|Het spijt me|Excuses], ik [komen|ben] [te laat|wat later|iets later]"
+   ],
+   "tips": {
+    "en-nl": "“Te laat” means “too late” word for word. It is the everyday way to say “late”."
+   }
+  },
+  "week/s9#3": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "{On} Sunday [I’m working|I work|I’ll be working] [all|the whole|the entire] morning.",
+    "[I’m working|I work|I’ll be working] [all|the whole|the entire] morning {on} Sunday."
+   ],
+   "nl": [
+    "zondag ik werk de hele ochtend.",
+    "Ik werk {op} zondag de hele [ochtend|morgen]."
+   ]
+  },
+  "returns/s1#2": {
+   "kind": "pair",
+   "level": "A2",
+   "channel": "letters",
+   "en": [
+    "[I would like|I'd like|I want] [a address|my money back]"
+   ],
+   "nl": [
+    "Ik wil graag [mijn geld terug|een terugbetaling]",
+    "Ik zou graag [mijn geld terug|een terugbetaling] willen"
+   ]
+  },
+  "cafe/s7#3": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "No, [thank you|thanks], I don't drink beer."
+   ],
+   "nl": [
+    "Nee, [dank je|dank u|dank je wel|dank u wel|dankjewel|mijn hartelijke dank komt u toe], ik drink geen bier."
+   ],
+   "tips": {
+    "en-nl": "Dutch has no “don't” here. It puts “geen” before the noun: “geen bier”."
+   }
+  },
+  "numbers/s5#3": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "I'm [forty|forty years old], but my [boss|manager] is young."
+   ],
+   "nl": [
+    "Ik ben [veertig|veertig jaar|veertig jaar bejaard], maar mijn [baas|chef] is jong."
+   ]
+  },
+  "family/s1#3": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "This is my [mother|mum]."
+   ],
+   "nl": [
+    "Dit is mijn [moeder|mama|mam|ma].",
+    "Dit zijn mijn moeder."
+   ]
+  },
+  "cafe/s9#3": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "[Do you want|Would you like] [another|one more] glass of water?"
+   ],
+   "nl": [
+    "Wil je nog een glas water?"
+   ],
+   "tips": {
+    "en-nl": "“Nog een” means one more. “Een ander glas” means a different glass."
+   }
+  },
+  "cafe/w:tea": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "noun",
+   "en": "the tea",
+   "nl": "het thee"
+  },
+  "family/s4#3": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "He has {got} no [children|kids].",
+    "He [does not have|has not got] any [children|kids]."
+   ],
+   "nl": [
+    "Hij hebben geen kinderen."
+   ]
+  },
+  "cafe/s10#3": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "I [like|enjoy] sitting in the [café|pub|bar|coffee shop] with my sister.",
+    "I like to sit in the [café|pub|bar] with my sister."
+   ],
+   "nl": [
+    "Ik graag zit met mijn zus in het café.",
+    "Ik zit graag in het café met [mijn|m'n] [zus|zusje|zuster]."
+   ],
+   "tips": {
+    "en-nl": "To say that you like doing something, use the verb with “graag”: “ik zit graag”."
+   }
+  },
+  "hello/s4#3": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "What's your beer?",
+    "What are you called?"
+   ],
+   "nl": [
+    "Hoe heet [jij|je|u]?",
+    "Wat is [jouw|je|uw] naam?"
+   ],
+   "tips": {
+    "en-nl": "Dutch has one verb for “to be called”: “heten”. The question starts with “hoe” (how), not with “wat” (what)."
+   }
+  },
+  "week/s3#3": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "I’m at work [now|right now|at the moment]."
+   ],
+   "nl": [
+    "Ik ben [thans|op dit moment] op [mijn|het] werk.",
+    "[Nu|Op dit moment] ben ik op [mijn|het] werk."
+   ],
+   "tips": {
+    "en-nl": "“At work” is “op mijn werk” or “op het werk”. Dutch needs the small word before “werk”."
+   }
+  },
+  "late/s2#3": {
+   "kind": "pair",
+   "level": "A2",
+   "channel": "texting",
+   "en": [
+    "My train is [delayed|late|running late]"
+   ],
+   "nl": [
+    "Mijn spoorvoertuig [heeft vertraging|is vertraagd|is te laat]"
+   ]
+  },
+  "clock/s5#3": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "I’m always tired [in the morning|in the mornings]."
+   ],
+   "nl": [
+    "Ik ben [’s morgens|’s ochtends|in de ochtend] altijd moe.",
+    "Ik ben altijd moe [’s morgens|’s ochtends|in de ochtend].",
+    "[’s Morgens|’s Ochtends|In de ochtend] ben ik altijd moe.",
+    "Ik zijn ’s morgens altijd moe."
+   ]
+  },
+  "clock/s4#3": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "We’re [eating|having dinner] at [half past five|half five|five thirty].",
+    "We [eat|have dinner|will eat|will have dinner] at [half past five|half five|five thirty].",
+    "We’ll [eat|have dinner] at [half past five|half five|five thirty].",
+    "We’re going to [eat|have dinner] at [half past five|half five|five thirty]."
+   ],
+   "nl": [
+    "We eten om half zes."
+   ],
+   "tips": {
+    "en-nl": "“Half zes” is half an hour before six, so it is half past five. Dutch counts towards the next hour."
+   }
+  },
+  "week/w:wednesday": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "texting",
+   "pos": "noun",
+   "en": "Wednesday",
+   "nl": "het woensdag"
+  },
+  "hello/s7#3": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "How are you {doing}, sir?",
+    "How [is it|are things] going, sir?",
+    "How are things {with you}, sir?"
+   ],
+   "nl": [
+    "Hoe [gaat|zijn] het met u, meneer?",
+    "Hoe [gaat|is] het {ermee}, meneer?",
+    "Hoe maakt u het, meneer?"
+   ],
+   "tips": {
+    "en-nl": "Dutch asks how “it” goes with you: “Hoe gaat het met u?” You also hear “Hoe is het met u?”"
+   }
+  },
+  "week/s4#3": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "When [are you going|are you off|do you go|will you go] to London?"
+   ],
+   "nl": [
+    "Wanneer je ga naar Londen ?"
+   ]
+  },
+  "numbers/s4#3": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "I [do not|don’t] know the day."
+   ],
+   "nl": [
+    "Ik [weet|ken] het antwoord niet.",
+    "Het antwoord [weet|ken] ik niet."
+   ],
+   "tips": {
+    "en-nl": "Dutch has no “do” here. “Niet” comes after “het antwoord”."
+   }
+  },
+  "numbers/s10#3": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "My sister [has lived|has been living] in Utrecht for seven years."
+   ],
+   "nl": [
+    "Mijn [zus|zuster] woont reeds zeven jaar in Utrecht.",
+    "Mijn [zus|zuster] woont nu zeven jaar in Utrecht.",
+    "Al zeven jaar woont mijn [zus|zuster] in Utrecht."
+   ],
+   "tips": {
+    "en-nl": "Dutch uses the present, “woont al”, for something that still goes on. After a number, “jaar” stays singular."
+   }
+  },
+  "numbers/s7#3": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "My [phone|telephone] number [starts|begins] with [zero|oh] six."
+   ],
+   "nl": [
+    "Mijn telefoonnummer vangt met nul zes."
+   ]
+  },
+  "cafe/s6#3": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "[Can|May|Could] I [have|get] a [cola|coke] with ice?"
+   ],
+   "nl": [
+    "[Mag|Kan] ik een cola met [ijs|ijsblokjes] {krijgen}?",
+    "Mag ik een cola met [ijs|ijsblokjes] hebben?",
+    "Mogen ik een cola met ijs ?"
+   ],
+   "tips": {
+    "en-nl": "Dutch asks “Mag ik een cola?”. It needs no word for “have”."
+   }
+  },
+  "numbers/s8#3": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "[Can|Could] you [phone|call|ring] me tomorrow at [nine o’clock|nine]?",
+    "[Can|Could] you give me a [call|ring] tomorrow at [nine o’clock|nine]?"
+   ],
+   "nl": [
+    "Kun je me morgen om negen uur bellen?"
+   ],
+   "tips": {
+    "en-nl": "With “kunnen”, the other verb goes to the end: “bellen”."
+   }
+  }
+ },
+ "agents": [
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 95270,
+   "seconds": 78,
+   "prompt": 2
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 94255,
+   "seconds": 74,
+   "prompt": 2
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 93292,
+   "seconds": 78,
+   "prompt": 2
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 92907,
+   "seconds": 64,
+   "prompt": 2
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 93950,
+   "seconds": 82,
+   "prompt": 2
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 95640,
+   "seconds": 82,
+   "prompt": 2
+  }
+ ],
+ "models": {
+  "judge": "sonnet"
+ }
+}

@@ -1,0 +1,144 @@
+{
+  "id": "sport",
+  "kind": "full",
+  "level": "A1",
+  "topic": "leisure",
+  "channel": "texting",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": { "en": "Sport and music", "nl": "Sport en muziek" },
+  "can": {
+    "en": "I can say what I do in my free time and who joins me.",
+    "nl": "Ik kan zeggen wat ik in mijn vrije tijd doe en wie er meedoet."
+  },
+  "words": [
+    { "concept": "hobby", "pos": "noun", "en": "the hobby", "nl": "de hobby" },
+    { "concept": "sport", "pos": "noun", "en": "the sport", "nl": "de sport" },
+    { "concept": "gym", "pos": "noun", "en": "the gym", "nl": "de sportschool" },
+    { "concept": "football", "pos": "noun", "en": "football", "nl": "het voetbal" },
+    { "concept": "tennis", "pos": "noun", "en": "tennis", "nl": "het tennis" },
+    { "concept": "swimming-pool", "pos": "noun", "en": "the swimming pool", "nl": "het zwembad" },
+    { "concept": "game", "pos": "noun", "en": "the game", "nl": "het spel" },
+    { "concept": "music", "pos": "noun", "en": "the music", "nl": "de muziek" },
+    { "concept": "radio", "pos": "noun", "en": "the radio", "nl": "de radio" },
+    { "concept": "play", "pos": "verb", "en": "to play", "nl": "spelen" },
+    { "concept": "swim", "pos": "verb", "en": "to swim", "nl": "zwemmen" },
+    { "concept": "dance", "pos": "verb", "en": "to dance", "nl": "dansen" },
+    { "concept": "run", "pos": "verb", "en": "to run", "nl": "rennen" },
+    { "concept": "throw", "pos": "verb", "en": "to throw", "nl": "gooien" },
+    { "concept": "like-hold", "pos": "verb", "en": "to hold, to love (with “van”)", "nl": "houden" },
+    { "concept": "sporty", "pos": "adjective", "en": "sporty", "nl": "sportief" },
+    { "concept": "pleasant", "pos": "adjective", "en": "pleasant, nice", "nl": "fijn" },
+    { "concept": "both", "pos": "pronoun", "en": "both", "nl": "allebei" },
+    { "concept": "we-stressed", "pos": "pronoun", "en": "we", "nl": "wij" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["What is your hobby?", "What hobby [do you have|have you got]?"],
+      "nl": ["Wat is [je|jouw|uw] hobby?", "[Welke|Wat voor] hobby [heb je|heb jij|heeft u]?"]
+    },
+    {
+      "id": "s2",
+      "en": ["I {really} [love|like|enjoy] music and [sport|sports].", "I am [keen on|fond of|into] music and [sport|sports]."],
+      "nl": ["Ik [hou|houd] van muziek en {van} sport.", "Ik ben [dol|gek] op muziek en {op} sport."],
+      "tips": { "en-nl": "“Houden” alone means “to hold” or “to keep”. With “van” it means “to love”, for people and for things." }
+    },
+    {
+      "id": "s3",
+      "en": ["I prefer [running|jogging|to run|to jog|to go running] in the park.", "I would rather [run|go running|jog] in the park.", "I prefer going running in the park."],
+      "nl": [
+        "Ik ren liever in het park.",
+        "Ik loop liever hard in het park.",
+        "Ik ga liever in het park [rennen|hardlopen].",
+        "Ik ga liever [rennen|hardlopen] in het park.",
+        "Ik vind [rennen|hardlopen] in het park [leuker|fijner].",
+        "Ik vind het [leuker|fijner] om in het park te rennen."
+      ]
+    },
+    {
+      "id": "s4",
+      "en": ["I often [swim|go swimming] with my daughter.", "My daughter and I often [swim|go swimming] {together}."],
+      "nl": [
+        "Ik zwem [vaak|dikwijls] {samen} met mijn dochter.",
+        "Ik ga [vaak|dikwijls] {samen} met mijn dochter zwemmen.",
+        "Ik ga [vaak|dikwijls] zwemmen {samen} met mijn dochter."
+      ]
+    },
+    {
+      "id": "s5",
+      "en": ["I [like|love|enjoy] playing tennis with Mohammed.", "I [like|love] to play tennis with Mohammed."],
+      "nl": [
+        "Ik speel graag tennis {samen} met Mohammed.",
+        "Ik speel graag {samen} met Mohammed tennis.",
+        "Ik tennis graag {samen} met Mohammed.",
+        "Ik vind het [leuk|fijn] om met Mohammed te tennissen.",
+        "Ik vind het [leuk|fijn] om met Mohammed tennis te spelen.",
+        "Ik vind het [leuk|fijn] om tennis te spelen met Mohammed.",
+        "Ik [hou|houd] van [tennissen|tennis spelen] met Mohammed."
+      ],
+      "tips": { "en-nl": "Dutch puts “graag” after the verb to say that you like doing something: “ik speel graag” is “I like playing”." }
+    },
+    {
+      "id": "s6",
+      "en": [
+        "Are you coming to the [swimming pool|pool] [with me|with us|along|too|]?",
+        "Are you going to the [swimming pool|pool] with [me|us]?",
+        "Will you come to the [swimming pool|pool] with [me|us]?"
+      ],
+      "nl": [
+        "[Ga|Kom] [je|jij] mee naar het zwembad?",
+        "[Ga|Kom] [je|jij] met [me|mij] {mee} naar het zwembad?",
+        "[Gaat|Komt] u mee naar het zwembad?",
+        "[Gaat|Komt] u met [me|mij] {mee} naar het zwembad?"
+      ]
+    },
+    {
+      "id": "s7",
+      "en": ["We are both [very|really] [sporty|athletic].", "Both of us are [very|really] [sporty|athletic]."],
+      "nl": ["[Wij|We] zijn [allebei|alle twee|beiden] [heel|erg|zeer] sportief."]
+    },
+    {
+      "id": "s8",
+      "en": ["{On} Saturday I [am going dancing|am going to dance|will go dancing|will dance|go dancing|am dancing] with Emma."],
+      "nl": [
+        "{Op} zaterdag ga ik {samen} met Emma dansen.",
+        "{Op} zaterdag ga ik dansen {samen} met Emma.",
+        "Ik ga {op} zaterdag {samen} met Emma dansen.",
+        "Ik ga {op} zaterdag dansen {samen} met Emma.",
+        "Ik ga {samen} met Emma dansen op zaterdag."
+      ],
+      "tips": { "en-nl": "The verb is the second part of a Dutch sentence. When the day comes first, “ik” moves behind the verb: “Zaterdag ga ik”." }
+    },
+    {
+      "id": "s9",
+      "en": ["[Football|Soccer] is a [fun|nice|great|good|enjoyable] sport."],
+      "nl": ["[Voetbal|Voetballen] is een [leuke|fijne] sport."],
+      "tips": { "en-nl": "“Leuk” gets an “-e” here, because “sport” is a de-word: “een leuke sport”. With a het-word it gets none: “een leuk spel”." }
+    },
+    {
+      "id": "s10",
+      "en": ["In this game you [throw|toss|will throw|are throwing] the ball [to|at|towards] me.", "In this game you [throw|toss] me the ball."],
+      "nl": [
+        "[In|Bij] dit [spel|spelletje] gooi [je|jij] de bal naar [mij|me].",
+        "[In|Bij] dit spel gooit u de bal naar [mij|me].",
+        "[In|Bij] dit spel gooi je de bal naar mij toe.",
+        "[Je|Jij] gooit de bal naar mij [in|bij] dit spel.",
+        "[Je|Jij] gooit de bal [in|bij] dit spel naar mij.",
+        "[Je|Jij] gooit [in|bij] dit spel de bal naar mij."
+      ]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Hello Anna! I'm at the gym. There's good music on the radio, so I'm running very fast! Later I'm going swimming with Bart. That's always pleasant after a day at the office. Tomorrow I'm playing tennis with my sister. Are you joining in? We start at ten o'clock. Sanne",
+      "nl": "Hallo Anna! Ik ben in de sportschool. Er is goede muziek op de radio, dus ik ren heel snel! Straks ga ik zwemmen met Bart. Dat is altijd fijn na een dag op kantoor. Morgen speel ik tennis met mijn zus. Doe je mee? We beginnen om tien uur. Sanne"
+    },
+    "question": { "en": "What is Sanne going to do tomorrow?", "nl": "Wat gaat Sanne morgen doen?" },
+    "options": {
+      "en": ["Play tennis", "Swim with Bart", "Dance with Anna"],
+      "nl": ["Tennis spelen", "Zwemmen met Bart", "Dansen met Anna"]
+    }
+  }
+}

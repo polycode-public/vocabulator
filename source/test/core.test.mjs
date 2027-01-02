@@ -1,5 +1,5 @@
 import { test } from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs'; import { deflateRawSync, inflateRawSync } from 'node:zlib'; import { FSRS6Algorithm, FSRS6_DEFAULT_WEIGHTS, FSRS6_MODEL_BOUNDS } from '../app/fsrs.js';
-import { lists } from '../build/content.mjs';
+import { lists as all } from '../build/content.mjs'; const lists = all.filter(l => l.title.es && l.title.fr); // the lists in four languages
 import { mark, expand, append, merge, fold, gaps, fingerprint, canonical, answered, voided, REASONS, toLines, fromText, learnLanguage, standing, learnFrom, bookmark, snapshot, open, where, dayOf, dueDay, waitOf, newer, codesOf, nextState, statement, resOf, clockOf, stabilityOf, difficultyOf, isLink } from '../app/core.js';
 for (const tag of ['en-GB', 'nl-NL', 'es-ES', 'fr-FR']) learnLanguage(JSON.parse(readFileSync(new URL(`../app/languages/${tag}.json`, import.meta.url), 'utf8')));
 const STEPS = lists[0].steps, HERE = lists.map((l, i) => ({ id: l.id, n: i + 1, steps: l.steps }));

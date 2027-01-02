@@ -1,0 +1,803 @@
+{
+ "list": "online",
+ "plan": {
+  "kind": "full",
+  "level": "A1",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "correspondence",
+  "channel": "email",
+  "title": {
+   "en": "A letter and a website",
+   "nl": "Een brief en een website"
+  },
+  "can": {
+   "en": "I can send a letter or a form and look for information online.",
+   "nl": "Ik kan een brief of een formulier sturen en online informatie zoeken."
+  },
+  "words": [
+   {
+    "concept": "internet",
+    "pos": "noun",
+    "en": "the internet",
+    "nl": "het internet"
+   },
+   {
+    "concept": "website",
+    "pos": "noun",
+    "en": "the website",
+    "nl": "de website"
+   },
+   {
+    "concept": "information",
+    "pos": "noun",
+    "en": "the information",
+    "nl": "de informatie"
+   },
+   {
+    "concept": "letter",
+    "pos": "noun",
+    "en": "the letter",
+    "nl": "de brief"
+   },
+   {
+    "concept": "paper",
+    "pos": "noun",
+    "en": "the paper",
+    "nl": "het papier"
+   },
+   {
+    "concept": "form",
+    "pos": "noun",
+    "en": "the form",
+    "nl": "het formulier"
+   },
+   {
+    "concept": "kind-sort",
+    "pos": "noun",
+    "en": "the kind, the sort",
+    "nl": "het soort"
+   },
+   {
+    "concept": "send",
+    "pos": "verb",
+    "en": "to send",
+    "nl": "sturen"
+   },
+   {
+    "concept": "get",
+    "pos": "verb",
+    "en": "to get, to receive",
+    "nl": "krijgen"
+   },
+   {
+    "concept": "look",
+    "pos": "verb",
+    "en": "to look",
+    "nl": "kijken"
+   },
+   {
+    "concept": "say",
+    "pos": "verb",
+    "en": "to say",
+    "nl": "zeggen"
+   },
+   {
+    "concept": "on-which",
+    "pos": "adverb",
+    "en": "on which, on what",
+    "nl": "waarop"
+   },
+   {
+    "concept": "perhaps",
+    "pos": "adverb",
+    "en": "perhaps",
+    "nl": "misschien"
+   },
+   {
+    "concept": "everything",
+    "pos": "pronoun",
+    "en": "everything",
+    "nl": "alles"
+   },
+   {
+    "concept": "nothing",
+    "pos": "pronoun",
+    "en": "nothing",
+    "nl": "niets"
+   },
+   {
+    "concept": "me-stressed",
+    "pos": "pronoun",
+    "en": "me",
+    "nl": "mij"
+   },
+   {
+    "concept": "you-object",
+    "pos": "pronoun",
+    "en": "you (after a verb or “with”)",
+    "nl": "jou"
+   },
+   {
+    "concept": "every",
+    "pos": "determiner",
+    "en": "every",
+    "nl": "ieder"
+   },
+   {
+    "concept": "differently",
+    "pos": "adverb",
+    "en": "differently, otherwise",
+    "nl": "anders"
+   },
+   {
+    "concept": "put-flat",
+    "pos": "verb",
+    "en": "to put down flat, to lay",
+    "nl": "leggen"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 4,
+  "judge": 3,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 90260,
+   "seconds": 85,
+   "prompt": 4
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 30369,
+   "seconds": 25,
+   "prompt": 2,
+   "with": [
+    "subjects",
+    "office"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 30140,
+   "seconds": 24,
+   "prompt": 2,
+   "with": [
+    "subjects",
+    "office"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 90309,
+   "seconds": 51,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 37760,
+   "seconds": 14,
+   "prompt": 2,
+   "with": [
+    "sport",
+    "holiday"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 37481,
+   "seconds": 14,
+   "prompt": 2,
+   "with": [
+    "sport",
+    "holiday"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 7034,
+   "seconds": 2,
+   "prompt": 3,
+   "with": [
+    "airport",
+    "city",
+    "feelings",
+    "health",
+    "house",
+    "kingsday",
+    "office",
+    "party",
+    "people",
+    "sport"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 7084,
+   "seconds": 2,
+   "prompt": 3,
+   "with": [
+    "airport",
+    "city",
+    "feelings",
+    "health",
+    "house",
+    "kingsday",
+    "office",
+    "party",
+    "people",
+    "sport"
+   ]
+  }
+ ],
+ "items": {
+  "w:internet": {
+   "tries": [
+    {
+     "hash": "73f15c2f9dd387ec",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:website": {
+   "tries": [
+    {
+     "hash": "7a92943a99269b2f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:information": {
+   "tries": [
+    {
+     "hash": "5a428ae7dba6bfa2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:letter": {
+   "tries": [
+    {
+     "hash": "955b501b59bfd112",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:paper": {
+   "tries": [
+    {
+     "hash": "11670c13587043f8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:form": {
+   "tries": [
+    {
+     "hash": "72885cc7f5c81e69",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:kind-sort": {
+   "tries": [
+    {
+     "hash": "81b3a20d52992e32",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:send": {
+   "tries": [
+    {
+     "hash": "1757b8b34c4bfddb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:get": {
+   "tries": [
+    {
+     "hash": "87b9ca7545a8da04",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:look": {
+   "tries": [
+    {
+     "hash": "6ea9774503e41f2e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:say": {
+   "tries": [
+    {
+     "hash": "e1af7e35ad03d6f3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:on-which": {
+   "tries": [
+    {
+     "hash": "3a56f6df773cf0c8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:perhaps": {
+   "tries": [
+    {
+     "hash": "cc73b51c144af1b3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:everything": {
+   "tries": [
+    {
+     "hash": "1aaa722b48b0446d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:nothing": {
+   "tries": [
+    {
+     "hash": "4779988cd2ef70f1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:me-stressed": {
+   "tries": [
+    {
+     "hash": "27bbcd6b34337c9f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:you-object": {
+   "tries": [
+    {
+     "hash": "ebcd32aefbe589b8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:every": {
+   "tries": [
+    {
+     "hash": "569fa30a3cc34e9e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“Ieder” also means “each”, which must be accepted beside “every”; for “every”, “elk” is just as common and is not offered."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "a834f2568ee49388",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:differently": {
+   "tries": [
+    {
+     "hash": "0bbb7ea6a0185167",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:put-flat": {
+   "tries": [
+    {
+     "hash": "f8b5ff4d65a8c302",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "fae98a16b4f871e4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "b39afa6997f5e6b4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The common “Wil je / Wilt u mij de informatie sturen?” is missing although English accepts “Will/Would you”, and “info” is accepted in English but not in Dutch."
+      }
+     }
+    },
+    {
+     "hash": "92831344a10671fd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "7f514cfd9ca0d1a7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "ab9a8888d3ce2a22",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "b282638fbe83f6db",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "a83125b61dd5a859",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "7b7fc00b7cb3ae8e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "nyyyn",
+       "reason": "“I send you a letter and the form” and “I send a letter and the form to you” are wrong English here; they must be “I am sending” or “I will send”."
+      },
+      "b": {
+       "marks": "nyyyn",
+       "reason": "“I send you a letter and the form” and “I send a letter and the form to you” are wrong English here; it must be “I am sending” or “I will send”."
+      }
+     }
+    },
+    {
+     "hash": "bbfc587ead1ae6b2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "ab5b0f9dfb544d6a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "55d0e29dd8b61167",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "1d27644398c095f8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "bae0bbaa161ff7fa",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "502dc6259423b113",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

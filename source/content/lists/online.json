@@ -1,0 +1,106 @@
+{
+  "id": "online",
+  "kind": "full",
+  "level": "A1",
+  "topic": "correspondence",
+  "channel": "email",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": { "en": "A letter and a website", "nl": "Een brief en een website" },
+  "can": {
+    "en": "I can send a letter or a form and look for information online.",
+    "nl": "Ik kan een brief of een formulier sturen en online informatie zoeken."
+  },
+  "words": [
+    { "concept": "internet", "pos": "noun", "en": "the internet", "nl": "het internet" },
+    { "concept": "website", "pos": "noun", "en": "the website", "nl": "de website" },
+    { "concept": "information", "pos": "noun", "en": "the information", "nl": "de informatie" },
+    { "concept": "letter", "pos": "noun", "en": "the letter", "nl": "de brief" },
+    { "concept": "paper", "pos": "noun", "en": "the paper", "nl": "het papier" },
+    { "concept": "form", "pos": "noun", "en": "the form", "nl": "het formulier" },
+    { "concept": "kind-sort", "pos": "noun", "en": "the kind, the sort", "nl": "het soort" },
+    { "concept": "send", "pos": "verb", "en": "to send", "nl": "sturen" },
+    { "concept": "get", "pos": "verb", "en": "to get, to receive", "nl": "krijgen" },
+    { "concept": "look", "pos": "verb", "en": "to look", "nl": "kijken" },
+    { "concept": "say", "pos": "verb", "en": "to say", "nl": "zeggen" },
+    { "concept": "on-which", "pos": "adverb", "en": "on which, on what", "nl": "waarop" },
+    { "concept": "perhaps", "pos": "adverb", "en": "perhaps, maybe", "nl": "misschien" },
+    { "concept": "everything", "pos": "pronoun", "en": "everything", "nl": "alles" },
+    { "concept": "nothing", "pos": "pronoun", "en": "nothing", "nl": "niets" },
+    { "concept": "me-stressed", "pos": "pronoun", "en": "me", "nl": "mij" },
+    { "concept": "you-object", "pos": "pronoun", "en": "you (after a verb or “with”)", "nl": "jou" },
+    { "concept": "every", "pos": "determiner", "en": "every, each", "nl": "ieder" },
+    { "concept": "differently", "pos": "adverb", "en": "differently, otherwise", "nl": "anders" },
+    { "concept": "put-flat", "pos": "verb", "en": "to put down flat, to lay", "nl": "leggen" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["[Look|Have a look|Take a look] [at|on] the [website|site].", "[Check|Check out|See|View|Visit] the [website|site]."],
+      "nl": ["[Kijk|Kijk eens|Kijk even|Kijk maar|Kijkt u] op de [website|site].", "[Bekijk|Bekijk eens|Bekijk even] de [website|site].", "Neem een kijkje op de [website|site]."],
+      "tips": { "en-nl": "You look “op” a website in Dutch, where English looks “at” it." }
+    },
+    {
+      "id": "s2",
+      "en": ["[Can|Could|Will|Would] Fatima send me the [information|info]?", "[Can|Could|Will|Would] Fatima send the [information|info] to me?"],
+      "nl": ["[Kan|Wil] Fatima [mij|me] de [informatie|info] [sturen|toesturen|opsturen]?", "[Kan|Wil] Fatima de [informatie|info] [naar|aan] [mij|me] sturen?", "Zou Fatima [mij|me] de [informatie|info] [kunnen|willen] [sturen|toesturen]?", "Zou Fatima de [informatie|info] naar [mij|me] [kunnen|willen] sturen?"],
+      "tips": { "en-nl": "After “kan”, the second verb goes to the end: “sturen”." }
+    },
+    {
+      "id": "s3",
+      "en": ["[What|Which] [kind|sort|type] of form is this?"],
+      "nl": ["[Welk|Wat voor] [soort|type] formulier is dit?", "Wat voor {een} formulier is dit?", "Wat is dit voor {een} formulier?"],
+      "tips": { "en-nl": "Dutch has no “of” here: “soort formulier” is “kind of form”." }
+    },
+    {
+      "id": "s4",
+      "en": ["I am [looking|searching] for information [on the internet|online].", "I [look|search] for information [on the internet|online].", "I am searching the internet for information."],
+      "nl": ["Ik zoek {naar} informatie op {het} internet.", "Ik zoek op {het} internet {naar} informatie.", "Ik zoek online {naar} informatie.", "Ik ben op {het} internet informatie aan het zoeken.", "Ik ben informatie aan het zoeken op {het} internet."],
+      "tips": { "en-nl": "“Zoeken” already means “to look for”, so you need no word for “for”." }
+    },
+    {
+      "id": "s5",
+      "en": ["I have not [received|got|had] anything yet.", "I still have not [received|got|had] anything.", "I have [received|got|had] nothing yet.", "I have still [received|got|had] nothing."],
+      "nl": ["Ik heb nog [niets|niks] [gekregen|ontvangen].", "Ik heb nog steeds [niets|niks] [gekregen|ontvangen]."]
+    },
+    {
+      "id": "s6",
+      "en": ["I am sending you a letter and the form.", "I [will|shall] send you a letter and the form.", "I [am sending|will send|shall send] a letter and the form to you."],
+      "nl": ["Ik stuur [u|je|jou|jullie] een brief en het formulier {toe}.", "Ik stuur [u|je|jou|jullie] een brief en het formulier op.", "Ik stuur een brief en het formulier [naar|aan] [u|je|jou|jullie].", "Ik zal [u|je|jou|jullie] een brief en het formulier [sturen|toesturen|opsturen].", "Ik zal een brief en het formulier [naar|aan] [u|je|jou|jullie] sturen."]
+    },
+    {
+      "id": "s7",
+      "en": ["[Put|Lay|Place|Leave] everything on my table."],
+      "nl": ["[Leg|Leg maar|Legt u] alles op mijn tafel.", "[Leg|Zet] alles {maar} op mijn tafel."],
+      "tips": { "en-nl": "Dutch has no single word for “to put”. Use “leggen” for things that lie flat, such as papers." }
+    },
+    {
+      "id": "s8",
+      "en": ["[Perhaps|Maybe] you [can|could] say [it|that] [differently|another way|in another way|in a different way]."],
+      "nl": ["Misschien [kunt u|kun je|kan je|kun jij|kunnen jullie] [het|dat] anders zeggen.", "[U kunt|Je kunt|Je kan|Jij kunt|Jullie kunnen] [het|dat] misschien anders zeggen.", "Misschien [kunt u|kun je] [het|dat] op een andere manier zeggen."]
+    },
+    {
+      "id": "s9",
+      "en": ["[Every|Each] year I [get|receive] a letter from you."],
+      "nl": ["[Ieder|Elk] jaar [krijg|ontvang] ik een brief van [jou|je|u|jullie].", "Ik [krijg|ontvang] [ieder|elk] jaar een brief van [jou|je|u|jullie]."]
+    },
+    {
+      "id": "s10",
+      "en": ["Here is the paper {that|which} my address is on.", "Here is the paper on which my address is {written}.", "Here is the paper with my address {on it}."],
+      "nl": ["Hier is het papier waarop mijn adres staat.", "Hier is het papier waar mijn adres op staat.", "Hier is het papier met mijn adres {erop}."],
+      "tips": { "en-nl": "“Waarop” is one word for “on which”. The verb then goes to the end." }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Dear Mrs De Groot, Thank you for your letter. The form is not on the website. I will send it to your address tomorrow. If you have still received nothing by Friday, please call me. Kind regards, Lisa",
+      "nl": "Beste mevrouw De Groot, Dank u voor uw brief. Het formulier staat niet op de website. Ik stuur het morgen naar uw adres. Hebt u vrijdag nog niets gekregen? Bel mij dan. Met vriendelijke groet, Lisa"
+    },
+    "question": { "en": "Mrs De Groot receives nothing. What does she do?", "nl": "Mevrouw De Groot krijgt niets. Wat doet ze?" },
+    "options": {
+      "en": ["She calls Lisa", "She sends a letter", "She looks on the website"],
+      "nl": ["Ze belt Lisa", "Ze stuurt een brief", "Ze kijkt op de website"]
+    }
+  }
+}

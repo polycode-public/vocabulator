@@ -1,0 +1,733 @@
+{
+ "list": "school",
+ "plan": {
+  "kind": "full",
+  "level": "A1",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "education",
+  "channel": "speech",
+  "title": {
+   "en": "In class",
+   "nl": "In de klas"
+  },
+  "can": {
+   "en": "I can say what I learn and ask for help with the language.",
+   "nl": "Ik kan zeggen wat ik leer en hulp vragen bij de taal."
+  },
+  "words": [
+   {
+    "concept": "school",
+    "pos": "noun",
+    "en": "the school",
+    "nl": "de school"
+   },
+   {
+    "concept": "class",
+    "pos": "noun",
+    "en": "the class",
+    "nl": "de klas"
+   },
+   {
+    "concept": "lesson",
+    "pos": "noun",
+    "en": "the lesson",
+    "nl": "de les"
+   },
+   {
+    "concept": "pupil",
+    "pos": "noun",
+    "en": "the pupil",
+    "nl": "de leerling"
+   },
+   {
+    "concept": "teacher-man",
+    "pos": "noun",
+    "en": "the teacher (a man)",
+    "nl": "de leraar"
+   },
+   {
+    "concept": "teacher-woman",
+    "pos": "noun",
+    "en": "the teacher (a woman)",
+    "nl": "de lerares"
+   },
+   {
+    "concept": "classroom",
+    "pos": "noun",
+    "en": "the classroom",
+    "nl": "het lokaal"
+   },
+   {
+    "concept": "book",
+    "pos": "noun",
+    "en": "the book",
+    "nl": "het boek"
+   },
+   {
+    "concept": "chapter",
+    "pos": "noun",
+    "en": "the chapter",
+    "nl": "het hoofdstuk"
+   },
+   {
+    "concept": "language",
+    "pos": "noun",
+    "en": "the language",
+    "nl": "de taal"
+   },
+   {
+    "concept": "learn",
+    "pos": "verb",
+    "en": "to learn",
+    "nl": "leren"
+   },
+   {
+    "concept": "read",
+    "pos": "verb",
+    "en": "to read",
+    "nl": "lezen"
+   },
+   {
+    "concept": "write",
+    "pos": "verb",
+    "en": "to write",
+    "nl": "schrijven"
+   },
+   {
+    "concept": "speak",
+    "pos": "verb",
+    "en": "to speak",
+    "nl": "spreken"
+   },
+   {
+    "concept": "listen",
+    "pos": "verb",
+    "en": "to listen",
+    "nl": "luisteren"
+   },
+   {
+    "concept": "understand",
+    "pos": "verb",
+    "en": "to understand",
+    "nl": "begrijpen"
+   },
+   {
+    "concept": "dutch",
+    "pos": "adjective",
+    "en": "Dutch",
+    "nl": "Nederlands"
+   },
+   {
+    "concept": "english",
+    "pos": "adjective",
+    "en": "English",
+    "nl": "Engels"
+   },
+   {
+    "concept": "difficult",
+    "pos": "adjective",
+    "en": "difficult",
+    "nl": "moeilijk"
+   },
+   {
+    "concept": "already",
+    "pos": "adverb",
+    "en": "already",
+    "nl": "al"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 4,
+  "judge": 2,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "opus",
+  "judge": "sonnet"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "opus",
+   "tokens": 89476,
+   "seconds": 83,
+   "prompt": 4
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 39661,
+   "seconds": 28,
+   "prompt": 2,
+   "with": [
+    "road",
+    "transport"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 38948,
+   "seconds": 24,
+   "prompt": 2,
+   "with": [
+    "road",
+    "transport"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 14942,
+   "seconds": 5,
+   "prompt": 2,
+   "with": [
+    "road",
+    "city"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 15072,
+   "seconds": 6,
+   "prompt": 2,
+   "with": [
+    "road",
+    "city"
+   ]
+  }
+ ],
+ "items": {
+  "w:school": {
+   "tries": [
+    {
+     "hash": "d697a2eed88f558b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:class": {
+   "tries": [
+    {
+     "hash": "a25b8bc251338136",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:lesson": {
+   "tries": [
+    {
+     "hash": "2104a5d782452cc1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:pupil": {
+   "tries": [
+    {
+     "hash": "cc6d59a901224430",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“the student” is missing: many natives would give it for “de leerling”, and q7 already accepts “pupils” and “students”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“the student” is missing beside “the pupil”; many British speakers would give it, and q34 accepts both."
+      }
+     }
+    },
+    {
+     "hash": "0eae14d93d9ac9a1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:teacher-man": {
+   "tries": [
+    {
+     "hash": "da5ea11535760bb1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:teacher-woman": {
+   "tries": [
+    {
+     "hash": "0f47231fc32fc9ae",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:classroom": {
+   "tries": [
+    {
+     "hash": "938a11a5499d7482",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:book": {
+   "tries": [
+    {
+     "hash": "0806f7b41f56c947",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:chapter": {
+   "tries": [
+    {
+     "hash": "78dedaa5b68b923e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:language": {
+   "tries": [
+    {
+     "hash": "024d1e4de34d90ee",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:learn": {
+   "tries": [
+    {
+     "hash": "67cc8f5df12b5913",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:read": {
+   "tries": [
+    {
+     "hash": "ffa80beeea3dbab0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:write": {
+   "tries": [
+    {
+     "hash": "6236616666145a16",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:speak": {
+   "tries": [
+    {
+     "hash": "10c81223ec148a88",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:listen": {
+   "tries": [
+    {
+     "hash": "592ba9d3a6e7f765",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:understand": {
+   "tries": [
+    {
+     "hash": "d52069213a16170c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:dutch": {
+   "tries": [
+    {
+     "hash": "2c58457655f8f898",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:english": {
+   "tries": [
+    {
+     "hash": "2271ad3c355471e9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:difficult": {
+   "tries": [
+    {
+     "hash": "8108052ddfc93d9b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:already": {
+   "tries": [
+    {
+     "hash": "2d538cc3c9f8ab6a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "d70a59c9df2fe48f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "5560d76318bcbc19",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "a901c69bcf2f9679",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "8a87eb5158280a82",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "121336656c227a3d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "db7934d17532ebfe",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The English accepts both “write” and “spell”, but the Dutch lacks “Hoe [spel je|spel jij|spelt u] dat in het Nederlands?”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "English accepts “spell” as well as “write”, so “Hoe spel je dat in het Nederlands?” (“spel jij”, “spelt u”) must be accepted too."
+      }
+     }
+    },
+    {
+     "hash": "43f4dc460a87ae9c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "7d41a515a8e2e4c5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "e96f367fb508a50b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "04c2486514671848",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "6a24004f7cac3877",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "996e44e19bce636e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

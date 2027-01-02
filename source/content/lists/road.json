@@ -1,0 +1,102 @@
+{
+  "id": "road",
+  "kind": "full",
+  "level": "A1",
+  "topic": "transport",
+  "channel": "speech",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": { "en": "On the road", "nl": "Onderweg" },
+  "can": {
+    "en": "I can talk about driving and cycling, and ask for help on the way.",
+    "nl": "Ik kan over autorijden en fietsen praten en onderweg om hulp vragen."
+  },
+  "words": [
+    { "concept": "car", "pos": "noun", "en": "the car", "nl": "de auto" },
+    { "concept": "bicycle", "pos": "noun", "en": "the bicycle, the bike", "nl": "de fiets" },
+    { "concept": "petrol", "pos": "noun", "en": "the petrol", "nl": "de benzine" },
+    { "concept": "traffic-jam", "pos": "noun", "en": "the traffic jam", "nl": "de file" },
+    { "concept": "foot", "pos": "noun", "en": "the foot", "nl": "de voet" },
+    { "concept": "help", "pos": "noun", "en": "the help", "nl": "de hulp" },
+    { "concept": "problem", "pos": "noun", "en": "the problem", "nl": "het probleem" },
+    { "concept": "drive-a-car", "pos": "verb", "en": "to drive, to drive a car", "nl": "autorijden" },
+    { "concept": "cycle", "pos": "verb", "en": "to cycle, to ride a bike", "nl": "fietsen" },
+    { "concept": "steer", "pos": "verb", "en": "to drive, to steer", "nl": "besturen" },
+    { "concept": "help-someone", "pos": "verb", "en": "to help", "nl": "helpen" },
+    { "concept": "fill", "pos": "verb", "en": "to fill", "nl": "vullen" },
+    { "concept": "use", "pos": "verb", "en": "to use", "nl": "gebruiken" },
+    { "concept": "fall", "pos": "verb", "en": "to fall", "nl": "vallen" },
+    { "concept": "must", "pos": "verb", "en": "must, to have to", "nl": "moeten" },
+    { "concept": "may", "pos": "verb", "en": "may, to be allowed to", "nl": "mogen" },
+    { "concept": "hard", "pos": "adverb", "en": "fast, hard", "nl": "hard" },
+    { "concept": "again", "pos": "adverb", "en": "again", "nl": "weer" },
+    { "concept": "against", "pos": "preposition", "en": "against", "nl": "tegen" },
+    { "concept": "self", "pos": "adverb", "en": "myself, yourself, himself, herself, itself, ourselves, yourselves, themselves", "nl": "zelf" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["I need {some} [help|assistance] with my [bike|bicycle].", "I need [a bit of|a little] help with my [bike|bicycle].", "I need a hand with my [bike|bicycle]."],
+      "nl": ["Ik heb {wat} hulp nodig [met|bij] mijn fiets.", "Ik heb een beetje hulp nodig [met|bij] mijn fiets."],
+      "tips": { "en-nl": "“To need” is two words in Dutch: “hebben” and “nodig”. What you need goes between them." }
+    },
+    {
+      "id": "s2",
+      "en": ["My daughter [is learning|learns] {how} to drive {a car}."],
+      "nl": ["Mijn dochter [leert|is aan het leren] autorijden.", "Mijn dochter leert rijden."]
+    },
+    {
+      "id": "s3",
+      "en": ["We're [in|stuck in|sitting in] [a traffic jam|traffic] again."],
+      "nl": ["[We|Wij] [staan|zitten] weer {vast} in [de|een] file.", "[We|Wij] [staan|zitten] [alweer|opnieuw] {vast} in [de|een] file."],
+      "tips": { "en-nl": "Dutch says “in de file”, with “de”, where English says “in a traffic jam”." }
+    },
+    {
+      "id": "s4",
+      "en": ["My car [uses|is using|consumes|burns] too much [petrol|gas|fuel]."],
+      "nl": ["Mijn auto [gebruikt|verbruikt] te veel [benzine|brandstof]."]
+    },
+    {
+      "id": "s5",
+      "en": ["My son sometimes falls [off|from] his [bike|bicycle].", "My son [occasionally|at times] falls off his [bike|bicycle]."],
+      "nl": ["Mijn zoon valt [soms|weleens|af en toe] van [zijn|de] fiets.", "[Soms|Af en toe] valt mijn zoon van [zijn|de] fiets."]
+    },
+    {
+      "id": "s6",
+      "en": ["[Can|Could] you fill {up} my bottle with water?"],
+      "nl": ["[Kunt u|Kun je|Kun jij|Kan je|Kan jij] mijn [fles|flesje] {even} [met water vullen|vullen met water]?", "Kunnen jullie mijn [fles|flesje] {even} [met water vullen|vullen met water]?"]
+    },
+    {
+      "id": "s7",
+      "en": ["Your [bike|bicycle] is [leaning|resting|standing|up|] against my car.", "Your [bike|bicycle] [leans|stands] against my car."],
+      "nl": ["[Je|Jouw|Uw|Jullie] fiets [staat|leunt] tegen mijn auto {aan}."],
+      "tips": { "en-nl": "A bike “staat” in Dutch: it stands. English often has just “is” there." }
+    },
+    {
+      "id": "s8",
+      "en": ["You're not allowed to [cycle|bike|ride your bike] [so|that] fast here.", "You [can't|mustn't|may not|aren't allowed to] [cycle|bike] [so|that] fast here."],
+      "nl": ["[Je|Jij|U] mag hier niet zo [hard|snel] fietsen.", "Hier mag [je|jij|u] niet zo [hard|snel] fietsen.", "Jullie mogen hier niet zo [hard|snel] fietsen."],
+      "tips": { "en-nl": "For speed on the road, Dutch people often say “hard”. Here it means “fast”." }
+    },
+    {
+      "id": "s9",
+      "en": ["We [have to|must|need to|have got to] [go|get] to the station on foot.", "We [have to|must|need to|have got to] walk to the {train} station."],
+      "nl": ["[We|Wij] moeten [te voet|lopend] naar het station {gaan}.", "[We|Wij] moeten naar het station lopen."],
+      "tips": { "en-nl": "After “moeten”, Dutch can leave out “gaan” when the sentence says where you are going." }
+    },
+    {
+      "id": "s10",
+      "en": ["[I have|I've got] a problem. [Can|Could] you help me?"],
+      "nl": ["Ik heb een probleem. [Kunt u|Kun je|Kun jij|Kan je|Kan jij|Kunnen jullie] [me|mij] {even} helpen?"]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "My sister Sanne is a bus driver. She drives a big bus in Utrecht, but she doesn't have a car herself. She always cycles to work.",
+      "nl": "Mijn zus Sanne is buschauffeur. Ze bestuurt een grote bus in Utrecht, maar zelf heeft ze geen auto. Ze fietst altijd naar haar werk."
+    },
+    "question": { "en": "How does Sanne get to work?", "nl": "Hoe gaat Sanne naar haar werk?" },
+    "options": { "en": ["By bike", "By car", "By bus"], "nl": ["Met de fiets", "Met de auto", "Met de bus"] }
+  }
+}

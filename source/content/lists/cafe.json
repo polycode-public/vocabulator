@@ -1,0 +1,103 @@
+{
+  "id": "cafe",
+  "kind": "full",
+  "level": "A1",
+  "topic": "food",
+  "channel": "speech",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": { "en": "At the café", "nl": "In het café" },
+  "can": {
+    "en": "I can order a drink, say what I want and say thank you.",
+    "nl": "Ik kan iets te drinken bestellen, zeggen wat ik wil en bedanken."
+  },
+  "words": [
+    { "concept": "cafe", "pos": "noun", "en": "the café", "nl": "het café" },
+    { "concept": "coffee", "pos": "noun", "en": "the coffee", "nl": "de koffie" },
+    { "concept": "tea", "pos": "noun", "en": "the tea", "nl": "de thee" },
+    { "concept": "water", "pos": "noun", "en": "the water", "nl": "het water" },
+    { "concept": "cola", "pos": "noun", "en": "the cola", "nl": "de cola" },
+    { "concept": "beer", "pos": "noun", "en": "the beer", "nl": "het bier" },
+    { "concept": "milk", "pos": "noun", "en": "the milk", "nl": "de melk" },
+    { "concept": "soft-drink", "pos": "noun", "en": "the soft drink", "nl": "de frisdrank" },
+    { "concept": "drink", "pos": "verb", "en": "to drink", "nl": "drinken" },
+    { "concept": "want", "pos": "verb", "en": "to want", "nl": "willen" },
+    { "concept": "thank", "pos": "verb", "en": "to thank", "nl": "danken" },
+    { "concept": "gladly", "pos": "adverb", "en": "gladly", "nl": "graag" },
+    { "concept": "tasty", "pos": "adjective", "en": "tasty", "nl": "lekker" },
+    { "concept": "please", "pos": "adverb", "en": "please", "nl": "alsjeblieft" },
+    { "concept": "what", "pos": "pronoun", "en": "what", "nl": "wat" },
+    { "concept": "or", "pos": "conjunction", "en": "or", "nl": "of" },
+    { "concept": "with", "pos": "preposition", "en": "with", "nl": "met" },
+    { "concept": "without", "pos": "preposition", "en": "without", "nl": "zonder" },
+    { "concept": "you-unstressed", "pos": "pronoun", "en": "you (without stress)", "nl": "je" },
+    { "concept": "still", "pos": "adverb", "en": "still, more", "nl": "nog" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["[A|One] [coffee|cup of coffee], please."],
+      "nl": ["Een [koffie|kop koffie|kopje koffie], [alsjeblieft|alstublieft|graag]."]
+    },
+    {
+      "id": "s2",
+      "en": ["What [do you want|would you like] to drink?"],
+      "nl": ["Wat wil [je|jij] drinken?", "Wat wilt u drinken?", "Wat willen jullie drinken?"]
+    },
+    {
+      "id": "s3",
+      "en": ["Do you like the tea?", "Are you enjoying the tea?", "Do you [think the tea is|find the tea] [nice|good|lovely|tasty|delicious]?"],
+      "nl": ["Vind [je|jij] de thee lekker?", "Vindt u de thee lekker?", "Vinden jullie de thee lekker?"],
+      "tips": { "en-nl": "To ask if somebody likes a food or a drink, Dutch says “Vind je … lekker?”." }
+    },
+    {
+      "id": "s4",
+      "en": ["[Do you want|Would you like] coffee or tea?"],
+      "nl": ["Wil [je|jij] koffie of thee?", "Wilt u koffie of thee?", "Willen jullie koffie of thee?"]
+    },
+    {
+      "id": "s5",
+      "en": ["I always [drink|have|take] my coffee without milk."],
+      "nl": ["Ik drink mijn koffie altijd zonder melk.", "Mijn koffie drink ik altijd zonder melk."]
+    },
+    {
+      "id": "s6",
+      "en": ["[Can|May|Could] I [have|get] a [cola|coke] with ice?"],
+      "nl": ["[Mag|Kan] ik een cola met [ijs|ijsblokjes] {krijgen}?", "Mag ik een cola met [ijs|ijsblokjes] hebben?"],
+      "tips": { "en-nl": "Dutch asks “Mag ik een cola?”. It needs no word for “have”." }
+    },
+    {
+      "id": "s7",
+      "en": ["No, [thank you|thanks], I don't drink beer."],
+      "nl": ["Nee, [dank je|dank u|dank je wel|dank u wel|dankjewel|bedankt], ik drink geen bier."],
+      "tips": { "en-nl": "Dutch has no “don't” here. It puts “geen” before the noun: “geen bier”." }
+    },
+    {
+      "id": "s8",
+      "en": ["My daughter [wants|would like] [a soft drink|soft drinks|a fizzy drink|fizzy drinks|a soda|soda|pop|fizzy pop] [without|with no] ice."],
+      "nl": ["[Mijn|M'n] dochter wil {graag} [frisdrank|een frisdrank|een frisdrankje|fris|een glas frisdrank|een glas fris] zonder [ijs|ijsblokjes].", "Mijn dochter zou graag [frisdrank|een frisdrank|een frisdrankje|fris|een glas frisdrank|een glas fris] zonder [ijs|ijsblokjes] willen."],
+      "tips": { "en-nl": "“Frisdrank” often stands without “een”, like “water” or “melk”." }
+    },
+    {
+      "id": "s9",
+      "en": ["[Do you want|Would you like] [another|one more] glass of water?"],
+      "nl": ["Wil [je|jij] nog [een|één] [glas|glaasje] water?", "Wilt u nog [een|één] [glas|glaasje] water?", "Willen jullie nog [een|één] [glas|glaasje] water?"],
+      "tips": { "en-nl": "“Nog een” means one more. “Een ander glas” means a different glass." }
+    },
+    {
+      "id": "s10",
+      "en": ["I [like|enjoy] sitting in the [café|pub|bar|coffee shop] with my sister.", "I like to sit in the [café|pub|bar] with my sister."],
+      "nl": ["Ik zit graag met [mijn|m'n] [zus|zusje|zuster] in het café.", "Ik zit graag in het café met [mijn|m'n] [zus|zusje|zuster]."],
+      "tips": { "en-nl": "To say that you like doing something, use the verb with “graag”: “ik zit graag”." }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Hello! A tea for me, please. My mother would like a coffee. My son doesn't drink cola, so a glass of milk for him. Thank you!",
+      "nl": "Hallo! Voor mij een thee, alsjeblieft. Mijn moeder wil graag een koffie. Mijn zoon drinkt geen cola, dus voor hem een glas melk. Dank je wel!"
+    },
+    "question": { "en": "What does the son drink?", "nl": "Wat drinkt de zoon?" },
+    "options": { "en": ["Milk", "Cola", "Tea"], "nl": ["Melk", "Cola", "Thee"] }
+  }
+}

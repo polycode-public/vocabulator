@@ -1,0 +1,23 @@
+{
+ "source": "Polycode Limited",
+ "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+ "why": "Words of the lists and the posts that have no page on English Wiktionary. We wrote these definitions, and the text of each says so to the learner.",
+ "words": {
+  "dansfeestje": {"entries": [{"pos": "noun", "gloss": ["small or friendly form of dansfeest"], "formOf": "dansfeest"}]},
+  "engelstalige": {"entries": [{"pos": "adjective", "gloss": ["in the English language (form of “Engelstalig” before a noun)"]}]},
+  "fijner": {"entries": [{"pos": "adjective", "gloss": ["more: higher degree of fijn"], "formOf": "fijn"}]},
+  "godsdienstles": {"entries": [{"pos": "noun", "gloss": ["a lesson in religion at school"], "article": "de", "plural": "godsdienstlessen"}]},
+  "groentewinkel": {"entries": [{"pos": "noun", "gloss": ["a shop that sells vegetables and fruit, a greengrocer’s"], "article": "de", "plural": "groentewinkels"}]},
+  "hartelijke": {"entries": [{"pos": "adjective", "gloss": ["warm, kind (form of “hartelijk” before a noun)"]}]},
+  "lievelingsvak": {"entries": [{"pos": "noun", "gloss": ["the subject that somebody likes best at school"], "article": "het", "plural": "lievelingsvakken"}]},
+  "naartoe": {"entries": [{"pos": "adverb", "gloss": ["to, in questions such as “waar … naartoe?” (where to?)"]}]},
+  "pc": {"entries": [{"pos": "noun", "gloss": ["a computer, short for “personal computer”"], "article": "de", "plural": "pc’s"}]},
+  "rijtjeswoning": {"entries": [{"pos": "noun", "gloss": ["a terraced house, the same as “rijtjeshuis”"], "article": "de", "plural": "rijtjeswoningen"}]},
+  "sneeën": {"entries": [{"pos": "noun", "gloss": ["plural of snee, a slice"], "formOf": "snee"}]},
+  "tangconstructie": {"entries": [{"pos": "noun", "gloss": ["the way in which the parts of a Dutch verb stand far apart, with other words between them"], "article": "de", "plural": "tangconstructies"}]},
+  "vliegmaatschappij": {"entries": [{"pos": "noun", "gloss": ["an airline, the same as “luchtvaartmaatschappij”"], "article": "de", "plural": "vliegmaatschappijen"}]},
+  "vliegtuigticket": {"entries": [{"pos": "noun", "gloss": ["a plane ticket, the same as “vliegticket”"], "article": "het", "plural": "vliegtuigtickets"}]},
+  "zomerschool": {"entries": [{"pos": "noun", "gloss": ["a school with lessons in the summer holiday"], "article": "de", "plural": "zomerscholen"}]},
+  "zo’n": {"entries": [{"pos": "determiner", "gloss": ["such a", "about, before a number"]}]}
+ }
+}

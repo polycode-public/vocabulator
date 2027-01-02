@@ -1,0 +1,106 @@
+{
+  "id": "week",
+  "kind": "full",
+  "level": "A1",
+  "topic": "time",
+  "channel": "texting",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": { "en": "My week", "nl": "Mijn week" },
+  "can": { "en": "I can say what I do today, tomorrow and at the weekend.", "nl": "Ik kan zeggen wat ik vandaag, morgen en in het weekend doe." },
+  "words": [
+    { "concept": "day", "pos": "noun", "en": "the day", "nl": "de dag" },
+    { "concept": "week", "pos": "noun", "en": "the week", "nl": "de week" },
+    { "concept": "weekend", "pos": "noun", "en": "the weekend", "nl": "het weekend" },
+    { "concept": "monday", "pos": "noun", "en": "Monday", "nl": "de maandag" },
+    { "concept": "tuesday", "pos": "noun", "en": "Tuesday", "nl": "de dinsdag" },
+    { "concept": "wednesday", "pos": "noun", "en": "Wednesday", "nl": "de woensdag" },
+    { "concept": "thursday", "pos": "noun", "en": "Thursday", "nl": "de donderdag" },
+    { "concept": "friday", "pos": "noun", "en": "Friday", "nl": "de vrijdag" },
+    { "concept": "saturday", "pos": "noun", "en": "Saturday", "nl": "de zaterdag" },
+    { "concept": "saturday-evening", "pos": "noun", "en": "Saturday evening", "nl": "de zaterdagavond" },
+    { "concept": "sunday", "pos": "noun", "en": "Sunday", "nl": "de zondag" },
+    { "concept": "morning", "pos": "noun", "en": "the morning", "nl": "de ochtend" },
+    { "concept": "evening", "pos": "noun", "en": "the evening", "nl": "de avond" },
+    { "concept": "job", "pos": "noun", "en": "the work", "nl": "het werk" },
+    { "concept": "work", "pos": "verb", "en": "to work", "nl": "werken" },
+    { "concept": "go", "pos": "verb", "en": "to go", "nl": "gaan" },
+    { "concept": "do", "pos": "verb", "en": "to do", "nl": "doen" },
+    { "concept": "today", "pos": "adverb", "en": "today", "nl": "vandaag" },
+    { "concept": "tomorrow", "pos": "adverb", "en": "tomorrow", "nl": "morgen" },
+    { "concept": "now", "pos": "adverb", "en": "now", "nl": "nu" },
+    { "concept": "when", "pos": "adverb", "en": "when", "nl": "wanneer" },
+    { "concept": "always", "pos": "adverb", "en": "always", "nl": "altijd" },
+    { "concept": "to", "pos": "preposition", "en": "to", "nl": "naar" },
+    { "concept": "on", "pos": "preposition", "en": "on", "nl": "op" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["What are you [doing|up to|going to do] today?"],
+      "nl": ["Wat [doe je|doe jij|doet u|doen jullie] vandaag?", "Wat [ga je|ga jij|gaat u|gaan jullie] vandaag doen?"],
+      "tips": { "en-nl": "Dutch has no “are doing” here. The plain verb is enough: “doe je”." }
+    },
+    {
+      "id": "s2",
+      "en": ["I always work {on} [Mondays|Monday]."],
+      "nl": ["Ik werk altijd [op maandag|’s maandags].", "Ik werk [op maandag|’s maandags] altijd.", "[Op maandag|’s Maandags] werk ik altijd."],
+      "tips": { "en-nl": "“Op maandag” can mean every Monday, with no plural. Days have a small letter in Dutch." }
+    },
+    {
+      "id": "s3",
+      "en": ["I’m at work [now|right now|at the moment]."],
+      "nl": ["Ik ben [nu|op dit moment] op [mijn|het] werk.", "[Nu|Op dit moment] ben ik op [mijn|het] werk."],
+      "tips": { "en-nl": "“At work” is “op mijn werk” or “op het werk”. Dutch needs the small word before “werk”." }
+    },
+    {
+      "id": "s4",
+      "en": ["When [are you going|are you off|do you go|will you go] to London?"],
+      "nl": ["Wanneer [ga je|ga jij|gaat u|gaan jullie] naar Londen {toe}?"]
+    },
+    {
+      "id": "s5",
+      "en": ["[Are you coming|Will you come] {on} Tuesday or {on} Wednesday?"],
+      "nl": ["[Kom je|Kom jij|Komt u|Komen jullie] {op} dinsdag of {op} woensdag?"]
+    },
+    {
+      "id": "s6",
+      "en": ["I [don’t have a|haven’t got a|have no] meeting {on} Thursday."],
+      "nl": ["Ik heb {op} donderdag geen [vergadering|bespreking|meeting].", "{Op} donderdag heb ik geen [vergadering|bespreking|meeting].", "Ik heb geen [vergadering|bespreking|meeting] {op} donderdag."]
+    },
+    {
+      "id": "s7",
+      "en": ["{On} Friday I’m going to a party with Anna.", "I’m going to a party with Anna {on} Friday."],
+      "nl": ["{Op} vrijdag ga ik met Anna naar een [feest|feestje].", "Ik ga {op} vrijdag met Anna naar een [feest|feestje].", "{Op} vrijdag ga ik naar een [feest|feestje] met Anna.", "Ik ga {op} vrijdag naar een [feest|feestje] met Anna.", "Ik ga met Anna {op} vrijdag naar een [feest|feestje]."],
+      "tips": { "en-nl": "The verb is always second. So after “vrijdag” comes “ga”, and then “ik”." }
+    },
+    {
+      "id": "s8",
+      "en": ["[Are you coming|Will you come] [for dinner|to dinner|for a meal|to eat] {on} Saturday [evening|night]?", "[Are you coming|Will you come] [over|round] [for dinner|to eat] {on} Saturday [evening|night]?"],
+      "nl": ["[Kom je|Kom jij|Komt u|Komen jullie] {op} zaterdagavond eten?", "[Kom je|Kom jij|Komt u|Komen jullie] eten {op} zaterdagavond?"],
+      "tips": { "en-nl": "“Komen eten” is “come eat”, word for word. It is the everyday way to ask someone to dinner." }
+    },
+    {
+      "id": "s9",
+      "en": ["{On} Sunday [I’m working|I work|I’ll be working] [all|the whole|the entire] morning.", "[I’m working|I work|I’ll be working] [all|the whole|the entire] morning {on} Sunday."],
+      "nl": ["{Op} zondag werk ik de hele [ochtend|morgen].", "Ik werk {op} zondag de hele [ochtend|morgen]."]
+    },
+    {
+      "id": "s10",
+      "en": ["I can’t [talk|speak] [now|right now|at the moment], I’ll [call|phone|ring] you tomorrow."],
+      "nl": ["Ik kan nu niet praten, ik bel [je|jou|u|jullie] morgen.", "Ik kan nu niet praten, morgen bel ik [je|jou|u|jullie].", "Ik kan nu niet praten, ik zal [je|jou|u|jullie] morgen bellen."]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Hi Sanne! This week I’m working five long days, and in the evening I’m very tired. But I’m not working at the weekend! On Saturday I’m going to the beach with my sister, and on Sunday I’m sleeping in. What are you doing at the weekend? Love, Eva",
+      "nl": "Hoi Sanne! Deze week werk ik vijf lange dagen en in de avond ben ik heel moe. Maar in het weekend werk ik niet! Zaterdag ga ik met mijn zus naar het strand en zondag slaap ik uit. Wat doe jij in het weekend? Liefs, Eva"
+    },
+    "question": { "en": "What is Eva doing on Saturday?", "nl": "Wat doet Eva op zaterdag?" },
+    "options": {
+      "en": ["She’s going to the beach", "She’s working all day", "She’s sleeping in"],
+      "nl": ["Ze gaat naar het strand", "Ze werkt de hele dag", "Ze slaapt uit"]
+    }
+  }
+}

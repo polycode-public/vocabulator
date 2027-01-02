@@ -1,0 +1,105 @@
+{
+  "id": "hello",
+  "kind": "full",
+  "level": "A1",
+  "topic": "meeting",
+  "channel": "speech",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": { "en": "Hello", "nl": "Hallo" },
+  "can": {
+    "en": "I can say hello, give my name and ask who somebody is.",
+    "nl": "Ik kan iemand groeten, mijn naam zeggen en vragen wie iemand is."
+  },
+  "words": [
+    { "concept": "hello", "pos": "interjection", "en": "hello", "nl": "hallo" },
+    { "concept": "good-evening", "pos": "interjection", "en": "good evening", "nl": "goedenavond" },
+    { "concept": "sir", "pos": "noun", "en": "the gentleman, Mr", "nl": "de meneer" },
+    { "concept": "madam", "pos": "noun", "en": "the lady, Mrs, Ms", "nl": "de mevrouw" },
+    { "concept": "name", "pos": "noun", "en": "the name", "nl": "de naam" },
+    { "concept": "i", "pos": "pronoun", "en": "I", "nl": "ik" },
+    { "concept": "you", "pos": "pronoun", "en": "you", "nl": "jij" },
+    { "concept": "you-polite", "pos": "pronoun", "en": "you (polite)", "nl": "u" },
+    { "concept": "my", "pos": "determiner", "en": "my", "nl": "mijn" },
+    { "concept": "be", "pos": "verb", "en": "to be", "nl": "zijn" },
+    { "concept": "be-called", "pos": "verb", "en": "to be called", "nl": "heten" },
+    { "concept": "who", "pos": "pronoun", "en": "who", "nl": "wie" },
+    { "concept": "how", "pos": "adverb", "en": "how", "nl": "hoe" },
+    { "concept": "good", "pos": "adjective", "en": "good", "nl": "goed" },
+    { "concept": "and", "pos": "conjunction", "en": "and", "nl": "en" },
+    { "concept": "also", "pos": "adverb", "en": "also", "nl": "ook" },
+    { "concept": "yes", "pos": "interjection", "en": "yes", "nl": "ja" },
+    { "concept": "no", "pos": "interjection", "en": "no", "nl": "nee" },
+    { "concept": "not", "pos": "adverb", "en": "not", "nl": "niet" },
+    { "concept": "welcome", "pos": "adjective", "en": "welcome", "nl": "welkom" },
+    { "concept": "goodbye", "pos": "interjection", "en": "goodbye", "nl": "tot ziens" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["Good evening, [madam|ma'am]. Welcome!"],
+      "nl": ["Goedenavond, mevrouw. Welkom!"]
+    },
+    {
+      "id": "s2",
+      "en": ["[Goodbye|Bye|See you], and [thank you|thanks]!"],
+      "nl": ["[Tot ziens|Dag|Doei], en [bedankt|dank je|dank u|dank je wel|dank u wel|dankjewel]!"]
+    },
+    {
+      "id": "s3",
+      "en": ["[Hello|Hi], are you Paul?"],
+      "nl": ["[Hallo|Hoi|Dag], [ben jij|ben je|bent u] Paul?", "[Hallo|Hoi|Dag], [heet jij|heet je|heet u] Paul?"],
+      "tips": { "en-nl": "It is “jij bent”, but in a question the “t” goes: “ben jij”. With “u” the “t” stays: “bent u”." }
+    },
+    {
+      "id": "s4",
+      "en": ["What's your name?", "What are you called?"],
+      "nl": ["Hoe heet [jij|je|u]?", "Wat is [jouw|je|uw] naam?"],
+      "tips": { "en-nl": "Dutch has one verb for “to be called”: “heten”. The question starts with “hoe” (how), not with “wat” (what)." }
+    },
+    {
+      "id": "s5",
+      "en": ["Who is that [lady|woman]?"],
+      "nl": ["Wie is die [mevrouw|dame|vrouw]?"]
+    },
+    {
+      "id": "s6",
+      "en": ["This is my [colleague|co-worker|workmate] Hans."],
+      "nl": ["Dit is mijn collega Hans."]
+    },
+    {
+      "id": "s7",
+      "en": ["How are you {doing}, sir?", "How [is it|are things] going, sir?", "How are things {with you}, sir?"],
+      "nl": ["Hoe [gaat|is] het met u, meneer?", "Hoe [gaat|is] het {ermee}, meneer?", "Hoe maakt u het, meneer?"],
+      "tips": { "en-nl": "Dutch asks how “it” goes with you: “Hoe gaat het met u?” You also hear “Hoe is het met u?”" }
+    },
+    {
+      "id": "s8",
+      "en": ["I'm [fine|well|good|all right|OK|okay] [too|also|as well].", "I'm doing [fine|well|good|all right|OK|okay] [too|also|as well].", "Things are [fine|good|going well] with me [too|also|as well]."],
+      "nl": ["Met mij [gaat|is] het ook [goed|prima].", "Het [gaat|is] ook [goed|prima] met mij.", "Het [gaat|is] met mij ook [goed|prima].", "Met mij ook [goed|prima]."],
+      "tips": { "en-nl": "After “met mij” the verb comes next, and then “het”. The Dutch verb takes the second place in the sentence." }
+    },
+    {
+      "id": "s9",
+      "en": ["No, my name isn't Bakker.", "No, I'm not [called|named] Bakker."],
+      "nl": ["Nee, mijn naam is niet Bakker.", "Nee, ik heet niet Bakker."]
+    },
+    {
+      "id": "s10",
+      "en": ["Yes, I'm Bart. And who are you?", "Yes, [my name is|I'm called] Bart. And who are you?"],
+      "nl": ["Ja, [ik ben|ik heet|mijn naam is] Bart. En wie [ben jij|ben je|bent u]?"]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Hello and welcome! I'm Roos, and this is my daughter. That man there is my brother. His name is Paul. And who are you?",
+      "nl": "Hallo en welkom! Ik ben Roos, en dit is mijn dochter. Die man daar is mijn broer. Hij heet Paul. En wie ben jij?"
+    },
+    "question": { "en": "Who is Paul?", "nl": "Wie is Paul?" },
+    "options": {
+      "en": ["Roos's brother", "Roos's son", "Roos's husband"],
+      "nl": ["De broer van Roos", "De zoon van Roos", "De man van Roos"]
+    }
+  }
+}

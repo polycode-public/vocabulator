@@ -1,6 +1,6 @@
 # Content
 
-The records that the lessons are built from. People and agents write them, and a review reads them. The licence of everything here is CC BY-SA 4.0.
+The records that the lessons are built from. People and agents write them, and a review reads them. The licence of everything here is CC BY-SA 4.0, apart from the lists that name another one: see [the licence of a list](#the-licence-of-a-list).
 
 | Path | What it holds |
 |---|---|
@@ -8,6 +8,7 @@ The records that the lessons are built from. People and agents write them, and a
 | `topics.json`, `channels.json`, `levels.json` | What a list can be tagged with, with a label in each language of the app. The build writes them out as SKOS |
 | `kinds.json` | The two sizes of a list, and the steps of each, in the order that a learner meets them |
 | `definitions/nl-NL.json` | What the Dutch words mean, from Wiktionary. A command makes it: see [the pipeline](../pipeline/README.md) |
+| `definitions/own.json` | Our own definitions of words that Wiktionary does not have. The app shows that they are ours |
 | `corrections/<name>.json` | What the learners' reports changed in lists that are published |
 
 `npm run build` checks each record, and its messages name the file and the place. `../build/records.mjs` holds the checks.
@@ -53,17 +54,42 @@ The records that the lessons are built from. People and agents write them, and a
 | Field | Rule |
 |---|---|
 | `id` | Small letters alone. It is the name of the file, and links hold it for good |
-| `kind` | `"full"` for a list of the course: 18 to 22 words, 10 pairs, a passage and 28 steps. `"short"` is the size of the six lists of the preview. A list with a size of its own has `steps` in its place |
+| `kind` | `"full"` for a list of the course: 18 to 24 words, 10 pairs, a passage and 28 steps. `"short"` is the size of the six lists of the preview. A list with a size of its own has `steps` in its place |
 | `level`, `topic`, `channel` | An id of `levels.json`, `topics.json` and `channels.json` |
 | `title` | Its languages are the languages of the list. Every text below then has all of them |
 | `can` | What the learner can do after the list, in our own words, from “I can” |
+| `license`, `credit` | For the lists of an allotment alone. Both are there, or none is: see below |
 | `words` | One line for each word. `concept` is the meaning, the same for all languages and all lists. A noun has its article, and an English verb has “to”. `pos` is the word class of LexInfo |
 | `pairs` | `s1`, `s2` and so on. Each language has the answers that are right in it |
 | `tips` | A note for one course, written `<home>-<target>`, in the home language |
+| `courses` | Seldom needed: the courses that the list is in, each written `<home>-<target>`, such as `["en-nl"]`. With no field the list is in each pair of its languages. The build makes questions for these courses alone. Tips, `only` and corrections must be of one of them |
 | `only` | Seldom needed: answers for one course alone, such as `{ "en-nl": { "nl": ["…"] } }`. They take the place of the answers above |
 | `passage` | `options` has three answers, and the first one is right. The app mixes them |
 
 **Answers are patterns.** `[a|b]` is one of these, and the learner sees the first. `{a}` can be left out, and the learner does not see it. `[a|]` can be left out, and the learner sees it. Patterns do not go inside each other. The first form of the first pattern is the prompt and the shown answer.
+
+## The words of the next lists
+
+`../levels/allotment/a1.json` says which list teaches which word, for the whole of A1 in Dutch. It has the number, the title, the can-do line, the topic, the channel and the words of each of the lists 7 to 34. A writer starts from it.
+
+- **Where the words came from.** They are the 569 words that `../levels/nl-NL.json` puts at A1. Those levels are our adaptation of NT2Lex 1.0. The English, the titles, the can-do lines, the order and the 12 words under `added` are ours.
+- **The licence.** The choice of words comes from NT2Lex. So the file is under CC BY-NC-SA 4.0, for non-commercial use only, and it is not in this folder.
+- **A word has one place.** It is in one list, or in `parts`, or in `out` with the reason.
+- **`added`** has the 12 words that we added, each with its reason. They make a set whole: the numbers from 0 to 20 and the days. The level data stays as it is, and the course of A2 leaves these words out. The check allows 12 and no more.
+- **Phrases.** A phrase that means the sum of its words is in `parts`: “drie uur” is “drie” and “uur”. Any other phrase is a word of a list: “half vijf”.
+- **`from`** is the form in the level data, when the list teaches another form: “tot ziens” from “ziens”.
+
+`node build/allotment.mjs` checks the file, and compares each list that is written with its allotment. With `table` after it, the command prints the lists as a table.
+
+### The licence of a list
+
+A list of an allotment carries the licence of NT2Lex, because its words are a part of that choice. Its record has the same `license`, `credit` and `courses` as the allotment:
+
+- `license` is CC BY-NC-SA 4.0. The build writes it in the lexicon files of the list and in the catalogue.
+- `credit` names NT2Lex. It goes to the same places.
+- The exercises stay CC BY-SA 4.0, in files of their own that hold no list of the words.
+
+Every other list has neither field, and is CC BY-SA 4.0.
 
 ## The register
 

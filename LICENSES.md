@@ -2,15 +2,16 @@
 
 Copyright (C) 2026 Polycode Limited, except the outside sources in the table.
 
-The code is under AGPL-3.0-only. The full text is in the file `LICENSE`. The exercises, the word lists and the posts are under CC BY-SA 4.0. The full text is in the file `LICENSE-CONTENT`. The code is at [github.com/polycode-public/vocabulator](https://github.com/polycode-public/vocabulator).
+The code is under AGPL-3.0-only. The full text is in the file `LICENSE`. The exercises, the word lists 1 to 6 and the posts are under CC BY-SA 4.0. The word lists 7 to 34 are under CC BY-NC-SA 4.0. The full text is in the file `LICENSE-CONTENT`. The code is at [github.com/polycode-public/vocabulator](https://github.com/polycode-public/vocabulator).
 
 | Part | Source | Licence |
 |---|---|---|
-| Definitions (`definitions-nl-NL`) | [English Wiktionary](https://en.wiktionary.org) contributors, each page at the revision that `source/pipeline/wiktionary-pins.tsv` names. Our changes: up to three meanings a word, old and rare meanings left out, the names of forms in plain words | CC BY-SA 4.0 |
+| Definitions (`definitions-nl-NL`) | [English Wiktionary](https://en.wiktionary.org) contributors, each page at the revision that `source/pipeline/wiktionary-pins.tsv` names. Our changes: up to three meanings a word, old and rare meanings left out, the names of forms in plain words. A few words have no page there, and `source/content/definitions/own.json` has definitions of our own, which say so | CC BY-SA 4.0 |
 | Word levels (`levels-*`) | NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), EFLLex, ELELex, FLELex, adapted: word classes added together, one level picked per word | CC BY-NC-SA 4.0, non-commercial use only |
+| Word lists 7 to 34 (`lexicon-*` of these lists) | The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), [aclanthology.org/W18-0514](https://aclanthology.org/W18-0514). Our changes: the words at A1 in lists of our own, with an article, an English meaning, a word class and 12 more words | CC BY-NC-SA 4.0, non-commercial use only |
 | Spelling check | OpenTaal word list, version 2.20.23, [opentaal.org](https://opentaal.org). Our change: packed with gzip. Its licence text is beside it | CC BY 3.0 |
 | Sentences for writers, not on the site | [Tatoeba](https://tatoeba.org), each sentence with its number and its author. Our change: a choice of short sentences with the words of the course | CC BY 2.0 FR |
-| Exercises, word lists and posts (`items-*`, `lexicon-*`, `posts-*`) | Written with Claude for the Vocabulator sample. Not yet reviewed by a native speaker | CC BY-SA 4.0 |
+| Exercises, posts, and the word lists 1 to 6 (`items-*`, `posts-*`, `lexicon-*`) | Written with Claude for the Vocabulator sample. Not yet reviewed by a native speaker | CC BY-SA 4.0 |
 | Server code | Vocabulator | AGPL-3.0-only |
 | App, build and MCP server code | Vocabulator | AGPL-3.0-only |
 | QR codes (`qrcode.js`) | Kazuhiko Arase | MIT |
@@ -32,10 +33,19 @@ The word levels are for non-commercial use only. These files hold them, and no o
 
 The app and the lessons work without these files.
 
+The lists 7 to 34 are for non-commercial use only too, because their choice of words comes from NT2Lex. These files hold that choice:
+
+- `source/content/lists/<id>.json` of these lists. Each record names its licence and its source
+- `source/pipeline/runs/<id>/run.json` of these lists, because a plan has the words
+- `lexicon-*` of these lists in the `packs/` folder of the site and of the MCP server. The file and its entry in the catalogue name the licence and the source
+- `source/levels/allotment/README.md`, which has words of each list
+
+Their exercises, in the `items-*` files, are our own sentences and passages. They hold no list of the words, and they are under CC BY-SA 4.0.
+
 Where the adapted data sits in this repository:
 
-- CC BY-SA 4.0: `source/content/definitions/nl-NL.json`, the built `definitions-nl-NL` file, and the definitions inside `prototype/preview/extras.json`
-- CC BY-NC-SA 4.0: the files in `source/levels/`, the built `levels-*` files, and `prototype/preview/levels.json`
+- CC BY-SA 4.0: `source/content/definitions/nl-NL.json`, `source/content/definitions/own.json`, the built `definitions-nl-NL` file, and the definitions inside `prototype/preview/extras.json`
+- CC BY-NC-SA 4.0: the files in `source/levels/`, the built `levels-*` files, the records, the plans and the built `lexicon-*` files of the lists 7 to 34, and `prototype/preview/levels.json`
 - CC BY 3.0: `source/pipeline/opentaal/`
 - CC BY 2.0 FR: `source/pipeline/tatoeba/`
 - MIT: `source/app/qrcode.js` and `prototype/qrcode.js`, by Kazuhiko Arase, and `source/app/fsrs.js`, by Open Spaced Repetition, with the licence text in the file

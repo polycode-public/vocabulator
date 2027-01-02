@@ -1,0 +1,116 @@
+{
+  "id": "house",
+  "kind": "full",
+  "level": "A1",
+  "topic": "housing",
+  "channel": "speech",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": { "en": "My house", "nl": "Mijn huis" },
+  "can": {
+    "en": "I can say where I live and which rooms my house has.",
+    "nl": "Ik kan zeggen waar ik woon en welke kamers mijn huis heeft."
+  },
+  "words": [
+    { "concept": "house", "pos": "noun", "en": "the house", "nl": "het huis" },
+    { "concept": "flat", "pos": "noun", "en": "the flat, the apartment", "nl": "het appartement" },
+    { "concept": "room", "pos": "noun", "en": "the room", "nl": "de kamer" },
+    { "concept": "living-room", "pos": "noun", "en": "the living room, the lounge, the sitting room", "nl": "de woonkamer" },
+    { "concept": "bedroom", "pos": "noun", "en": "the bedroom", "nl": "de slaapkamer" },
+    { "concept": "bathroom", "pos": "noun", "en": "the bathroom", "nl": "de badkamer" },
+    { "concept": "kitchen", "pos": "noun", "en": "the kitchen", "nl": "de keuken" },
+    { "concept": "garden", "pos": "noun", "en": "the garden", "nl": "de tuin" },
+    { "concept": "balcony", "pos": "noun", "en": "the balcony", "nl": "het balkon" },
+    { "concept": "live-somewhere", "pos": "verb", "en": "to live (in a place)", "nl": "wonen" },
+    { "concept": "small", "pos": "adjective", "en": "small, little", "nl": "klein" },
+    { "concept": "big", "pos": "adjective", "en": "big, large", "nl": "groot" },
+    { "concept": "beautiful", "pos": "adjective", "en": "beautiful, lovely", "nl": "mooi" },
+    { "concept": "here", "pos": "adverb", "en": "here", "nl": "hier" },
+    { "concept": "there", "pos": "adverb", "en": "there", "nl": "daar" },
+    { "concept": "there-is", "pos": "adverb", "en": "there (as in “there is”)", "nl": "er" },
+    { "concept": "where", "pos": "adverb", "en": "where", "nl": "waar" },
+    { "concept": "in", "pos": "preposition", "en": "in", "nl": "in" },
+    { "concept": "upstairs", "pos": "adverb", "en": "upstairs", "nl": "boven" },
+    { "concept": "we", "pos": "pronoun", "en": "we (without stress)", "nl": "we" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["Where [do you live|are you living]?"],
+      "nl": ["Waar [woon je|woon jij|woont u|wonen jullie]?"]
+    },
+    {
+      "id": "s2",
+      "en": ["I [live|am living] in Utrecht."],
+      "nl": ["Ik woon in Utrecht."]
+    },
+    {
+      "id": "s3",
+      "en": ["Here is the kitchen."],
+      "nl": ["Hier is de keuken.", "De keuken is hier."]
+    },
+    {
+      "id": "s4",
+      "en": ["We [live|are living] in [a flat|an apartment]."],
+      "nl": ["[We|Wij] wonen in een [appartement|flat]."],
+      "tips": { "en-nl": "Dutch has two words for “we”. “We” is the usual one, and “wij” puts stress on it." }
+    },
+    {
+      "id": "s5",
+      "en": ["What a [beautiful|lovely|nice|pretty|gorgeous] garden!"],
+      "nl": ["Wat een [mooie|prachtige] tuin!"]
+    },
+    {
+      "id": "s6",
+      "en": ["My sister [lives|is living] there [too|as well|also]."],
+      "nl": ["Mijn [zus|zusje] woont [daar ook|er ook|ook daar].", "Daar woont mijn [zus|zusje] ook."]
+    },
+    {
+      "id": "s7",
+      "en": ["Is there a bathroom upstairs?"],
+      "nl": ["Is er [boven een badkamer|een badkamer boven]?"],
+      "tips": { "en-nl": "Dutch often puts the place first: “boven” comes before “een badkamer”. The other order is right too." }
+    },
+    {
+      "id": "s8",
+      "en": ["My [room|bedroom] has {got} a [small|little] balcony."],
+      "nl": ["Mijn kamer heeft een [klein balkon|balkonnetje|klein balkonnetje]."],
+      "tips": { "en-nl": "After “een”, the adjective gets no -e before a “het” word: “het balkon”, “een klein balkon”. Before a “de” word it does: “een grote tuin”." }
+    },
+    {
+      "id": "s9",
+      "en": [
+        "How many rooms does your [house|home] have?",
+        "How many rooms has your [house|home] got?",
+        "How many rooms [are there|do you have|have you got] in your [house|home]?"
+      ],
+      "nl": [
+        "Hoeveel kamers heeft [je|jouw|uw|jullie] huis?",
+        "Hoeveel kamers zijn er in [je|jouw|uw|jullie] huis?",
+        "Hoeveel kamers [heb je in je|heb jij in je|heeft u in uw|hebben jullie in jullie] huis?"
+      ],
+      "tips": { "en-nl": "Dutch has no “does” in a question. The verb comes straight after “hoeveel kamers”." }
+    },
+    {
+      "id": "s10",
+      "en": [
+        "We have {got} a [big|large] [living room|lounge|sitting room] and three bedrooms."
+      ],
+      "nl": [
+        "[We|Wij] hebben een [grote|ruime] [woonkamer|huiskamer|zitkamer] en drie slaapkamers."
+      ]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Welcome to my house! Here is the living room, and the kitchen is there. Upstairs there are two bedrooms and a bathroom. We don't have a garden, but we have a beautiful balcony.",
+      "nl": "Welkom in mijn huis! Hier is de woonkamer, en daar is de keuken. Boven zijn er twee slaapkamers en een badkamer. We hebben geen tuin, maar we hebben wel een mooi balkon."
+    },
+    "question": { "en": "What does the house not have?", "nl": "Wat heeft het huis niet?" },
+    "options": {
+      "en": ["A garden", "A balcony", "A bathroom"],
+      "nl": ["Een tuin", "Een balkon", "Een badkamer"]
+    }
+  }
+}

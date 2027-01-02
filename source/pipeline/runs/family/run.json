@@ -1,0 +1,764 @@
+{
+ "list": "family",
+ "plan": {
+  "kind": "full",
+  "level": "A1",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "family",
+  "channel": "speech",
+  "title": {
+   "en": "My family",
+   "nl": "Mijn familie"
+  },
+  "can": {
+   "en": "I can say who is in my family and who has children.",
+   "nl": "Ik kan zeggen wie er in mijn familie zijn en wie kinderen heeft."
+  },
+  "words": [
+   {
+    "concept": "the",
+    "pos": "article",
+    "en": "the",
+    "nl": "de"
+   },
+   {
+    "concept": "the-neuter",
+    "pos": "article",
+    "en": "the, it",
+    "nl": "het"
+   },
+   {
+    "concept": "a",
+    "pos": "article",
+    "en": "a, one",
+    "nl": "een"
+   },
+   {
+    "concept": "no-not-any",
+    "pos": "determiner",
+    "en": "no, not a",
+    "nl": "geen"
+   },
+   {
+    "concept": "family",
+    "pos": "noun",
+    "en": "the family",
+    "nl": "de familie"
+   },
+   {
+    "concept": "father",
+    "pos": "noun",
+    "en": "the father",
+    "nl": "de vader"
+   },
+   {
+    "concept": "mother",
+    "pos": "noun",
+    "en": "the mother",
+    "nl": "de moeder"
+   },
+   {
+    "concept": "brother",
+    "pos": "noun",
+    "en": "the brother",
+    "nl": "de broer"
+   },
+   {
+    "concept": "sister",
+    "pos": "noun",
+    "en": "the sister",
+    "nl": "de zus"
+   },
+   {
+    "concept": "son",
+    "pos": "noun",
+    "en": "the son",
+    "nl": "de zoon"
+   },
+   {
+    "concept": "daughter",
+    "pos": "noun",
+    "en": "the daughter",
+    "nl": "de dochter"
+   },
+   {
+    "concept": "child",
+    "pos": "noun",
+    "en": "the child",
+    "nl": "het kind"
+   },
+   {
+    "concept": "grandma",
+    "pos": "noun",
+    "en": "the grandma",
+    "nl": "de oma"
+   },
+   {
+    "concept": "have",
+    "pos": "verb",
+    "en": "to have",
+    "nl": "hebben"
+   },
+   {
+    "concept": "he",
+    "pos": "pronoun",
+    "en": "he",
+    "nl": "hij"
+   },
+   {
+    "concept": "she",
+    "pos": "pronoun",
+    "en": "she",
+    "nl": "zij"
+   },
+   {
+    "concept": "this",
+    "pos": "pronoun",
+    "en": "this",
+    "nl": "dit"
+   },
+   {
+    "concept": "two",
+    "pos": "numeral",
+    "en": "two",
+    "nl": "twee"
+   },
+   {
+    "concept": "three",
+    "pos": "numeral",
+    "en": "three",
+    "nl": "drie"
+   },
+   {
+    "concept": "of",
+    "pos": "preposition",
+    "en": "of",
+    "nl": "van"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 3,
+  "judge": 2,
+  "corrector": 2
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 89040,
+   "seconds": 76,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28672,
+   "seconds": 20,
+   "prompt": 2,
+   "with": [
+    "hello",
+    "cafe"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28416,
+   "seconds": 20,
+   "prompt": 2,
+   "with": [
+    "hello",
+    "cafe"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 81622,
+   "seconds": 34,
+   "prompt": 2
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 41856,
+   "seconds": 10,
+   "prompt": 2,
+   "with": [
+    "cafe"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 41655,
+   "seconds": 10,
+   "prompt": 2,
+   "with": [
+    "cafe"
+   ]
+  }
+ ],
+ "items": {
+  "w:the": {
+   "tries": [
+    {
+     "hash": "8dba76fb593eb0cc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:the-neuter": {
+   "tries": [
+    {
+     "hash": "40a00a36db2b4f72",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:a": {
+   "tries": [
+    {
+     "hash": "43de94e94ca21c77",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:no-not-any": {
+   "tries": [
+    {
+     "hash": "16ba29562a658c35",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:family": {
+   "tries": [
+    {
+     "hash": "7276c7a8e3abc792",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:father": {
+   "tries": [
+    {
+     "hash": "a6628279d9332be9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:mother": {
+   "tries": [
+    {
+     "hash": "05aef7d1177bdcc6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:brother": {
+   "tries": [
+    {
+     "hash": "f791095c98bcb7eb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sister": {
+   "tries": [
+    {
+     "hash": "3ca8b22047fca366",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:son": {
+   "tries": [
+    {
+     "hash": "30f8f23b66c3c613",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:daughter": {
+   "tries": [
+    {
+     "hash": "6724591cb9e6ed1f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:child": {
+   "tries": [
+    {
+     "hash": "c06f8cace14f5c8e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:grandma": {
+   "tries": [
+    {
+     "hash": "41b0e1bf107e86fb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:have": {
+   "tries": [
+    {
+     "hash": "34aa3df1833b5065",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:he": {
+   "tries": [
+    {
+     "hash": "009d3013329f8e37",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:she": {
+   "tries": [
+    {
+     "hash": "94745f3a292738ba",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“zij” also means “they”, which many natives would give; the English is only “she”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "c0edd92549e9a225",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:this": {
+   "tries": [
+    {
+     "hash": "d87f4d3d3c180392",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:two": {
+   "tries": [
+    {
+     "hash": "7a65408629e0e265",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:three": {
+   "tries": [
+    {
+     "hash": "87a9c1877c7232e6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:of": {
+   "tries": [
+    {
+     "hash": "5039462931f53edf",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "eb2b7c618af86f77",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "English accepts both “mother” and “mum”, but Dutch accepts only “moeder”; “Dit is mijn mama.” is missing."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "39d99c0142c71746",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "79dadccba135e744",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "9e3cdde0f1c81a49",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "5c84dd964d24ba25",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "e7bf13308657aaf7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "752cf68aab057d8c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "English accepts both “father” and “dad”, but Dutch accepts only “vader”; “bij mijn papa” is missing."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "d7dea767407b9402",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "b132a88e5e002724",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "370e8f5434db066b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "e1a85033378ff231",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "1a5f56a83930ef78",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“but he doesn't have any sons” (also “but he hasn't got any sons”) is missing, although the tip says “geen” means “not any”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The English lacks the common “but he doesn't have any sons” (“hasn't got any sons”), which the tip's own “not any” invites."
+      }
+     }
+    },
+    {
+     "hash": "ce51f50545d7252a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "52a3109605df87b1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

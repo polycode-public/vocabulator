@@ -1,0 +1,886 @@
+{
+ "list": "city",
+ "plan": {
+  "kind": "full",
+  "level": "A1",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "city",
+  "channel": "speech",
+  "title": {
+   "en": "The way to the centre",
+   "nl": "De weg naar het centrum"
+  },
+  "can": {
+   "en": "I can ask the way in a town and say which way to go.",
+   "nl": "Ik kan in een stad de weg vragen en de weg wijzen."
+  },
+  "words": [
+   {
+    "concept": "city",
+    "pos": "noun",
+    "en": "the city",
+    "nl": "de stad"
+   },
+   {
+    "concept": "centre",
+    "pos": "noun",
+    "en": "the centre",
+    "nl": "het centrum"
+   },
+   {
+    "concept": "village",
+    "pos": "noun",
+    "en": "the village",
+    "nl": "het dorp"
+   },
+   {
+    "concept": "street",
+    "pos": "noun",
+    "en": "the street",
+    "nl": "de straat"
+   },
+   {
+    "concept": "road",
+    "pos": "noun",
+    "en": "the road, the way",
+    "nl": "de weg"
+   },
+   {
+    "concept": "map",
+    "pos": "noun",
+    "en": "the map, the card",
+    "nl": "de kaart"
+   },
+   {
+    "concept": "park",
+    "pos": "noun",
+    "en": "the park",
+    "nl": "het park"
+   },
+   {
+    "concept": "kilometre",
+    "pos": "noun",
+    "en": "the kilometre",
+    "nl": "de kilometer"
+   },
+   {
+    "concept": "walk",
+    "pos": "verb",
+    "en": "to walk",
+    "nl": "lopen"
+   },
+   {
+    "concept": "know-something",
+    "pos": "verb",
+    "en": "to know (something)",
+    "nl": "weten"
+   },
+   {
+    "concept": "stop",
+    "pos": "verb",
+    "en": "to stop",
+    "nl": "stoppen"
+   },
+   {
+    "concept": "left",
+    "pos": "adverb",
+    "en": "left",
+    "nl": "links"
+   },
+   {
+    "concept": "right",
+    "pos": "adverb",
+    "en": "right",
+    "nl": "rechts"
+   },
+   {
+    "concept": "near",
+    "pos": "preposition",
+    "en": "close to",
+    "nl": "dicht bij"
+   },
+   {
+    "concept": "far",
+    "pos": "adverb",
+    "en": "far",
+    "nl": "ver"
+   },
+   {
+    "concept": "via",
+    "pos": "preposition",
+    "en": "via",
+    "nl": "via"
+   },
+   {
+    "concept": "through",
+    "pos": "preposition",
+    "en": "through",
+    "nl": "door"
+   },
+   {
+    "concept": "along",
+    "pos": "preposition",
+    "en": "along",
+    "nl": "langs"
+   },
+   {
+    "concept": "over",
+    "pos": "preposition",
+    "en": "over, across",
+    "nl": "over"
+   },
+   {
+    "concept": "first",
+    "pos": "adverb",
+    "en": "first",
+    "nl": "eerst"
+   },
+   {
+    "concept": "then",
+    "pos": "adverb",
+    "en": "then",
+    "nl": "dan"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 4,
+  "judge": 3,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "opus",
+  "judge": "sonnet"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "opus",
+   "tokens": 88585,
+   "seconds": 79,
+   "prompt": 4
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 30775,
+   "seconds": 22,
+   "prompt": 2,
+   "with": [
+    "feelings",
+    "transport"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29411,
+   "seconds": 17,
+   "prompt": 2,
+   "with": [
+    "feelings",
+    "transport"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 24746,
+   "seconds": 8,
+   "prompt": 2,
+   "with": [
+    "shopping",
+    "clothes"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 24740,
+   "seconds": 7,
+   "prompt": 2,
+   "with": [
+    "shopping",
+    "clothes"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 7471,
+   "seconds": 3,
+   "prompt": 2,
+   "with": [
+    "road",
+    "school"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 7536,
+   "seconds": 3,
+   "prompt": 2,
+   "with": [
+    "road",
+    "school"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 18122,
+   "seconds": 4,
+   "prompt": 2,
+   "with": [
+    "road",
+    "breakfast"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 18174,
+   "seconds": 4,
+   "prompt": 2,
+   "with": [
+    "road",
+    "breakfast"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 7034,
+   "seconds": 2,
+   "prompt": 3,
+   "with": [
+    "airport",
+    "feelings",
+    "health",
+    "house",
+    "kingsday",
+    "office",
+    "online",
+    "party",
+    "people",
+    "sport"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 7084,
+   "seconds": 2,
+   "prompt": 3,
+   "with": [
+    "airport",
+    "feelings",
+    "health",
+    "house",
+    "kingsday",
+    "office",
+    "online",
+    "party",
+    "people",
+    "sport"
+   ]
+  }
+ ],
+ "items": {
+  "w:city": {
+   "tries": [
+    {
+     "hash": "a5be0370b9a955f0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:centre": {
+   "tries": [
+    {
+     "hash": "f98401a388bd7aaa",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:village": {
+   "tries": [
+    {
+     "hash": "53add51c1ff7afc1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:street": {
+   "tries": [
+    {
+     "hash": "7e0a613e6b1664f6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:road": {
+   "tries": [
+    {
+     "hash": "511c4ae7236b5fff",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:map": {
+   "tries": [
+    {
+     "hash": "0f30f1b88a75ba61",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:park": {
+   "tries": [
+    {
+     "hash": "c604a5fb96300fca",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:kilometre": {
+   "tries": [
+    {
+     "hash": "91f5b4cd6c4c35db",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:walk": {
+   "tries": [
+    {
+     "hash": "31dd5730b17e4c93",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:know-something": {
+   "tries": [
+    {
+     "hash": "01b128fbe599b9b8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:stop": {
+   "tries": [
+    {
+     "hash": "9fab6c665913d2fe",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:left": {
+   "tries": [
+    {
+     "hash": "4ffb966de44e50ca",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:right": {
+   "tries": [
+    {
+     "hash": "932ac2b8fbcd4943",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:near": {
+   "tries": [
+    {
+     "hash": "57dd118626e03c72",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:far": {
+   "tries": [
+    {
+     "hash": "f1c2f6fa5b9cfd3e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:via": {
+   "tries": [
+    {
+     "hash": "963aafeaade52432",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:through": {
+   "tries": [
+    {
+     "hash": "bb248c8677a77be4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:along": {
+   "tries": [
+    {
+     "hash": "2231e855371e1d96",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:over": {
+   "tries": [
+    {
+     "hash": "76ee49394bf18056",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“about” is missing: it is a very common first meaning of the preposition “over”, so the English must accept “over, across, about”."
+      }
+     }
+    },
+    {
+     "hash": "8a1d7db57b207a10",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:first": {
+   "tries": [
+    {
+     "hash": "622cc916dab13cef",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:then": {
+   "tries": [
+    {
+     "hash": "dab5f755d0147d6c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "18e59367e4129185",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "3fdaa292b0bd9c91",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "cbd047bf3247f525",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "857b55c345fd7742",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "c387d1a0f6341471",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "cbc4f318f79d052d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "2907fc086be01bb2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "d5c8c77e51c399be",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "8dedcc099d0f608d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "83dc74666ab5773d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The very common “Ga de brug over en dan links(af)” is missing, although “Steek de brug over” and “Ga over de brug” are accepted."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“Ga over de brug en sla dan linksaf” is missing (“sla dan linksaf” is accepted only after “Loop over de brug” or “Steek de brug over”), although many natives would say it first."
+      }
+     }
+    },
+    {
+     "hash": "6f1de787e3e43cab",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The English accepts only “go/walk over/across the bridge” and misses “Cross the bridge and then turn left”, which many natives would say first and which matches the accepted Dutch “Steek de brug over”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The English lacks “Cross the bridge and then turn left”, although the Dutch accepts “Steek de brug over”. The Dutch also lacks the common “Loop de brug over en sla dan linksaf”."
+      }
+     }
+    },
+    {
+     "hash": "0d5b24450e32f079",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The very common “Eerst links, dan de brug over” is rejected because “Eerst … de brug over” requires “en”; it must be “{en} dan” (and allow “daarna”)."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“Eerst links, dan de brug over.” is missing: the “de brug over” pattern requires “en”, although “en” is optional with “over de brug”. It must be “{en}” there too, with “[dan|daarna]”."
+      }
+     }
+    },
+    {
+     "hash": "bb469d58f06d3fca",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "f532af5bb8b15636",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "307f38b1853a50c3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "s9",
+   "life": 1,
+   "text": "A sentence pair. Level A1, channel speech.\nDutch:\n  - [Ga|Loop] over de brug en [dan|daarna] [links|linksaf|naar links].\n  - [Je|U] [gaat|loopt] over de brug en dan [links|linksaf|naar links].\n  - Loop over de brug en ga [dan|daarna] [links|linksaf|naar links].\n  - [Loop over de brug|Ga over de brug|Ga de brug over|Steek de brug over] en sla dan linksaf.\n  - [Ga|Loop] de brug over en [dan|daarna] [links|linksaf|naar links].\nEnglish:\n  - {You} [go|walk] [over|across] the bridge and then [left|go left|turn left].",
+   "reasons": [
+    "The English accepts only “go/walk over/across the bridge” and misses “Cross the bridge and then turn left”, which many natives would say first and which matches the accepted Dutch “Steek de brug over”.",
+    "The English lacks “Cross the bridge and then turn left”, although the Dutch accepts “Steek de brug over”. The Dutch also lacks the common “Loop de brug over en sla dan linksaf”."
+   ]
+  }
+ ]
+}

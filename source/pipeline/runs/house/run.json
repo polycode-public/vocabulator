@@ -1,0 +1,790 @@
+{
+ "list": "house",
+ "plan": {
+  "kind": "full",
+  "level": "A1",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "housing",
+  "channel": "speech",
+  "title": {
+   "en": "My house",
+   "nl": "Mijn huis"
+  },
+  "can": {
+   "en": "I can say where I live and which rooms my house has.",
+   "nl": "Ik kan zeggen waar ik woon en welke kamers mijn huis heeft."
+  },
+  "words": [
+   {
+    "concept": "house",
+    "pos": "noun",
+    "en": "the house",
+    "nl": "het huis"
+   },
+   {
+    "concept": "flat",
+    "pos": "noun",
+    "en": "the flat",
+    "nl": "het appartement"
+   },
+   {
+    "concept": "room",
+    "pos": "noun",
+    "en": "the room",
+    "nl": "de kamer"
+   },
+   {
+    "concept": "living-room",
+    "pos": "noun",
+    "en": "the living room",
+    "nl": "de woonkamer"
+   },
+   {
+    "concept": "bedroom",
+    "pos": "noun",
+    "en": "the bedroom",
+    "nl": "de slaapkamer"
+   },
+   {
+    "concept": "bathroom",
+    "pos": "noun",
+    "en": "the bathroom",
+    "nl": "de badkamer"
+   },
+   {
+    "concept": "kitchen",
+    "pos": "noun",
+    "en": "the kitchen",
+    "nl": "de keuken"
+   },
+   {
+    "concept": "garden",
+    "pos": "noun",
+    "en": "the garden",
+    "nl": "de tuin"
+   },
+   {
+    "concept": "balcony",
+    "pos": "noun",
+    "en": "the balcony",
+    "nl": "het balkon"
+   },
+   {
+    "concept": "live-somewhere",
+    "pos": "verb",
+    "en": "to live (in a place)",
+    "nl": "wonen"
+   },
+   {
+    "concept": "small",
+    "pos": "adjective",
+    "en": "small",
+    "nl": "klein"
+   },
+   {
+    "concept": "big",
+    "pos": "adjective",
+    "en": "big",
+    "nl": "groot"
+   },
+   {
+    "concept": "beautiful",
+    "pos": "adjective",
+    "en": "beautiful",
+    "nl": "mooi"
+   },
+   {
+    "concept": "here",
+    "pos": "adverb",
+    "en": "here",
+    "nl": "hier"
+   },
+   {
+    "concept": "there",
+    "pos": "adverb",
+    "en": "there",
+    "nl": "daar"
+   },
+   {
+    "concept": "there-is",
+    "pos": "adverb",
+    "en": "there (as in “there is”)",
+    "nl": "er"
+   },
+   {
+    "concept": "where",
+    "pos": "adverb",
+    "en": "where",
+    "nl": "waar"
+   },
+   {
+    "concept": "in",
+    "pos": "preposition",
+    "en": "in",
+    "nl": "in"
+   },
+   {
+    "concept": "upstairs",
+    "pos": "adverb",
+    "en": "upstairs",
+    "nl": "boven"
+   },
+   {
+    "concept": "we",
+    "pos": "pronoun",
+    "en": "we (without stress)",
+    "nl": "we"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 4,
+  "judge": 3,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "opus",
+  "judge": "sonnet",
+  "corrector": "opus"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "opus",
+   "tokens": 86366,
+   "seconds": 64,
+   "prompt": 4
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29175,
+   "seconds": 24,
+   "prompt": 2,
+   "with": [
+    "breakfast",
+    "room"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28777,
+   "seconds": 22,
+   "prompt": 2,
+   "with": [
+    "breakfast",
+    "room"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "opus",
+   "tokens": 82063,
+   "seconds": 24,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 9449,
+   "seconds": 4,
+   "prompt": 2,
+   "with": [
+    "breakfast",
+    "room"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 9388,
+   "seconds": 3,
+   "prompt": 2,
+   "with": [
+    "breakfast",
+    "room"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 7034,
+   "seconds": 2,
+   "prompt": 3,
+   "with": [
+    "airport",
+    "city",
+    "feelings",
+    "health",
+    "kingsday",
+    "office",
+    "online",
+    "party",
+    "people",
+    "sport"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 7084,
+   "seconds": 2,
+   "prompt": 3,
+   "with": [
+    "airport",
+    "city",
+    "feelings",
+    "health",
+    "kingsday",
+    "office",
+    "online",
+    "party",
+    "people",
+    "sport"
+   ]
+  }
+ ],
+ "items": {
+  "w:house": {
+   "tries": [
+    {
+     "hash": "ac898d7c57a235a7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:flat": {
+   "tries": [
+    {
+     "hash": "44b69376a731287b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "For “the flat” many natives first say “de flat”, which is missing beside “het appartement”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“the apartment” is missing beside “the flat”; many would give it first for “het appartement”."
+      }
+     }
+    },
+    {
+     "hash": "c806671127edb343",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:room": {
+   "tries": [
+    {
+     "hash": "1271308e55969cec",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:living-room": {
+   "tries": [
+    {
+     "hash": "6ad0214ac8a872cc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“the lounge” and “the sitting room” are missing beside “the living room”; both are common British English."
+      }
+     }
+    },
+    {
+     "hash": "56534b9155d4c726",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:bedroom": {
+   "tries": [
+    {
+     "hash": "37222caa4d68e382",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:bathroom": {
+   "tries": [
+    {
+     "hash": "7d6fb3568377c428",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:kitchen": {
+   "tries": [
+    {
+     "hash": "73a35b45d2361d56",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:garden": {
+   "tries": [
+    {
+     "hash": "45315fcf7e0fb5ee",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:balcony": {
+   "tries": [
+    {
+     "hash": "a2558686e7b082d2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:live-somewhere": {
+   "tries": [
+    {
+     "hash": "95af77a7c3af56b3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:small": {
+   "tries": [
+    {
+     "hash": "48f81be3bd94ee36",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:big": {
+   "tries": [
+    {
+     "hash": "38cae85954544f17",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:beautiful": {
+   "tries": [
+    {
+     "hash": "79e8433f9480e205",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:here": {
+   "tries": [
+    {
+     "hash": "36614ad00f49f1ad",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:there": {
+   "tries": [
+    {
+     "hash": "59c68a7b1acffb0f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:there-is": {
+   "tries": [
+    {
+     "hash": "fa31d18346c7e23e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:where": {
+   "tries": [
+    {
+     "hash": "0063c957c1096215",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:in": {
+   "tries": [
+    {
+     "hash": "c9e84ce57c7f00ff",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:upstairs": {
+   "tries": [
+    {
+     "hash": "f50663708923d636",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:we": {
+   "tries": [
+    {
+     "hash": "ef52c963cca6de43",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "4e9874c4cb5d9cd3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "5e005261350c6b2d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "a71e20236007849d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "6e9c3a950c3a1f4f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "c6bb3383a1ba23af",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "60e5a04173eee345",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "79e2370074ccacce",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "798bfbc2e0fcc191",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "d3512a1e27d6e0ca",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "16b07a5894e49d38",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "e387a52cfa4a2ef5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "1a7cdb0939c5b793",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

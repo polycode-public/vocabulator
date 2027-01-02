@@ -1,0 +1,11 @@
+{
+ "why": "Irregular forms of the common verbs and adjectives, and the dictionary word of each. The rules of spelling cannot find them, and Wiktionary has each on a page of its own. Written by hand.",
+ "forms": {
+  "zijn": "ben bent is was waren geweest", "hebben": "heb hebt heeft had hadden gehad", "gaan": "ga gaat ging gingen gegaan", "staan": "sta staat stond stonden gestaan", "doen": "doe doet deed deden gedaan", "zien": "zie ziet zag zagen gezien",
+  "komen": "kom komt kwam kwamen gekomen", "kunnen": "kan kun kunt kon konden gekund", "willen": "wil wilt wilde wou wilden gewild", "zullen": "zal zult zou zouden", "mogen": "mag mocht mochten", "moeten": "moet moest moesten", "weten": "weet wist wisten geweten",
+  "eten": "eet at aten gegeten", "drinken": "drinkt dronk dronken gedronken", "nemen": "neemt nam namen genomen", "geven": "geef geeft gaf gaven gegeven", "krijgen": "kreeg kregen gekregen", "vinden": "vind vindt vond vonden gevonden", "blijven": "bleef bleven gebleven",
+  "schrijven": "schreef schreven geschreven", "lezen": "las lazen gelezen", "spreken": "sprak spraken gesproken", "kijken": "keek keken gekeken", "lopen": "liep liepen gelopen", "rijden": "reed reden gereden", "slapen": "sliep sliepen geslapen", "liggen": "lag lagen gelegen", "zitten": "zat zaten gezeten",
+  "kopen": "kocht kochten gekocht", "brengen": "bracht brachten gebracht", "denken": "dacht dachten gedacht", "zoeken": "zocht zochten gezocht", "beginnen": "begon begonnen", "vertrekken": "vertrok vertrokken", "helpen": "hielp hielpen geholpen", "houden": "hou hield hielden gehouden", "zeggen": "zei zeiden gezegd", "vragen": "vroeg vroegen gevraagd",
+  "worden": "werd werden geworden", "dragen": "droeg droegen gedragen", "zwemmen": "zwom zwommen gezwommen", "vallen": "viel vielen gevallen", "lachen": "gelachen", "trekken": "trok trokken getrokken", "begrijpen": "begreep begrepen", "schijnen": "scheen schenen geschenen", "sluiten": "sloot sloten gesloten", "regenen": "regent", "goed": "beter beste best", "veel": "meer meeste", "welk": "welke", "ons": "onze", "graag": "liever liefst"
+ }
+}

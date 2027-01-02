@@ -1,0 +1,99 @@
+{
+  "id": "family",
+  "kind": "full",
+  "level": "A1",
+  "topic": "family",
+  "channel": "speech",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": { "en": "My family", "nl": "Mijn familie" },
+  "can": { "en": "I can say who is in my family and who has children.", "nl": "Ik kan zeggen wie er in mijn familie zijn en wie kinderen heeft." },
+  "words": [
+    { "concept": "the", "pos": "article", "en": "the", "nl": "de" },
+    { "concept": "the-neuter", "pos": "article", "en": "the, it", "nl": "het" },
+    { "concept": "a", "pos": "article", "en": "a, one", "nl": "een" },
+    { "concept": "no-not-any", "pos": "determiner", "en": "no, not a", "nl": "geen" },
+    { "concept": "family", "pos": "noun", "en": "the family", "nl": "de familie" },
+    { "concept": "father", "pos": "noun", "en": "the father", "nl": "de vader" },
+    { "concept": "mother", "pos": "noun", "en": "the mother", "nl": "de moeder" },
+    { "concept": "brother", "pos": "noun", "en": "the brother", "nl": "de broer" },
+    { "concept": "sister", "pos": "noun", "en": "the sister", "nl": "de zus" },
+    { "concept": "son", "pos": "noun", "en": "the son", "nl": "de zoon" },
+    { "concept": "daughter", "pos": "noun", "en": "the daughter", "nl": "de dochter" },
+    { "concept": "child", "pos": "noun", "en": "the child", "nl": "het kind" },
+    { "concept": "grandma", "pos": "noun", "en": "the grandma", "nl": "de oma" },
+    { "concept": "have", "pos": "verb", "en": "to have", "nl": "hebben" },
+    { "concept": "he", "pos": "pronoun", "en": "he", "nl": "hij" },
+    { "concept": "she", "pos": "pronoun", "en": "she, they", "nl": "zij" },
+    { "concept": "this", "pos": "pronoun", "en": "this", "nl": "dit" },
+    { "concept": "two", "pos": "numeral", "en": "two", "nl": "twee" },
+    { "concept": "three", "pos": "numeral", "en": "three", "nl": "drie" },
+    { "concept": "of", "pos": "preposition", "en": "of", "nl": "van" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["This is my [mother|mum]."],
+      "nl": ["Dit is mijn [moeder|mama|mam|ma]."]
+    },
+    {
+      "id": "s2",
+      "en": ["I have {got} two brothers."],
+      "nl": ["Ik heb twee broers."]
+    },
+    {
+      "id": "s3",
+      "en": ["She is my sister."],
+      "nl": ["[Zij|Ze] is mijn zus."]
+    },
+    {
+      "id": "s4",
+      "en": ["He has {got} no [children|kids].", "He [does not have|has not got] any [children|kids]."],
+      "nl": ["Hij heeft geen kinderen."]
+    },
+    {
+      "id": "s5",
+      "en": ["[Do you have|Have you got] a [big|large] family?"],
+      "nl": ["[Heb je|Heb jij|Hebt u|Heeft u|Hebben jullie] [een grote familie|een groot gezin]?"],
+      "tips": { "en-nl": "“Familie” is all your relatives. For only parents and their children, Dutch has another word: “het gezin”." }
+    },
+    {
+      "id": "s6",
+      "en": ["My [grandma|grandmother|gran|granny|nan] lives with my [father|dad]."],
+      "nl": ["Mijn [oma|grootmoeder] woont bij mijn [vader|papa|pap|pa] {in}."],
+      "tips": { "en-nl": "To live with somebody in their home is “wonen bij”, not “wonen met”." }
+    },
+    {
+      "id": "s7",
+      "en": ["This is my sister’s son.", "This is the son of my sister."],
+      "nl": ["Dit is de zoon van mijn zus."]
+    },
+    {
+      "id": "s8",
+      "en": ["My daughter is [three years old|three]."],
+      "nl": ["Mijn dochter is drie jaar {oud}.", "Mijn dochter is drie."],
+      "tips": { "en-nl": "After a number, “jaar” stays singular: “drie jaar”. You can leave out “oud”." }
+    },
+    {
+      "id": "s9",
+      "en": ["Whose [child|kid] is this?", "Who does this [child|kid] belong to?"],
+      "nl": ["Van wie is dit kind?", "Wiens kind is dit?"],
+      "tips": { "en-nl": "For “whose”, people say “van wie”, which is “of who”. “Wiens” is right too, but formal." }
+    },
+    {
+      "id": "s10",
+      "en": ["My brother has {got} no sons.", "My brother [does not have|has not got] {any} sons."],
+      "nl": ["Mijn broer heeft geen [zoons|zonen]."],
+      "tips": { "en-nl": "Dutch uses “geen” before a noun, for both “no” and “not any”." }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Look, this is a photo of my family. My mother has three children: Ana, Marc and me. This is my sister Ana. The child next to her is her son. He is called Paul and he is three years old. My brother Marc has no children, but he does have a dog.",
+      "nl": "Kijk, dit is een foto van mijn familie. Mijn moeder heeft drie kinderen: Ana, Marc en ik. Dit is mijn zus Ana. Het kind naast haar is haar zoon. Hij heet Paul en hij is drie jaar. Mijn broer Marc heeft geen kinderen, maar wel een hond."
+    },
+    "question": { "en": "Who has no children?", "nl": "Wie heeft geen kinderen?" },
+    "options": { "en": ["Marc", "Ana", "The mother"], "nl": ["Marc", "Ana", "De moeder"] }
+  }
+}

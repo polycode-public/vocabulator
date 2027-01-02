@@ -1,0 +1,989 @@
+{
+ "list": "breakfast",
+ "plan": {
+  "kind": "full",
+  "level": "A1",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "food",
+  "channel": "speech",
+  "title": {
+   "en": "Breakfast",
+   "nl": "Het ontbijt"
+  },
+  "can": {
+   "en": "I can say what I eat in the morning, and how often.",
+   "nl": "Ik kan zeggen wat ik ’s morgens eet, en hoe vaak."
+  },
+  "words": [
+   {
+    "concept": "slice-of-bread",
+    "pos": "noun",
+    "en": "the slice of bread",
+    "nl": "de boterham"
+   },
+   {
+    "concept": "egg",
+    "pos": "noun",
+    "en": "the egg",
+    "nl": "het ei"
+   },
+   {
+    "concept": "porridge",
+    "pos": "noun",
+    "en": "the porridge",
+    "nl": "de pap"
+   },
+   {
+    "concept": "fruit",
+    "pos": "noun",
+    "en": "the fruit",
+    "nl": "het fruit"
+   },
+   {
+    "concept": "apple",
+    "pos": "noun",
+    "en": "the apple",
+    "nl": "de appel"
+   },
+   {
+    "concept": "orange",
+    "pos": "noun",
+    "en": "the orange",
+    "nl": "de sinaasappel"
+   },
+   {
+    "concept": "biscuit",
+    "pos": "noun",
+    "en": "the biscuit",
+    "nl": "de koek"
+   },
+   {
+    "concept": "cup",
+    "pos": "noun",
+    "en": "the cup",
+    "nl": "de kop"
+   },
+   {
+    "concept": "eat",
+    "pos": "verb",
+    "en": "to eat",
+    "nl": "eten"
+   },
+   {
+    "concept": "take",
+    "pos": "verb",
+    "en": "to take",
+    "nl": "nemen"
+   },
+   {
+    "concept": "give",
+    "pos": "verb",
+    "en": "to give",
+    "nl": "geven"
+   },
+   {
+    "concept": "make",
+    "pos": "verb",
+    "en": "to make",
+    "nl": "maken"
+   },
+   {
+    "concept": "healthy",
+    "pos": "adjective",
+    "en": "healthy",
+    "nl": "gezond"
+   },
+   {
+    "concept": "each",
+    "pos": "determiner",
+    "en": "each",
+    "nl": "elk"
+   },
+   {
+    "concept": "much",
+    "pos": "determiner",
+    "en": "much, many",
+    "nl": "veel"
+   },
+   {
+    "concept": "something",
+    "pos": "pronoun",
+    "en": "something",
+    "nl": "iets"
+   },
+   {
+    "concept": "sometimes",
+    "pos": "adverb",
+    "en": "sometimes",
+    "nl": "soms"
+   },
+   {
+    "concept": "often",
+    "pos": "adverb",
+    "en": "often",
+    "nl": "vaak"
+   },
+   {
+    "concept": "never",
+    "pos": "adverb",
+    "en": "never",
+    "nl": "nooit"
+   },
+   {
+    "concept": "rather",
+    "pos": "adverb",
+    "en": "rather",
+    "nl": "liever"
+   },
+   {
+    "concept": "lean",
+    "pos": "adjective",
+    "en": "lean, thin",
+    "nl": "mager"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 4,
+  "judge": 2,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "opus",
+  "judge": "sonnet",
+  "corrector": "opus"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "opus",
+   "tokens": 90779,
+   "seconds": 101,
+   "prompt": 4
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 30116,
+   "seconds": 25,
+   "prompt": 2,
+   "with": [
+    "house",
+    "room"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29705,
+   "seconds": 22,
+   "prompt": 2,
+   "with": [
+    "house",
+    "room"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "opus",
+   "tokens": 89398,
+   "seconds": 56,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 47244,
+   "seconds": 18,
+   "prompt": 2,
+   "with": [
+    "room",
+    "house"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 46939,
+   "seconds": 16,
+   "prompt": 2,
+   "with": [
+    "room",
+    "house"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 35243,
+   "seconds": 3,
+   "prompt": 2,
+   "with": [
+    "feelings"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 35460,
+   "seconds": 5,
+   "prompt": 2,
+   "with": [
+    "feelings"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 23885,
+   "seconds": 5,
+   "prompt": 2,
+   "with": [
+    "clothes",
+    "shopping"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 23900,
+   "seconds": 4,
+   "prompt": 2,
+   "with": [
+    "clothes",
+    "shopping"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 18122,
+   "seconds": 4,
+   "prompt": 2,
+   "with": [
+    "road",
+    "city"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 18174,
+   "seconds": 4,
+   "prompt": 2,
+   "with": [
+    "road",
+    "city"
+   ]
+  }
+ ],
+ "items": {
+  "w:slice-of-bread": {
+   "tries": [
+    {
+     "hash": "ba50b03b0dadccfe",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "For “the slice of bread” many natives first say “het sneetje brood”, which is missing beside “de boterham”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“the sandwich” is missing; it is a common first translation of “de boterham”."
+      }
+     }
+    },
+    {
+     "hash": "3b9ec3d245ad311e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:egg": {
+   "tries": [
+    {
+     "hash": "164aaa376035f0ed",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:porridge": {
+   "tries": [
+    {
+     "hash": "3a08b30f14d99404",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:fruit": {
+   "tries": [
+    {
+     "hash": "4499ae45aa1af7f9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:apple": {
+   "tries": [
+    {
+     "hash": "c00d409db961575a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:orange": {
+   "tries": [
+    {
+     "hash": "402d36fc01cb2e35",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:biscuit": {
+   "tries": [
+    {
+     "hash": "48323bfcd8d928a3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yynyy",
+       "reason": "“The biscuit” is “het koekje”; “de koek” on its own is a cake or a large cake-like biscuit."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "46f5d79fe2927465",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:cup": {
+   "tries": [
+    {
+     "hash": "95acebf4105f00bf",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "For “the cup” many natives first say “het kopje”, which is missing beside “de kop”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "6f19856ef8c2ba68",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:eat": {
+   "tries": [
+    {
+     "hash": "b36f146284561ec8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:take": {
+   "tries": [
+    {
+     "hash": "d50fd0dfbc3ba110",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:give": {
+   "tries": [
+    {
+     "hash": "20a4b289a94be98e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:make": {
+   "tries": [
+    {
+     "hash": "23d25e412b485793",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:healthy": {
+   "tries": [
+    {
+     "hash": "c8b6174b58bb3799",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:each": {
+   "tries": [
+    {
+     "hash": "7c07893b5122c2f7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:much": {
+   "tries": [
+    {
+     "hash": "6639ab7fb5d36a0e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:something": {
+   "tries": [
+    {
+     "hash": "a7f01f52b9eb4dec",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sometimes": {
+   "tries": [
+    {
+     "hash": "ef3291194d30ee76",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:often": {
+   "tries": [
+    {
+     "hash": "8bbc8724ba94c961",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:never": {
+   "tries": [
+    {
+     "hash": "32099fc81ec5d736",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:rather": {
+   "tries": [
+    {
+     "hash": "2d09b2f1c4665005",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:lean": {
+   "tries": [
+    {
+     "hash": "b115f5c8e26a2f97",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "For “thin” most natives first say “dun”, which is missing beside “mager”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "53c08b34ca632c46",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“thin”, the first English word many natives would give for “mager”, is missing; the meaning must be “thin, skinny, lean”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“thin” is missing beside “lean, skinny”; it is the answer many natives would give first for “mager”."
+      }
+     }
+    },
+    {
+     "hash": "0dc37a2bc908e194",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "For “thin”, “dun” is the answer many natives would give first, and only “mager” is accepted; “dun” must be accepted too."
+      }
+     }
+    },
+    {
+     "hash": "220dab511cf9067b",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“low-fat” is missing: for food it is the usual English for “mager” (magere yoghurt, magere kwark), while “thin” and “skinny” do not describe food in this sense and “lean” is used mainly of meat."
+      }
+     }
+    },
+    {
+     "hash": "818e693407fff66f",
+     "life": 3,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "a4042dbd897af7bb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“[Wil je|Wilt u|Willen jullie] graag” and “Zou [je|u]” leave out “Wil jij” and “Zou jij”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "5db8c37fc625c93e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "4114df3ce6874f85",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "969f51abbf2d7104",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yynyy",
+       "reason": "The tip “Dutch has one word for a slice of bread: boterham” is false: “sneetje brood” and “snee brood”, both accepted here, mean that too."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "7e02aab9767a88a1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "324d809ac1580e85",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“Zou [je|u] … willen” leaves out “jij”: “Zou jij een appel of een sinaasappel willen?” must be accepted."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "df6c22ee86574e0d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "402a9e9ca06cdbf7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "13a5085ddc6dabd5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "f57c435b5ecfb821",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“Zou [je|u] … kunnen geven” leaves out “jij”: “Zou jij me een kopje thee kunnen geven?” must be accepted."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The English accepts “Will/Would you give me…”, but the natural Dutch “Wil je / Wil jij / Wilt u me een kopje thee geven?” is missing (as is “Kunnen jullie”)."
+      }
+     }
+    },
+    {
+     "hash": "f90bdbaf5ac28b84",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "e9964c652af005fa",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The accepted form “My brother eats much” is not natural English in a positive statement; it must be “eats a lot” or “lots”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "d7170237cc861cac",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "df039c34c5f5eed0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“I’d prefer bread” (“I would prefer bread”), a very common rendering of “ik wil liever brood”, is missing from the English."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "12acbd369f05be7b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "af753a699cba21a5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "3e68025263599f9b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "w:lean",
+   "life": 1,
+   "text": "A word (adjective). Level A1, channel speech.\nDutch: mager\nEnglish: lean, skinny",
+   "reasons": [
+    "“thin”, the first English word many natives would give for “mager”, is missing; the meaning must be “thin, skinny, lean”.",
+    "“thin” is missing beside “lean, skinny”; it is the answer many natives would give first for “mager”."
+   ]
+  },
+  {
+   "item": "w:lean",
+   "life": 2,
+   "text": "A word (adjective). Level A1, channel speech.\nDutch: mager\nEnglish: thin, skinny, lean (of people and of food)",
+   "reasons": [
+    "“low-fat” is missing: for food it is the usual English for “mager” (magere yoghurt, magere kwark), while “thin” and “skinny” do not describe food in this sense and “lean” is used mainly of meat."
+   ]
+  }
+ ]
+}

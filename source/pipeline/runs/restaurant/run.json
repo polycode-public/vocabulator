@@ -1,0 +1,826 @@
+{
+ "list": "restaurant",
+ "plan": {
+  "kind": "full",
+  "level": "A1",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "food",
+  "channel": "speech",
+  "title": {
+   "en": "Eating out",
+   "nl": "Uit eten"
+  },
+  "can": {
+   "en": "I can talk about a meal in a restaurant and say what I think of it.",
+   "nl": "Ik kan over een maaltijd in een restaurant praten en zeggen wat ik ervan vind."
+  },
+  "words": [
+   {
+    "concept": "restaurant",
+    "pos": "noun",
+    "en": "the restaurant",
+    "nl": "het restaurant"
+   },
+   {
+    "concept": "pizza",
+    "pos": "noun",
+    "en": "the pizza",
+    "nl": "de pizza"
+   },
+   {
+    "concept": "hamburger",
+    "pos": "noun",
+    "en": "the hamburger",
+    "nl": "de hamburger"
+   },
+   {
+    "concept": "toilet",
+    "pos": "noun",
+    "en": "the toilet",
+    "nl": "het toilet"
+   },
+   {
+    "concept": "calorie",
+    "pos": "noun",
+    "en": "the calorie",
+    "nl": "de calorie"
+   },
+   {
+    "concept": "thanks",
+    "pos": "noun",
+    "en": "the thanks",
+    "nl": "de dank"
+   },
+   {
+    "concept": "occasion",
+    "pos": "noun",
+    "en": "the time (as in “the first time”)",
+    "nl": "de keer"
+   },
+   {
+    "concept": "burn",
+    "pos": "verb",
+    "en": "to burn",
+    "nl": "verbranden"
+   },
+   {
+    "concept": "let",
+    "pos": "verb",
+    "en": "to let, to leave",
+    "nl": "laten"
+   },
+   {
+    "concept": "seem",
+    "pos": "verb",
+    "en": "to seem, to look like",
+    "nl": "lijken"
+   },
+   {
+    "concept": "dirty",
+    "pos": "adjective",
+    "en": "dirty",
+    "nl": "vies"
+   },
+   {
+    "concept": "special",
+    "pos": "adjective",
+    "en": "special",
+    "nl": "speciaal"
+   },
+   {
+    "concept": "me",
+    "pos": "pronoun",
+    "en": "me (without stress)",
+    "nl": "me"
+   },
+   {
+    "concept": "him",
+    "pos": "pronoun",
+    "en": "him",
+    "nl": "hem"
+   },
+   {
+    "concept": "some",
+    "pos": "determiner",
+    "en": "some",
+    "nl": "sommige"
+   },
+   {
+    "concept": "same",
+    "pos": "determiner",
+    "en": "the same",
+    "nl": "dezelfde"
+   },
+   {
+    "concept": "inside",
+    "pos": "adverb",
+    "en": "inside",
+    "nl": "binnen"
+   },
+   {
+    "concept": "completely",
+    "pos": "adverb",
+    "en": "completely",
+    "nl": "helemaal"
+   },
+   {
+    "concept": "all-the-same",
+    "pos": "adverb",
+    "en": "all the same, still",
+    "nl": "toch"
+   },
+   {
+    "concept": "surprise",
+    "pos": "verb",
+    "en": "to surprise",
+    "nl": "verbazen"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 4,
+  "judge": 2,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 93057,
+   "seconds": 98,
+   "prompt": 4
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 31701,
+   "seconds": 28,
+   "prompt": 2,
+   "with": [
+    "holiday",
+    "sport"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 31014,
+   "seconds": 27,
+   "prompt": 2,
+   "with": [
+    "holiday",
+    "sport"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 8312,
+   "seconds": 4,
+   "prompt": 2,
+   "with": [
+    "health",
+    "party"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 8594,
+   "seconds": 6,
+   "prompt": 2,
+   "with": [
+    "health",
+    "party"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29614,
+   "seconds": 10,
+   "prompt": 2,
+   "with": [
+    "party",
+    "sport"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29827,
+   "seconds": 11,
+   "prompt": 2,
+   "with": [
+    "party",
+    "sport"
+   ]
+  }
+ ],
+ "items": {
+  "w:restaurant": {
+   "tries": [
+    {
+     "hash": "d92966db7fefe537",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:pizza": {
+   "tries": [
+    {
+     "hash": "83d4135299e1125a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:hamburger": {
+   "tries": [
+    {
+     "hash": "4aac7b550100c3a9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:toilet": {
+   "tries": [
+    {
+     "hash": "a3bf22f2eb6dd028",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:calorie": {
+   "tries": [
+    {
+     "hash": "8c7dca924891072a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:thanks": {
+   "tries": [
+    {
+     "hash": "c9a82c9bc13985f6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:occasion": {
+   "tries": [
+    {
+     "hash": "aed66c8fd8536378",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:burn": {
+   "tries": [
+    {
+     "hash": "cc95d7dd2c8bb809",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:let": {
+   "tries": [
+    {
+     "hash": "ad1337e1cae313bd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:seem": {
+   "tries": [
+    {
+     "hash": "c2d3f853cf2ce593",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:dirty": {
+   "tries": [
+    {
+     "hash": "9f44da7eabf0228b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:special": {
+   "tries": [
+    {
+     "hash": "65dded00dc4fa421",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:me": {
+   "tries": [
+    {
+     "hash": "4d6ca7f3ffce0dde",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:him": {
+   "tries": [
+    {
+     "hash": "25ed3721c877353f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:some": {
+   "tries": [
+    {
+     "hash": "f8e6d7e3fa2cec0c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:same": {
+   "tries": [
+    {
+     "hash": "5c0166e455f74a6e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:inside": {
+   "tries": [
+    {
+     "hash": "ce19cd6112de5144",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:completely": {
+   "tries": [
+    {
+     "hash": "dbeefbefc037b954",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:all-the-same": {
+   "tries": [
+    {
+     "hash": "703956931e999917",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:surprise": {
+   "tries": [
+    {
+     "hash": "7879cf3c9d2e631c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "60eac7a3cb1930fc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“Shall we sit down inside?” is missing for “gaan zitten”, although “take a seat” is accepted."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "523fdd24b0eb7e4e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "ba5a5d9170ec0992",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "dae43f8adf1c2030",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "76ff9caa5303804d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "6da0617e56fa9051",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "465d015929c7ecae",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "5b9e47e0ab62167d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "4f81cc395deeea23",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The Dutch accepts “het smaakte … lekker/goed”, but the English has no “it still tasted good/nice”; “[it was|it] still tasted …” must be added."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“but it was good anyway” is rejected (the “anyway” pattern needs “{it was}”), and so is “but it still tasted good”, although Dutch accepts “het smaakte”."
+      }
+     }
+    },
+    {
+     "hash": "0ff444b7e2a4fedb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "46cb24cbf5dc2328",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The second Dutch pattern lacks “Dank je wel/Dank u wel voor de lekkere maaltijd”, and the English lacks “nice meal”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“Dank je wel / Dank u wel voor de heerlijke maaltijd” is rejected because the “maaltijd” pattern lacks these. English also lacks “tasty food/meal” for “lekkere”."
+      }
+     }
+    },
+    {
+     "hash": "a48cbfb8791b8d63",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The accepted “Erg bedankt” is not idiomatic Dutch; it must be “Heel erg bedankt” (already listed), so remove “Erg bedankt”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "9f0d6df595dea954",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "a63b2de50e49f124",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The third pattern lacks “dat zijn ze”: “Sommige restaurants zien er duur uit, maar dat zijn ze niet” (and “… lijken duur te zijn, maar dat zijn ze niet”) is a very natural answer and is rejected."
+      }
+     }
+    },
+    {
+     "hash": "ece71c5b364d8760",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The accepted “Sommige restaurants schijnen duur {te zijn}” is wrong here: bare “schijnen duur” is not idiomatic talk, and “schijnen duur te zijn” means “are said to be expensive”, not “look expensive”. Remove “schijnen”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The optional “{te zijn}” allows “Sommige restaurants schijnen duur”, which is wrong; with “schijnen”, “te zijn” is required."
+      }
+     }
+    },
+    {
+     "hash": "936ff0c21adbdc52",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "522dbca70f6c7540",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "s9",
+   "life": 1,
+   "text": "A sentence pair. Level A1, channel speech.\nDutch:\n  - [Hartelijk dank|Veel dank|Hartelijk bedankt|Heel erg bedankt|Erg bedankt|Bedankt|Dank u wel|Dank je wel|Dank jullie wel] voor [het lekkere eten|het heerlijke eten|de lekkere maaltijd|de heerlijke maaltijd].\nEnglish:\n  - [Many thanks|Thank you very much|Thank you so much|Thank you|Thanks a lot|Thanks] for the [lovely|nice|delicious|tasty] [food|meal].",
+   "reasons": [
+    "The accepted “Erg bedankt” is not idiomatic Dutch; it must be “Heel erg bedankt” (already listed), so remove “Erg bedankt”."
+   ]
+  },
+  {
+   "item": "s10",
+   "life": 1,
+   "text": "A sentence pair. Level A1, channel speech.\nDutch:\n  - Sommige restaurants [lijken|schijnen] duur {te zijn}.\n  - Sommige restaurants zien er duur uit.\nEnglish:\n  - Some restaurants [look|seem|appear|seem to be|appear to be] [expensive|pricey].\nTip for the learner: “Sommige” means “some, and not all”. In “some bread”, Dutch uses “wat” or no word at all.",
+   "reasons": [
+    "The accepted “Sommige restaurants schijnen duur {te zijn}” is wrong here: bare “schijnen duur” is not idiomatic talk, and “schijnen duur te zijn” means “are said to be expensive”, not “look expensive”. Remove “schijnen”.",
+    "The optional “{te zijn}” allows “Sommige restaurants schijnen duur”, which is wrong; with “schijnen”, “te zijn” is required."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+  "id": "subjects",
+  "kind": "full",
+  "level": "A1",
+  "topic": "education",
+  "channel": "letters",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": { "en": "My school subjects", "nl": "Mijn vakken" },
+  "can": { "en": "I can say which subjects I like and why.", "nl": "Ik kan zeggen welke vakken ik leuk vind en waarom." },
+  "words": [
+    { "concept": "subject", "pos": "noun", "en": "the subject", "nl": "het vak" },
+    { "concept": "history", "pos": "noun", "en": "history", "nl": "de geschiedenis" },
+    { "concept": "history-book", "pos": "noun", "en": "the history book", "nl": "het geschiedenisboek" },
+    { "concept": "mathematics", "pos": "noun", "en": "mathematics, maths", "nl": "de wiskunde" },
+    { "concept": "physics", "pos": "noun", "en": "physics", "nl": "de natuurkunde" },
+    { "concept": "religion-lesson", "pos": "noun", "en": "the religion lesson, the RE lesson, the religion class, the RE class", "nl": "de godsdienstles" },
+    { "concept": "school-day", "pos": "noun", "en": "the school day", "nl": "de schooldag" },
+    { "concept": "summer-school", "pos": "noun", "en": "the summer school", "nl": "de zomerschool" },
+    { "concept": "project", "pos": "noun", "en": "the project", "nl": "het project" },
+    { "concept": "june", "pos": "properNoun", "en": "June", "nl": "juni" },
+    { "concept": "september", "pos": "properNoun", "en": "September", "nl": "september" },
+    { "concept": "study", "pos": "verb", "en": "to study", "nl": "studeren" },
+    { "concept": "think", "pos": "verb", "en": "to think", "nl": "denken" },
+    { "concept": "interesting", "pos": "adjective", "en": "interesting", "nl": "interessant" },
+    { "concept": "important", "pos": "adjective", "en": "important", "nl": "belangrijk" },
+    { "concept": "favourite", "pos": "adjective", "en": "favourite", "nl": "favoriet" },
+    { "concept": "most", "pos": "adverb", "en": "most", "nl": "het meest" },
+    { "concept": "for-because", "pos": "conjunction", "en": "because, for", "nl": "want" },
+    { "concept": "therefore", "pos": "adverb", "en": "that is why", "nl": "daarom" },
+    { "concept": "if", "pos": "conjunction", "en": "if, when", "nl": "als" },
+    { "concept": "thick", "pos": "adjective", "en": "thick, fat", "nl": "dik" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["My favourite subject is history."],
+      "nl": ["Mijn [favoriete vak|lievelingsvak] is geschiedenis.", "Geschiedenis is mijn [favoriete vak|lievelingsvak]."]
+    },
+    {
+      "id": "s2",
+      "en": ["[Which|What] subject do you [find|consider|think is] important?", "[Which|What] subject is important [to|for] you?"],
+      "nl": ["Welk vak [vindt u|vind je|vind jij|vinden jullie] belangrijk?", "Welk vak is belangrijk voor [u|jou|je|jullie]?", "Welk vak is voor [u|jou|je|jullie] belangrijk?"]
+    },
+    {
+      "id": "s3",
+      "en": ["The history [book|textbook] is [thick|fat] but {it is} interesting."],
+      "nl": ["Het geschiedenisboek is dik, maar {het is} {wel} [interessant|boeiend]."]
+    },
+    {
+      "id": "s4",
+      "en": ["I [want|would like] to study [mathematics|maths] in September."],
+      "nl": ["Ik wil {graag} in september wiskunde {gaan} studeren.", "In september wil ik {graag} wiskunde {gaan} studeren.", "Ik wil {graag} wiskunde {gaan} studeren in september."],
+      "tips": { "en-nl": "Dutch writes the names of months with a small letter." }
+    },
+    {
+      "id": "s5",
+      "en": ["I [like|enjoy] physics, [because|as|since|for] I [learn|am learning] [a lot|lots].", "I find physics [fun|nice|enjoyable], because I learn [a lot|lots].", "I think physics is [fun|nice|enjoyable], because I learn [a lot|lots]."],
+      "nl": ["[Ik vind natuurkunde|Natuurkunde vind ik] leuk, [want ik leer veel|want ik leer er veel|want ik leer er veel van|omdat ik veel leer|omdat ik er veel leer|omdat ik er veel van leer].", "Ik [hou|houd] van natuurkunde, [want ik leer veel|want ik leer er veel|want ik leer er veel van|omdat ik veel leer|omdat ik er veel leer|omdat ik er veel van leer]."],
+      "tips": { "en-nl": "After “want” the word order stays the same: “ik leer veel”. After “omdat” the verb goes to the end: “omdat ik veel leer”." }
+    },
+    {
+      "id": "s6",
+      "en": ["My project [is about|deals with] the history of Utrecht."],
+      "nl": ["Mijn project gaat over de geschiedenis van Utrecht."],
+      "tips": { "en-nl": "Dutch says that a project, a book or a film “goes over” something: “gaat over”." }
+    },
+    {
+      "id": "s7",
+      "en": ["[Mathematics|Maths] is [difficult|hard]. [That is why|This is why|So|Therefore] I need help.", "[Mathematics|Maths] is [difficult|hard]. I therefore need help."],
+      "nl": ["Wiskunde is [moeilijk|lastig]. [Daarom heb ik|Dus heb ik|Dus ik heb|Ik heb daarom|Ik heb dus] hulp nodig."],
+      "tips": { "en-nl": "After “daarom” the verb comes before the person: “daarom heb ik”." }
+    },
+    {
+      "id": "s8",
+      "en": ["I learn [the most|most] [in|during|from] the [religion|RE] [lesson|class].", "I learn the most [in|during|from] the [religious education|religious studies] [lesson|class].", "I learn [the most|most] [in|during|from] [RE|RE class|religious education|religious studies].", "In [RE|the RE lesson|the RE class|the religion lesson] I learn the most."],
+      "nl": ["Ik leer het [meest|meeste] [in|tijdens|bij|van] de godsdienstles.", "[In|Tijdens|Bij|Van] de godsdienstles leer ik het [meest|meeste]."]
+    },
+    {
+      "id": "s9",
+      "en": ["I [think|believe] {that} the summer school [starts|begins|will start|will begin|is starting] in June."],
+      "nl": ["Ik [denk|geloof] dat de zomerschool in juni [begint|start].", "Volgens mij [begint|start] de zomerschool in juni.", "De zomerschool [begint|start] volgens mij in juni.", "De zomerschool [begint|start] in juni, denk ik."],
+      "tips": { "en-nl": "You can leave out “that” in English, but Dutch needs “dat”. It sends the verb to the end: “begint”." }
+    },
+    {
+      "id": "s10",
+      "en": ["I'm [happy|glad|pleased] [when|if|whenever] the school day [starts|begins] with physics."],
+      "nl": ["Ik ben [blij|gelukkig] [als|wanneer] de schooldag [met natuurkunde begint|begint met natuurkunde|met natuurkunde start|start met natuurkunde].", "[Als|Wanneer] de schooldag [met natuurkunde begint|begint met natuurkunde|met natuurkunde start|start met natuurkunde], ben ik [blij|gelukkig]."]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Dear Ms Bakker, My name is Tom and I would like to come to the summer school. My favourite subject is physics, because the lessons are always interesting. I like history too, but the book is very thick. I find mathematics difficult. That is why I need help in June. Kind regards, Tom",
+      "nl": "Geachte mevrouw Bakker, Mijn naam is Tom en ik wil graag naar de zomerschool komen. Mijn favoriete vak is natuurkunde, want de lessen zijn altijd interessant. Geschiedenis vind ik ook leuk, maar het boek is heel dik. Wiskunde vind ik moeilijk. Daarom heb ik in juni hulp nodig. Met vriendelijke groet, Tom"
+    },
+    "question": { "en": "Which subject does Tom need help with?", "nl": "Bij welk vak heeft Tom hulp nodig?" },
+    "options": { "en": ["Mathematics", "Physics", "History"], "nl": ["Wiskunde", "Natuurkunde", "Geschiedenis"] }
+  }
+}

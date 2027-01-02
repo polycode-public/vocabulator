@@ -1,0 +1,104 @@
+{
+  "id": "kingsday",
+  "kind": "full",
+  "level": "A1",
+  "topic": "city",
+  "channel": "letters",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": { "en": "King’s Day", "nl": "Koningsdag" },
+  "can": {
+    "en": "I can write about a day out and about the people that I met.",
+    "nl": "Ik kan over een dagje uit schrijven en over de mensen die ik heb ontmoet."
+  },
+  "words": [
+    { "concept": "boat", "pos": "noun", "en": "the boat", "nl": "de boot" },
+    { "concept": "harbour", "pos": "noun", "en": "the harbour", "nl": "de haven" },
+    { "concept": "greeting", "pos": "noun", "en": "the greeting", "nl": "de groet" },
+    { "concept": "meet", "pos": "verb", "en": "to meet", "nl": "ontmoeten" },
+    { "concept": "pull", "pos": "verb", "en": "to pull", "nl": "trekken" },
+    { "concept": "royal", "pos": "adjective", "en": "royal", "nl": "koninklijk" },
+    { "concept": "public", "pos": "adjective", "en": "public", "nl": "openbaar" },
+    { "concept": "other", "pos": "adjective", "en": "other", "nl": "ander" },
+    { "concept": "in-one-place", "pos": "adverb", "en": "together (in one place)", "nl": "bij elkaar" },
+    { "concept": "right-by", "pos": "adverb", "en": "right (as in “right by the station”)", "nl": "vlak" },
+    { "concept": "person", "pos": "noun", "en": "the human being, the person", "nl": "de mens" },
+    { "concept": "so", "pos": "adverb", "en": "so, like this", "nl": "zo" },
+    { "concept": "ever", "pos": "adverb", "en": "now and then, ever", "nl": "weleens" },
+    { "concept": "unusual", "pos": "adjective", "en": "special, unusual", "nl": "bijzonder" },
+    { "concept": "isnt-it", "pos": "interjection", "en": "right?, isn’t it?", "nl": "hè" },
+    { "concept": "known", "pos": "adjective", "en": "well-known", "nl": "bekend" },
+    { "concept": "along-with", "pos": "adverb", "en": "along (with somebody)", "nl": "mee" },
+    { "concept": "really", "pos": "adverb", "en": "really", "nl": "echt" },
+    { "concept": "fun", "pos": "noun", "en": "the fun", "nl": "het plezier" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["[Greetings|Regards|Best wishes|Kind regards] from Amsterdam!"],
+      "nl": ["[Groeten|De groeten|Hartelijke groeten|Vriendelijke groeten] [uit|vanuit] Amsterdam!", "Met [vriendelijke groet|vriendelijke groeten|hartelijke groet|hartelijke groeten] [uit|vanuit] Amsterdam!"]
+    },
+    {
+      "id": "s2",
+      "en": ["We really had [a lot of|lots of|loads of|so much] fun.", "We really enjoyed ourselves."],
+      "nl": ["[We|Wij] hadden echt [veel|heel veel] plezier.", "[We|Wij] hebben echt [veel|heel veel] plezier gehad.", "[We|Wij] hebben echt genoten.", "[We|Wij] hebben ons echt vermaakt."]
+    },
+    {
+      "id": "s3",
+      "en": ["We saw the royal family."],
+      "nl": ["[We|Wij] zagen de koninklijke familie.", "[We|Wij] hebben de koninklijke familie gezien."]
+    },
+    {
+      "id": "s4",
+      "en": ["My sister [came|went] [along|with us|along with us] [too|as well].", "My sister [came|went] [too|as well].", "My sister also [came|went] {along|with us}."],
+      "nl": ["Mijn [zus|zusje|zuster] [ging|kwam] ook {met ons} mee.", "Mijn [zus|zusje|zuster] is ook {met ons} [meegegaan|meegekomen].", "Ook mijn [zus|zusje|zuster] [ging|kwam] mee."],
+      "tips": { "en-nl": "“Meegaan” is one verb, “to go along”. In a main sentence it splits, and “mee” goes to the end." }
+    },
+    {
+      "id": "s5",
+      "en": ["The [harbour|port] is [right by|right next to|very close to|very near|just by] the [station|train station|railway station]."],
+      "nl": ["De haven [is|ligt] [vlak bij|vlakbij|heel dicht bij|vlak naast|pal naast] het [station|treinstation]."],
+      "tips": { "en-nl": "“Vlak” on its own can mean “flat”. Before “bij” it means “right”: “vlak bij” is “right by”." }
+    },
+    {
+      "id": "s6",
+      "en": ["I [met|have met] [a lot of|lots of|many|loads of] [nice|kind|friendly] people."],
+      "nl": ["Ik heb [veel|een heleboel] [aardige|vriendelijke|leuke] mensen [ontmoet|leren kennen].", "Ik ontmoette [veel|een heleboel] [aardige|vriendelijke|leuke] mensen."]
+    },
+    {
+      "id": "s7",
+      "en": ["We [went|travelled] [by|on|using] public transport.", "We [took|used] public transport."],
+      "nl": ["[We|Wij] [gingen|reisden] met het [openbaar vervoer|ov].", "[We|Wij] zijn met het [openbaar vervoer|ov] gegaan.", "[We|Wij] hebben met het [openbaar vervoer|ov] gereisd.", "[We|Wij] namen het [openbaar vervoer|ov].", "[We|Wij] hebben het [openbaar vervoer|ov] genomen."],
+      "tips": { "en-nl": "Dutch travels “met” something: “met de trein”. In the fixed phrase “het openbaar vervoer”, “openbaar” gets no “-e”." }
+    },
+    {
+      "id": "s8",
+      "en": ["Have you ever been [to|in] the Netherlands?"],
+      "nl": ["[Bent u|Ben je|Ben jij|Zijn jullie] [weleens|wel eens|ooit] in Nederland geweest?"],
+      "tips": { "en-nl": "Dutch says “bent u geweest”, with “zijn” and not “hebben”. You have been “in” a country, not “to” it." }
+    },
+    {
+      "id": "s9",
+      "en": ["It [was|has been] [a special|an unusual|a remarkable|an extraordinary] day."],
+      "nl": ["Het was een [bijzondere|speciale] dag.", "Het is een [bijzondere|speciale] dag geweest."],
+      "tips": { "en-nl": "“Bijzonder” gets an “-e” here, because “dag” is a de-word: “een bijzondere dag”. With a het-word it gets none: “een bijzonder feest”." }
+    },
+    {
+      "id": "s10",
+      "en": ["Two men [pulled|hauled|were pulling] the boat [out of|from] the water."],
+      "nl": ["Twee mannen trokken de boot uit het water.", "Twee mannen hebben de boot uit het water getrokken."]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Dear Mr Meijer, On Friday it was King’s Day, and there was a big party in Utrecht. I was there with my sister. There were a lot of people together in the park. Then we went to a well-known café. “Lovely, isn’t it?” said my sister. She danced with other people, but I was so tired! I stayed in my chair and drank tea. Greetings from England, Emma",
+      "nl": "Beste meneer Meijer, Vrijdag was het Koningsdag, en er was een groot feest in Utrecht. Ik was daar met mijn zus. Er waren veel mensen bij elkaar in het park. Daarna gingen we naar een bekend café. “Mooi, hè?” zei mijn zus. Ze danste met andere mensen, maar ik was zo moe! Ik bleef op mijn stoel zitten en dronk thee. Vriendelijke groeten uit Engeland, Emma"
+    },
+    "question": { "en": "Why did Emma not dance?", "nl": "Waarom danste Emma niet?" },
+    "options": {
+      "en": ["She was tired", "She was ill", "She was angry"],
+      "nl": ["Ze was moe", "Ze was ziek", "Ze was boos"]
+    }
+  }
+}

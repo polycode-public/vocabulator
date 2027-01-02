@@ -1,0 +1,861 @@
+{
+ "list": "cafe",
+ "plan": {
+  "kind": "full",
+  "level": "A1",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "food",
+  "channel": "speech",
+  "title": {
+   "en": "At the café",
+   "nl": "In het café"
+  },
+  "can": {
+   "en": "I can order a drink, say what I want and say thank you.",
+   "nl": "Ik kan iets te drinken bestellen, zeggen wat ik wil en bedanken."
+  },
+  "words": [
+   {
+    "concept": "cafe",
+    "pos": "noun",
+    "en": "the café",
+    "nl": "het café"
+   },
+   {
+    "concept": "coffee",
+    "pos": "noun",
+    "en": "the coffee",
+    "nl": "de koffie"
+   },
+   {
+    "concept": "tea",
+    "pos": "noun",
+    "en": "the tea",
+    "nl": "de thee"
+   },
+   {
+    "concept": "water",
+    "pos": "noun",
+    "en": "the water",
+    "nl": "het water"
+   },
+   {
+    "concept": "cola",
+    "pos": "noun",
+    "en": "the cola",
+    "nl": "de cola"
+   },
+   {
+    "concept": "beer",
+    "pos": "noun",
+    "en": "the beer",
+    "nl": "het bier"
+   },
+   {
+    "concept": "milk",
+    "pos": "noun",
+    "en": "the milk",
+    "nl": "de melk"
+   },
+   {
+    "concept": "soft-drink",
+    "pos": "noun",
+    "en": "the soft drink",
+    "nl": "de frisdrank"
+   },
+   {
+    "concept": "drink",
+    "pos": "verb",
+    "en": "to drink",
+    "nl": "drinken"
+   },
+   {
+    "concept": "want",
+    "pos": "verb",
+    "en": "to want",
+    "nl": "willen"
+   },
+   {
+    "concept": "thank",
+    "pos": "verb",
+    "en": "to thank",
+    "nl": "danken"
+   },
+   {
+    "concept": "gladly",
+    "pos": "adverb",
+    "en": "gladly",
+    "nl": "graag"
+   },
+   {
+    "concept": "tasty",
+    "pos": "adjective",
+    "en": "tasty",
+    "nl": "lekker"
+   },
+   {
+    "concept": "please",
+    "pos": "adverb",
+    "en": "please",
+    "nl": "alsjeblieft"
+   },
+   {
+    "concept": "what",
+    "pos": "pronoun",
+    "en": "what",
+    "nl": "wat"
+   },
+   {
+    "concept": "or",
+    "pos": "conjunction",
+    "en": "or",
+    "nl": "of"
+   },
+   {
+    "concept": "with",
+    "pos": "preposition",
+    "en": "with",
+    "nl": "met"
+   },
+   {
+    "concept": "without",
+    "pos": "preposition",
+    "en": "without",
+    "nl": "zonder"
+   },
+   {
+    "concept": "you-unstressed",
+    "pos": "pronoun",
+    "en": "you (without stress)",
+    "nl": "je"
+   },
+   {
+    "concept": "still",
+    "pos": "adverb",
+    "en": "still, another",
+    "nl": "nog"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 3,
+  "judge": 2,
+  "corrector": 2
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 84867,
+   "seconds": 56,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28672,
+   "seconds": 20,
+   "prompt": 2,
+   "with": [
+    "hello",
+    "family"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28416,
+   "seconds": 20,
+   "prompt": 2,
+   "with": [
+    "hello",
+    "family"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 79197,
+   "seconds": 9,
+   "prompt": 2
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 31392,
+   "seconds": 8,
+   "prompt": 2,
+   "with": [
+    "family"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 31242,
+   "seconds": 8,
+   "prompt": 2,
+   "with": [
+    "family"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 82789,
+   "seconds": 37,
+   "prompt": 2
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 71695,
+   "seconds": 10,
+   "prompt": 2
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 72052,
+   "seconds": 12,
+   "prompt": 2
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 80108,
+   "seconds": 12,
+   "prompt": 2
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 24146,
+   "seconds": 5,
+   "prompt": 2,
+   "with": [
+    "clock",
+    "numbers"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 24562,
+   "seconds": 8,
+   "prompt": 2,
+   "with": [
+    "clock",
+    "numbers"
+   ]
+  }
+ ],
+ "items": {
+  "w:cafe": {
+   "tries": [
+    {
+     "hash": "0dcb206380d46ac0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:coffee": {
+   "tries": [
+    {
+     "hash": "d2c4bef452734c1a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:tea": {
+   "tries": [
+    {
+     "hash": "ec404de673bbf7db",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:water": {
+   "tries": [
+    {
+     "hash": "282121f13aaa4541",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:cola": {
+   "tries": [
+    {
+     "hash": "5b89a2bd614f0aa1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:beer": {
+   "tries": [
+    {
+     "hash": "81c3a3a706f67251",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:milk": {
+   "tries": [
+    {
+     "hash": "e66b823b94531d2d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:soft-drink": {
+   "tries": [
+    {
+     "hash": "433a27b0ec3fb061",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:drink": {
+   "tries": [
+    {
+     "hash": "60ac0120c9114260",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:want": {
+   "tries": [
+    {
+     "hash": "ba40eecae32c4ccf",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:thank": {
+   "tries": [
+    {
+     "hash": "70c47ac85db04d83",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:gladly": {
+   "tries": [
+    {
+     "hash": "644c480d6aace509",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:tasty": {
+   "tries": [
+    {
+     "hash": "78c399f2a594f838",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:please": {
+   "tries": [
+    {
+     "hash": "640b9b5417811b37",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:what": {
+   "tries": [
+    {
+     "hash": "f0831632357a0f1d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:or": {
+   "tries": [
+    {
+     "hash": "4eb122fef2fa2b44",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:with": {
+   "tries": [
+    {
+     "hash": "01912d0cf2662e82",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:without": {
+   "tries": [
+    {
+     "hash": "58c2dd57b8a388dd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:you-unstressed": {
+   "tries": [
+    {
+     "hash": "7f678fe12c5918a2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:still": {
+   "tries": [
+    {
+     "hash": "0aae57c9fd2ecbc7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yynyy",
+       "reason": "“nog” alone does not mean “another” (that is “nog een”); the meaning must be “still, more”."
+      }
+     }
+    },
+    {
+     "hash": "7e418f62a9f57bf0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "c5244f6eb40b8dba",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "d152acc6bdfe045a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "765d4ed380947842",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "English accepts “really”, but Dutch lacks the very common “echt”: “Deze thee is echt lekker.” is missing."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "English accepts “really”, but Dutch lacks the very common “echt”: “Deze thee is echt lekker” must be accepted."
+      }
+     }
+    },
+    {
+     "hash": "96f2f58ef7ccaa48",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“lovely” is missing (“This tea is very/really lovely”), which many British speakers would give first for “lekker”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "457ab200cc7a6165",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "5d6c2bb297cf1b97",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "e0b7fec7671a432e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "e65c3c09bacbd430",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "87579cbb9ef20042",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "99435967c3f69523",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "nyyyn",
+       "reason": "“suikervrije fris” is wrong: the noun “fris” is a het-word used as a mass noun, so it must be “suikervrij fris”."
+      },
+      "b": {
+       "marks": "nyyyn",
+       "reason": "“suikervrije fris” is wrong: “fris” is a het-word used without an article here, so it must be “suikervrij fris” (“suikervrije” only with “frisdrank/frisdranken”)."
+      }
+     }
+    },
+    {
+     "hash": "184506cfb35b1d66",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“Have you got [any] (sugar-free) soft drinks …?” is missing; many British speakers would give it first, and only “Do you … have” is accepted."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“Do you have sugar-free [soft drinks|soda|fizzy drinks] [too|as well]?” is missing: “too” and “as well” are accepted only with “without sugar”, and “sugar-free” only with “also”."
+      }
+     }
+    },
+    {
+     "hash": "da326b4d0f011f1f",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The accepted Dutch lacks the very common “een frisdrankje” (also “een frisje” and “een glas fris”) for “a soft drink”, as in “Mijn dochter wil graag een frisdrankje zonder ijs.”"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The very common “een frisdrankje” is missing: many natives would first say “Mijn dochter wil graag een frisdrankje zonder ijs”."
+      }
+     }
+    },
+    {
+     "hash": "2fce78ef25fefe15",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "654567f3b58bc55b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "75a61417c4057be0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "ee958b26c05fb730",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "s3",
+   "life": 1,
+   "text": "A sentence pair. Level A1, channel speech.\nDutch:\n  - Deze thee is [erg|heel|echt|zeer] lekker.\nEnglish:\n  - This tea is [very|really] [tasty|nice|good|delicious].",
+   "reasons": [
+    "“lovely” is missing (“This tea is very/really lovely”), which many British speakers would give first for “lekker”."
+   ]
+  },
+  {
+   "item": "s8",
+   "life": 1,
+   "text": "A sentence pair. Level A1, channel speech.\nDutch:\n  - [Hebt u|Heeft u|Heb je|Heb jij|Hebben jullie] ook [frisdrank|frisdranken|fris] zonder suiker?\n  - [Hebt u|Heeft u|Heb je|Heb jij|Hebben jullie] ook suikervrije [frisdrank|frisdranken]?\n  - [Hebt u|Heeft u|Heb je|Heb jij|Hebben jullie] ook suikervrij fris?\nEnglish:\n  - Do you also have [soft drinks|soda|fizzy drinks] without sugar?\n  - Do you have [soft drinks|soda|fizzy drinks] without sugar [too|as well]?\n  - Do you also have sugar-free [soft drinks|soda|fizzy drinks]?",
+   "reasons": [
+    "“Have you got [any] (sugar-free) soft drinks …?” is missing; many British speakers would give it first, and only “Do you … have” is accepted.",
+    "“Do you have sugar-free [soft drinks|soda|fizzy drinks] [too|as well]?” is missing: “too” and “as well” are accepted only with “without sugar”, and “sugar-free” only with “also”."
+   ]
+  }
+ ]
+}

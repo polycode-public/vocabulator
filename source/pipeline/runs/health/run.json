@@ -1,0 +1,722 @@
+{
+ "list": "health",
+ "plan": {
+  "kind": "full",
+  "level": "A1",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "health",
+  "channel": "speech",
+  "title": {
+   "en": "In hospital",
+   "nl": "In het ziekenhuis"
+  },
+  "can": {
+   "en": "I can say that somebody is ill, and since when.",
+   "nl": "Ik kan zeggen dat iemand ziek is, en sinds wanneer."
+  },
+  "words": [
+   {
+    "concept": "hospital",
+    "pos": "noun",
+    "en": "the hospital",
+    "nl": "het ziekenhuis"
+   },
+   {
+    "concept": "drug",
+    "pos": "noun",
+    "en": "the drug",
+    "nl": "de drug"
+   },
+   {
+    "concept": "arm",
+    "pos": "noun",
+    "en": "the arm",
+    "nl": "de arm"
+   },
+   {
+    "concept": "voice",
+    "pos": "noun",
+    "en": "the voice",
+    "nl": "de stem"
+   },
+   {
+    "concept": "parent",
+    "pos": "noun",
+    "en": "the parent",
+    "nl": "de ouder"
+   },
+   {
+    "concept": "live",
+    "pos": "verb",
+    "en": "to live (be alive)",
+    "nl": "leven"
+   },
+   {
+    "concept": "follow",
+    "pos": "verb",
+    "en": "to follow",
+    "nl": "volgen"
+   },
+   {
+    "concept": "ill",
+    "pos": "adjective",
+    "en": "ill",
+    "nl": "ziek"
+   },
+   {
+    "concept": "strange",
+    "pos": "adjective",
+    "en": "strange",
+    "nl": "vreemd"
+   },
+   {
+    "concept": "empty",
+    "pos": "adjective",
+    "en": "empty",
+    "nl": "leeg"
+   },
+   {
+    "concept": "on-to",
+    "pos": "preposition",
+    "en": "on, to",
+    "nl": "aan"
+   },
+   {
+    "concept": "busy-doing",
+    "pos": "particle",
+    "en": "in the middle of (doing something)",
+    "nl": "aan het"
+   },
+   {
+    "concept": "at",
+    "pos": "preposition",
+    "en": "at, with",
+    "nl": "bij"
+   },
+   {
+    "concept": "since",
+    "pos": "preposition",
+    "en": "since",
+    "nl": "sinds"
+   },
+   {
+    "concept": "according-to",
+    "pos": "preposition",
+    "en": "according to",
+    "nl": "volgens"
+   },
+   {
+    "concept": "during",
+    "pos": "preposition",
+    "en": "during",
+    "nl": "tijdens"
+   },
+   {
+    "concept": "them",
+    "pos": "pronoun",
+    "en": "them",
+    "nl": "hen"
+   },
+   {
+    "concept": "at-home",
+    "pos": "adverb",
+    "en": "at home",
+    "nl": "thuis"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 4,
+  "judge": 3,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 92592,
+   "seconds": 102,
+   "prompt": 4
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 60260,
+   "seconds": 29,
+   "prompt": 2,
+   "with": [
+    "party",
+    "restaurant"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 62307,
+   "seconds": 45,
+   "prompt": 2,
+   "with": [
+    "party",
+    "restaurant"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 35797,
+   "seconds": 5,
+   "prompt": 2,
+   "with": [
+    "neighbours"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 35815,
+   "seconds": 5,
+   "prompt": 2,
+   "with": [
+    "neighbours"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 7034,
+   "seconds": 2,
+   "prompt": 3,
+   "with": [
+    "airport",
+    "city",
+    "feelings",
+    "house",
+    "kingsday",
+    "office",
+    "online",
+    "party",
+    "people",
+    "sport"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 7084,
+   "seconds": 2,
+   "prompt": 3,
+   "with": [
+    "airport",
+    "city",
+    "feelings",
+    "house",
+    "kingsday",
+    "office",
+    "online",
+    "party",
+    "people",
+    "sport"
+   ]
+  }
+ ],
+ "items": {
+  "w:hospital": {
+   "tries": [
+    {
+     "hash": "d8acc33564ccd656",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:drug": {
+   "tries": [
+    {
+     "hash": "c64ee68227bf3789",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:arm": {
+   "tries": [
+    {
+     "hash": "1550fb9e17268d7c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:voice": {
+   "tries": [
+    {
+     "hash": "bf5e93f4a33bb3ca",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:parent": {
+   "tries": [
+    {
+     "hash": "51909ddb070736d4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:live": {
+   "tries": [
+    {
+     "hash": "f2fbdfd0c2e4d459",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:follow": {
+   "tries": [
+    {
+     "hash": "01def021fa243077",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:ill": {
+   "tries": [
+    {
+     "hash": "fb669d236279b662",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:strange": {
+   "tries": [
+    {
+     "hash": "b083c8864f94f6dd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:empty": {
+   "tries": [
+    {
+     "hash": "7304a48fb620b0be",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:on-to": {
+   "tries": [
+    {
+     "hash": "772eed0914a01e97",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:busy-doing": {
+   "tries": [
+    {
+     "hash": "f21e609c76dedbde",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:at": {
+   "tries": [
+    {
+     "hash": "0365052b4edccf24",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:since": {
+   "tries": [
+    {
+     "hash": "bc5da603e5e4e9d8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:according-to": {
+   "tries": [
+    {
+     "hash": "2e80a7d2f8d9d8a6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:during": {
+   "tries": [
+    {
+     "hash": "32871ca3774a00c5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:them": {
+   "tries": [
+    {
+     "hash": "3365fbf7860d179c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:at-home": {
+   "tries": [
+    {
+     "hash": "77a10cda93a58cd0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "3e403e82e61f12f0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "34221380e8397dc7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "109c50f3b8609a6e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "c6274366b134e7bd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "d8aedae1f1d9e723",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "b7de92451dc3127a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "bbb30cec002ad557",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "b6aa25f434d98ddc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "91b843e537893537",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "bf279cb3c351e7eb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "5f4b9966e696aaff",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "ynyyy",
+       "reason": "“He can't follow any lessons” is not natural English for “lessen volgen” (it suggests he cannot understand them); it must be “He can't go to (attend) any lessons”."
+      }
+     }
+    },
+    {
+     "hash": "22f61b7f5691041c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "b4fcc31f9d832570",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

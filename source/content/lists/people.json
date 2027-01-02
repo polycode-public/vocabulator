@@ -1,0 +1,103 @@
+{
+  "id": "people",
+  "kind": "full",
+  "level": "A1",
+  "topic": "meeting",
+  "channel": "speech",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": { "en": "What does she look like?", "nl": "Hoe ziet zij eruit?" },
+  "can": {
+    "en": "I can say what somebody looks like and what they are like.",
+    "nl": "Ik kan zeggen hoe iemand eruitziet en hoe iemand is."
+  },
+  "words": [
+    { "concept": "man", "pos": "noun", "en": "the man", "nl": "de man" },
+    { "concept": "woman", "pos": "noun", "en": "the woman", "nl": "de vrouw" },
+    { "concept": "boy", "pos": "noun", "en": "the boy", "nl": "de jongen" },
+    { "concept": "girl", "pos": "noun", "en": "the girl", "nl": "het meisje" },
+    { "concept": "eye", "pos": "noun", "en": "the eye", "nl": "het oog" },
+    { "concept": "look-appear", "pos": "verb", "en": "to look (how somebody looks)", "nl": "eruitzien" },
+    { "concept": "know-someone", "pos": "verb", "en": "to know (somebody)", "nl": "kennen" },
+    { "concept": "blond", "pos": "adjective", "en": "blond", "nl": "blond" },
+    { "concept": "slim", "pos": "adjective", "en": "slim, slender", "nl": "slank" },
+    { "concept": "long", "pos": "adjective", "en": "tall, long", "nl": "lang" },
+    { "concept": "short", "pos": "adjective", "en": "short", "nl": "kort" },
+    { "concept": "blue", "pos": "adjective", "en": "blue", "nl": "blauw" },
+    { "concept": "brown", "pos": "adjective", "en": "brown", "nl": "bruin" },
+    { "concept": "friendly", "pos": "adjective", "en": "friendly, nice, kind", "nl": "aardig" },
+    { "concept": "sweet", "pos": "adjective", "en": "sweet, dear, kind", "nl": "lief" },
+    { "concept": "that-person", "pos": "pronoun", "en": "that, those", "nl": "die" },
+    { "concept": "very", "pos": "adverb", "en": "very", "nl": "heel" },
+    { "concept": "very-much", "pos": "adverb", "en": "very, badly", "nl": "erg" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["What does she look like?", "How does she look?"],
+      "nl": ["Hoe ziet [zij|ze] eruit?"]
+    },
+    {
+      "id": "s2",
+      "en": ["Do you know that man?"],
+      "nl": ["[Ken jij|Ken je|Kent u|Kennen jullie] die man?"]
+    },
+    {
+      "id": "s3",
+      "en": ["That woman is [very|really] [friendly|nice|kind]."],
+      "nl": ["Die vrouw is [erg|heel|zeer] [aardig|vriendelijk]."]
+    },
+    {
+      "id": "s4",
+      "en": ["The boy is tall and [slim|slender]."],
+      "nl": ["De jongen is [lang|groot] en slank."],
+      "tips": { "en-nl": "“Lang” is both “long” and “tall”. Dutch uses it for hair and for people." }
+    },
+    {
+      "id": "s5",
+      "en": ["My sister [has|has got] [blond|blonde|fair] hair and blue eyes."],
+      "nl": ["Mijn [zus|zusje] heeft blond haar en blauwe ogen."]
+    },
+    {
+      "id": "s6",
+      "en": ["That girl [has|has got] short brown hair."],
+      "nl": ["Dat meisje heeft kort bruin haar."],
+      "tips": { "en-nl": "It is “die vrouw” but “dat meisje”. A word with “het” takes “dat”, and “meisje” is a “het” word." }
+    },
+    {
+      "id": "s7",
+      "en": ["I think your [children|kids] are [very|really] [sweet|kind|lovely|nice].", "I find your [children|kids] [very|really] [sweet|kind|lovely|nice]."],
+      "nl": ["Ik vind [jouw|je|uw|jullie] kinderen [heel|erg|zeer] lief."],
+      "tips": { "en-nl": "For an opinion about somebody, Dutch says “ik vind”, not “ik denk”. It needs no word for “are” here." }
+    },
+    {
+      "id": "s8",
+      "en": ["Your [father|dad] looks [very|really] young."],
+      "nl": ["[Jouw|Je|Uw|Jullie] [vader|papa] ziet er [heel|erg|zeer] jong uit."],
+      "tips": { "en-nl": "“Eruitzien” splits into three parts here. “Er” follows the verb, and “uit” goes to the end." }
+    },
+    {
+      "id": "s9",
+      "en": ["What is your new [colleague|coworker|workmate] like?", "What [kind|sort] of person is your new [colleague|coworker|workmate]?"],
+      "nl": ["Hoe is [jouw|je|uw|jullie] nieuwe collega?", "Wat voor [iemand|persoon|mens] is [jouw|je|uw|jullie] nieuwe collega?"],
+      "tips": { "en-nl": "“Hoe is …?” asks what somebody is like. “Hoe ziet … eruit?” asks only about looks." }
+    },
+    {
+      "id": "s10",
+      "en": ["I don't know those people [very|that|so|too|really] well."],
+      "nl": ["Ik ken die mensen niet [zo|erg|heel] goed."]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "My sister Sara is having a baby! What will the baby look like? Sara is small and has long, blond hair. Her husband Peter is tall and has short, brown hair. She has blue eyes, and he has brown eyes. They are both very sweet, so the baby is sure to be sweet too!",
+      "nl": "Mijn zus Sara krijgt een baby! Hoe zal de baby eruitzien? Sara is klein en heeft lang, blond haar. Haar man Peter is lang en heeft kort, bruin haar. Zij heeft blauwe ogen, en hij heeft bruine ogen. Ze zijn allebei heel lief, dus de baby wordt vast ook lief!"
+    },
+    "question": { "en": "What does Sara look like?", "nl": "Hoe ziet Sara eruit?" },
+    "options": {
+      "en": ["She has long hair", "She has short hair", "She has brown hair"],
+      "nl": ["Zij heeft lang haar", "Zij heeft kort haar", "Zij heeft bruin haar"]
+    }
+  }
+}

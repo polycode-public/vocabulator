@@ -1,0 +1,688 @@
+{
+ "list": "people",
+ "plan": {
+  "kind": "full",
+  "level": "A1",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "meeting",
+  "channel": "speech",
+  "title": {
+   "en": "What does she look like?",
+   "nl": "Hoe ziet zij eruit?"
+  },
+  "can": {
+   "en": "I can say what somebody looks like and what they are like.",
+   "nl": "Ik kan zeggen hoe iemand eruitziet en hoe iemand is."
+  },
+  "words": [
+   {
+    "concept": "man",
+    "pos": "noun",
+    "en": "the man",
+    "nl": "de man"
+   },
+   {
+    "concept": "woman",
+    "pos": "noun",
+    "en": "the woman",
+    "nl": "de vrouw"
+   },
+   {
+    "concept": "boy",
+    "pos": "noun",
+    "en": "the boy",
+    "nl": "de jongen"
+   },
+   {
+    "concept": "girl",
+    "pos": "noun",
+    "en": "the girl",
+    "nl": "het meisje"
+   },
+   {
+    "concept": "eye",
+    "pos": "noun",
+    "en": "the eye",
+    "nl": "het oog"
+   },
+   {
+    "concept": "look-appear",
+    "pos": "verb",
+    "en": "to look (have a look)",
+    "nl": "eruitzien"
+   },
+   {
+    "concept": "know-someone",
+    "pos": "verb",
+    "en": "to know (somebody)",
+    "nl": "kennen"
+   },
+   {
+    "concept": "blond",
+    "pos": "adjective",
+    "en": "blond",
+    "nl": "blond"
+   },
+   {
+    "concept": "slim",
+    "pos": "adjective",
+    "en": "slim",
+    "nl": "slank"
+   },
+   {
+    "concept": "long",
+    "pos": "adjective",
+    "en": "tall, long",
+    "nl": "lang"
+   },
+   {
+    "concept": "short",
+    "pos": "adjective",
+    "en": "short",
+    "nl": "kort"
+   },
+   {
+    "concept": "blue",
+    "pos": "adjective",
+    "en": "blue",
+    "nl": "blauw"
+   },
+   {
+    "concept": "brown",
+    "pos": "adjective",
+    "en": "brown",
+    "nl": "bruin"
+   },
+   {
+    "concept": "friendly",
+    "pos": "adjective",
+    "en": "friendly",
+    "nl": "aardig"
+   },
+   {
+    "concept": "sweet",
+    "pos": "adjective",
+    "en": "sweet, dear",
+    "nl": "lief"
+   },
+   {
+    "concept": "that-person",
+    "pos": "pronoun",
+    "en": "that, those",
+    "nl": "die"
+   },
+   {
+    "concept": "very",
+    "pos": "adverb",
+    "en": "very",
+    "nl": "heel"
+   },
+   {
+    "concept": "very-much",
+    "pos": "adverb",
+    "en": "very, badly",
+    "nl": "erg"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 4,
+  "judge": 3
+ },
+ "models": {
+  "writer": "opus",
+  "judge": "sonnet"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "opus",
+   "tokens": 89977,
+   "seconds": 95,
+   "prompt": 4
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 27000,
+   "seconds": 13,
+   "prompt": 2,
+   "with": [
+    "shopping",
+    "clothes"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 27632,
+   "seconds": 16,
+   "prompt": 2,
+   "with": [
+    "shopping",
+    "clothes"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 7034,
+   "seconds": 2,
+   "prompt": 3,
+   "with": [
+    "airport",
+    "city",
+    "feelings",
+    "health",
+    "house",
+    "kingsday",
+    "office",
+    "online",
+    "party",
+    "sport"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 7084,
+   "seconds": 2,
+   "prompt": 3,
+   "with": [
+    "airport",
+    "city",
+    "feelings",
+    "health",
+    "house",
+    "kingsday",
+    "office",
+    "online",
+    "party",
+    "sport"
+   ]
+  }
+ ],
+ "items": {
+  "w:man": {
+   "tries": [
+    {
+     "hash": "7faf69806ea1075c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:woman": {
+   "tries": [
+    {
+     "hash": "da37ba0415da1f5d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:boy": {
+   "tries": [
+    {
+     "hash": "f9e4c4b25e91f477",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:girl": {
+   "tries": [
+    {
+     "hash": "c6e4a889e670b06e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:eye": {
+   "tries": [
+    {
+     "hash": "c204c998bef48074",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:look-appear": {
+   "tries": [
+    {
+     "hash": "d583bcebc58d8018",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:know-someone": {
+   "tries": [
+    {
+     "hash": "de115de6640a2d7c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:blond": {
+   "tries": [
+    {
+     "hash": "646bbbd9e42ad411",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:slim": {
+   "tries": [
+    {
+     "hash": "b32f66bf0abbf1be",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:long": {
+   "tries": [
+    {
+     "hash": "a4d3880c468a96ba",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:short": {
+   "tries": [
+    {
+     "hash": "541e1a49733d254c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:blue": {
+   "tries": [
+    {
+     "hash": "b56dade38745526d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:brown": {
+   "tries": [
+    {
+     "hash": "2a88f4d7af798fee",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:friendly": {
+   "tries": [
+    {
+     "hash": "237ef9fc0207b40e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sweet": {
+   "tries": [
+    {
+     "hash": "82fa6f76170c0a3c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:that-person": {
+   "tries": [
+    {
+     "hash": "81fd9df62cde25b8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:very": {
+   "tries": [
+    {
+     "hash": "c54de3bf45bc720a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:very-much": {
+   "tries": [
+    {
+     "hash": "33f156a5725c7e98",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "b4ca6821885a6bfc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "db1da31d5029ecd2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "732ebd364280ec04",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "dfaaea1520c8075e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "c3b5818f752cef11",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "19e3fdd1af3f39ef",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "ff81567efebf813d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "ebb348454646a8ff",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "8bb1e167c37d8b54",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "2fcb7373180ba336",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "a1c7e1f13dc3c632",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "1f101c4a9cc09901",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

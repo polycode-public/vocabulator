@@ -1,0 +1,101 @@
+{
+  "id": "school",
+  "kind": "full",
+  "level": "A1",
+  "topic": "education",
+  "channel": "speech",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": { "en": "In class", "nl": "In de klas" },
+  "can": { "en": "I can say what I learn and ask for help with the language.", "nl": "Ik kan zeggen wat ik leer en hulp vragen bij de taal." },
+  "words": [
+    { "concept": "school", "pos": "noun", "en": "the school", "nl": "de school" },
+    { "concept": "class", "pos": "noun", "en": "the class", "nl": "de klas" },
+    { "concept": "lesson", "pos": "noun", "en": "the lesson", "nl": "de les" },
+    { "concept": "pupil", "pos": "noun", "en": "the pupil, the student", "nl": "de leerling" },
+    { "concept": "teacher-man", "pos": "noun", "en": "the teacher (a man)", "nl": "de leraar" },
+    { "concept": "teacher-woman", "pos": "noun", "en": "the teacher (a woman)", "nl": "de lerares" },
+    { "concept": "classroom", "pos": "noun", "en": "the classroom", "nl": "het lokaal" },
+    { "concept": "book", "pos": "noun", "en": "the book", "nl": "het boek" },
+    { "concept": "chapter", "pos": "noun", "en": "the chapter", "nl": "het hoofdstuk" },
+    { "concept": "language", "pos": "noun", "en": "the language", "nl": "de taal" },
+    { "concept": "learn", "pos": "verb", "en": "to learn", "nl": "leren" },
+    { "concept": "read", "pos": "verb", "en": "to read", "nl": "lezen" },
+    { "concept": "write", "pos": "verb", "en": "to write", "nl": "schrijven" },
+    { "concept": "speak", "pos": "verb", "en": "to speak", "nl": "spreken" },
+    { "concept": "listen", "pos": "verb", "en": "to listen", "nl": "luisteren" },
+    { "concept": "understand", "pos": "verb", "en": "to understand", "nl": "begrijpen" },
+    { "concept": "dutch", "pos": "adjective", "en": "Dutch", "nl": "Nederlands" },
+    { "concept": "english", "pos": "adjective", "en": "English", "nl": "Engels" },
+    { "concept": "difficult", "pos": "adjective", "en": "difficult, hard", "nl": "moeilijk" },
+    { "concept": "already", "pos": "adverb", "en": "already", "nl": "al" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["[I'm learning|I learn|I'm studying|I study] Dutch [at|in] school."],
+      "nl": ["Ik leer Nederlands op school.", "Ik leer op school Nederlands.", "Op school leer ik Nederlands.", "Ik ben op school Nederlands aan het leren.", "Ik ben Nederlands aan het leren op school."]
+    },
+    {
+      "id": "s2",
+      "en": ["That [woman|lady] is my teacher."],
+      "nl": ["Die [vrouw|mevrouw] is mijn [lerares|docente|docent|leerkracht|juf]."]
+    },
+    {
+      "id": "s3",
+      "en": ["I'm learning {how} to read and {to} write.", "I learn {how} to read and {to} write.", "[I'm learning|I learn] reading and writing."],
+      "nl": ["Ik leer lezen en schrijven."],
+      "tips": { "en-nl": "After “leren” the next verb has no “te”: “ik leer lezen”." }
+    },
+    {
+      "id": "s4",
+      "en": ["Do you speak [another|a different] language at home?"],
+      "nl": ["[Spreek je|Spreek jij|Spreekt u|Spreken jullie] thuis [een andere|nog een] taal?", "[Spreek je|Spreek jij|Spreekt u|Spreken jullie] een andere taal thuis?"]
+    },
+    {
+      "id": "s5",
+      "en": ["[Can|Could] you help me with this lesson?"],
+      "nl": ["[Kun je|Kun jij|Kan je|Kan jij|Kunt u|Kunnen jullie] [me|mij] [helpen met deze les|met deze les helpen]?"]
+    },
+    {
+      "id": "s6",
+      "en": ["How do you [write|spell] that in Dutch?"],
+      "nl": ["Hoe [schrijf je|schrijf jij|schrijft u|schrijven jullie|spel je|spel jij|spelt u|spellen jullie] dat in het Nederlands?"],
+      "tips": { "en-nl": "Dutch says “in het Nederlands”, with “het” before the name of the language." }
+    },
+    {
+      "id": "s7",
+      "en": ["This chapter is [very|really] [difficult|hard|tough]."],
+      "nl": ["Dit hoofdstuk is [erg|heel|zeer|heel erg|echt] [moeilijk|lastig]."]
+    },
+    {
+      "id": "s8",
+      "en": ["My daughter [already reads|is already reading] [English books|books in English]."],
+      "nl": ["Mijn dochter leest al [Engelse boeken|boeken in het Engels|Engelstalige boeken]."],
+      "tips": { "en-nl": "“Al” comes after the verb: “leest al”. In English, “already” comes before “reads”." }
+    },
+    {
+      "id": "s9",
+      "en": ["There are twelve [pupils|students] in my class.", "My class has {got} twelve [pupils|students].", "[I have|I've got] twelve [pupils|students] in my class."],
+      "nl": ["Er [zitten|zijn] twaalf leerlingen in mijn klas.", "In mijn klas [zitten|zijn] {er} twaalf leerlingen.", "Mijn klas heeft twaalf leerlingen.", "Ik heb twaalf leerlingen in mijn klas."],
+      "tips": { "en-nl": "Dutch often says that people “sit” in a class: “er zitten”. “Er zijn” is right too." }
+    },
+    {
+      "id": "s10",
+      "en": ["[I'm listening|I listen] [carefully|well|closely], but I [don't understand anything|understand nothing|don't understand a thing|don't get anything]."],
+      "nl": ["Ik luister goed, maar {ik} [begrijp|snap] [niets|niks|er niets van|er niks van].", "Ik luister aandachtig, maar ik [begrijp|snap] [niets|niks|er niets van|er niks van]."]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Good evening, I'm Mr Bakker, your teacher. Today the lesson isn't here, but in classroom four. First we'll read chapter two. Then you'll write something about your family. Is it too difficult? Then ask me for help!",
+      "nl": "Goedenavond, ik ben meneer Bakker, jullie leraar. De les is vandaag niet hier, maar in lokaal vier. We lezen eerst hoofdstuk twee. Dan schrijven jullie iets over je familie. Is het te moeilijk? Vraag mij dan om hulp!"
+    },
+    "question": { "en": "What does the class do first?", "nl": "Wat doet de klas eerst?" },
+    "options": {
+      "en": ["Read a chapter", "Write about the family", "Listen to music"],
+      "nl": ["Een hoofdstuk lezen", "Over de familie schrijven", "Naar muziek luisteren"]
+    }
+  }
+}

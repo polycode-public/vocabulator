@@ -1,0 +1,767 @@
+{
+ "list": "feelings",
+ "plan": {
+  "kind": "full",
+  "level": "A1",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "meeting",
+  "channel": "texting",
+  "title": {
+   "en": "How do you feel?",
+   "nl": "Hoe voel je je?"
+  },
+  "can": {
+   "en": "I can say how I feel and why.",
+   "nl": "Ik kan zeggen hoe ik me voel en waarom."
+  },
+  "words": [
+   {
+    "concept": "friend",
+    "pos": "noun",
+    "en": "the friend (a man or a boy)",
+    "nl": "de vriend"
+   },
+   {
+    "concept": "friend-woman",
+    "pos": "noun",
+    "en": "the friend (a woman or a girl)",
+    "nl": "de vriendin"
+   },
+   {
+    "concept": "glad",
+    "pos": "adjective",
+    "en": "glad",
+    "nl": "blij"
+   },
+   {
+    "concept": "angry",
+    "pos": "adjective",
+    "en": "angry",
+    "nl": "boos"
+   },
+   {
+    "concept": "afraid",
+    "pos": "adjective",
+    "en": "afraid",
+    "nl": "bang"
+   },
+   {
+    "concept": "sad",
+    "pos": "adjective",
+    "en": "sad",
+    "nl": "verdrietig"
+   },
+   {
+    "concept": "happy",
+    "pos": "adjective",
+    "en": "happy",
+    "nl": "gelukkig"
+   },
+   {
+    "concept": "unhappy",
+    "pos": "adjective",
+    "en": "unhappy",
+    "nl": "ongelukkig"
+   },
+   {
+    "concept": "tired",
+    "pos": "adjective",
+    "en": "tired",
+    "nl": "moe"
+   },
+   {
+    "concept": "lonely",
+    "pos": "adjective",
+    "en": "lonely",
+    "nl": "eenzaam"
+   },
+   {
+    "concept": "nervous",
+    "pos": "adjective",
+    "en": "nervous",
+    "nl": "nerveus"
+   },
+   {
+    "concept": "surprised",
+    "pos": "adjective",
+    "en": "surprised",
+    "nl": "verbaasd"
+   },
+   {
+    "concept": "cry",
+    "pos": "verb",
+    "en": "to cry",
+    "nl": "huilen"
+   },
+   {
+    "concept": "laugh",
+    "pos": "verb",
+    "en": "to laugh",
+    "nl": "lachen"
+   },
+   {
+    "concept": "smile",
+    "pos": "verb",
+    "en": "to smile",
+    "nl": "glimlachen"
+   },
+   {
+    "concept": "become",
+    "pos": "verb",
+    "en": "to become",
+    "nl": "worden"
+   },
+   {
+    "concept": "why",
+    "pos": "adverb",
+    "en": "why",
+    "nl": "waarom"
+   },
+   {
+    "concept": "because",
+    "pos": "conjunction",
+    "en": "because",
+    "nl": "omdat"
+   },
+   {
+    "concept": "nobody",
+    "pos": "pronoun",
+    "en": "nobody",
+    "nl": "niemand"
+   },
+   {
+    "concept": "alone",
+    "pos": "adjective",
+    "en": "alone, only",
+    "nl": "alleen"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 4,
+  "judge": 3,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "opus",
+  "judge": "sonnet"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "opus",
+   "tokens": 88195,
+   "seconds": 75,
+   "prompt": 4
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29814,
+   "seconds": 21,
+   "prompt": 2,
+   "with": [
+    "city",
+    "transport"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28492,
+   "seconds": 17,
+   "prompt": 2,
+   "with": [
+    "city",
+    "transport"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 35243,
+   "seconds": 3,
+   "prompt": 2,
+   "with": [
+    "breakfast"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 35460,
+   "seconds": 5,
+   "prompt": 2,
+   "with": [
+    "breakfast"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 7034,
+   "seconds": 2,
+   "prompt": 3,
+   "with": [
+    "airport",
+    "city",
+    "health",
+    "house",
+    "kingsday",
+    "office",
+    "online",
+    "party",
+    "people",
+    "sport"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 7084,
+   "seconds": 2,
+   "prompt": 3,
+   "with": [
+    "airport",
+    "city",
+    "health",
+    "house",
+    "kingsday",
+    "office",
+    "online",
+    "party",
+    "people",
+    "sport"
+   ]
+  }
+ ],
+ "items": {
+  "w:friend": {
+   "tries": [
+    {
+     "hash": "807ef20f96278bc2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:friend-woman": {
+   "tries": [
+    {
+     "hash": "71ad9d55f6631bf6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:glad": {
+   "tries": [
+    {
+     "hash": "e18970cc6e5b0e9f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“Blij” is accepted only as “glad”; “happy” must be accepted too, as many natives give it first."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The accepted English is only “glad”; “happy” is what many natives would give first for “blij” and must be accepted too."
+      }
+     }
+    },
+    {
+     "hash": "8420322da9315bf8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:angry": {
+   "tries": [
+    {
+     "hash": "ac59f325b7c957fa",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:afraid": {
+   "tries": [
+    {
+     "hash": "ff675e014f799daa",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sad": {
+   "tries": [
+    {
+     "hash": "c5445e2d29cee597",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:happy": {
+   "tries": [
+    {
+     "hash": "4d53eb32cd4e7a3e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:unhappy": {
+   "tries": [
+    {
+     "hash": "2065c431bb94beee",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:tired": {
+   "tries": [
+    {
+     "hash": "58aaf13993c265d5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:lonely": {
+   "tries": [
+    {
+     "hash": "bf9dbd60f464ba83",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:nervous": {
+   "tries": [
+    {
+     "hash": "522fdd567e50367a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:surprised": {
+   "tries": [
+    {
+     "hash": "7c58eefde32cd9c4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:cry": {
+   "tries": [
+    {
+     "hash": "be2cfc12cccfdd45",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:laugh": {
+   "tries": [
+    {
+     "hash": "a8e9d8fa50f4fab5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:smile": {
+   "tries": [
+    {
+     "hash": "a070310a2c8c0128",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:become": {
+   "tries": [
+    {
+     "hash": "ca66bec547c9db47",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:why": {
+   "tries": [
+    {
+     "hash": "3f69da1180c1ace3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:because": {
+   "tries": [
+    {
+     "hash": "40cb700db4d0e679",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:nobody": {
+   "tries": [
+    {
+     "hash": "9d39cb2469660ab5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:alone": {
+   "tries": [
+    {
+     "hash": "5bc6f3fbd41d909c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "a07b971d4997e74e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "8f9fc588ed9b41cc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "dddfd9da5971bf80",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "d3e3319da93790e0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "de1953dc97a8de6d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "f24cf5b67083eab9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "9cd0e2767f6081d7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "383a1c2a60a1bf67",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "2a903287d6a69cbe",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "a5cba73bdbd18016",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "95a2609665da2387",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "bcf3361f64f0a515",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

@@ -97,8 +97,8 @@ test('each key that the program asks for is in the files, and no text is left ov
   assert.deepEqual(whole.filter(k => !keys.includes(k)), []);
   for (const s of starts) assert.ok(keys.some(k => k.startsWith(s)), s);
   assert.deepEqual(asked("x = t('no_such');").whole, ['no_such']);
-  // A key can also come from a list in the program, or from the catalogue, such as the topic of a list.
-  const lists = JSON.parse(readFileSync(new URL('../dist/catalogue.json', import.meta.url), 'utf8')).hasPart.flatMap(l => l.keywords);
+  // A key can also come from a list in the program, or from the topic or the channel of a list, also of a list that is still a draft.
+  const lists = ['topics', 'channels'].flatMap(f => Object.keys(JSON.parse(readFileSync(new URL(`../content/${f}.json`, import.meta.url), 'utf8')).concepts));
   assert.deepEqual(keys.filter(k => !code.includes(`'${k}'`) && !starts.some(s => k.startsWith(s)) && !lists.includes(k) && !UI.includes(k)), []);
 });
 test('the layout names no left and no right', () => {

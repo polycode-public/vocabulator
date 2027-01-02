@@ -21,7 +21,7 @@ Behind a proxy, put `NODE_USE_ENV_PROXY=1` before it. It needs `bzip2`. The down
 
 `sources.json` has the addresses and the hashes. A file with another hash is refused.
 
-**Wiktionary.** The whole dump has 1.7 GB, and Wikimedia deletes it after some months. A page at a revision stays. So we read the pages of the course's words alone: the 569 words at A1, and each Dutch word of the lists and the posts. `wiktionary.mjs` reads the wikitext by itself. It names each template that it does not know, and leaves that meaning out. A word with no Dutch page stands under `missing`. A plural that OpenTaal does not have is left out.
+**Wiktionary.** The whole dump has 1.7 GB, and Wikimedia deletes it after some months. A page at a revision stays. So we read the pages of the course's words alone: the 569 words at A1, the words of the allotment, and each Dutch word of the lists and the posts. `wiktionary.mjs` reads the wikitext by itself. It names each template that it does not know, and leaves that meaning out. A word with no Dutch page stands under `missing`. A plural that OpenTaal does not have is left out.
 
 **Tatoeba.** It makes new files each week and keeps no dated copy, so the pin is the sentence. When Tatoeba has changed or dropped one, the command names it and keeps ours.
 
@@ -54,19 +54,20 @@ Each message names the file and the place, and says what to correct.
 | `length` | A sentence, an answer, a passage, a title or a tip that is too long or too short for the level |
 | `marking` | An accepted answer that `../app/core.js` does not mark as right, or a pattern with too many forms |
 | `shared` | One answer to two questions that mean different things |
+| `ends` | An accepted answer with no mark at its end, or a sentence that ends with another mark in the other language. `node pipeline/stops.mjs` puts the full stops |
 | `used` | A word of the list that stands in no sentence and not in the passage, or steps that differ from the register |
 
 `../content/limits.json` holds each limit, and why. `../content/exceptions.json` holds the names, and each word or fault that is left out, with its reason.
 
 **QTI.** The licence of the schema allows use and says nothing of copies. So the repository has its addresses and hashes in `qti-schema.json`, and not its files. `node pipeline/qti.mjs` fetches it, puts every built question through it with `xmllint`, and keeps the shapes that it accepted in `qti-shapes.json`. The check compares shapes, so it needs no schema. A new kind of question needs that command again.
 
-**The word behind a form.** A level belongs to a dictionary word. The check finds it in three steps: the word itself in NT2Lex, then the page of the form in Wiktionary, then the rules of spelling for a regular form, such as “brengt” and “straten”. A form that none of them knows is named as a fault. It never passes in silence.
+**The word behind a form.** A level belongs to a dictionary word. The check finds it in three steps: the word itself in NT2Lex, then the page of the form in Wiktionary and the irregular forms of `forms.json`, then the rules of spelling for a regular form, such as “brengt” and “straten”. A form that none of them knows is named as a fault. It never passes in silence.
 
 ## The way of a list
 
 A writer on Opus writes the list. The checks by code read it. Two judges on Sonnet, each with a clean context, read each question by itself. Two yeses pass a question. A fault goes back to a corrector once. After a second no the question is dropped, and a new one takes its place by the same way. When a place has lost three questions, a person looks at it.
 
-Most tokens of an agent are its fixed start. So one pair of judges reads the questions of up to three lists, at most 100 questions, in one file.
+Most tokens of an agent are its fixed start. So one pair of judges reads the questions of up to three lists, at most 105 questions, in one file. Corrected questions go together from any number of lists, up to 30 questions.
 
 The steps, from the folder `source/`:
 
@@ -106,7 +107,7 @@ The steps, from the folder `source/`:
 
 `next` never waits for a list that is late. It sends what is ready to the judges, and names the agents that are still at work. So ask when the agents that you started together have ended: lists that are ready together share their judges. An agent that stopped with no answer starts again with `next <id> --again`.
 
-`node pipeline/write.mjs status` shows each list and where it stands. It works that out from the files alone.
+`node pipeline/write.mjs status` shows each list and where it stands. It works that out from the files alone. `node pipeline/course.mjs` says whether the whole course is complete: each word of the level has its place, each list passes, and each question has two yeses.
 
 ### Several writers, several workers
 
@@ -116,11 +117,15 @@ The steps, from the folder `source/`:
 - Nobody changes `../content/exceptions.json` or runs `fetch.mjs pin` on the way. Do both one time, after the lists are joined.
 - `check.mjs <id>` leaves out a list of another writer that is half done. When two lists hold nearly the same sentence, the later number gives way, unless it is finished.
 
-Two workers do not see each other's lists. After the join, run `node pipeline/check.mjs` with no id, and then `next` for each list that it names. Then build one time with `node build/build.mjs --drafts`.
+Two workers do not see each other's lists. After the join, pin the pages of the new words with `node pipeline/fetch.mjs pin`, and give a word that Wiktionary does not have a definition in `../content/definitions/own.json`. Then run `node pipeline/check.mjs` with no id, and then `next` for each list that it names. Then build one time with `node build/build.mjs --drafts`.
 
 ### The allotment
 
-`allotment.mjs` reads it, and it alone knows the form. The file is `../content/allotment/a1.json` or `../levels/allotment/a1.json`, and its name is the level. It is a list of `{ n, id, title, topic, channel, can, words: [{ nl, pos, en, concept }] }`. `drafts` takes `n` as the number of the list when that number is free, and else the next free one.
+`../build/allotment.mjs` reads it, and it alone knows the form. The file is `../levels/allotment/a1.json`, and its name is the level. [The README of the content](../content/README.md) describes it. `drafts` takes `n` as the number of the list when that number is free, and else the next free one.
+
+A plan takes the courses, the licence and the credit from the allotment, and the check compares the list with them. So a run file has that licence too: its plan holds the same words.
+
+The words of all earlier lists of the allotment count as known, also when nobody has written those lists yet. So the order in which writers work changes no verdict.
 
 ### What 28 lists cost
 
@@ -133,6 +138,8 @@ One list of 31 questions was written and judged as a trial. An agent took 70,000
 | Correctors, when each list needs one | 28 | 2.2 million |
 | Second look of the judges, three lists at a time | 20 | 1.4 million |
 | **All** | **96** | **7.4 million** |
+
+**Measured.** The 28 lists took 8.3 million tokens, so 0.3 million a list, and about 80 minutes of agent time. The first six took 0.36 million a list. That is more than the table says, because small last looks cost as much as large ones: a pair of judges for two questions takes 142,000. Keep three lists in step, and send their corrected questions at one time.
 
 With judges for one list at a time it would be 12.3 million. A question that is dropped costs one more corrector and one more look.
 
@@ -148,7 +155,7 @@ With judges for one list at a time it would be 12.3 million. A question that is 
 
 The files that an agent reads are made in a folder outside the repository, `vocabulator-pipeline` in the folder for temporary files. `VOCABULATOR_WORK` names another one. A judge's file holds the prompt and the questions. Each question has a number that means nothing, its level and its channel. The questions of the lists are mixed, in an order that differs for each judge, and no list is named. `next` takes the verdicts back to the record of each list.
 
-A verdict belongs to the exact text of a question. When somebody changes a question later, its two yeses no longer count, and `next` asks for new ones. An old list that gets a new answer needs them too.
+A verdict belongs to the exact text of a question, apart from a full stop at the end of a sentence, which code puts there. When somebody changes anything else in a question later, its two yeses no longer count, and `next` asks for new ones. An old list that gets a new answer needs them too.
 
 ### The judges are tested
 
@@ -158,7 +165,9 @@ A judge decides nothing until it has named 95% of the planted faults of a trial.
 node pipeline/write.mjs plant trial-<name> --from <id,id,…>
 ```
 
-It takes good questions, plants a fault in some of them, and names the two judges to start. The kinds are: a wrong article, a wrong verb form, a wrong word order, a meaning that differs, a number that differs, a wrong register, a word far above the level, an accepted answer that is wrong, and a common answer that is missing. Then:
+With `--size 300 --share 0.5` it makes a large trial. No question of it was in an earlier trial in the same form: one that was seen comes back only with a new fault. Such a trial goes to several pairs of judges, at most 105 questions each, because no judge reads more than that in a real run. Lists that are too short for the size give a question up to three times, good and with two kinds of fault, and never twice to the same pair. No kind has more than a sixth of the faults.
+
+It takes good questions, plants a fault in some of them, and names the two judges to start. The kinds are: a wrong article, a wrong verb form, a wrong word order, a meaning that differs, a word with the meaning of another word, a number that differs, a wrong register, a word far above the level, an accepted answer that is wrong, and a common answer that is missing. Then:
 
 ```bash
 node pipeline/write.mjs score trial-<name> --model <model id>

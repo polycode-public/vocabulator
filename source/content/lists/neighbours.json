@@ -1,0 +1,138 @@
+{
+  "id": "neighbours",
+  "kind": "full",
+  "level": "A1",
+  "topic": "housing",
+  "channel": "texting",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": { "en": "The neighbours’ dog", "nl": "De hond van de buren" },
+  "can": {
+    "en": "I can talk about the housework and about noise next door.",
+    "nl": "Ik kan over het huishouden praten en over lawaai bij de buren."
+  },
+  "words": [
+    { "concept": "household", "pos": "noun", "en": "the household, the housework", "nl": "het huishouden" },
+    { "concept": "dog", "pos": "noun", "en": "the dog", "nl": "de hond" },
+    { "concept": "stick", "pos": "noun", "en": "the stick", "nl": "de stok" },
+    { "concept": "home", "pos": "noun", "en": "the home", "nl": "de woning" },
+    { "concept": "terraced-house", "pos": "noun", "en": "the terraced house", "nl": "het rijtjeshuis" },
+    { "concept": "noise", "pos": "noun", "en": "the noise", "nl": "het lawaai" },
+    { "concept": "clean-something", "pos": "verb", "en": "to clean", "nl": "schoonmaken" },
+    { "concept": "wash", "pos": "verb", "en": "to wash", "nl": "wassen" },
+    { "concept": "bark", "pos": "verb", "en": "to bark", "nl": "blaffen" },
+    { "concept": "knock", "pos": "verb", "en": "to knock", "nl": "kloppen" },
+    { "concept": "sleep", "pos": "verb", "en": "to sleep", "nl": "slapen" },
+    { "concept": "hear", "pos": "verb", "en": "to hear", "nl": "horen" },
+    { "concept": "shout", "pos": "verb", "en": "to shout", "nl": "schreeuwen" },
+    { "concept": "grab", "pos": "verb", "en": "to take hold of, to grab", "nl": "beetpakken" },
+    { "concept": "clean", "pos": "adjective", "en": "clean", "nl": "schoon" },
+    { "concept": "awake", "pos": "adjective", "en": "awake", "nl": "wakker" },
+    { "concept": "quiet", "pos": "adjective", "en": "quiet", "nl": "stil" },
+    { "concept": "roomy", "pos": "adjective", "en": "roomy, spacious", "nl": "ruim" },
+    { "concept": "oneself", "pos": "pronoun", "en": "himself, herself, themselves", "nl": "zich" },
+    { "concept": "their", "pos": "determiner", "en": "their", "nl": "hun" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["The kitchen is already clean."],
+      "nl": ["De keuken is {nu} al schoon."]
+    },
+    {
+      "id": "s2",
+      "en": ["Are you still [awake|up]?"],
+      "nl": ["[Ben je|Ben jij|Zijn jullie|Bent u] nog {steeds} [wakker|op]?"]
+    },
+    {
+      "id": "s3",
+      "en": [
+        "The housework is never [finished|done|complete|over].",
+        "The [household chores|chores] are never [finished|done|complete|over]."
+      ],
+      "nl": [
+        "Het huishouden is nooit [klaar|af].",
+        "[Het huishoudelijk|Het huishoudelijke|Huishoudelijk] werk is nooit [klaar|af]."
+      ]
+    },
+    {
+      "id": "s4",
+      "en": [
+        "[The neighbours’|Next door’s] dog [is barking|barks] {once} again.",
+        "The [dog next door|dog of the neighbours] [is barking|barks] {once} again."
+      ],
+      "nl": [
+        "De hond van de buren blaft [weer|alweer|opnieuw].",
+        "De hond van de buren is [weer|alweer|opnieuw] aan het blaffen.",
+        "De hond van de buren [zit|staat] [weer|alweer|opnieuw] te blaffen."
+      ],
+      "tips": { "en-nl": "Dutch says “the dog of the neighbours”: “de hond van de buren”." }
+    },
+    {
+      "id": "s5",
+      "en": ["[I have|I’ve] found a [home|house|place|place to live]!", "I found a [home|house|place|place to live]!"],
+      "nl": ["Ik heb een [woning|huis] gevonden!"]
+    },
+    {
+      "id": "s6",
+      "en": ["[Can you|Do you|Are you able to] hear that [noise|racket|din|sound] [too|as well|also]?"],
+      "nl": ["[Hoor je|Hoor jij|Horen jullie|Hoort u] [dat lawaai|dat geluid|die herrie] ook?", "[Hoor je|Hoor jij|Horen jullie|Hoort u] ook [dat lawaai|dat geluid|die herrie]?", "[Kun je|Kan je|Kun jij|Kunnen jullie|Kunt u] [dat lawaai|dat geluid|die herrie] ook horen?"]
+    },
+    {
+      "id": "s7",
+      "en": ["[I’m cleaning|I clean|I’ll clean|I’ll be cleaning|I’m going to clean] the bathroom tomorrow."],
+      "nl": [
+        "Ik maak [morgen de badkamer|de badkamer morgen] schoon.",
+        "Morgen maak ik de badkamer schoon.",
+        "Ik ga [morgen de badkamer|de badkamer morgen] [schoonmaken|poetsen].",
+        "Morgen ga ik de badkamer [schoonmaken|poetsen].",
+        "Ik poets [morgen de badkamer|de badkamer morgen].",
+        "Morgen poets ik de badkamer."
+      ],
+      "tips": { "en-nl": "“Schoonmaken” splits in two: “maak” comes early, and “schoon” goes to the end." }
+    },
+    {
+      "id": "s8",
+      "en": ["The cat [is washing|washes|is cleaning|cleans] [itself|himself|herself] on my bed."],
+      "nl": [
+        "De [kat|poes] wast [zich|zichzelf] op mijn bed.",
+        "De [kat|poes] is [zich|zichzelf] op mijn bed aan het wassen.",
+        "De [kat|poes] is [zich|zichzelf] aan het wassen op mijn bed.",
+        "De [kat|poes] [zit|ligt] [zich|zichzelf] op mijn bed te wassen."
+      ],
+      "tips": { "en-nl": "“Zich” is one word for “himself”, “herself”, “itself” and “themselves”." }
+    },
+    {
+      "id": "s9",
+      "en": ["The neighbours [are selling|sell|are going to sell] their [roomy|spacious] [terraced house|terraced home|terrace]."],
+      "nl": [
+        "De buren verkopen hun ruime [rijtjeshuis|rijtjeswoning].",
+        "De buren zijn hun ruime [rijtjeshuis|rijtjeswoning] aan het verkopen.",
+        "De buren gaan hun ruime [rijtjeshuis|rijtjeswoning] verkopen."
+      ],
+      "tips": { "en-nl": "After “hun”, the adjective gets an -e: “ruim” becomes “ruime”." }
+    },
+    {
+      "id": "s10",
+      "en": ["I [can’t|am unable to] sleep [because|as|since] [everyone|everybody] is [shouting|yelling|screaming]!"],
+      "nl": [
+        "Ik kan niet slapen, [want|omdat|doordat] iedereen schreeuwt!",
+        "Ik kan niet slapen, want iedereen [is aan het|zit te|loopt te] schreeuwen!",
+        "Ik kan niet slapen, [omdat|doordat] iedereen aan het schreeuwen is!",
+        "[Omdat|Doordat] iedereen schreeuwt, kan ik niet slapen!"
+      ]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Hello Emma, your dog is in my garden. He has a big stick. I can’t take hold of the stick, because then he barks loudly. Now he is quiet, but he won’t go away. I have already knocked on your door, but nobody can hear me. Can you come quickly?",
+      "nl": "Hallo Emma, jullie hond is in mijn tuin. Hij heeft een grote stok. Ik kan de stok niet beetpakken, want dan blaft hij hard. Nu is hij stil, maar hij gaat niet weg. Ik heb al op jullie deur geklopt, maar niemand hoort mij. Kun je snel komen?"
+    },
+    "question": { "en": "Where is Emma’s dog?", "nl": "Waar is de hond van Emma?" },
+    "options": {
+      "en": ["In the garden", "In the kitchen", "In the park"],
+      "nl": ["In de tuin", "In de keuken", "In het park"]
+    }
+  }
+}

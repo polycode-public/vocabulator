@@ -1,0 +1,167 @@
+{
+  "id": "shopping",
+  "kind": "full",
+  "level": "A1",
+  "topic": "shopping",
+  "channel": "speech",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": { "en": "Doing the shopping", "nl": "Boodschappen doen" },
+  "can": {
+    "en": "I can buy food, ask for the price and pay.",
+    "nl": "Ik kan eten kopen, naar de prijs vragen en betalen."
+  },
+  "words": [
+    { "concept": "shop", "pos": "noun", "en": "the shop", "nl": "de winkel" },
+    { "concept": "greengrocer", "pos": "noun", "en": "the greengrocer’s", "nl": "de groentewinkel" },
+    { "concept": "vegetables", "pos": "noun", "en": "the vegetables", "nl": "de groente" },
+    { "concept": "potato", "pos": "noun", "en": "the potato", "nl": "de aardappel" },
+    { "concept": "meat", "pos": "noun", "en": "the meat", "nl": "het vlees" },
+    { "concept": "bottle", "pos": "noun", "en": "the bottle", "nl": "de fles" },
+    { "concept": "errand", "pos": "noun", "en": "the errand, the message (in the plural: the shopping)", "nl": "de boodschap" },
+    { "concept": "product", "pos": "noun", "en": "the product", "nl": "het product" },
+    { "concept": "money", "pos": "noun", "en": "the money", "nl": "het geld" },
+    { "concept": "euro", "pos": "noun", "en": "the euro", "nl": "de euro" },
+    { "concept": "twenty", "pos": "numeral", "en": "twenty", "nl": "twintig" },
+    { "concept": "price", "pos": "noun", "en": "the price", "nl": "de prijs" },
+    { "concept": "buy", "pos": "verb", "en": "to buy", "nl": "kopen" },
+    { "concept": "sell", "pos": "verb", "en": "to sell", "nl": "verkopen" },
+    { "concept": "cost", "pos": "verb", "en": "to cost", "nl": "kosten" },
+    { "concept": "pay", "pos": "verb", "en": "to pay", "nl": "betalen" },
+    { "concept": "look-for", "pos": "verb", "en": "to look for", "nl": "zoeken" },
+    { "concept": "expensive", "pos": "adjective", "en": "expensive", "nl": "duur" },
+    { "concept": "needed", "pos": "adjective", "en": "needed", "nl": "nodig" },
+    { "concept": "enough", "pos": "determiner", "en": "enough", "nl": "genoeg" },
+    { "concept": "so-much", "pos": "determiner", "en": "so much, so many", "nl": "zoveel" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["[Can|May|Could] I pay here?"],
+      "nl": ["[Kan|Mag] ik hier [betalen|afrekenen]?"]
+    },
+    {
+      "id": "s2",
+      "en": [
+        "I’m [looking|searching] for the [vegetables|veg|veggies].",
+        "I’m trying to find the [vegetables|veg|veggies]."
+      ],
+      "nl": [
+        "Ik zoek de [groente|groenten|groentes].",
+        "Ik [zoek|ben op zoek] naar de [groente|groenten|groentes].",
+        "Ik ben de [groente|groenten|groentes] aan het zoeken."
+      ],
+      "tips": { "en-nl": "“Zoeken” already means “to look for”. So Dutch needs no extra word for “for”." }
+    },
+    {
+      "id": "s3",
+      "en": [
+        "How much does this bottle of water cost?",
+        "How much is this bottle of water?",
+        "What does this bottle of water cost?",
+        "What is the [price|cost] of this bottle of water?"
+      ],
+      "nl": [
+        "[Wat|Hoeveel] kost [deze fles|dit flesje] water?",
+        "[Hoeveel|Hoe duur] is [deze fles|dit flesje] water?",
+        "Wat is de prijs van [deze fles|dit flesje] water?"
+      ],
+      "tips": { "en-nl": "Dutch puts “fles” and “water” side by side, with no word for “of”." }
+    },
+    {
+      "id": "s4",
+      "en": [
+        "I [would like|want] {to have} two [kilos|kilograms] of potatoes {please}.",
+        "I [would like|want] to buy two [kilos|kilograms] of potatoes."
+      ],
+      "nl": [
+        "Ik [wil graag|wil|had graag] twee kilo [aardappelen|aardappels].",
+        "Ik [wil|zou] graag twee kilo [aardappelen|aardappels] hebben.",
+        "Ik had graag twee kilo [aardappelen|aardappels] gehad.",
+        "Ik [wil|zou] graag twee kilo [aardappelen|aardappels] kopen.",
+        "Ik zou graag twee kilo [aardappelen|aardappels] willen [hebben|kopen|]."
+      ],
+      "tips": { "en-nl": "After a number, “kilo” stays singular: “twee kilo”." }
+    },
+    {
+      "id": "s5",
+      "en": ["Do you need [anything|something] from the [shop|shops|store]?"],
+      "nl": [
+        "[Heb je|Heb jij|Hebt u|Heeft u|Hebben jullie] iets nodig [uit|van] de winkel?",
+        "[Heb je|Heb jij|Hebt u|Heeft u|Hebben jullie] iets [uit|van] de winkel nodig?"
+      ],
+      "tips": { "en-nl": "“To need” is two words in Dutch: “nodig hebben”. “Nodig” comes later in the sentence." }
+    },
+    {
+      "id": "s6",
+      "en": [
+        "[That is|That will be|That comes to|That makes|That costs|It is] twenty [euros|euro], sir."
+      ],
+      "nl": ["[Dat is|Dat wordt|Dat kost|Het is] {dan} twintig euro, meneer."]
+    },
+    {
+      "id": "s7",
+      "en": [
+        "I [don’t have|haven’t got|haven’t] enough money [on|with] me.",
+        "I [have|have got] too little money [on|with] me."
+      ],
+      "nl": [
+        "Ik heb [niet genoeg|niet voldoende|onvoldoende|te weinig] geld [bij me|bij mij|op zak|mee]."
+      ]
+    },
+    {
+      "id": "s8",
+      "en": [
+        "There [is no|isn’t a|isn’t any] [price|price tag] on this [product|item].",
+        "This [product|item] [has no|doesn’t have a|hasn’t got a] [price|price tag] {on it}.",
+        "The price isn’t on this [product|item]."
+      ],
+      "nl": [
+        "Er [staat|zit] geen [prijs|prijsje] op dit [product|artikel].",
+        "Op dit [product|artikel] [staat|zit] geen [prijs|prijsje].",
+        "De prijs staat niet op dit [product|artikel]."
+      ],
+      "tips": { "en-nl": "Dutch says that a price or a text “stands” on something: “er staat”." }
+    },
+    {
+      "id": "s9",
+      "en": [
+        "I always do [the|my] {food|grocery} shopping [on Saturday|on Saturdays|Saturdays].",
+        "I always go {food|grocery} shopping on [Saturday|Saturdays].",
+        "I always [do|get|buy] the groceries on [Saturday|Saturdays]."
+      ],
+      "nl": [
+        "Ik doe altijd [op zaterdag|’s zaterdags] {de|mijn} boodschappen.",
+        "Ik doe [de|mijn] boodschappen altijd [op zaterdag|’s zaterdags].",
+        "Ik doe [op zaterdag|’s zaterdags] altijd {de|mijn} boodschappen.",
+        "[Op zaterdag|’s Zaterdags] doe ik altijd {de|mijn} boodschappen.",
+        "Ik ga altijd op zaterdag boodschappen doen.",
+        "Ik ga op zaterdag altijd boodschappen doen.",
+        "Op zaterdag ga ik altijd boodschappen doen."
+      ]
+    },
+    {
+      "id": "s10",
+      "en": ["Why [are you buying|do you buy] [so much|that much|this much|all that] meat?"],
+      "nl": [
+        "Waarom [koop je|koop jij|koopt u|kopen jullie] [zoveel|zo veel] vlees?",
+        "Waarom [ben je|ben jij|bent u|zijn jullie] [zoveel|zo veel] vlees aan het kopen?"
+      ]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "The greengrocer’s here is small, but very good. The vegetables are not expensive there. Today a kilo of potatoes costs two euros, and a kilo of tomatoes costs three euros. They don’t sell meat. I buy that in another shop.",
+      "nl": "De groentewinkel hier is klein, maar heel goed. De groente is er niet duur. Vandaag kost een kilo aardappelen twee euro en een kilo tomaten drie euro. Vlees verkopen ze niet. Dat koop ik in een andere winkel."
+    },
+    "question": {
+      "en": "How much does a kilo of tomatoes cost?",
+      "nl": "Hoeveel kost een kilo tomaten?"
+    },
+    "options": {
+      "en": ["Three euros", "Two euros", "Twenty euros"],
+      "nl": ["Drie euro", "Twee euro", "Twintig euro"]
+    }
+  }
+}

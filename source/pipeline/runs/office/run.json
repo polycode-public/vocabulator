@@ -1,0 +1,816 @@
+{
+ "list": "office",
+ "plan": {
+  "kind": "full",
+  "level": "A1",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "corporate",
+  "channel": "email",
+  "title": {
+   "en": "At the office",
+   "nl": "Op kantoor"
+  },
+  "can": {
+   "en": "I can write about my work, my colleagues and our plans.",
+   "nl": "Ik kan over mijn werk, mijn collega’s en onze plannen schrijven."
+  },
+  "words": [
+   {
+    "concept": "office",
+    "pos": "noun",
+    "en": "the office",
+    "nl": "het kantoor"
+   },
+   {
+    "concept": "boss",
+    "pos": "noun",
+    "en": "the boss",
+    "nl": "de baas"
+   },
+   {
+    "concept": "colleague",
+    "pos": "noun",
+    "en": "the colleague",
+    "nl": "de collega"
+   },
+   {
+    "concept": "factory",
+    "pos": "noun",
+    "en": "the factory",
+    "nl": "de fabriek"
+   },
+   {
+    "concept": "organisation",
+    "pos": "noun",
+    "en": "the organisation",
+    "nl": "de organisatie"
+   },
+   {
+    "concept": "plan",
+    "pos": "noun",
+    "en": "the plan",
+    "nl": "het plan"
+   },
+   {
+    "concept": "talk",
+    "pos": "verb",
+    "en": "to talk",
+    "nl": "praten"
+   },
+   {
+    "concept": "tell",
+    "pos": "verb",
+    "en": "to tell",
+    "nl": "vertellen"
+   },
+   {
+    "concept": "answer",
+    "pos": "verb",
+    "en": "to answer",
+    "nl": "antwoorden"
+   },
+   {
+    "concept": "will",
+    "pos": "verb",
+    "en": "will, shall",
+    "nl": "zullen"
+   },
+   {
+    "concept": "together",
+    "pos": "adverb",
+    "en": "together",
+    "nl": "samen"
+   },
+   {
+    "concept": "normal",
+    "pos": "adjective",
+    "en": "normal",
+    "nl": "normaal"
+   },
+   {
+    "concept": "ordinary",
+    "pos": "adjective",
+    "en": "ordinary, just",
+    "nl": "gewoon"
+   },
+   {
+    "concept": "extra",
+    "pos": "adjective",
+    "en": "extra",
+    "nl": "extra"
+   },
+   {
+    "concept": "own",
+    "pos": "adjective",
+    "en": "own",
+    "nl": "eigen"
+   },
+   {
+    "concept": "our",
+    "pos": "determiner",
+    "en": "our, us",
+    "nl": "ons"
+   },
+   {
+    "concept": "indeed",
+    "pos": "adverb",
+    "en": "indeed, the opposite of “not”",
+    "nl": "wel"
+   },
+   {
+    "concept": "so-therefore",
+    "pos": "adverb",
+    "en": "so",
+    "nl": "dus"
+   },
+   {
+    "concept": "for-example",
+    "pos": "adverb",
+    "en": "for example",
+    "nl": "bijvoorbeeld"
+   },
+   {
+    "concept": "after-that",
+    "pos": "adverb",
+    "en": "after that",
+    "nl": "daarna"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 4,
+  "judge": 3,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 89931,
+   "seconds": 82,
+   "prompt": 4
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 30369,
+   "seconds": 25,
+   "prompt": 2,
+   "with": [
+    "subjects",
+    "online"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 30140,
+   "seconds": 24,
+   "prompt": 2,
+   "with": [
+    "subjects",
+    "online"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 86519,
+   "seconds": 31,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 8900,
+   "seconds": 6,
+   "prompt": 2,
+   "with": [
+    "party",
+    "subjects"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 8923,
+   "seconds": 6,
+   "prompt": 2,
+   "with": [
+    "party",
+    "subjects"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 7034,
+   "seconds": 2,
+   "prompt": 3,
+   "with": [
+    "airport",
+    "city",
+    "feelings",
+    "health",
+    "house",
+    "kingsday",
+    "online",
+    "party",
+    "people",
+    "sport"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 7084,
+   "seconds": 2,
+   "prompt": 3,
+   "with": [
+    "airport",
+    "city",
+    "feelings",
+    "health",
+    "house",
+    "kingsday",
+    "online",
+    "party",
+    "people",
+    "sport"
+   ]
+  }
+ ],
+ "items": {
+  "w:office": {
+   "tries": [
+    {
+     "hash": "c4b0252dbbee4bd5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:boss": {
+   "tries": [
+    {
+     "hash": "b95c8f9f0021d898",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:colleague": {
+   "tries": [
+    {
+     "hash": "f8b6f646dfbfb59d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:factory": {
+   "tries": [
+    {
+     "hash": "08546e6edc18e87d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:organisation": {
+   "tries": [
+    {
+     "hash": "670525200892be1e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:plan": {
+   "tries": [
+    {
+     "hash": "332c34ce7b9efb8a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:talk": {
+   "tries": [
+    {
+     "hash": "8aa5a437d606fcec",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:tell": {
+   "tries": [
+    {
+     "hash": "1f81d86c27f44bcb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:answer": {
+   "tries": [
+    {
+     "hash": "52a7f1844718e367",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:will": {
+   "tries": [
+    {
+     "hash": "22a378a1e921b36e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:together": {
+   "tries": [
+    {
+     "hash": "500e70903c6c389f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:normal": {
+   "tries": [
+    {
+     "hash": "692b0c8ae0ccd370",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:ordinary": {
+   "tries": [
+    {
+     "hash": "f41770518d3a0004",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yynyy",
+       "reason": "As an adjective, “gewoon” does not mean “just” (English adjective “just” means fair); it must be “ordinary, normal”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "149b9ccf5c0e755c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:extra": {
+   "tries": [
+    {
+     "hash": "4190e59e6ad93193",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:own": {
+   "tries": [
+    {
+     "hash": "85d80f877b127491",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:our": {
+   "tries": [
+    {
+     "hash": "337f9ea643bc0c4d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:indeed": {
+   "tries": [
+    {
+     "hash": "a0d81af0713d82f2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:so-therefore": {
+   "tries": [
+    {
+     "hash": "a4238b5a584386f3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:for-example": {
+   "tries": [
+    {
+     "hash": "dbb9122c65bad7ec",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:after-that": {
+   "tries": [
+    {
+     "hash": "7c2335f441920911",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "9828e0774f79b8f4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "7e949c4de93e08c9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "c8d07a28a2eae108",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "f4c99da9020dcfda",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "nyyyn",
+       "reason": "The accepted “I have a meeting, after that I call you” is wrong English; it must be “after that I'll call you”."
+      },
+      "b": {
+       "marks": "nyyyn",
+       "reason": "“I have a meeting, after that I call you” is wrong English for a coming action; it must be “after that I'll call you”."
+      }
+     }
+    },
+    {
+     "hash": "30e6c30c7a6104f6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "fb419f47a0c3bbb4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "With “elkaar spreken” the usual order “Kunnen we elkaar bijvoorbeeld maandag spreken?” is missing; the accepted forms put “elkaar” awkwardly after the time."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "6798ceec714cf0da",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "5f7845627c39c710",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "58a594e973d430b9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "5555898edfd2d173",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "a41658096ece65a9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "5f72c7b667acf712",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“We’re only a small organisation with big plans” is missing; “only” is a very common rendering of “maar” beside “just”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "72bc45fb52bc55b0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "5ae0ae767deea69f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "a4d7a5f7a3904490",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

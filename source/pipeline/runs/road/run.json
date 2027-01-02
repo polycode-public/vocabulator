@@ -1,0 +1,866 @@
+{
+ "list": "road",
+ "plan": {
+  "kind": "full",
+  "level": "A1",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "transport",
+  "channel": "speech",
+  "title": {
+   "en": "On the road",
+   "nl": "Onderweg"
+  },
+  "can": {
+   "en": "I can talk about driving and cycling, and ask for help on the way.",
+   "nl": "Ik kan over autorijden en fietsen praten en onderweg om hulp vragen."
+  },
+  "words": [
+   {
+    "concept": "car",
+    "pos": "noun",
+    "en": "the car",
+    "nl": "de auto"
+   },
+   {
+    "concept": "bicycle",
+    "pos": "noun",
+    "en": "the bicycle",
+    "nl": "de fiets"
+   },
+   {
+    "concept": "petrol",
+    "pos": "noun",
+    "en": "the petrol",
+    "nl": "de benzine"
+   },
+   {
+    "concept": "traffic-jam",
+    "pos": "noun",
+    "en": "the traffic jam",
+    "nl": "de file"
+   },
+   {
+    "concept": "foot",
+    "pos": "noun",
+    "en": "the foot",
+    "nl": "de voet"
+   },
+   {
+    "concept": "help",
+    "pos": "noun",
+    "en": "the help",
+    "nl": "de hulp"
+   },
+   {
+    "concept": "problem",
+    "pos": "noun",
+    "en": "the problem",
+    "nl": "het probleem"
+   },
+   {
+    "concept": "drive-a-car",
+    "pos": "verb",
+    "en": "to drive a car",
+    "nl": "autorijden"
+   },
+   {
+    "concept": "cycle",
+    "pos": "verb",
+    "en": "to cycle",
+    "nl": "fietsen"
+   },
+   {
+    "concept": "steer",
+    "pos": "verb",
+    "en": "to drive, to steer",
+    "nl": "besturen"
+   },
+   {
+    "concept": "help-someone",
+    "pos": "verb",
+    "en": "to help",
+    "nl": "helpen"
+   },
+   {
+    "concept": "fill",
+    "pos": "verb",
+    "en": "to fill",
+    "nl": "vullen"
+   },
+   {
+    "concept": "use",
+    "pos": "verb",
+    "en": "to use",
+    "nl": "gebruiken"
+   },
+   {
+    "concept": "fall",
+    "pos": "verb",
+    "en": "to fall",
+    "nl": "vallen"
+   },
+   {
+    "concept": "must",
+    "pos": "verb",
+    "en": "must, to have to",
+    "nl": "moeten"
+   },
+   {
+    "concept": "may",
+    "pos": "verb",
+    "en": "may, to be allowed to",
+    "nl": "mogen"
+   },
+   {
+    "concept": "hard",
+    "pos": "adverb",
+    "en": "fast, hard",
+    "nl": "hard"
+   },
+   {
+    "concept": "again",
+    "pos": "adverb",
+    "en": "again",
+    "nl": "weer"
+   },
+   {
+    "concept": "against",
+    "pos": "preposition",
+    "en": "against",
+    "nl": "tegen"
+   },
+   {
+    "concept": "self",
+    "pos": "adverb",
+    "en": "myself, yourself, itself",
+    "nl": "zelf"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 4,
+  "judge": 2,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "opus",
+  "judge": "sonnet"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "opus",
+   "tokens": 89898,
+   "seconds": 91,
+   "prompt": 4
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 39661,
+   "seconds": 28,
+   "prompt": 2,
+   "with": [
+    "school",
+    "transport"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 38948,
+   "seconds": 24,
+   "prompt": 2,
+   "with": [
+    "school",
+    "transport"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 52298,
+   "seconds": 18,
+   "prompt": 2,
+   "with": [
+    "school",
+    "city"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 52753,
+   "seconds": 20,
+   "prompt": 2,
+   "with": [
+    "school",
+    "city"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 36244,
+   "seconds": 8,
+   "prompt": 2,
+   "with": [
+    "city",
+    "breakfast"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 36348,
+   "seconds": 9,
+   "prompt": 2,
+   "with": [
+    "city",
+    "breakfast"
+   ]
+  }
+ ],
+ "items": {
+  "w:car": {
+   "tries": [
+    {
+     "hash": "659ca003084cc0d8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:bicycle": {
+   "tries": [
+    {
+     "hash": "ce060b42ec5dea2b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:petrol": {
+   "tries": [
+    {
+     "hash": "3d6c19b0956d2216",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:traffic-jam": {
+   "tries": [
+    {
+     "hash": "1edd66b8f14be0ba",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:foot": {
+   "tries": [
+    {
+     "hash": "6d864c369ecfad53",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:help": {
+   "tries": [
+    {
+     "hash": "4ee61ff303ccd885",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:problem": {
+   "tries": [
+    {
+     "hash": "802631bff863bea7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:drive-a-car": {
+   "tries": [
+    {
+     "hash": "258cebb475fa66a6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“to drive” is missing: many natives would give it first for “autorijden”, and only “to drive a car” is accepted."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "de8f4ebfa086836f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:cycle": {
+   "tries": [
+    {
+     "hash": "41849a7d96b77225",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:steer": {
+   "tries": [
+    {
+     "hash": "e95188049b5792c4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:help-someone": {
+   "tries": [
+    {
+     "hash": "fd09b95611aaca4a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:fill": {
+   "tries": [
+    {
+     "hash": "aa6ff0c00542e831",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:use": {
+   "tries": [
+    {
+     "hash": "402d4ac6c1c69d80",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:fall": {
+   "tries": [
+    {
+     "hash": "d40697e3d7388cdf",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:must": {
+   "tries": [
+    {
+     "hash": "593d3f4a42487b55",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:may": {
+   "tries": [
+    {
+     "hash": "1dc121f859a3dd83",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:hard": {
+   "tries": [
+    {
+     "hash": "7e3b29fed4786527",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:again": {
+   "tries": [
+    {
+     "hash": "8f49f0bce50e38e9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:against": {
+   "tries": [
+    {
+     "hash": "b643be892a45f8d1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:self": {
+   "tries": [
+    {
+     "hash": "9c6e80361145af02",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“himself” and “herself” (also “ourselves”, “themselves”) are missing: “zelf” means these just as much as “myself, yourself, itself”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“himself” and “herself” are missing beside “myself, yourself, itself”; “zelf” is just as often one of these."
+      }
+     }
+    },
+    {
+     "hash": "460677a416409d13",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The accepted English lacks “ourselves”, “yourselves” and “themselves”, which “zelf” covers just as often as the five listed; add them."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The English list “myself, yourself, himself, herself, itself” leaves out “ourselves”, “yourselves” and “themselves”, which “zelf” means just as well; they must be accepted."
+      }
+     }
+    },
+    {
+     "hash": "9424c9d29b25c0d1",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "083d072f48a16df7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The Dutch accepts “een beetje hulp”, but the English lacks “a bit of help” and “a little help”, which many British speakers would say."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "15d160d320938311",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "fba3f1a8c47a5e2c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "af1793e6e7af536d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“We zitten alweer in de file” (and “opnieuw”) is missing: the second pattern allows only “staan”."
+      }
+     }
+    },
+    {
+     "hash": "d86fa3336d6235f4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "6033fe5e31b8f4b8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "English accepts “fuel” as well as “petrol”, so “brandstof” must be accepted beside “benzine”."
+      }
+     }
+    },
+    {
+     "hash": "9081aab2881b3e57",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "540fbdc0fd613141",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "6722569f8ec418b6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The patterns accept “Kun je” and “Kan je” but not “Kun jij” or “Kan jij”; both must be accepted."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“Kun jij” and “Kan jij” are missing: the patterns accept “Kun je” and “Kan je” only."
+      }
+     }
+    },
+    {
+     "hash": "9f5a06861aea6f5d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The “Kunnen jullie” pattern accepts only “met water vullen”; “Kunnen jullie mijn [fles|flesje] {even} vullen met water?” must be accepted too, as it is for the other subjects."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "9ad8c62756a7d10c",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "b7f0082d858e9694",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "f077de142af9e60a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "0ab7951a646ddca4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "85cdeeb6ff4ac356",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The patterns accept “Kun je” and “Kan je” but not “Kun jij” or “Kan jij”; both must be accepted."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“Kun jij” and “Kan jij” are missing: the patterns accept “Kun je” and “Kan je” only."
+      }
+     }
+    },
+    {
+     "hash": "0192117c7e85eb15",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "858bce6921748eca",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "w:self",
+   "life": 1,
+   "text": "A word (adverb). Level A1, channel speech.\nDutch: zelf\nEnglish: myself, yourself, himself, herself, itself",
+   "reasons": [
+    "The accepted English lacks “ourselves”, “yourselves” and “themselves”, which “zelf” covers just as often as the five listed; add them.",
+    "The English list “myself, yourself, himself, herself, itself” leaves out “ourselves”, “yourselves” and “themselves”, which “zelf” means just as well; they must be accepted."
+   ]
+  },
+  {
+   "item": "s6",
+   "life": 1,
+   "text": "A sentence pair. Level A1, channel speech.\nDutch:\n  - [Kunt u|Kun je|Kun jij|Kan je|Kan jij] mijn [fles|flesje] {even} [met water vullen|vullen met water]?\n  - Kunnen jullie mijn [fles|flesje] {even} met water vullen?\nEnglish:\n  - [Can|Could] you fill {up} my bottle with water?",
+   "reasons": [
+    "The “Kunnen jullie” pattern accepts only “met water vullen”; “Kunnen jullie mijn [fles|flesje] {even} vullen met water?” must be accepted too, as it is for the other subjects."
+   ]
+  }
+ ]
+}
