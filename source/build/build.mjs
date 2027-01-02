@@ -4,7 +4,7 @@
 // A data folder adds lists/*.json, corrections/*.json and languages/*.json, and its lists.json takes the place of the one here. A language or a
 // list needs data files alone. A draft of lists.json stays out, unless --drafts asks for it: a learner must never hold a number that can change.
 import { writeFileSync, readFileSync, readdirSync, existsSync, rmSync, mkdirSync } from 'node:fs'; import { createHash } from 'node:crypto'; import { pathToFileURL } from 'node:url'; import { parseArgs } from 'node:util'; import { resolve } from 'node:path';
-import { answersOf, known, readCorrections, readLists, readSchemes } from './content.mjs'; import { posts, vtt } from './posts.mjs'; import { expand, canonical } from '../app/core.js'; import { contentWords, headsOf } from './words.mjs'; import { checkRegister, entryOf, readRegister } from './lists.mjs';
+import { known, readCorrections, readLists, readSchemes } from './content.mjs'; import { posts, vtt } from './posts.mjs'; import { contentWords, headsOf } from './words.mjs'; import { checkRegister, entryOf, readRegister } from './lists.mjs'; import { CHOICE, TEXT, itemsOf, pick, uniq, writer, x } from './qti.mjs';
 const { values: arg } = parseArgs({ options: { out: { type: 'string' }, data: { type: 'string' }, drafts: { type: 'boolean' } } }), folder = p => pathToFileURL(resolve(p) + '/'), app = new URL('../app/', import.meta.url), out = arg.out ? folder(arg.out) : app, data = arg.data && folder(arg.data);
 const jsonIn = dir => existsSync(dir) ? readdirSync(dir).filter(f => f.endsWith('.json')).sort().map(f => JSON.parse(readFileSync(new URL(f, dir), 'utf8'))) : [];
 const languages = [new URL('languages/', app), ...(data ? [new URL('languages/', data)] : [])].flatMap(jsonIn);
@@ -16,7 +16,6 @@ const record = p => JSON.parse(readFileSync(new URL('../' + p, import.meta.url),
 const TAG = Object.fromEntries(languages.map(l => [l.tag.split('-')[0], l.tag])), ARTICLES = Object.fromEntries(languages.map(l => [l.tag.split('-')[0], l.articles || {}])), NS = 'https://vocabulator.polycode.co.uk/';
 if (Object.keys(TAG).length !== languages.length) throw Error('two language files share a language');
 const L = Object.keys(TAG), writtenIn = l => L.filter(g => l.title[g]);
-const x = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 rmSync(new URL('packs', out), { recursive: true, force: true }); mkdirSync(new URL('packs', out), { recursive: true });
 if (out.href !== app.href) { mkdirSync(new URL('languages', out), { recursive: true }); for (const l of languages) writeFileSync(new URL(`languages/${l.tag}.json`, out), JSON.stringify(l)); }
 const BYSA = 'https://creativecommons.org/licenses/by-sa/4.0/', NCSA = 'https://creativecommons.org/licenses/by-nc-sa/4.0/';
@@ -39,31 +38,8 @@ const listLevel = (l, g) => { const w = l.words.map(w => LV[g].words[w.id]?.leve
 const levels = g => JSON.stringify({ '@context': { ...CTX }, '@id': `${NS}levels/${TAG[g]}`, '@type': 'dct:Dataset', 'dct:license': { '@id': NCSA }, 'dct:source': { '@id': LV[g].url, 'rdfs:label': LV[g].name }, 'dct:description': 'Adapted: word classes added together; a word takes the lowest level with at least 5 uses per million.',
   'cw:list': Object.fromEntries(lists.map(l => [l.id, listLevel(l, g)])), '@graph': Object.entries(LV[g].words).map(([id, w]) => ({ '@id': `cw:entry/${g}/${id}`, 'cw:level': w.level, 'frac:frequency': w.perMillion?.map((v, i) => ({ '@type': 'frac:ObservableFrequency', 'rdf:value': v, 'frac:unit': { '@id': 'cw:perMillionWords' }, 'frac:observedIn': { '@id': `${LV[g].url}#${CEFR[i]}` } })) ?? [] })) });
 
-/* exercises */
-const writer = (files, h) => (id, title, decl, body, tip, tpl) => { files[id + '.xml'] = `<?xml version="1.0" encoding="UTF-8"?>
-<qti-assessment-item xmlns="http://www.imsglobal.org/xsd/imsqtiasi_v3p0" identifier="${id}" title="${x(title)}" adaptive="false" time-dependent="false" xml:lang="${TAG[h]}">
-${decl}
-<qti-outcome-declaration identifier="SCORE" cardinality="single" base-type="float"><qti-default-value><qti-value>0</qti-value></qti-default-value></qti-outcome-declaration>
-<qti-outcome-declaration identifier="TIP" cardinality="single" base-type="identifier"/>
-<qti-item-body>${body}</qti-item-body>
-<qti-response-processing template="https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/${tpl}"/>${tip ? `
-<qti-modal-feedback outcome-identifier="TIP" show-hide="show" identifier="TIP"><qti-content-body><p>${x(tip)}</p></qti-content-body></qti-modal-feedback>` : ''}
-</qti-assessment-item>`; };
-const CHOICE = `<qti-response-declaration identifier="RESPONSE" cardinality="single" base-type="identifier"><qti-correct-response><qti-value>A</qti-value></qti-correct-response></qti-response-declaration>`;
-const TEXT = all => `<qti-response-declaration identifier="RESPONSE" cardinality="single" base-type="string">
-<qti-correct-response><qti-value>${x(all[0])}</qti-value></qti-correct-response>
-<qti-mapping default-value="0">${all.map(v => `<qti-map-entry map-key="${x(v)}" mapped-value="1" case-sensitive="false"/>`).join('')}</qti-mapping>
-</qti-response-declaration>`;
-const pick = (q, opts) => `<qti-choice-interaction response-identifier="RESPONSE" shuffle="true" max-choices="1"><qti-prompt>${x(q)}</qti-prompt>${opts.map((o, i) => `<qti-simple-choice identifier="${'ABC'[i]}">${x(o)}</qti-simple-choice>`).join('')}</qti-choice-interaction>`;
-const uniq = ps => { const seen = new Set(); return ps.flatMap(expand).filter(v => !seen.has(v.toLowerCase()) && seen.add(v.toLowerCase())); };
-const q = (h, t, l) => { const files = {}, base = `${TAG[h]}-${TAG[t]}`, item = writer(files, h);
-  for (const s of l.sents) for (const [mode, from, to] of [['write', h, t], ['read', t, h]]) { const all = uniq(answersOf(s, h, t, to)), ask = canonical(answersOf(s, h, t, from));
-    item(`${l.id}-${s.id}-${mode}`, ask, TEXT(all), `<p xml:lang="${TAG[from]}">${x(ask)}</p><p><qti-text-entry-interaction response-identifier="RESPONSE" expected-length="${Math.ceil(all[0].length * 1.5)}"/></p>`, s.tip?.[t]?.[h], 'map_response'); }
-  if (l.read) item(`${l.id}-passage`, l.title[h], CHOICE, `<div xml:lang="${TAG[t]}">${l.read.t[t].split('\n').map(p => `<p>${x(p)}</p>`).join('')}</div>${pick(l.read.q[h], l.read.o[h])}`, null, 'match_correct');
-  return JSON.stringify({ id: `${base}/${l.id}`, rev: 1, license: BYSA, format: 'QTI 3.0, one qti-assessment-item per file', files }); };
-
 /* quirk posts: schema.org article and video, WebVTT captions, QTI questions */
-const postPack = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Blog', '@id': NS + 'quirks/en-GB-nl-NL', inLanguage: 'en-GB', license: BYSA, blogPost: posts.map(p => { const files = {}, item = writer(files, 'en');
+const postPack = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Blog', '@id': NS + 'quirks/en-GB-nl-NL', inLanguage: 'en-GB', license: BYSA, blogPost: posts.map(p => { const files = {}, item = writer(files, TAG.en);
   p.cues.forEach((c, i) => c.options ? item(`q-${p.id}-${i + 1}-watch`, c.q, CHOICE, pick(c.q, c.options), null, 'match_correct') : item(`q-${p.id}-${i + 1}-type`, c.q, TEXT(uniq(c.accept)), `<p>${x(c.q)}</p><p><qti-text-entry-interaction response-identifier="RESPONSE" expected-length="40"/></p>`, null, 'map_response'));
   return { '@type': 'BlogPosting', '@id': `${NS}#q.${p.id}`, identifier: p.id, headline: p.title, abstract: p.hook, articleBody: p.body, workExample: p.examples, about: p.cite, isPartOf: p.list,
     video: { '@type': 'VideoObject', name: p.title, duration: `PT${p.seconds}S`, embedUrl: p.youtube, captions: vtt(p), clock: p.lines.filter(l => l[3]).map(l => [l[0], l[3]]), hasPart: p.cues.map((c, i) => ({ '@type': 'Clip', startOffset: c.at, item: `q-${p.id}-${i + 1}-${c.options ? 'watch' : 'type'}` })) }, files }; }) });
@@ -79,7 +55,7 @@ const DEFS = record('content/definitions/nl-NL.json'), used = [...contentWords(l
 const extra = [put('posts-en-GB-nl-NL', 'jsonld', 'application/ld+json', postPack, { license: BYSA }), put('definitions-nl-NL', 'json', 'application/json', definitions, { inLanguage: 'nl-NL', license: BYSA }), put('schemes', 'jsonld', 'application/ld+json', skos, { license: BYSA }), put('corrections', 'json', 'application/json', corrections, { license: BYSA })];
 const lv = L.filter(g => LV[g]).map(g => put(`levels-${TAG[g]}`, 'jsonld', 'application/ld+json', levels(g), { inLanguage: TAG[g], license: NCSA }));
 const parts = lists.map(l => { const { n, steps } = entries.get(l.id), here = writtenIn(l), lex = Object.fromEntries(here.map(g => [g, put(`lexicon-${TAG[g]}-${l.id}`, 'jsonld', 'application/ld+json', lexicon(l, g), { inLanguage: TAG[g], license: BYSA })])), pairs = [];
-  for (const h of here) for (const t of here) if (h !== t) pairs.push(put(`items-${TAG[h]}-${TAG[t]}-${l.id}`, 'json', 'application/json', q(h, t, l), { inLanguage: TAG[h], about: { '@type': 'Language', alternateName: TAG[t] }, license: BYSA }));
+  for (const h of here) for (const t of here) if (h !== t) pairs.push(put(`items-${TAG[h]}-${TAG[t]}-${l.id}`, 'json', 'application/json', JSON.stringify({ id: `${TAG[h]}-${TAG[t]}/${l.id}`, rev: 1, license: BYSA, format: 'QTI 3.0, one qti-assessment-item per file', files: itemsOf(l, h, t, TAG) }), { inLanguage: TAG[h], about: { '@type': 'Language', alternateName: TAG[t] }, license: BYSA }));
   return { '@type': 'LearningResource', '@id': NS + 'list/' + l.id, identifier: l.id, position: n, steps, name: here.map(g => ({ '@value': l.title[g], '@language': TAG[g] })), keywords: [l.topic, l.channel], ...(l.can ? { teaches: here.map(g => ({ '@value': l.can[g], '@language': TAG[g] })) } : {}), learningResourceType: 'vocabulary list with exercises',
     numberOfWords: l.words.length, numberOfItems: l.sents.length * 2 + (l.read ? 1 : 0), encoding: [...Object.values(lex), ...pairs] }; });
 writeFileSync(new URL('catalogue.json', out), JSON.stringify({ '@context': ['https://schema.org', { numberOfWords: NS + 'ns#numberOfWords', steps: { '@id': NS + 'ns#steps', '@container': '@list' } }], '@type': 'LearningResource', '@id': NS + 'catalogue', name: 'Polycode Vocabulator sample catalogue', version: '2', license: BYSA, inLanguage: Object.values(TAG), encoding: [...lv, ...extra], hasPart: parts }));

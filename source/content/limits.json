@@ -1,0 +1,12 @@
+{
+  "why": "A sentence that a learner sees can hold one word above the level of the list. A passage can hold one in twenty, and two when it is short. Words of this list and of earlier lists, names and numbers do not count. At 95% known words a reader can still follow a text, and a tap opens the definition of the rest. Lengths are in words, and answers also in characters.",
+  "variants": 64,
+  "nearCopy": 0.85,
+  "levels": {
+    "A1": { "sentence": [2, 9], "answer": 10, "characters": 70, "passage": [12, 70], "question": 9, "option": 6, "title": 6, "can": 24, "tip": 30, "above": { "sentence": 1, "passage": 0.05 } },
+    "A2": { "sentence": [2, 13], "answer": 15, "characters": 100, "passage": [15, 110], "question": 12, "option": 8, "title": 7, "can": 28, "tip": 35, "above": { "sentence": 1, "passage": 0.05 } },
+    "B1": { "sentence": [2, 18], "answer": 20, "characters": 130, "passage": [30, 170], "question": 15, "option": 11, "title": 8, "can": 30, "tip": 40, "above": { "sentence": 1, "passage": 0.05 } },
+    "B2": { "sentence": [2, 24], "answer": 26, "characters": 170, "passage": [50, 240], "question": 18, "option": 14, "title": 9, "can": 32, "tip": 45, "above": { "sentence": 1, "passage": 0.05 } },
+    "C1": { "sentence": [2, 30], "answer": 32, "characters": 210, "passage": [80, 320], "question": 22, "option": 18, "title": 10, "can": 34, "tip": 50, "above": { "sentence": 1, "passage": 0.05 } }
+  }
+}

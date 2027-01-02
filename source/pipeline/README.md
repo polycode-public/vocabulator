@@ -32,3 +32,30 @@ node pipeline/fetch.mjs pin
 `node pipeline/fetch.mjs pick` chooses the sentences of Tatoeba anew.
 
 `doubts.json` holds the doubts that we wrote by hand, each with its reason. `preview-levels.mjs` made `../levels/preview.json`, the live levels of the four languages of the six first lists.
+
+## The checks by code
+
+They are the first gate of each list. They read the records alone and need no connection. `npm test` runs them, and this command runs them for one list, or for all with no id:
+
+```bash
+node pipeline/check.mjs <id>
+```
+
+Each message names the file and the place, and says what to correct.
+
+| Check | A fault is |
+|---|---|
+| `qti` | A question that the official QTI 3.0 schema would refuse |
+| `spelling` | A Dutch word of an answer, a prompt, the passage, a title or the word list that OpenTaal does not have |
+| `duplicates` | A word in two lists, or a sentence that stands nearly the same in two places. The short lists of the preview stand outside, because the full course holds their words again |
+| `level` | More words above the level of the list than the limit, in what the learner is shown |
+| `length` | A sentence, an answer, a passage, a title or a tip that is too long or too short for the level |
+| `marking` | An accepted answer that `../app/core.js` does not mark as right, or a pattern with too many forms |
+| `shared` | One answer to two questions that mean different things |
+| `used` | A word of the list that stands in no sentence and not in the passage, or steps that differ from the register |
+
+`../content/limits.json` holds each limit, and why. `../content/exceptions.json` holds the names, and each word or fault that is left out, with its reason.
+
+**QTI.** The licence of the schema allows use and says nothing of copies. So the repository has its addresses and hashes in `qti-schema.json`, and not its files. `node pipeline/qti.mjs` fetches it, puts every built question through it with `xmllint`, and keeps the shapes that it accepted in `qti-shapes.json`. The check compares shapes, so it needs no schema. A new kind of question needs that command again.
+
+**The word behind a form.** A level belongs to a dictionary word. The check finds it in three steps: the word itself in NT2Lex, then the page of the form in Wiktionary, then the rules of spelling for a regular form, such as “brengt” and “straten”. A form that none of them knows is named as a fault. It never passes in silence.
