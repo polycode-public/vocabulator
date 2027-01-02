@@ -45,6 +45,12 @@ The app needs Safari 16.4, also on an iPhone, Firefox 113 or Chrome 113, or a la
 
 ## Test
 
+The browser tests of the full course make a site of their own with the drafts of `build/lists.json`. To look at it, give the site build a new folder:
+
+```bash
+node build/site.mjs --drafts --out /tmp/full
+```
+
 The MCP server's packages are needed once:
 
 ```bash

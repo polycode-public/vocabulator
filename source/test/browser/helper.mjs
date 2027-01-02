@@ -1,7 +1,11 @@
 // What the browser tests share: the built site on a local address, and a device that opens it.
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { after, before } from 'node:test';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import * as playwright from 'playwright';
 import * as C from '../../app/core.js';
 import { make } from '../../app/strings.js';
@@ -14,11 +18,19 @@ export const catalogue = () => JSON.parse(readFileSync(new URL('catalogue.json',
 export const ENGINES = ['chromium', 'firefox', 'webkit'].map(name => [name, existsSync(playwright[name].executablePath()) ? false : `${name} is not installed`]);
 
 /** Starts the site and the engines for one test file. */
-export function site(...names) {
-  const s = { url: '', browsers: {} };
+export const site = (...names) => start(() => fileURLToPath(dist), names);
+/** The same with the drafts of lists.json in it, in a folder that goes after the tests. */
+export function fullSite(...names) {
+  const folder = mkdtempSync(join(tmpdir(), 'full-'));
+  after(() => rmSync(folder, { recursive: true, force: true }));
+  return start(() => { execFileSync(process.execPath, [fileURLToPath(new URL('../../build/site.mjs', import.meta.url)), '--drafts', '--out', folder]); return folder; }, names);
+}
+function start(made, names) {
+  const s = { url: '', folder: '', browsers: {} };
   let server;
   before(async () => {
-    server = await serve(new URL('.', dist).pathname);
+    s.folder = made();
+    server = await serve(s.folder);
     s.url = server.url;
     for (const n of names.length ? names : ['chromium']) if (existsSync(playwright[n].executablePath())) s.browsers[n] = await playwright[n].launch();
   });

@@ -99,13 +99,11 @@ test('the download shows its progress, and a stop ends it for good', async t => 
 });
 
 test('a download that does not fit says so before it starts', async t => {
-  const { page, asked } = await device(t, s, { ...plain, init: () => { StorageManager.prototype.estimate = async () => ({ quota: 1e6, usage: 1e6 - 5e4 }); } });
-  for (let i = 0; i < 100 && !packs(asked).some(u => u.startsWith('packs/corrections')); i++) await page.waitForTimeout(50); // the app asks for it by itself, after the first page is there
-  const n = packs(asked).length;
+  const { page, asked } = await device(t, s, { ...plain, init: () => { StorageManager.prototype.estimate = async () => ({ quota: 1e6, usage: 1e6 - 5e4 }); } }), lessons = () => packs(asked).filter(u => !u.includes('corrections')).length, n = lessons(); // the corrections come at the start, with no download
   await all(page).click();
   await page.locator('#job').getByText(/the browser has 50 kB free/).waitFor();
   await page.waitForTimeout(300);
-  assert.equal(packs(asked).length, n);
+  assert.equal(lessons(), n);
 });
 
 test('a browser that cannot tell its free space downloads all the same', async t => {
