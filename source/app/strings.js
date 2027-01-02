@@ -1,7 +1,10 @@
 // Interface text. Each app language has a file in text/, in ICU MessageFormat. The files are data, so a translator and a script can work on them.
-export const UI = ['en', 'nl', 'es', 'fr'];
-// The server function of the visit counts takes only UI from here, and its bundle has no text files.
-const files = Object.fromEntries(await Promise.all(UI.map(async l => { try { return [l, (await import(`./text/${l}.json`, { with: { type: 'json' } })).default]; } catch (e) { if (e.code !== 'ERR_MODULE_NOT_FOUND') throw e; return [l, { text: {} }]; } })));
+import { UI } from './ui.js'; export { UI };
+// A browser of 2023 does not know an import of JSON, and the whole page then stays empty. So a browser fetches the files, and Node, which has no fetch of a file, reads them.
+async function load(l) { const file = new URL(`./text/${l}.json`, import.meta.url);
+  if (file.protocol !== 'file:') { const r = await fetch(file); if (!r.ok) throw Error(`${r.status} for ${file.pathname}`); return r.json(); }
+  return JSON.parse(await (await import('node:fs/promises')).readFile(file, 'utf8')); }
+const files = Object.fromEntries(await Promise.all(UI.map(async l => [l, await load(l)])));
 /** Each text in the order of UI. */
 export const strings = Object.fromEntries(Object.keys(files.en.text).map(k => [k, UI.map(l => files[l].text[k])]));
 /** The language tag and the direction of an app language. */

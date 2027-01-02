@@ -16,6 +16,7 @@ The code is under AGPL-3.0-only. The full text is in the file `LICENSE`. The exe
 | Font Atkinson Hyperlegible, version 1.006 (`AtkinsonHyperlegible-Regular.woff2`, `AtkinsonHyperlegible-Bold.woff2`) | Copyright 2020 Braille Institute of America, Inc., from [github.com/googlefonts/atkinson-hyperlegible](https://github.com/googlefonts/atkinson-hyperlegible) at commit `1cb3116` | SIL Open Font License 1.1 |
 | Font Gabarito, version 1.000 (`Gabarito-Bold.woff2`) | Copyright 2023 The Gabarito Project Authors, from [github.com/naipefoundry/gabarito](https://github.com/naipefoundry/gabarito) at commit `1f3fb39` | SIL Open Font License 1.1 |
 | Schedule of the reviews (`fsrs.js`) | ts-fsrs 6.0.1, Open Spaced Repetition, the FSRS-6 model alone | MIT |
+| Schema of XLIFF 2.1 (`source/text/schema/xliff_core_2.0.xsd`), for the translation files. It is not on the site | Copyright (c) OASIS Open 2018, from [docs.oasis-open.org](https://docs.oasis-open.org/xliff/xliff-core/v2.1/os/schemas/), unchanged. The W3C file `xml.xsd` that it imports comes from the same place | The notice of OASIS, in `source/text/schema/README.md` |
 
 The definitions and the levels are kept in separate files because their licences can't be merged.
 

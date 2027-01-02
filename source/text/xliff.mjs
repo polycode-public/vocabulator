@@ -90,6 +90,6 @@ if (import.meta.main) {
     if (faults) stop(`Nothing was changed.\n${faults.join('\n')}`);
     if (tag === english.tag) stop('The English is the source, so it is changed in its own file.');
     save(codeOf(tag), { tag, dir: direction(tag), text });
-    console.log(`source/app/text/${codeOf(tag)}.json has ${Object.values(text).filter(Boolean).length} texts. A new language also needs its code in UI of source/app/strings.js.`);
+    console.log(`source/app/text/${codeOf(tag)}.json has ${Object.values(text).filter(Boolean).length} texts. A new language also needs its code in UI of source/app/ui.js.`);
   } else stop('Usage: node source/text/xliff.mjs export <language tag> <file>\n       node source/text/xliff.mjs import <file>');
 }

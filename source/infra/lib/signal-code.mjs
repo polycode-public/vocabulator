@@ -6,7 +6,7 @@ import { Code } from 'aws-cdk-lib/aws-lambda';
 
 const SOURCE = fileURLToPath(new URL('../..', import.meta.url));
 // Each function and every file that it imports, in the folders that the imports name.
-export const COUNT_FILES = ['signal/handler.mjs', 'signal/http.mjs', 'signal/counts.mjs', 'app/count.js', 'app/strings.js', 'app/brands/brands.json'];
+export const COUNT_FILES = ['signal/handler.mjs', 'signal/http.mjs', 'signal/counts.mjs', 'app/count.js', 'app/ui.js', 'app/brands/brands.json'];
 export const REPORT_FILES = ['signal/ask.mjs', 'signal/http.mjs', 'signal/reports.mjs', 'signal/languages.json', 'app/core.js', 'app/fsrs.js', 'app/languages', 'build/lists.json'];
 export const STATS_FILES = ['signal/stats.mjs', 'signal/http.mjs', 'app/count.js'];
 

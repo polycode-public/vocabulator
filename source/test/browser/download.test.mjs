@@ -41,10 +41,11 @@ for (const [engine, absent] of ENGINES) {
 
   test(`${engine}: a download goes on when the app opens again after the page was closed`, { skip: absent }, async t => {
     const { page, context } = await device(t, s, { engine, ...plain });
-    await gate(context, 6);
+    const open = await gate(context, 6);
     await all(page).click();
     await page.waitForFunction(async () => (await (await caches.open('vocabulator-packs')).keys()).length >= 5);
     await page.close();
+    open(); // a request that is held for good can hold the end of the test too
     await context.unroute('**/packs/**', undefined, { behavior: 'ignoreErrors' }).catch(() => {});
     const again = await context.newPage();
     await again.goto(s.url);

@@ -27,6 +27,17 @@ npm run site
 npx serve dist
 ```
 
+## Browsers
+
+The app needs Safari 16.4, also on an iPhone, Firefox 113 or Chrome 113, or a later one. What holds it there:
+
+- `CompressionStream` with `deflate-raw` makes the code and the link of the progress. Safari has it since 16.4, Firefox since 113 and Chrome since 103, by the compatibility data of MDN. In Firefox 112 a lesson works, and the Share page stays empty.
+- The engines WebKit 16.4, Firefox 113 and Chromium 113, from Playwright 1.33 and 1.35, each opened the built site, ran a lesson to its end and showed every view and a link. No older Chrome was tried.
+- Before Safari 17.5, Firefox 120 and Chrome 123 a page has no colours, because `theme.css` uses `light-dark()`.
+- What only some browsers have is asked for first: speech recognition, a model on the device, the free space, and the share menu.
+
+`test/browsers.test.mjs` refuses a script of the site with an import attribute, or with a call that Safari 16.4 does not have. It knows the calls in its list and no others, so try an old engine after a large change.
+
 ## Test
 
 The MCP server's packages are needed once:
