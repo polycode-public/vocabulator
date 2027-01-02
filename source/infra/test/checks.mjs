@@ -183,7 +183,25 @@ export function keptTooLong(templates) {
     if (cache.MinTTL !== 0 || cache.DefaultTTL !== 0 || cache.MaxTTL > 1) faults.push(`${path}: CloudFront keeps it`);
     if (control?.Value !== 'no-cache' || !control.Override) faults.push(`${path}: a browser can keep it`);
   }
-  const { cache } = answerFor(site, 'packs/x.0123456789.jsonld');
-  if (cache?.MinTTL !== YEAR || cache.DefaultTTL !== YEAR || cache.MaxTTL !== YEAR) faults.push('packs: CloudFront does not keep them for a year');
+  for (const [folder, file] of [['packs', 'x.0123456789.jsonld'], ['large', 'speech/x.0123456789.onnx.gz']]) {
+    const { cache } = answerFor(site, `${folder}/${file}`);
+    if (cache?.MinTTL !== YEAR || cache.DefaultTTL !== YEAR || cache.MaxTTL !== YEAR) faults.push(`${folder}: CloudFront does not keep them for a year`);
+  }
+  return faults;
+}
+
+// What can run as a program, and from where. A wider word here lets a text or another site run in our page.
+const PROGRAMS = { 'default-src': ["'none'"], 'script-src': ["'self'", "'wasm-unsafe-eval'", 'https://www.youtube.com'], 'worker-src': ["'self'"], 'connect-src': ["'self'"], 'base-uri': ["'none'"] };
+export function widePolicies(templates) {
+  const faults = [];
+  for (const { name, properties } of ofType(templates, 'AWS::CloudFront::ResponseHeadersPolicy')) {
+    const text = properties.ResponseHeadersPolicyConfig.SecurityHeadersConfig?.ContentSecurityPolicy?.ContentSecurityPolicy ?? '', found = new Map(text.split(';').map(d => d.trim().split(/\s+/)).map(([d, ...words]) => [d, words]));
+    for (const [directive, allowed] of Object.entries(PROGRAMS)) {
+      if (!found.has(directive)) faults.push(`${name}: it has no ${directive}`);
+      for (const word of found.get(directive) ?? []) if (!allowed.includes(word)) faults.push(`${name}: ${directive} has ${word}`);
+    }
+    // These two take the place of script-src for a part of the scripts.
+    for (const directive of ['script-src-elem', 'script-src-attr']) if (found.has(directive)) faults.push(`${name}: it has ${directive}`);
+  }
   return faults;
 }

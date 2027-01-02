@@ -10,6 +10,7 @@ The product. The course is Dutch from English: the whole of level A1 in the list
 | `channel/` | Script, captions and description for each of six videos, written by the build |
 | `content/` | The lessons as records: lists, topics, channels, levels and corrections. [Its own README](content/README.md) says how to write them |
 | `dist/` | The site, made by `npm run site`. It holds everything that the address serves, and nothing else |
+| `large/` | The files that are too large for git, such as the speech model: a manifest, and what fetches and checks them. [Its README](large/README.md) says how |
 | `levels/` | The levels of Dutch words, from NT2Lex. CC BY-NC-SA 4.0, for non-commercial use only |
 | `mcp/` | The MCP server for AI assistants |
 | `pipeline/` | The open sources: one command fetches them, checks them and makes our files. [Its README](pipeline/README.md) says how |

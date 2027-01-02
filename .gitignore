@@ -3,6 +3,7 @@ node_modules/
 source/app/packs/
 source/app/preview/
 source/app/catalogue.json
+source/large/.site/
 source/dist/
 source/pipeline/downloads/
 source/mcp/data/

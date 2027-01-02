@@ -1,0 +1,109 @@
+[
+ {
+  "name": "speech/transformers.js",
+  "type": "text/javascript; charset=utf-8",
+  "size": 651545,
+  "sha256": "18d9d80795bc14f6ff6e31809c83213a3b851d61b59a259ffa4e1de835729f56",
+  "licence": "Apache-2.0",
+  "from": "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.4.0/dist/transformers.min.js"
+ },
+ {
+  "name": "speech/transformers-LICENSE.txt",
+  "type": "text/plain; charset=utf-8",
+  "size": 11358,
+  "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+  "licence": "Apache-2.0",
+  "from": "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.4.0/LICENSE"
+ },
+ {
+  "name": "speech/ort-wasm-simd-threaded.mjs",
+  "type": "text/javascript; charset=utf-8",
+  "size": 24738,
+  "sha256": "30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3",
+  "licence": "MIT",
+  "from": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort-wasm-simd-threaded.mjs"
+ },
+ {
+  "name": "speech/ort-wasm-simd-threaded.wasm",
+  "type": "application/wasm",
+  "size": 14848852,
+  "sha256": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d",
+  "licence": "MIT",
+  "from": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort-wasm-simd-threaded.wasm",
+  "gzip": 3827372
+ },
+ {
+  "name": "speech/onnxruntime-LICENSE.txt",
+  "type": "text/plain; charset=utf-8",
+  "size": 1073,
+  "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+  "licence": "MIT",
+  "from": "https://raw.githubusercontent.com/microsoft/onnxruntime/v1.31.1/LICENSE"
+ },
+ {
+  "name": "speech/onnxruntime-ThirdPartyNotices.txt",
+  "type": "text/plain; charset=utf-8",
+  "size": 338088,
+  "sha256": "143764b952fdb1a7c69ce653bfba74a7744d6a8a573bfb73e235fba356c83de3",
+  "licence": "MIT",
+  "from": "https://raw.githubusercontent.com/microsoft/onnxruntime/v1.31.1/ThirdPartyNotices.txt"
+ },
+ {
+  "name": "speech/whisper-base/config.json",
+  "type": "application/json",
+  "size": 2243,
+  "sha256": "f4d0608f7d918166da7edb3e188de5ef1bfe70d9802e785d271fd88111e9cf4b",
+  "licence": "Apache-2.0",
+  "from": "https://huggingface.co/onnx-community/whisper-base/resolve/27a07b4b52b3a4c5886134bb4320e93e1a4bbc7c/config.json"
+ },
+ {
+  "name": "speech/whisper-base/generation_config.json",
+  "type": "application/json",
+  "size": 3832,
+  "sha256": "61070cf8de25b1e9256e8e102ded49d8d24a8369ed36ef84fdf21549e68125a0",
+  "licence": "Apache-2.0",
+  "from": "https://huggingface.co/onnx-community/whisper-base/resolve/27a07b4b52b3a4c5886134bb4320e93e1a4bbc7c/generation_config.json"
+ },
+ {
+  "name": "speech/whisper-base/preprocessor_config.json",
+  "type": "application/json",
+  "size": 339,
+  "sha256": "a6a76d28c93edb273669eb9e0b0636a2bddbb1272c3261e47b7ca6dfdbac1b8d",
+  "licence": "Apache-2.0",
+  "from": "https://huggingface.co/onnx-community/whisper-base/resolve/27a07b4b52b3a4c5886134bb4320e93e1a4bbc7c/preprocessor_config.json"
+ },
+ {
+  "name": "speech/whisper-base/tokenizer.json",
+  "type": "application/json",
+  "size": 2480466,
+  "sha256": "27fc476bfe7f17299480be2273fc0608e4d5a99aba2ab5dec5374b4482d1a566",
+  "licence": "Apache-2.0",
+  "from": "https://huggingface.co/onnx-community/whisper-base/resolve/27a07b4b52b3a4c5886134bb4320e93e1a4bbc7c/tokenizer.json"
+ },
+ {
+  "name": "speech/whisper-base/tokenizer_config.json",
+  "type": "application/json",
+  "size": 282682,
+  "sha256": "2e036e4dbacfdeb7242c7d4ec4149f4a16e86026048f94d1637e3a8ee9c6a573",
+  "licence": "Apache-2.0",
+  "from": "https://huggingface.co/onnx-community/whisper-base/resolve/27a07b4b52b3a4c5886134bb4320e93e1a4bbc7c/tokenizer_config.json"
+ },
+ {
+  "name": "speech/whisper-base/onnx/encoder_model_uint8.onnx",
+  "type": "application/octet-stream",
+  "size": 23201314,
+  "sha256": "5862993336bf33acd23736071aae2b32261d3b1b2f37780194460d4ef974dd46",
+  "licence": "Apache-2.0",
+  "from": "https://huggingface.co/onnx-community/whisper-base/resolve/27a07b4b52b3a4c5886134bb4320e93e1a4bbc7c/onnx/encoder_model_uint8.onnx",
+  "gzip": 14680533
+ },
+ {
+  "name": "speech/whisper-base/onnx/decoder_model_merged_uint8.onnx",
+  "type": "application/octet-stream",
+  "size": 53693343,
+  "sha256": "cd342d30d837133239a83d66b70dc080b474a1a730b5a858e96c00eb8ba87c01",
+  "licence": "Apache-2.0",
+  "from": "https://huggingface.co/onnx-community/whisper-base/resolve/27a07b4b52b3a4c5886134bb4320e93e1a4bbc7c/onnx/decoder_model_merged_uint8.onnx",
+  "gzip": 35461703
+ }
+]

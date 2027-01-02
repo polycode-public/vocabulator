@@ -12,13 +12,13 @@ A change to documents (`*.md`) alone does not deploy, with one exception. `LICEN
 2. The site is built in `source/dist/`, and the job takes the deploy role.
 3. The zone is deployed. `delegation.mjs` compares the public name servers of `vocabulator.polycode.co.uk` with those of the zone. When they differ, it stops and prints the NS record to add in `polycode.co.uk`.
 4. The certificate and the site are deployed.
-5. `publish.mjs` uploads the new packs, then the other files, then `catalogue.json`, and `sw.js` last. It copies all but the packs to `releases/<commit>/` and clears the cache for those files.
+5. `publish.mjs` takes the new files of `source/large/manifest.json` from their addresses and checks the size and the SHA-256 of each. A wrong one stops it here, with the site as it was. It uploads them, then the new packs, then the other files, then `catalogue.json`, and `sw.js` last. It copies all but the packs and the large files to `releases/<commit>/` and clears the cache for those files.
 6. The smoke journey runs on the address. When it passes, `good.mjs` records the commit in `releases/good.json`.
 7. When step 5 or the journey fails, `back.mjs` restores the last good release and the journey runs again. The run stays red. Before the first good release there is nothing to go back to, and the run says so.
 
 A device keeps the app that it has. It finds a release by its new `sw.js`, which names each file with its hash, and it changes when the learner asks or closes the app. The way back reaches a device in the same way. When the restored release is older than the service worker, `back.mjs` puts `retired-sw.js` at `/sw.js`, so that a device takes its files from the address again.
 
-A pack is never deleted and never written twice. A release has a `files.json`, written last, so a release without one is not whole.
+A pack is never deleted and never written twice. A file under `large/` is not either, and the way back leaves both alone. A release has a `files.json`, written last, so a release without one is not whole.
 
 A publish that stops in the middle leaves the old catalogue live, but some of the other files can be new. The way back replaces them.
 
@@ -62,6 +62,7 @@ The next merge to `main` publishes again, so put the fix or the revert in `main`
 |---|---|
 | `SITE_DIR` | The built site. The default is `source/dist` |
 | `OUTPUTS` | The outputs file. The default is `source/infra/outputs.json` |
+| `LARGE_MANIFEST` | The list of the large files. The default is `source/large/manifest.json` |
 | `STORE_DIR` | A local folder in place of the bucket, to try the programs without AWS |
 
 ## The smoke journey

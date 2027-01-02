@@ -8,7 +8,7 @@ import { runInNewContext } from 'node:vm';
 import { ALARMS } from '../lib/alarms.mjs';
 import { COUNT_FILES, REPORT_FILES, STATS_FILES } from '../lib/signal-code.mjs';
 import { build } from '../lib/stacks.mjs';
-import { answerFor, keptTooLong, logs, missingTags, publicBuckets, reportsKept, shownSecrets, wideRights, wildcardPrincipals } from './checks.mjs';
+import { answerFor, keptTooLong, logs, missingTags, publicBuckets, reportsKept, shownSecrets, widePolicies, wideRights, wildcardPrincipals } from './checks.mjs';
 
 const assembly = build().synth();
 const templates = Object.fromEntries(assembly.stacks.map(s => [s.stackName, s.template]));
@@ -136,10 +136,12 @@ test('a missing file answers 404 with its own page, and CloudFront does not keep
   assert.deepEqual(config.CustomErrorResponses, [{ ErrorCode: 404, ResponseCode: 404, ResponsePagePath: '/404.html', ErrorCachingMinTTL: 0 }]);
 });
 
-test('a browser keeps a pack for a year, and never keeps a missing one', () => {
-  const { behaviour, custom } = answerFor(site, 'packs/x.0123456789.jsonld');
-  assert.deepEqual([custom['cache-control'].Value, custom['cache-control'].Override], ['no-cache', false]);
-  assert.deepEqual(behaviour.FunctionAssociations.map(f => f.EventType), ['viewer-response']);
+test('a browser keeps a pack and a large file for a year, and never keeps a missing one', () => {
+  for (const path of ['packs/x.0123456789.jsonld', 'large/speech/x.0123456789.onnx.gz']) {
+    const { behaviour, custom } = answerFor(site, path);
+    assert.deepEqual([custom['cache-control'].Value, custom['cache-control'].Override], ['no-cache', false]);
+    assert.deepEqual(behaviour.FunctionAssociations.map(f => f.EventType), ['viewer-response']);
+  }
   const context = {};
   runInNewContext(readFileSync(new URL('../lib/keep-pack.js', import.meta.url), 'utf8'), context);
   const response = context.handler({ response: { statusCode: 200, headers: { etag: { value: 'x' } } } });
@@ -148,7 +150,7 @@ test('a browser keeps a pack for a year, and never keeps a missing one', () => {
 });
 
 test('each answer carries the security headers', () => {
-  for (const path of ['index.html', 'packs/x.jsonld']) {
+  for (const path of ['index.html', 'packs/x.jsonld', 'large/x.wasm.gz']) {
     const { security, custom } = answerFor(site, path);
     assert.equal(security.StrictTransportSecurity.AccessControlMaxAgeSec, 31536000);
     assert.equal(security.ContentTypeOptions.Override, true);
@@ -156,7 +158,7 @@ test('each answer carries the security headers', () => {
     assert.equal(custom['permissions-policy'].Value, 'microphone=(self)');
     assert.equal(custom['x-robots-tag'].Value, 'noindex');
     assert.equal(security.ContentSecurityPolicy.ContentSecurityPolicy, [
-      "default-src 'none'", "script-src 'self' https://www.youtube.com", "style-src 'self' 'unsafe-inline'",
+      "default-src 'none'", "script-src 'self' 'wasm-unsafe-eval' https://www.youtube.com", "style-src 'self' 'unsafe-inline'",
       "font-src 'self'", "img-src 'self' data: blob: https://i.ytimg.com", "connect-src 'self'",
       'frame-src https://www.youtube-nocookie.com', "media-src 'self' blob:", "manifest-src 'self'", "worker-src 'self'", "base-uri 'none'",
       "form-action 'none'", "frame-ancestors 'none'",
@@ -433,4 +435,20 @@ test('a cache rule that keeps the catalogue is refused', () => refuses(keptTooLo
   'the packs rule takes in the catalogue': ({ distribution }) => { distribution.DistributionConfig.CacheBehaviors[0].PathPattern = '*.json'; },
   'a managed policy that keeps everything': ({ distribution }) => { distribution.DistributionConfig.DefaultCacheBehavior.CachePolicyId = '658327ea-f89d-4fab-a63d-7e88639e58f6'; },
   'the packs are not kept': ({ answer }) => { answer('packs/x').cache.DefaultTTL = 0; },
+  'the large files have the rule of a page': ({ distribution }) => { const c = distribution.DistributionConfig; c.CacheBehaviors = c.CacheBehaviors.filter(b => b.PathPattern !== 'large/*'); },
 }));
+
+test('a policy that lets more run than our own scripts, WebAssembly and the YouTube player is refused', () => {
+  const change = (from, to) => ({ answer }) => { for (const path of ['index.html', 'large/x']) { const p = answer(path).security.ContentSecurityPolicy; p.ContentSecurityPolicy = p.ContentSecurityPolicy.replace(from, to); } };
+  refuses(widePolicies, {
+    'a text that runs': change("'wasm-unsafe-eval'", "'unsafe-eval'"),
+    'a script in the page': change("script-src 'self'", "script-src 'self' 'unsafe-inline'"),
+    'a script from a place for packages': change("script-src 'self'", "script-src 'self' https://cdn.jsdelivr.net"),
+    'a script from a blob': change("script-src 'self'", "script-src 'self' blob:"),
+    'a worker from a blob': change("worker-src 'self'", "worker-src 'self' blob:"),
+    'a worker with no rule': change("worker-src 'self'; ", ''),
+    'a model from its author': change("connect-src 'self'", "connect-src 'self' https://huggingface.co"),
+    'a rule for some scripts': change("worker-src 'self'", "worker-src 'self'; script-src-elem *"),
+    'every source': change("default-src 'none'", 'default-src *'),
+  });
+});

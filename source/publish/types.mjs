@@ -2,6 +2,7 @@ import { extname } from 'node:path';
 
 const TYPES = {
   '.css': 'text/css; charset=utf-8',
+  '.gz': 'application/gzip', // the app unpacks it, and CloudFront leaves it as it is
   '.html': 'text/html; charset=utf-8',
   '.ico': 'image/x-icon',
   '.jpg': 'image/jpeg',
@@ -12,6 +13,7 @@ const TYPES = {
   '.md': 'text/markdown; charset=utf-8',
   '.mjs': 'text/javascript; charset=utf-8',
   '.mp3': 'audio/mpeg',
+  '.onnx': 'application/octet-stream',
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
   '.txt': 'text/plain; charset=utf-8',

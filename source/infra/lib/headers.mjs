@@ -1,6 +1,7 @@
 const POLICY = {
   'default-src': "'none'",
-  'script-src': "'self' https://www.youtube.com",
+  // 'wasm-unsafe-eval' lets the speech model's runtime compile its WebAssembly. It does not let a text run as a script.
+  'script-src': "'self' 'wasm-unsafe-eval' https://www.youtube.com",
   // The app sets colours and widths in style attributes, and a brand's palette in a style element.
   'style-src': "'self' 'unsafe-inline'",
   'font-src': "'self'",
