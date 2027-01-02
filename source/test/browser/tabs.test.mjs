@@ -13,6 +13,19 @@ const number = async page => { await view(page, 'share'); return page.locator('#
 const erase = async page => { await view(page, 'storage'); await page.locator('#er').click(); await page.locator('#er').click(); await page.locator('#er:not([data-a])').waitFor(); };
 const old = () => answers(['late-s1-read', 'ok'], ['late-s1-write', 'no', 'word']);
 
+for (const [engine, absent] of ENGINES) {
+  test(`${engine}: a page that was open all the time shares the answers of the other page too`, { skip: absent }, async t => {
+    const { page, context } = await device(t, s, { engine, log: old() }), other = await second(context), first = await number(page);
+    await start(other); await answer(other);
+    const now = await number(other);
+    assert.notEqual(now, first);
+    await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); // the learner comes back to the page
+    await page.locator('#fp', { hasText: now }).waitFor();
+    await view(other, 'learn'); await start(other); await skip(other);
+    await view(page, 'progress');
+    await page.locator('[data-u]').nth(3).waitFor();
+  });
+}
 test('a store that is full says so, and the lesson goes on with the next question', async t => {
   const { page } = await device(t, s, { init: () => { const { put } = IDBObjectStore.prototype; IDBObjectStore.prototype.put = function (...a) { if (self.full && ['log', 'text', 'kv'].includes(this.name)) throw new DOMException('no room', 'QuotaExceededError'); return put.apply(this, a); }; } });
   await start(page);
