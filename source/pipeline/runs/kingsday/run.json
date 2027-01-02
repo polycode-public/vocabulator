@@ -1,0 +1,922 @@
+{
+ "list": "kingsday",
+ "plan": {
+  "kind": "full",
+  "level": "A1",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "city",
+  "channel": "letters",
+  "title": {
+   "en": "King’s Day",
+   "nl": "Koningsdag"
+  },
+  "can": {
+   "en": "I can write about a day out and about the people that I met.",
+   "nl": "Ik kan over een dagje uit schrijven en over de mensen die ik heb ontmoet."
+  },
+  "words": [
+   {
+    "concept": "boat",
+    "pos": "noun",
+    "en": "the boat",
+    "nl": "de boot"
+   },
+   {
+    "concept": "harbour",
+    "pos": "noun",
+    "en": "the harbour",
+    "nl": "de haven"
+   },
+   {
+    "concept": "greeting",
+    "pos": "noun",
+    "en": "the greeting",
+    "nl": "de groet"
+   },
+   {
+    "concept": "meet",
+    "pos": "verb",
+    "en": "to meet",
+    "nl": "ontmoeten"
+   },
+   {
+    "concept": "pull",
+    "pos": "verb",
+    "en": "to pull",
+    "nl": "trekken"
+   },
+   {
+    "concept": "royal",
+    "pos": "adjective",
+    "en": "royal",
+    "nl": "koninklijk"
+   },
+   {
+    "concept": "public",
+    "pos": "adjective",
+    "en": "public",
+    "nl": "openbaar"
+   },
+   {
+    "concept": "other",
+    "pos": "adjective",
+    "en": "other",
+    "nl": "ander"
+   },
+   {
+    "concept": "in-one-place",
+    "pos": "adverb",
+    "en": "together (in one place)",
+    "nl": "bij elkaar"
+   },
+   {
+    "concept": "right-by",
+    "pos": "adverb",
+    "en": "right (as in “right by the station”)",
+    "nl": "vlak"
+   },
+   {
+    "concept": "person",
+    "pos": "noun",
+    "en": "the human being, the person",
+    "nl": "de mens"
+   },
+   {
+    "concept": "so",
+    "pos": "adverb",
+    "en": "so, like this",
+    "nl": "zo"
+   },
+   {
+    "concept": "ever",
+    "pos": "adverb",
+    "en": "now and then, ever",
+    "nl": "weleens"
+   },
+   {
+    "concept": "unusual",
+    "pos": "adjective",
+    "en": "special, unusual",
+    "nl": "bijzonder"
+   },
+   {
+    "concept": "isnt-it",
+    "pos": "interjection",
+    "en": "right?, isn’t it?",
+    "nl": "hè"
+   },
+   {
+    "concept": "known",
+    "pos": "adjective",
+    "en": "well-known",
+    "nl": "bekend"
+   },
+   {
+    "concept": "along-with",
+    "pos": "adverb",
+    "en": "along (with somebody)",
+    "nl": "mee"
+   },
+   {
+    "concept": "really",
+    "pos": "adverb",
+    "en": "really",
+    "nl": "echt"
+   },
+   {
+    "concept": "fun",
+    "pos": "noun",
+    "en": "the fun",
+    "nl": "het plezier"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 4,
+  "judge": 3,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 92242,
+   "seconds": 94,
+   "prompt": 4
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29899,
+   "seconds": 30,
+   "prompt": 2,
+   "with": [
+    "airport",
+    "neighbours"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 27860,
+   "seconds": 20,
+   "prompt": 2,
+   "with": [
+    "airport",
+    "neighbours"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 30575,
+   "seconds": 12,
+   "prompt": 2,
+   "with": [
+    "airport",
+    "neighbours"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 31048,
+   "seconds": 14,
+   "prompt": 2,
+   "with": [
+    "airport",
+    "neighbours"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 50259,
+   "seconds": 19,
+   "prompt": 2,
+   "with": [
+    "sport",
+    "party"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 50163,
+   "seconds": 17,
+   "prompt": 2,
+   "with": [
+    "sport",
+    "party"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 7034,
+   "seconds": 2,
+   "prompt": 3,
+   "with": [
+    "airport",
+    "city",
+    "feelings",
+    "health",
+    "house",
+    "office",
+    "online",
+    "party",
+    "people",
+    "sport"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 7084,
+   "seconds": 2,
+   "prompt": 3,
+   "with": [
+    "airport",
+    "city",
+    "feelings",
+    "health",
+    "house",
+    "office",
+    "online",
+    "party",
+    "people",
+    "sport"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 24485,
+   "seconds": 7,
+   "prompt": 3,
+   "with": [
+    "breakfast",
+    "clock"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 24241,
+   "seconds": 5,
+   "prompt": 3,
+   "with": [
+    "breakfast",
+    "clock"
+   ]
+  }
+ ],
+ "items": {
+  "w:boat": {
+   "tries": [
+    {
+     "hash": "28e32d87c70de42f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:harbour": {
+   "tries": [
+    {
+     "hash": "aeafcfefa248674e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:greeting": {
+   "tries": [
+    {
+     "hash": "1165b0dc965c4517",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:meet": {
+   "tries": [
+    {
+     "hash": "556242a90227d792",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:pull": {
+   "tries": [
+    {
+     "hash": "169a07dd51bf64c7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:royal": {
+   "tries": [
+    {
+     "hash": "362a7a1b95bc086a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:public": {
+   "tries": [
+    {
+     "hash": "533f2d5453d8e4e5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:other": {
+   "tries": [
+    {
+     "hash": "dc596b0908a506cc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:in-one-place": {
+   "tries": [
+    {
+     "hash": "2e832a5fdab31d1d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:right-by": {
+   "tries": [
+    {
+     "hash": "a7b1725b04f5cc89",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:person": {
+   "tries": [
+    {
+     "hash": "5db892e4d483fb63",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:so": {
+   "tries": [
+    {
+     "hash": "6428101bf2a714ca",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:ever": {
+   "tries": [
+    {
+     "hash": "e6ba30435cc36542",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:unusual": {
+   "tries": [
+    {
+     "hash": "3d61bd4c2092162d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:isnt-it": {
+   "tries": [
+    {
+     "hash": "736ddaae21bc7bc1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:known": {
+   "tries": [
+    {
+     "hash": "4c424b210ff5c412",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:along-with": {
+   "tries": [
+    {
+     "hash": "443920d0465411cd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:really": {
+   "tries": [
+    {
+     "hash": "560d9e7fcfe7401b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:fun": {
+   "tries": [
+    {
+     "hash": "3a3b72ffbca2d769",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "b310819f154baeb6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The usual letter closing “Met vriendelijke groet(en) uit Amsterdam” is missing."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "b03112370f6096e9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "ynyyy",
+       "reason": "“Groetjes” and “De groetjes” are for friends, not for a polite letter; use “Groeten” or “Met vriendelijke groet”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "11e1d1a968bdb93f",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "e63f2bfc83e68de3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The English accepts “We really enjoyed ourselves”, but the Dutch lacks “We hebben echt genoten” and “We hebben ons echt vermaakt”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The English accepts “We really enjoyed ourselves”, but the Dutch lacks the usual “We hebben echt genoten” (and “echt heel veel plezier”)."
+      }
+     }
+    },
+    {
+     "hash": "f7235291922c17e1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "ynyyy",
+       "reason": "“lol” and “pret” are too informal for a polite letter; only “plezier” (or “genoten”) should be accepted there."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "d3f6da4d183430f3",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "d19fc6dedbaee4de",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "37999e73d75c8b16",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "b29c597a62e1597b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The one-word spelling “vlakbij het station” is missing; many natives would write it first."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“vlakbij het station”, written as one word, is missing; many natives would write it first."
+      }
+     }
+    },
+    {
+     "hash": "ff048e4a460358d4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "1f5c1cb30fadc400",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "37763805ac8f89ae",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "a5fa69f589d61540",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "d06d1393762c7638",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "dd77e676bb08e1fb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "ynyyn",
+       "reason": "“Hè?” and “eh” are talk, not for a polite letter. “Vindt u niet?/vind je niet?” (for “don’t you think”) and “It has been a special day” (for “is … geweest”) are missing."
+      },
+      "b": {
+       "marks": "ynyyy",
+       "reason": "“hè?” (and the English “eh”) is talk, not the language of a polite letter to someone you do not know well; the tag should go or the channel should be speech."
+      }
+     }
+    },
+    {
+     "hash": "e380e5bd8c432f05",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "ynyyy",
+       "reason": "In a polite letter the spoken tags “hè” and “right” (and the old-fashioned “nietwaar”) do not fit; use “vindt u niet” and “don’t you think”."
+      },
+      "b": {
+       "marks": "ynyyy",
+       "reason": "The spoken tag “hè?” (first Dutch form) does not belong in a polite letter to someone you do not know well; it must be a written, polite tag such as “vindt u niet?”."
+      }
+     }
+    },
+    {
+     "hash": "5e44b1ef65274d9d",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "ce67dae34b2825eb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "c1baa7b60fb12b85",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "a54960747ee2a0b1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "7da898469eab18cf",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "s1",
+   "life": 1,
+   "text": "A sentence pair. Level A1, channel letters.\nDutch:\n  - [Groeten|De groeten|Groetjes|De groetjes|Hartelijke groeten|Vriendelijke groeten|Een groet] [uit|vanuit] Amsterdam!\n  - Met [vriendelijke groet|vriendelijke groeten|hartelijke groet|hartelijke groeten] [uit|vanuit] Amsterdam!\nEnglish:\n  - [Greetings|Regards|Best wishes|Kind regards] from Amsterdam!",
+   "reasons": [
+    "“Groetjes” and “De groetjes” are for friends, not for a polite letter; use “Groeten” or “Met vriendelijke groet”."
+   ]
+  },
+  {
+   "item": "s2",
+   "life": 1,
+   "text": "A sentence pair. Level A1, channel letters.\nDutch:\n  - [We|Wij] hadden echt [veel|heel veel] [plezier|lol|pret].\n  - [We|Wij] hebben echt [veel|heel veel] [plezier|lol|pret] gehad.\n  - [We|Wij] hebben echt genoten.\n  - [We|Wij] hebben ons echt vermaakt.\nEnglish:\n  - We really had [a lot of|lots of|loads of|so much] fun.\n  - We really enjoyed ourselves.",
+   "reasons": [
+    "“lol” and “pret” are too informal for a polite letter; only “plezier” (or “genoten”) should be accepted there."
+   ]
+  },
+  {
+   "item": "s9",
+   "life": 1,
+   "text": "A sentence pair. Level A1, channel letters.\nDutch:\n  - Het was een [bijzondere|speciale] dag, [hè|toch|nietwaar|vindt u niet|vind je niet]?\n  - Het is een [bijzondere|speciale] dag geweest, [hè|toch|nietwaar|vindt u niet|vind je niet]?\nEnglish:\n  - It was [a special|an unusual|a remarkable|an extraordinary] day, [wasn’t it|right|don’t you think]?\n  - It has been [a special|an unusual|a remarkable|an extraordinary] day, [hasn’t it|right|don’t you think]?\nTip for the learner: “Hè?” fits after any sentence. English changes its tag each time: “wasn’t it?”, “don’t you?”.",
+   "reasons": [
+    "In a polite letter the spoken tags “hè” and “right” (and the old-fashioned “nietwaar”) do not fit; use “vindt u niet” and “don’t you think”.",
+    "The spoken tag “hè?” (first Dutch form) does not belong in a polite letter to someone you do not know well; it must be a written, polite tag such as “vindt u niet?”."
+   ]
+  }
+ ]
+}

@@ -126,7 +126,7 @@ for (const [name, init] of [
 for (const refuse of [403, 404, 405]) test(`a server that answers ${refuse} to /signal breaks nothing and leaves no queue`, async t => {
   const s = await open(t, { refuse }), page = await s.visit();
   await s.settled(() => s.posts.length > 0);
-  await page.locator('[data-l=late]').click();
+  await page.locator('.book[data-l=late]').click();
   await page.locator('#go').click();
   await page.locator('#ans').waitFor();
   await quiet(page);

@@ -26,7 +26,8 @@ const READS = {
   'aws iam get-role': () => ({ Role: { Tags: role().tags, AssumeRolePolicyDocument: role().trust } }),
   'aws iam get-role-policy': () => ({ PolicyDocument: need(role().inline?.[option('policy-name')], 'NoSuchEntity') }),
   'aws budgets describe-budget': () => ({ Budget: budget() }),
-  'aws budgets describe-notifications-for-budget': () => ({ Notifications: budget() && state.notifications.map(n => n.Notification) }),
+  // AWS leaves ThresholdType out when it is PERCENTAGE, and adds the state.
+  'aws budgets describe-notifications-for-budget': () => ({ Notifications: budget() && state.notifications.map(({ Notification: { ThresholdType, ...n } }) => ({ ...n, NotificationState: 'OK', InAlarmCount: 0, ...(ThresholdType === 'PERCENTAGE' ? {} : { ThresholdType }) })) }),
   'aws budgets describe-subscribers-for-notification': () => ({ Subscribers: state.notifications[0].Subscribers }),
   'aws ce list-cost-allocation-tags': () => (state.costTag === 'refused' ? fail('An error occurred (AccessDeniedException)') : { CostAllocationTags: state.costTag ? [{ TagKey: 'project', Status: state.costTag }] : [] }),
   'gh api repos/polycode-public/vocabulator/actions/oidc/customization/sub': () => state.subject,

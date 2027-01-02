@@ -44,8 +44,11 @@ test('a tap on "A new version is ready" asks for the new release and opens no wo
 
 test('on a phone the name, the preview mark and the settings share one row', async t => {
   const page = await visit(t), middle = async s => { const b = await page.locator(s).boundingBox(); return b.y + b.height / 2; };
-  const [brand, mark, cog] = await Promise.all(['.brand', '#preview', '#cog'].map(middle));
-  assert.ok(Math.abs(brand - cog) < 8 && Math.abs(brand - mark) < 8, `${brand}, ${mark}, ${cog}`);
+  for (const width of [390, 360]) {
+    await page.setViewportSize({ width, height: 844 });
+    const [brand, mark, cog] = await Promise.all(['.brand', '#preview', '#cog'].map(middle));
+    assert.ok(Math.abs(brand - cog) < 8 && Math.abs(brand - mark) < 8, `${width}: ${brand}, ${mark}, ${cog}`);
+  }
 });
 
 test('the note on the unread text names the language that is learned', async t => {

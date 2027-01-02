@@ -1,0 +1,129 @@
+{
+  "id": "airport",
+  "kind": "full",
+  "level": "A1",
+  "topic": "travel",
+  "channel": "notices",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": { "en": "At the airport", "nl": "Op het vliegveld" },
+  "can": {
+    "en": "I can find my plane, show my ticket and pack my things.",
+    "nl": "Ik kan mijn vliegtuig vinden, mijn ticket laten zien en mijn spullen pakken."
+  },
+  "words": [
+    { "concept": "plane", "pos": "noun", "en": "the plane", "nl": "het vliegtuig" },
+    { "concept": "airport", "pos": "noun", "en": "the airport", "nl": "het vliegveld" },
+    { "concept": "plane-ticket", "pos": "noun", "en": "the plane ticket", "nl": "het vliegticket" },
+    { "concept": "terminal", "pos": "noun", "en": "the terminal", "nl": "de terminal" },
+    { "concept": "airline", "pos": "noun", "en": "the airline", "nl": "de luchtvaartmaatschappij" },
+    { "concept": "pass", "pos": "noun", "en": "the pass, the card", "nl": "de pas" },
+    { "concept": "dollar", "pos": "noun", "en": "the dollar", "nl": "de dollar" },
+    { "concept": "thing", "pos": "noun", "en": "the thing", "nl": "het ding" },
+    { "concept": "go-away", "pos": "verb", "en": "to go away, to leave", "nl": "weggaan" },
+    { "concept": "pack", "pos": "verb", "en": "to take, to pack", "nl": "pakken" },
+    { "concept": "american", "pos": "adjective", "en": "American", "nl": "Amerikaans" },
+    { "concept": "thirteen", "pos": "numeral", "en": "thirteen", "nl": "dertien" },
+    { "concept": "fourteen", "pos": "numeral", "en": "fourteen", "nl": "veertien" },
+    { "concept": "fifteen", "pos": "numeral", "en": "fifteen", "nl": "vijftien" },
+    { "concept": "sixteen", "pos": "numeral", "en": "sixteen", "nl": "zestien" },
+    { "concept": "seventeen", "pos": "numeral", "en": "seventeen", "nl": "zeventien" },
+    { "concept": "eighteen", "pos": "numeral", "en": "eighteen", "nl": "achttien" },
+    { "concept": "nineteen", "pos": "numeral", "en": "nineteen", "nl": "negentien" },
+    { "concept": "thirty", "pos": "numeral", "en": "thirty", "nl": "dertig" },
+    { "concept": "up-to-and-including", "pos": "preposition", "en": "up to and including", "nl": "tot en met" },
+    { "concept": "back", "pos": "adverb", "en": "back", "nl": "terug" },
+    { "concept": "they", "pos": "pronoun", "en": "they, she (without stress)", "nl": "ze" },
+    { "concept": "towards", "pos": "adverb", "en": "to, in “naar … toe”", "nl": "toe" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["Find your [plane|aeroplane|aircraft] here."],
+      "nl": ["Vind hier [uw|je|jouw] vliegtuig.", "Vind [uw|je|jouw] vliegtuig hier."]
+    },
+    {
+      "id": "s2",
+      "en": ["Show your [plane|air|flight|airline] ticket here."],
+      "nl": [
+        "Laat hier [uw|je|jouw] [vliegticket|vliegtuigticket] zien.",
+        "Laat [uw|je|jouw] [vliegticket|vliegtuigticket] hier zien.",
+        "Toon hier [uw|je|jouw] [vliegticket|vliegtuigticket].",
+        "Toon [uw|je|jouw] [vliegticket|vliegtuigticket] hier."
+      ],
+      "tips": { "en-nl": "“Laten zien” means “to show”. “Zien” goes to the end of the sentence." }
+    },
+    {
+      "id": "s3",
+      "en": ["Pack your bag yourself.", "Pack your own bag."],
+      "nl": ["Pak zelf [uw|je|jouw] tas in.", "Pak [uw|je|jouw] tas zelf in.", "Pak [uw|je|jouw] eigen tas in."]
+    },
+    {
+      "id": "s4",
+      "en": ["[Questions|Any questions|Do you have questions|Do you have any questions|Have you got questions|Have you got any questions]? [Call|Phone|Ring] your airline."],
+      "nl": [
+        "[Vragen|Hebt u vragen|Heeft u vragen]? Bel uw [luchtvaartmaatschappij|vliegmaatschappij].",
+        "[Vragen|Heb je vragen|Heb jij vragen]? Bel [je|jouw] [luchtvaartmaatschappij|vliegmaatschappij]."
+      ]
+    },
+    {
+      "id": "s5",
+      "en": ["We [are|will be] back in [fifteen minutes|a quarter of an hour]."],
+      "nl": [
+        "[We|Wij] zijn over [vijftien minuten|een kwartier] terug.",
+        "[We|Wij] zijn terug over [vijftien minuten|een kwartier].",
+        "Over [vijftien minuten|een kwartier] zijn [we|wij] terug."
+      ],
+      "tips": { "en-nl": "For a time from now, Dutch says “over”: “over vijftien minuten” is “in fifteen minutes”." }
+    },
+    {
+      "id": "s6",
+      "en": ["Do not [leave|go away|go] without your [pass|card]."],
+      "nl": ["Ga niet weg zonder [uw|je|jouw] [pas|pasje].", "Vertrek niet zonder [uw|je|jouw] [pas|pasje].", "Ga niet zonder [uw|je|jouw] [pas|pasje] weg."],
+      "tips": { "en-nl": "“Weggaan” splits in two here: “ga … weg”. “Niet” stands between the parts." }
+    },
+    {
+      "id": "s7",
+      "en": ["Do not [put|pack|place] these [things|items] in your bag."],
+      "nl": ["[Doe|Stop|Leg] deze [dingen|spullen] niet in [uw|je|jouw] tas."]
+    },
+    {
+      "id": "s8",
+      "en": ["[Which|What] country [are you going|do you go|will you go] to?"],
+      "nl": ["Naar welk land [gaat u|ga je|ga jij] [toe|]?"],
+      "tips": { "en-nl": "Dutch puts “naar” first and can add “toe” at the end. English has one “to”." }
+    },
+    {
+      "id": "s9",
+      "en": ["You [cannot|are not able to] pay [with|in|using] [American|US] dollars."],
+      "nl": [
+        "[U kunt|U kan|Je kunt|Je kan|Jij kunt|Jij kan] niet [met|in] Amerikaanse dollars betalen.",
+        "[U kunt|U kan|Je kunt|Je kan|Jij kunt|Jij kan] niet betalen [met|in] Amerikaanse dollars."
+      ]
+    },
+    {
+      "id": "s10",
+      "en": ["Children do not pay, but they [need|must have] a [pass|card]."],
+      "nl": [
+        "Kinderen betalen niet, maar [ze|zij] hebben {wel} een [pas|pasje] nodig.",
+        "Kinderen betalen niet, maar [ze|zij] moeten {wel} een [pas|pasje] hebben."
+      ],
+      "tips": { "en-nl": "“To need” is “nodig hebben”. “Nodig” goes to the end." }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Welcome to the airport! The plane to London leaves from gate fourteen in thirty minutes. Passengers in seats thirteen up to and including sixteen board first. After that, passengers in seats seventeen up to and including nineteen board. The plane to Amsterdam leaves from gate eighteen, in terminal two.",
+      "nl": "Welkom op het vliegveld! Het vliegtuig naar Londen vertrekt over dertig minuten van gate veertien. Reizigers op stoel dertien tot en met zestien gaan eerst aan boord. Daarna gaan reizigers op stoel zeventien tot en met negentien aan boord. Het vliegtuig naar Amsterdam vertrekt van gate achttien, in terminal twee."
+    },
+    "question": {
+      "en": "Which gate does the plane to London leave from?",
+      "nl": "Van welke gate vertrekt het vliegtuig naar Londen?"
+    },
+    "options": {
+      "en": ["Gate fourteen", "Gate eighteen", "Gate thirteen"],
+      "nl": ["Gate veertien", "Gate achttien", "Gate dertien"]
+    }
+  }
+}

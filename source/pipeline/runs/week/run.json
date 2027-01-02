@@ -1,0 +1,815 @@
+{
+ "list": "week",
+ "plan": {
+  "kind": "full",
+  "level": "A1",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "time",
+  "channel": "texting",
+  "title": {
+   "en": "My week",
+   "nl": "Mijn week"
+  },
+  "can": {
+   "en": "I can say what I do today, tomorrow and at the weekend.",
+   "nl": "Ik kan zeggen wat ik vandaag, morgen en in het weekend doe."
+  },
+  "words": [
+   {
+    "concept": "day",
+    "pos": "noun",
+    "en": "the day",
+    "nl": "de dag"
+   },
+   {
+    "concept": "week",
+    "pos": "noun",
+    "en": "the week",
+    "nl": "de week"
+   },
+   {
+    "concept": "weekend",
+    "pos": "noun",
+    "en": "the weekend",
+    "nl": "het weekend"
+   },
+   {
+    "concept": "monday",
+    "pos": "noun",
+    "en": "Monday",
+    "nl": "de maandag"
+   },
+   {
+    "concept": "tuesday",
+    "pos": "noun",
+    "en": "Tuesday",
+    "nl": "de dinsdag"
+   },
+   {
+    "concept": "wednesday",
+    "pos": "noun",
+    "en": "Wednesday",
+    "nl": "de woensdag"
+   },
+   {
+    "concept": "thursday",
+    "pos": "noun",
+    "en": "Thursday",
+    "nl": "de donderdag"
+   },
+   {
+    "concept": "friday",
+    "pos": "noun",
+    "en": "Friday",
+    "nl": "de vrijdag"
+   },
+   {
+    "concept": "saturday",
+    "pos": "noun",
+    "en": "Saturday",
+    "nl": "de zaterdag"
+   },
+   {
+    "concept": "saturday-evening",
+    "pos": "noun",
+    "en": "Saturday evening",
+    "nl": "de zaterdagavond"
+   },
+   {
+    "concept": "sunday",
+    "pos": "noun",
+    "en": "Sunday",
+    "nl": "de zondag"
+   },
+   {
+    "concept": "morning",
+    "pos": "noun",
+    "en": "the morning",
+    "nl": "de ochtend"
+   },
+   {
+    "concept": "evening",
+    "pos": "noun",
+    "en": "the evening",
+    "nl": "de avond"
+   },
+   {
+    "concept": "job",
+    "pos": "noun",
+    "en": "the work",
+    "nl": "het werk"
+   },
+   {
+    "concept": "work",
+    "pos": "verb",
+    "en": "to work",
+    "nl": "werken"
+   },
+   {
+    "concept": "go",
+    "pos": "verb",
+    "en": "to go",
+    "nl": "gaan"
+   },
+   {
+    "concept": "do",
+    "pos": "verb",
+    "en": "to do",
+    "nl": "doen"
+   },
+   {
+    "concept": "today",
+    "pos": "adverb",
+    "en": "today",
+    "nl": "vandaag"
+   },
+   {
+    "concept": "tomorrow",
+    "pos": "adverb",
+    "en": "tomorrow",
+    "nl": "morgen"
+   },
+   {
+    "concept": "now",
+    "pos": "adverb",
+    "en": "now",
+    "nl": "nu"
+   },
+   {
+    "concept": "when",
+    "pos": "adverb",
+    "en": "when",
+    "nl": "wanneer"
+   },
+   {
+    "concept": "always",
+    "pos": "adverb",
+    "en": "always",
+    "nl": "altijd"
+   },
+   {
+    "concept": "to",
+    "pos": "preposition",
+    "en": "to",
+    "nl": "naar"
+   },
+   {
+    "concept": "on",
+    "pos": "preposition",
+    "en": "on",
+    "nl": "op"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 3,
+  "judge": 2,
+  "corrector": 2
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 94074,
+   "seconds": 89,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 31653,
+   "seconds": 26,
+   "prompt": 2,
+   "with": [
+    "numbers",
+    "clock"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 30768,
+   "seconds": 21,
+   "prompt": 2,
+   "with": [
+    "numbers",
+    "clock"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 82734,
+   "seconds": 32,
+   "prompt": 2
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 5763,
+   "seconds": 2,
+   "prompt": 2,
+   "with": [
+    "clock",
+    "numbers"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 5674,
+   "seconds": 2,
+   "prompt": 2,
+   "with": [
+    "clock",
+    "numbers"
+   ]
+  }
+ ],
+ "items": {
+  "w:day": {
+   "tries": [
+    {
+     "hash": "8787e2d628f7a6dd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:week": {
+   "tries": [
+    {
+     "hash": "0a103e422c8908e0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:weekend": {
+   "tries": [
+    {
+     "hash": "b7d8289cc9908901",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:monday": {
+   "tries": [
+    {
+     "hash": "a4d541b599fe81e9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:tuesday": {
+   "tries": [
+    {
+     "hash": "3cafd03a9fd2abbe",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:wednesday": {
+   "tries": [
+    {
+     "hash": "87b079f8de74c095",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:thursday": {
+   "tries": [
+    {
+     "hash": "69c9656249be7f80",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:friday": {
+   "tries": [
+    {
+     "hash": "7201897885b95538",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:saturday": {
+   "tries": [
+    {
+     "hash": "44e5be7f52b3697c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:saturday-evening": {
+   "tries": [
+    {
+     "hash": "7f3be6910183035c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sunday": {
+   "tries": [
+    {
+     "hash": "d193eb69f0a19c4b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:morning": {
+   "tries": [
+    {
+     "hash": "d758b4801dc1fcf4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:evening": {
+   "tries": [
+    {
+     "hash": "a2a43ce22916921d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:job": {
+   "tries": [
+    {
+     "hash": "c8a9099fae72650f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:work": {
+   "tries": [
+    {
+     "hash": "788934c10bf79037",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:go": {
+   "tries": [
+    {
+     "hash": "ca0eb61e9acdfd98",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:do": {
+   "tries": [
+    {
+     "hash": "db019ff583017aa9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:today": {
+   "tries": [
+    {
+     "hash": "be8a8d3012539f2e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:tomorrow": {
+   "tries": [
+    {
+     "hash": "1507e1f6da950dac",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:now": {
+   "tries": [
+    {
+     "hash": "d7b23be694a3afd6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:when": {
+   "tries": [
+    {
+     "hash": "009dee5da64dbc22",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:always": {
+   "tries": [
+    {
+     "hash": "e0da6dfa2b2c85b4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:to": {
+   "tries": [
+    {
+     "hash": "2e1bc75ee52631a5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:on": {
+   "tries": [
+    {
+     "hash": "e767a6b2448aafa1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "dae6222f362b3c2f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "953c0fefb4b7f78b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "e7c32ff3e174cfcd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "41dd5ef656f76644",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "22c75e7f5afb356e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "e4ee0eb603b10788",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "7f2cb1bbc7131f07",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "512da860da9fd1ef",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The pattern with “come [over|round] for dinner” has no “on”, so “Would you like to come round for dinner on Saturday evening?” is rejected."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“Come over/round for dinner on Saturday evening” is missing: the “over|round” pattern lacks an optional “{on}” before “Saturday”."
+      }
+     }
+    },
+    {
+     "hash": "4275c8da1139ac66",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "0b767734c97f707a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "d3b507bbcd974ee2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "aad6b86fd3d29ddd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

@@ -1,0 +1,6 @@
+# The schema of XLIFF 2.1
+
+`xliff_core_2.0.xsd` is the core schema of the OASIS Standard XLIFF 2.1, unchanged, from
+https://docs.oasis-open.org/xliff/xliff-core/v2.1/os/schemas/. `xml.xsd` is the W3C file that it imports, from the same place.
+
+Copyright (c) OASIS Open 2018. All Rights Reserved. All capitalized terms in the following text have the meanings assigned to them in the OASIS Intellectual Property Rights Policy. This document and translations of it may be copied and furnished to others, and derivative works that comment on or otherwise explain it or assist in its implementation may be prepared, copied, published, and distributed, in whole or in part, without restriction of any kind, provided that the above copyright notice and this section are included on all such copies and derivative works. However, this document itself may not be modified in any way, including by removing the copyright notice or references to OASIS, except as needed for the purpose of developing any document or deliverable produced by an OASIS Technical Committee or as required to translate it into languages other than English. This document and the information contained herein is provided on an "AS IS" basis.

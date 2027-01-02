@@ -1,0 +1,774 @@
+{
+ "list": "subjects",
+ "plan": {
+  "kind": "full",
+  "level": "A1",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "education",
+  "channel": "letters",
+  "title": {
+   "en": "My school subjects",
+   "nl": "Mijn vakken"
+  },
+  "can": {
+   "en": "I can say which subjects I like and why.",
+   "nl": "Ik kan zeggen welke vakken ik leuk vind en waarom."
+  },
+  "words": [
+   {
+    "concept": "subject",
+    "pos": "noun",
+    "en": "the subject",
+    "nl": "het vak"
+   },
+   {
+    "concept": "history",
+    "pos": "noun",
+    "en": "history",
+    "nl": "de geschiedenis"
+   },
+   {
+    "concept": "history-book",
+    "pos": "noun",
+    "en": "the history book",
+    "nl": "het geschiedenisboek"
+   },
+   {
+    "concept": "mathematics",
+    "pos": "noun",
+    "en": "mathematics",
+    "nl": "de wiskunde"
+   },
+   {
+    "concept": "physics",
+    "pos": "noun",
+    "en": "physics",
+    "nl": "de natuurkunde"
+   },
+   {
+    "concept": "religion-lesson",
+    "pos": "noun",
+    "en": "the religion lesson",
+    "nl": "de godsdienstles"
+   },
+   {
+    "concept": "school-day",
+    "pos": "noun",
+    "en": "the school day",
+    "nl": "de schooldag"
+   },
+   {
+    "concept": "summer-school",
+    "pos": "noun",
+    "en": "the summer school",
+    "nl": "de zomerschool"
+   },
+   {
+    "concept": "project",
+    "pos": "noun",
+    "en": "the project",
+    "nl": "het project"
+   },
+   {
+    "concept": "june",
+    "pos": "properNoun",
+    "en": "June",
+    "nl": "juni"
+   },
+   {
+    "concept": "september",
+    "pos": "properNoun",
+    "en": "September",
+    "nl": "september"
+   },
+   {
+    "concept": "study",
+    "pos": "verb",
+    "en": "to study",
+    "nl": "studeren"
+   },
+   {
+    "concept": "think",
+    "pos": "verb",
+    "en": "to think",
+    "nl": "denken"
+   },
+   {
+    "concept": "interesting",
+    "pos": "adjective",
+    "en": "interesting",
+    "nl": "interessant"
+   },
+   {
+    "concept": "important",
+    "pos": "adjective",
+    "en": "important",
+    "nl": "belangrijk"
+   },
+   {
+    "concept": "favourite",
+    "pos": "adjective",
+    "en": "favourite",
+    "nl": "favoriet"
+   },
+   {
+    "concept": "most",
+    "pos": "adverb",
+    "en": "most",
+    "nl": "het meest"
+   },
+   {
+    "concept": "for-because",
+    "pos": "conjunction",
+    "en": "because, for",
+    "nl": "want"
+   },
+   {
+    "concept": "therefore",
+    "pos": "adverb",
+    "en": "that is why",
+    "nl": "daarom"
+   },
+   {
+    "concept": "if",
+    "pos": "conjunction",
+    "en": "if, when",
+    "nl": "als"
+   },
+   {
+    "concept": "thick",
+    "pos": "adjective",
+    "en": "thick, fat",
+    "nl": "dik"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 4,
+  "judge": 2,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 91148,
+   "seconds": 92,
+   "prompt": 4
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 31349,
+   "seconds": 26,
+   "prompt": 2,
+   "with": [
+    "office",
+    "online"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 31113,
+   "seconds": 25,
+   "prompt": 2,
+   "with": [
+    "office",
+    "online"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 85092,
+   "seconds": 28,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 6675,
+   "seconds": 4,
+   "prompt": 2,
+   "with": [
+    "party",
+    "office"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 6693,
+   "seconds": 4,
+   "prompt": 2,
+   "with": [
+    "party",
+    "office"
+   ]
+  }
+ ],
+ "items": {
+  "w:subject": {
+   "tries": [
+    {
+     "hash": "9391c7935cda1f41",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:history": {
+   "tries": [
+    {
+     "hash": "7ee648bf42903154",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:history-book": {
+   "tries": [
+    {
+     "hash": "9b130d1411d6f917",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:mathematics": {
+   "tries": [
+    {
+     "hash": "ece2d5e6bba439e9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:physics": {
+   "tries": [
+    {
+     "hash": "87cb8a664c594fbc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:religion-lesson": {
+   "tries": [
+    {
+     "hash": "5c268047cda32378",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“the RE lesson”, which many British speakers would say first, is missing beside “the religion lesson”."
+      }
+     }
+    },
+    {
+     "hash": "2e5fa84c457b550f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:school-day": {
+   "tries": [
+    {
+     "hash": "90cdc02a06ffdfe1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:summer-school": {
+   "tries": [
+    {
+     "hash": "a28795a93066b677",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:project": {
+   "tries": [
+    {
+     "hash": "0b086d41255eaf13",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:june": {
+   "tries": [
+    {
+     "hash": "75f3d3de0a8d153e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:september": {
+   "tries": [
+    {
+     "hash": "1e0bf3e8b472ed8b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:study": {
+   "tries": [
+    {
+     "hash": "35d088f9661f6ea1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:think": {
+   "tries": [
+    {
+     "hash": "fb3a4509f48fb684",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:interesting": {
+   "tries": [
+    {
+     "hash": "006d3502a364be74",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:important": {
+   "tries": [
+    {
+     "hash": "b509f583c7fc58bc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:favourite": {
+   "tries": [
+    {
+     "hash": "9b41692e636db757",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:most": {
+   "tries": [
+    {
+     "hash": "968579204184ef8d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:for-because": {
+   "tries": [
+    {
+     "hash": "794b26bb8ed2e8c6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:therefore": {
+   "tries": [
+    {
+     "hash": "cd05dda6a122a4f8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:if": {
+   "tries": [
+    {
+     "hash": "e7ea4078a19714ad",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:thick": {
+   "tries": [
+    {
+     "hash": "a56b2c18cbccdb84",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "993a1d6d63c7c8bd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "55e564e75c94f5d9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "22c802b99e150b58",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "bf2321fc450f164a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "70c927b2254a93c8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "1dfb879648215d04",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "9f3a1ce075295201",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The very common “Ik heb dus hulp nodig” is missing."
+      }
+     }
+    },
+    {
+     "hash": "6b979c334f5845c7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "5477ec8b4caf6b95",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“I learn the most in RE” (without “lesson” or “class”), which many British speakers would say first, is missing."
+      }
+     }
+    },
+    {
+     "hash": "4611dad39d041b89",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "053c5201ab8a5baa",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "a92196e69a92e3d7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "d9e1efa73f72fb22",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

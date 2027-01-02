@@ -7,7 +7,7 @@ const TYPES = {
   '.jpg': 'image/jpeg',
   '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json',
-  '.jsonld': 'application/ld+json',
+  '.jsonld': 'application/json', // CloudFront does not compress application/ld+json, and nothing of ours reads the type
   '.mcpb': 'application/zip',
   '.md': 'text/markdown; charset=utf-8',
   '.mjs': 'text/javascript; charset=utf-8',

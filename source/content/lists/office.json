@@ -1,0 +1,151 @@
+{
+  "id": "office",
+  "kind": "full",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "level": "A1",
+  "topic": "corporate",
+  "channel": "email",
+  "title": { "en": "At the office", "nl": "Op kantoor" },
+  "can": {
+    "en": "I can write about my work, my colleagues and our plans.",
+    "nl": "Ik kan over mijn werk, mijn collega’s en onze plannen schrijven."
+  },
+  "words": [
+    { "concept": "office", "pos": "noun", "en": "the office", "nl": "het kantoor" },
+    { "concept": "boss", "pos": "noun", "en": "the boss, the manager", "nl": "de baas" },
+    { "concept": "colleague", "pos": "noun", "en": "the colleague", "nl": "de collega" },
+    { "concept": "factory", "pos": "noun", "en": "the factory", "nl": "de fabriek" },
+    { "concept": "organisation", "pos": "noun", "en": "the organisation", "nl": "de organisatie" },
+    { "concept": "plan", "pos": "noun", "en": "the plan", "nl": "het plan" },
+    { "concept": "talk", "pos": "verb", "en": "to talk, to speak", "nl": "praten" },
+    { "concept": "tell", "pos": "verb", "en": "to tell", "nl": "vertellen" },
+    { "concept": "answer", "pos": "verb", "en": "to answer, to reply", "nl": "antwoorden" },
+    { "concept": "will", "pos": "verb", "en": "will, shall", "nl": "zullen" },
+    { "concept": "together", "pos": "adverb", "en": "together", "nl": "samen" },
+    { "concept": "normal", "pos": "adjective", "en": "normal", "nl": "normaal" },
+    { "concept": "ordinary", "pos": "adjective", "en": "ordinary, normal", "nl": "gewoon" },
+    { "concept": "extra", "pos": "adjective", "en": "extra", "nl": "extra" },
+    { "concept": "own", "pos": "adjective", "en": "own", "nl": "eigen" },
+    { "concept": "our", "pos": "determiner", "en": "our, us", "nl": "ons" },
+    { "concept": "indeed", "pos": "adverb", "en": "indeed, the opposite of “not”", "nl": "wel" },
+    { "concept": "so-therefore", "pos": "adverb", "en": "so", "nl": "dus" },
+    { "concept": "for-example", "pos": "adverb", "en": "for example", "nl": "bijvoorbeeld" },
+    { "concept": "after-that", "pos": "adverb", "en": "after that", "nl": "daarna" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["Our office is {located} in Utrecht."],
+      "nl": ["Ons kantoor [is|zit|staat|ligt] in Utrecht."]
+    },
+    {
+      "id": "s2",
+      "en": ["My [boss|manager] works [in|at] the factory."],
+      "nl": ["Mijn [baas|manager|chef|leidinggevende] werkt in de fabriek."]
+    },
+    {
+      "id": "s3",
+      "en": ["I [have|have got] my own computer [at|in] the office."],
+      "nl": [
+        "Ik heb [een|mijn] eigen computer op kantoor.",
+        "Ik heb op kantoor [een|mijn] eigen computer.",
+        "Op kantoor heb ik [een|mijn] eigen computer."
+      ]
+    },
+    {
+      "id": "s4",
+      "en": [
+        "I have a meeting, {and} [after that|then|afterwards] I'll [call|phone|ring] you.",
+        "I've got a meeting, {and} [after that|then|afterwards] I'll [call|phone|ring] you.",
+        "[I have|I've got] a meeting, {and} I'll [call|phone|ring] you [after that|afterwards]."
+      ],
+      "nl": [
+        "Ik heb een vergadering, {en} [daarna|dan] bel ik [je|jullie|u] {op}.",
+        "Ik heb een vergadering, {en} [daarna|dan] [zal|ga] ik [je|jullie|u] bellen.",
+        "Ik heb een vergadering, {en} ik bel [je|jullie|u] daarna {op}."
+      ],
+      "tips": { "en-nl": "After “daarna” the verb comes first, and then the person: “daarna bel ik”." }
+    },
+    {
+      "id": "s5",
+      "en": [
+        "[Can|Could] we [talk|speak|chat] {on} Monday, for [example|instance]?",
+        "[Can|Could] we [talk|speak|chat], for [example|instance] {on} Monday?",
+        "[Can|Could] we [talk|speak] to each other {on} Monday, for [example|instance]?"
+      ],
+      "nl": [
+        "Kunnen [we|wij] bijvoorbeeld {op} maandag {met elkaar} praten?",
+        "Kunnen [we|wij] {op} maandag bijvoorbeeld {met elkaar} praten?",
+        "Kunnen [we|wij] {met elkaar} praten, bijvoorbeeld {op} maandag?",
+        "Kunnen [we|wij] elkaar bijvoorbeeld {op} maandag spreken?",
+        "Kunnen [we|wij] elkaar {op} maandag bijvoorbeeld spreken?",
+        "Kunnen [we|wij] elkaar spreken, bijvoorbeeld {op} maandag?",
+        "Zouden [we|wij] bijvoorbeeld {op} maandag kunnen praten?",
+        "Zouden [we|wij] elkaar bijvoorbeeld {op} maandag kunnen spreken?"
+      ]
+    },
+    {
+      "id": "s6",
+      "en": ["A [three-hour meeting|meeting of three hours|meeting that lasts three hours] isn't [normal|usual]."],
+      "nl": [
+        "Een vergadering van drie uur is niet [normaal|gewoon|gebruikelijk].",
+        "Het is niet normaal dat een vergadering drie uur duurt."
+      ],
+      "tips": { "en-nl": "After a number, “uur” stays as it is: “drie uur” is “three hours”." }
+    },
+    {
+      "id": "s7",
+      "en": ["[I'll|I'm going to] tell you about our plan tomorrow."],
+      "nl": [
+        "Ik [zal|ga] [je|jou|jullie|u] morgen over ons plan vertellen.",
+        "Ik [zal|ga] [je|jullie|u] morgen vertellen over ons plan.",
+        "Ik vertel [je|jullie|u] morgen over ons plan.",
+        "Morgen vertel ik [je|jullie|u] over ons plan.",
+        "Morgen [zal|ga] ik [je|jullie|u] over ons plan vertellen."
+      ],
+      "tips": { "en-nl": "With “zal”, the other verb goes to the end of the sentence: “vertellen”." }
+    },
+    {
+      "id": "s8",
+      "en": [
+        "My [boss|manager] isn't [answering|replying|responding], but my [colleague|co-worker] is.",
+        "My [boss|manager] doesn't [answer|reply|respond], but my [colleague|co-worker] does."
+      ],
+      "nl": [
+        "Mijn [baas|manager|chef|leidinggevende] [antwoordt|reageert] niet, maar mijn collega wel.",
+        "Mijn [baas|manager|chef|leidinggevende] geeft geen antwoord, maar mijn collega wel.",
+        "Mijn [baas|manager] antwoordt niet, maar mijn collega antwoordt wel."
+      ],
+      "tips": { "en-nl": "“Wel” is the opposite of “niet”. English repeats “is” or “does” here, and Dutch just says “wel”." }
+    },
+    {
+      "id": "s9",
+      "en": ["There's [extra|additional] work, so [we're working|we work|we'll work] together."],
+      "nl": [
+        "Er is extra werk, dus [we|wij] werken samen.",
+        "Er is extra werk, dus werken [we|wij] samen."
+      ]
+    },
+    {
+      "id": "s10",
+      "en": ["We're [just|only|simply|merely] a [small|little] organisation with [big|large|great] plans."],
+      "nl": ["[We|Wij] zijn [gewoon|maar|slechts|simpelweg] een kleine organisatie met grote plannen."]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Hello Yara, Tomorrow we have a meeting about the new plan. We start at ten o'clock at the office. After that we're going to the factory together. The boss is coming too. Do you have a question? I'll answer today. See you tomorrow! Jan",
+      "nl": "Hallo Yara, Morgen hebben we een vergadering over het nieuwe plan. We beginnen om tien uur op kantoor. Daarna gaan we samen naar de fabriek. De baas komt ook. Heb je een vraag? Ik antwoord vandaag nog. Tot morgen! Jan"
+    },
+    "question": {
+      "en": "Where are they going after the meeting?",
+      "nl": "Waar gaan ze na de vergadering naartoe?"
+    },
+    "options": {
+      "en": ["To the factory", "To the café", "To the station"],
+      "nl": ["Naar de fabriek", "Naar het café", "Naar het station"]
+    }
+  }
+}

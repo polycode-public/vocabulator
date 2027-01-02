@@ -1,0 +1,921 @@
+{
+ "list": "numbers",
+ "plan": {
+  "kind": "full",
+  "level": "A1",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "meeting",
+  "channel": "speech",
+  "title": {
+   "en": "Your phone number",
+   "nl": "Je telefoonnummer"
+  },
+  "can": {
+   "en": "I can count, give my phone number and say how old I am.",
+   "nl": "Ik kan tellen, mijn telefoonnummer geven en zeggen hoe oud ik ben."
+  },
+  "words": [
+   {
+    "concept": "zero",
+    "pos": "numeral",
+    "en": "zero",
+    "nl": "nul"
+   },
+   {
+    "concept": "four",
+    "pos": "numeral",
+    "en": "four",
+    "nl": "vier"
+   },
+   {
+    "concept": "five",
+    "pos": "numeral",
+    "en": "five",
+    "nl": "vijf"
+   },
+   {
+    "concept": "six",
+    "pos": "numeral",
+    "en": "six",
+    "nl": "zes"
+   },
+   {
+    "concept": "seven",
+    "pos": "numeral",
+    "en": "seven",
+    "nl": "zeven"
+   },
+   {
+    "concept": "eight",
+    "pos": "numeral",
+    "en": "eight",
+    "nl": "acht"
+   },
+   {
+    "concept": "nine",
+    "pos": "numeral",
+    "en": "nine",
+    "nl": "negen"
+   },
+   {
+    "concept": "ten",
+    "pos": "numeral",
+    "en": "ten",
+    "nl": "tien"
+   },
+   {
+    "concept": "twelve",
+    "pos": "numeral",
+    "en": "twelve",
+    "nl": "twaalf"
+   },
+   {
+    "concept": "how-many",
+    "pos": "determiner",
+    "en": "how many, how much",
+    "nl": "hoeveel"
+   },
+   {
+    "concept": "phone",
+    "pos": "noun",
+    "en": "the phone",
+    "nl": "de telefoon"
+   },
+   {
+    "concept": "phone-number",
+    "pos": "noun",
+    "en": "the phone number",
+    "nl": "het telefoonnummer"
+   },
+   {
+    "concept": "address",
+    "pos": "noun",
+    "en": "the address",
+    "nl": "het adres"
+   },
+   {
+    "concept": "year",
+    "pos": "noun",
+    "en": "the year",
+    "nl": "het jaar"
+   },
+   {
+    "concept": "question",
+    "pos": "noun",
+    "en": "the question",
+    "nl": "de vraag"
+   },
+   {
+    "concept": "reply",
+    "pos": "noun",
+    "en": "the answer",
+    "nl": "het antwoord"
+   },
+   {
+    "concept": "ask",
+    "pos": "verb",
+    "en": "to ask",
+    "nl": "vragen"
+   },
+   {
+    "concept": "call",
+    "pos": "verb",
+    "en": "to phone",
+    "nl": "bellen"
+   },
+   {
+    "concept": "can",
+    "pos": "verb",
+    "en": "can, to be able to",
+    "nl": "kunnen"
+   },
+   {
+    "concept": "old",
+    "pos": "adjective",
+    "en": "old",
+    "nl": "oud"
+   },
+   {
+    "concept": "young",
+    "pos": "adjective",
+    "en": "young",
+    "nl": "jong"
+   },
+   {
+    "concept": "your-polite",
+    "pos": "determiner",
+    "en": "your (polite)",
+    "nl": "uw"
+   },
+   {
+    "concept": "that",
+    "pos": "pronoun",
+    "en": "that",
+    "nl": "dat"
+   },
+   {
+    "concept": "but",
+    "pos": "conjunction",
+    "en": "but",
+    "nl": "maar"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 3,
+  "judge": 2,
+  "corrector": 2
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 90519,
+   "seconds": 76,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 31653,
+   "seconds": 26,
+   "prompt": 2,
+   "with": [
+    "week",
+    "clock"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 30768,
+   "seconds": 21,
+   "prompt": 2,
+   "with": [
+    "week",
+    "clock"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 79610,
+   "seconds": 10,
+   "prompt": 2
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 23050,
+   "seconds": 8,
+   "prompt": 2,
+   "with": [
+    "clock",
+    "week"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 22697,
+   "seconds": 6,
+   "prompt": 2,
+   "with": [
+    "clock",
+    "week"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 24146,
+   "seconds": 5,
+   "prompt": 2,
+   "with": [
+    "cafe",
+    "clock"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 24562,
+   "seconds": 8,
+   "prompt": 2,
+   "with": [
+    "cafe",
+    "clock"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 35736,
+   "seconds": 6,
+   "prompt": 2,
+   "with": [
+    "clock"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 35407,
+   "seconds": 3,
+   "prompt": 2,
+   "with": [
+    "clock"
+   ]
+  }
+ ],
+ "items": {
+  "w:zero": {
+   "tries": [
+    {
+     "hash": "473056e3913a31d0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:four": {
+   "tries": [
+    {
+     "hash": "9b4a2b40daa0fbff",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:five": {
+   "tries": [
+    {
+     "hash": "ac98236ed789eb2a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:six": {
+   "tries": [
+    {
+     "hash": "8d68bc2debc3abcc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:seven": {
+   "tries": [
+    {
+     "hash": "0e919964b4f70d1f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:eight": {
+   "tries": [
+    {
+     "hash": "32a6ea9fb2021965",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:nine": {
+   "tries": [
+    {
+     "hash": "7a5b000db12bc376",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:ten": {
+   "tries": [
+    {
+     "hash": "09d70f8e771471fb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:twelve": {
+   "tries": [
+    {
+     "hash": "cfaf851044baabff",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:how-many": {
+   "tries": [
+    {
+     "hash": "df117c496a1a94ef",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:phone": {
+   "tries": [
+    {
+     "hash": "41b9ab3d8560c589",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:phone-number": {
+   "tries": [
+    {
+     "hash": "d0c95845f2112096",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:address": {
+   "tries": [
+    {
+     "hash": "8fa1dfccf754b711",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:year": {
+   "tries": [
+    {
+     "hash": "230a040dd92af139",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:question": {
+   "tries": [
+    {
+     "hash": "96e3bd19fd0295bf",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:reply": {
+   "tries": [
+    {
+     "hash": "13169d864c2d959b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:ask": {
+   "tries": [
+    {
+     "hash": "bfdabcd55e55d164",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:call": {
+   "tries": [
+    {
+     "hash": "26573e2bd7927711",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“To ring” and “to call” are missing; many British speakers would give them first for “bellen”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "9a544a066040187d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:can": {
+   "tries": [
+    {
+     "hash": "41e211301874d5c2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:old": {
+   "tries": [
+    {
+     "hash": "f896417f370632ab",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:young": {
+   "tries": [
+    {
+     "hash": "a8a255e18e0d6f11",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:your-polite": {
+   "tries": [
+    {
+     "hash": "3ddd8d4dc00a0cc7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:that": {
+   "tries": [
+    {
+     "hash": "a91f075b26b2e3eb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:but": {
+   "tries": [
+    {
+     "hash": "f85c41ad28405f45",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "e08e84c845559910",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The accepted form “Wat is jullie leeftijd?” is not right for a group; it must be removed (or be “Wat zijn jullie leeftijden?”)."
+      }
+     }
+    },
+    {
+     "hash": "a483e3360a062b81",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "886d69597ddc9d3d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "4de6b3fc32952f91",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "e3a27c6cb4ad2d2d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "a5747efd992eed18",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "ad908c39dfaf4d40",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The Dutch side accepts both “baas” and “chef”, but the English side accepts only “boss”; “my manager is young” must be accepted too."
+      }
+     }
+    },
+    {
+     "hash": "cfd9ad1119ff2314",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "01e6c1f294e49dee",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "467fb19d0dc7b258",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“Oh six” is missing; it is how many British speakers would say these digits in a phone number."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The English accepts only “zero six”; many British speakers would give “oh six” first, so “oh six” must be accepted too."
+      }
+     }
+    },
+    {
+     "hash": "84da1a961a642de2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "dc22f76c31842c8a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "43a2175edc5a8db8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "680dcce9a453331e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The accepted “woont sinds zeven jaar” is not good standard Dutch (“sinds” takes a starting point, not a length of time); it must be “al zeven jaar”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "27ae6e930d85bac5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "efc6c8c169518401",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

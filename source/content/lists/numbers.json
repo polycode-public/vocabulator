@@ -1,0 +1,108 @@
+{
+  "id": "numbers",
+  "kind": "full",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "level": "A1",
+  "topic": "meeting",
+  "channel": "speech",
+  "title": { "en": "Your phone number", "nl": "Je telefoonnummer" },
+  "can": {
+    "en": "I can count, give my phone number and say how old I am.",
+    "nl": "Ik kan tellen, mijn telefoonnummer geven en zeggen hoe oud ik ben."
+  },
+  "words": [
+    { "concept": "zero", "pos": "numeral", "en": "zero", "nl": "nul" },
+    { "concept": "four", "pos": "numeral", "en": "four", "nl": "vier" },
+    { "concept": "five", "pos": "numeral", "en": "five", "nl": "vijf" },
+    { "concept": "six", "pos": "numeral", "en": "six", "nl": "zes" },
+    { "concept": "seven", "pos": "numeral", "en": "seven", "nl": "zeven" },
+    { "concept": "eight", "pos": "numeral", "en": "eight", "nl": "acht" },
+    { "concept": "nine", "pos": "numeral", "en": "nine", "nl": "negen" },
+    { "concept": "ten", "pos": "numeral", "en": "ten", "nl": "tien" },
+    { "concept": "twelve", "pos": "numeral", "en": "twelve", "nl": "twaalf" },
+    { "concept": "how-many", "pos": "determiner", "en": "how many, how much", "nl": "hoeveel" },
+    { "concept": "phone", "pos": "noun", "en": "the phone", "nl": "de telefoon" },
+    { "concept": "phone-number", "pos": "noun", "en": "the phone number", "nl": "het telefoonnummer" },
+    { "concept": "address", "pos": "noun", "en": "the address", "nl": "het adres" },
+    { "concept": "year", "pos": "noun", "en": "the year", "nl": "het jaar" },
+    { "concept": "question", "pos": "noun", "en": "the question", "nl": "de vraag" },
+    { "concept": "reply", "pos": "noun", "en": "the answer", "nl": "het antwoord" },
+    { "concept": "ask", "pos": "verb", "en": "to ask", "nl": "vragen" },
+    { "concept": "call", "pos": "verb", "en": "to phone, to call, to ring", "nl": "bellen" },
+    { "concept": "can", "pos": "verb", "en": "can, to be able to", "nl": "kunnen" },
+    { "concept": "old", "pos": "adjective", "en": "old", "nl": "oud" },
+    { "concept": "young", "pos": "adjective", "en": "young", "nl": "jong" },
+    { "concept": "your-polite", "pos": "determiner", "en": "your (polite)", "nl": "uw" },
+    { "concept": "that", "pos": "pronoun", "en": "that", "nl": "dat" },
+    { "concept": "but", "pos": "conjunction", "en": "but", "nl": "maar" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["How old are you?", "What age are you?", "What is your age?"],
+      "nl": ["Hoe oud [ben je|ben jij|bent u|zijn jullie]?", "Wat is [je|jouw|uw] leeftijd?"]
+    },
+    {
+      "id": "s2",
+      "en": ["[That is|That’s] a good question."],
+      "nl": ["Dat is een goede vraag."]
+    },
+    {
+      "id": "s3",
+      "en": ["What is your [phone|telephone] number, sir?"],
+      "nl": ["Wat is uw telefoonnummer, [meneer|mijnheer]?", "[Meneer|Mijnheer], wat is uw telefoonnummer?"],
+      "tips": { "en-nl": "“Uw” is the polite “your”. It goes with “u”." }
+    },
+    {
+      "id": "s4",
+      "en": ["I [do not|don’t] know the answer."],
+      "nl": ["Ik [weet|ken] het antwoord niet.", "Het antwoord [weet|ken] ik niet."],
+      "tips": { "en-nl": "Dutch has no “do” here. “Niet” comes after “het antwoord”." }
+    },
+    {
+      "id": "s5",
+      "en": ["I'm [forty|forty years old], but my [boss|manager] is young."],
+      "nl": ["Ik ben [veertig|veertig jaar|veertig jaar oud], maar mijn [baas|chef] is jong."]
+    },
+    {
+      "id": "s6",
+      "en": ["How many [children|kids] do you have, madam?", "How many [children|kids] have you got, madam?"],
+      "nl": ["Hoeveel kinderen [heeft|hebt] u, mevrouw?", "Mevrouw, hoeveel kinderen [heeft|hebt] u?"]
+    },
+    {
+      "id": "s7",
+      "en": ["My [phone|telephone] number [starts|begins] with [zero|oh] six."],
+      "nl": ["Mijn telefoonnummer begint met nul zes."]
+    },
+    {
+      "id": "s8",
+      "en": ["[Can|Could] you [phone|call|ring] me tomorrow at [nine o’clock|nine]?", "[Can|Could] you give me a [call|ring] tomorrow at [nine o’clock|nine]?"],
+      "nl": ["[Kun je|Kan je|Kun jij|Kan jij|Kunt u|Kunnen jullie] [me|mij] morgen om negen uur [bellen|opbellen]?"],
+      "tips": { "en-nl": "With “kunnen”, the other verb goes to the end: “bellen”." }
+    },
+    {
+      "id": "s9",
+      "en": ["Emma is twelve {years old} and already has a [phone|telephone]."],
+      "nl": ["Emma is [twaalf|twaalf jaar|twaalf jaar oud] en heeft al een telefoon.", "Emma is [twaalf|twaalf jaar] en [ze|zij] heeft al een telefoon."]
+    },
+    {
+      "id": "s10",
+      "en": ["My sister [has lived|has been living] in Utrecht for seven years."],
+      "nl": ["Mijn [zus|zuster] woont al zeven jaar in Utrecht.", "Mijn [zus|zuster] woont nu zeven jaar in Utrecht.", "Al zeven jaar woont mijn [zus|zuster] in Utrecht."],
+      "tips": { "en-nl": "Dutch uses the present, “woont al”, for something that still goes on. After a number, “jaar” stays singular." }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Hello Mr Bakker, this is Sanne from the shop. I want to ask you something. Your shoes are here, but I do not have your address. Can you phone me? You can do that today from eight to five, and on Saturday from ten to four.",
+      "nl": "Hallo meneer Bakker, met Sanne van de winkel. Ik wil u iets vragen. Uw schoenen zijn er, maar ik heb uw adres niet. Kunt u mij bellen? Dat kan vandaag van acht tot vijf, en zaterdag van tien tot vier."
+    },
+    "question": { "en": "Until what time can Mr Bakker phone today?", "nl": "Tot hoe laat kan meneer Bakker vandaag bellen?" },
+    "options": {
+      "en": ["Until five o’clock", "Until four o’clock", "Until ten o’clock"],
+      "nl": ["Tot vijf uur", "Tot vier uur", "Tot tien uur"]
+    }
+  }
+}

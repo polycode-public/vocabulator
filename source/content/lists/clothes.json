@@ -1,0 +1,98 @@
+{
+  "id": "clothes",
+  "kind": "full",
+  "level": "A1",
+  "topic": "shopping",
+  "channel": "speech",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": { "en": "New clothes", "nl": "Nieuwe kleren" },
+  "can": { "en": "I can say what I wear, in which colour, and whether it fits.", "nl": "Ik kan zeggen wat ik draag, in welke kleur, en of het past." },
+  "words": [
+    { "concept": "coat", "pos": "noun", "en": "the coat, the jacket", "nl": "de jas" },
+    { "concept": "blouse", "pos": "noun", "en": "the blouse", "nl": "de bloes" },
+    { "concept": "t-shirt", "pos": "noun", "en": "the T-shirt", "nl": "het T-shirt" },
+    { "concept": "belt", "pos": "noun", "en": "the belt", "nl": "de riem" },
+    { "concept": "watch", "pos": "noun", "en": "the watch", "nl": "het horloge" },
+    { "concept": "uniform", "pos": "noun", "en": "the uniform", "nl": "het uniform" },
+    { "concept": "pair", "pos": "noun", "en": "the pair", "nl": "het paar" },
+    { "concept": "colour", "pos": "noun", "en": "the colour", "nl": "de kleur" },
+    { "concept": "wear", "pos": "verb", "en": "to wear", "nl": "dragen" },
+    { "concept": "fit", "pos": "verb", "en": "to fit", "nl": "passen" },
+    { "concept": "find", "pos": "verb", "en": "to find", "nl": "vinden" },
+    { "concept": "red", "pos": "adjective", "en": "red", "nl": "rood" },
+    { "concept": "yellow", "pos": "adjective", "en": "yellow", "nl": "geel" },
+    { "concept": "white", "pos": "adjective", "en": "white", "nl": "wit" },
+    { "concept": "grey", "pos": "adjective", "en": "grey", "nl": "grijs" },
+    { "concept": "new", "pos": "adjective", "en": "new", "nl": "nieuw" },
+    { "concept": "nice-fun", "pos": "adjective", "en": "nice, fun", "nl": "leuk" },
+    { "concept": "which", "pos": "determiner", "en": "which", "nl": "welk" },
+    { "concept": "these", "pos": "determiner", "en": "this, these", "nl": "deze" },
+    { "concept": "her", "pos": "determiner", "en": "her", "nl": "haar" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["I'm wearing a red T-shirt.", "I wear a red T-shirt.", "I [have|have got] a red T-shirt on."],
+      "nl": ["Ik draag een rood T-shirt.", "Ik heb een rood T-shirt aan."]
+    },
+    {
+      "id": "s2",
+      "en": ["My uniform is [grey and white|white and grey]."],
+      "nl": ["Mijn uniform is [grijs en wit|wit en grijs]."]
+    },
+    {
+      "id": "s3",
+      "en": ["Does your new [coat|jacket] fit {you}?", "Does your new [coat|jacket] fit {you} well?"],
+      "nl": ["Past [je|jouw|uw] nieuwe jas {goed}?", "Zit [je|jouw|uw] nieuwe jas goed?"]
+    },
+    {
+      "id": "s4",
+      "en": ["This belt doesn't fit {me}."],
+      "nl": ["Deze riem past {me} niet.", "Deze riem past mij niet."]
+    },
+    {
+      "id": "s5",
+      "en": ["I like this colour.", "I think this colour is [nice|lovely|pretty|beautiful].", "I find this colour [nice|lovely|pretty|beautiful].", "I think this is a [nice|lovely|pretty|beautiful] colour."],
+      "nl": ["Ik vind deze kleur [leuk|mooi].", "Deze kleur vind ik [leuk|mooi].", "Ik vind dit een [leuke|mooie] kleur.", "Ik [hou|houd] van deze kleur.", "Deze kleur bevalt [me|mij]."],
+      "tips": { "en-nl": "For “I like it”, Dutch often says “I find it nice”: “Ik vind … leuk”. The word “leuk” comes at the end." }
+    },
+    {
+      "id": "s6",
+      "en": ["Which watch do you like?", "What watch do you like?", "Which watch do you [think is|find] [nice|lovely|pretty|beautiful]?"],
+      "nl": ["Welk horloge vind [je|jij] [leuk|mooi]?", "Welk horloge vindt u [leuk|mooi]?", "Welk horloge bevalt [je|jou|u]?"],
+      "tips": { "en-nl": "Say “welk” before a “het” word: “welk horloge”. Say “welke” before a “de” word and before a plural." }
+    },
+    {
+      "id": "s7",
+      "en": ["Lisa is wearing her grey blouse today.", "Lisa [has|has got] her grey blouse on today."],
+      "nl": ["Lisa draagt vandaag haar grijze [bloes|blouse].", "Lisa draagt haar grijze [bloes|blouse] vandaag.", "Vandaag draagt Lisa haar grijze [bloes|blouse].", "Lisa heeft vandaag haar grijze [bloes|blouse] aan.", "Lisa heeft haar grijze [bloes|blouse] vandaag aan.", "Vandaag heeft Lisa haar grijze [bloes|blouse] aan."]
+    },
+    {
+      "id": "s8",
+      "en": ["I'm [looking|searching] for [a pair of|some|a few|a couple of] white shoes."],
+      "nl": ["Ik zoek een paar witte schoenen.", "Ik ben op zoek naar een paar witte schoenen."],
+      "tips": { "en-nl": "Dutch has no word for “of” here: “een paar schoenen” is “a pair of shoes”." }
+    },
+    {
+      "id": "s9",
+      "en": ["The yellow T-shirt fits, but the white one doesn't {fit}.", "The yellow T-shirt fits me, but the white one doesn't."],
+      "nl": ["Het gele T-shirt past {me}, maar het witte niet.", "Het gele T-shirt past wel, maar het witte niet.", "Het gele T-shirt past, maar het witte past niet."],
+      "tips": { "en-nl": "Dutch has no word for “one” here. “Het witte” alone means “the white one”." }
+    },
+    {
+      "id": "s10",
+      "en": ["[Do you have|Have you got] this [coat|jacket] in [another|a different] colour?", "Do you also have this [coat|jacket] in [another|a different] colour?"],
+      "nl": ["[Heeft u|Hebt u|Heb je|Heb jij|Hebben jullie] deze jas {ook} in een andere kleur?"]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Hello, I'm looking for a coat for my son. This red coat fits, but he doesn't like red. The yellow coat is too small. He would like a blue coat. Do you have one in his size?",
+      "nl": "Hallo, ik zoek een jas voor mijn zoon. Deze rode jas past, maar hij vindt rood niet mooi. De gele jas is te klein. Hij wil graag een blauwe jas. Heeft u die in zijn maat?"
+    },
+    "question": { "en": "What does the son want?", "nl": "Wat wil de zoon?" },
+    "options": { "en": ["A blue coat", "A red coat", "A yellow coat"], "nl": ["Een blauwe jas", "Een rode jas", "Een gele jas"] }
+  }
+}

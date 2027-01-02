@@ -3,17 +3,19 @@
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const inline = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\((https:[^)\s]+)\)/g, '<a href="$2">$1</a>').replace(/&lt;(https:[^\s&]+)&gt;/g, '<a href="$1">$1</a>');
 const row = (l, tag) => `<tr>${l.replace(/^\||\|$/g, '').split('|').map(c => `<${tag}>${inline(c.trim())}</${tag}>`).join('')}</tr>`;
-const block = b => { const l = b.split('\n'), h = b.match(/^(#{1,3}) (.+)$/);
+const block = (b, under) => { const l = b.split('\n'), h = b.match(/^(#{1,3}) (.+)$/);
   if (h) return `<h${h[1].length}>${inline(h[2])}</h${h[1].length}>`;
-  if (l[0].startsWith('|')) return `<div class="scroll"><table>${row(l[0], 'th')}${l.slice(2).map(x => row(x, 'td')).join('')}</table></div>`;
+  if (l[0].startsWith('|')) return `<div class="scroll" role="region" aria-label="Table: ${esc(under)}" tabindex="0"><table>${row(l[0], 'th')}${l.slice(2).map(x => row(x, 'td')).join('')}</table></div>`;
   if (l.every(x => x.startsWith('- '))) return `<ul>${l.map(x => `<li>${inline(x.slice(2))}</li>`).join('')}</ul>`;
   return `<p>${inline(l.join(' '))}</p>`; };
+/** Each table is named by the heading above it. */
+const blocks = md => { let under = ''; return md.trim().split(/\n{2,}/).map(b => { under = b.match(/^#{1,3} (.+)$/)?.[1] ?? under; return block(b, under); }).join('\n'); };
 export const page = md => { const title = md.match(/^# (.+)$/m)[1]; return `<!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><title>${esc(title)}: Polycode Vocabulator</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="style.css">
 <style>.brand{color:inherit;text-decoration:none}main{max-width:900px;margin:auto;padding:28px 16px 60px;display:grid;gap:18px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-top:1px solid var(--line)}code{overflow-wrap:anywhere}</style></head><body>
 <header><div class="wrap"><div class="top"><a class="brand" href="./">Polycode Vocabulator</a><span class="preview">Preview</span></div></div></header>
 <main>
-${md.trim().split(/\n{2,}/).map(block).join('\n')}
+${blocks(md)}
 </main></body></html>
 `; };

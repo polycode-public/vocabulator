@@ -1,0 +1,827 @@
+{
+ "list": "neighbours",
+ "plan": {
+  "kind": "full",
+  "level": "A1",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "housing",
+  "channel": "texting",
+  "title": {
+   "en": "The neighbours’ dog",
+   "nl": "De hond van de buren"
+  },
+  "can": {
+   "en": "I can talk about the housework and about noise next door.",
+   "nl": "Ik kan over het huishouden praten en over lawaai bij de buren."
+  },
+  "words": [
+   {
+    "concept": "household",
+    "pos": "noun",
+    "en": "the household, the housework",
+    "nl": "het huishouden"
+   },
+   {
+    "concept": "dog",
+    "pos": "noun",
+    "en": "the dog",
+    "nl": "de hond"
+   },
+   {
+    "concept": "stick",
+    "pos": "noun",
+    "en": "the stick",
+    "nl": "de stok"
+   },
+   {
+    "concept": "home",
+    "pos": "noun",
+    "en": "the home",
+    "nl": "de woning"
+   },
+   {
+    "concept": "terraced-house",
+    "pos": "noun",
+    "en": "the terraced house",
+    "nl": "het rijtjeshuis"
+   },
+   {
+    "concept": "noise",
+    "pos": "noun",
+    "en": "the noise",
+    "nl": "het lawaai"
+   },
+   {
+    "concept": "clean-something",
+    "pos": "verb",
+    "en": "to clean",
+    "nl": "schoonmaken"
+   },
+   {
+    "concept": "wash",
+    "pos": "verb",
+    "en": "to wash",
+    "nl": "wassen"
+   },
+   {
+    "concept": "bark",
+    "pos": "verb",
+    "en": "to bark",
+    "nl": "blaffen"
+   },
+   {
+    "concept": "knock",
+    "pos": "verb",
+    "en": "to knock",
+    "nl": "kloppen"
+   },
+   {
+    "concept": "sleep",
+    "pos": "verb",
+    "en": "to sleep",
+    "nl": "slapen"
+   },
+   {
+    "concept": "hear",
+    "pos": "verb",
+    "en": "to hear",
+    "nl": "horen"
+   },
+   {
+    "concept": "shout",
+    "pos": "verb",
+    "en": "to shout",
+    "nl": "schreeuwen"
+   },
+   {
+    "concept": "grab",
+    "pos": "verb",
+    "en": "to take hold of",
+    "nl": "beetpakken"
+   },
+   {
+    "concept": "clean",
+    "pos": "adjective",
+    "en": "clean",
+    "nl": "schoon"
+   },
+   {
+    "concept": "awake",
+    "pos": "adjective",
+    "en": "awake",
+    "nl": "wakker"
+   },
+   {
+    "concept": "quiet",
+    "pos": "adjective",
+    "en": "quiet",
+    "nl": "stil"
+   },
+   {
+    "concept": "roomy",
+    "pos": "adjective",
+    "en": "roomy",
+    "nl": "ruim"
+   },
+   {
+    "concept": "oneself",
+    "pos": "pronoun",
+    "en": "himself, herself, themselves",
+    "nl": "zich"
+   },
+   {
+    "concept": "their",
+    "pos": "determiner",
+    "en": "their",
+    "nl": "hun"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 4,
+  "judge": 2,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 90630,
+   "seconds": 87,
+   "prompt": 4
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 30895,
+   "seconds": 31,
+   "prompt": 2,
+   "with": [
+    "airport",
+    "kingsday"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28789,
+   "seconds": 20,
+   "prompt": 2,
+   "with": [
+    "airport",
+    "kingsday"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 22931,
+   "seconds": 9,
+   "prompt": 2,
+   "with": [
+    "kingsday",
+    "airport"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 23286,
+   "seconds": 11,
+   "prompt": 2,
+   "with": [
+    "kingsday",
+    "airport"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 35797,
+   "seconds": 5,
+   "prompt": 2,
+   "with": [
+    "health"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 35815,
+   "seconds": 5,
+   "prompt": 2,
+   "with": [
+    "health"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 72004,
+   "seconds": 13,
+   "prompt": 2
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 71794,
+   "seconds": 12,
+   "prompt": 2
+  }
+ ],
+ "items": {
+  "w:household": {
+   "tries": [
+    {
+     "hash": "2556348f322001a4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:dog": {
+   "tries": [
+    {
+     "hash": "615518ad8bc2d8ae",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:stick": {
+   "tries": [
+    {
+     "hash": "7e320ec1f80b1833",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:home": {
+   "tries": [
+    {
+     "hash": "038770dbb1448500",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:terraced-house": {
+   "tries": [
+    {
+     "hash": "d79a91d9342d8b9c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:noise": {
+   "tries": [
+    {
+     "hash": "34b1a956514bc4cf",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:clean-something": {
+   "tries": [
+    {
+     "hash": "87c6e58fc81077ea",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:wash": {
+   "tries": [
+    {
+     "hash": "295236af12f5834a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:bark": {
+   "tries": [
+    {
+     "hash": "31073dcd446c86c4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:knock": {
+   "tries": [
+    {
+     "hash": "c7ac0249d6458e27",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sleep": {
+   "tries": [
+    {
+     "hash": "023857bdd18f8b41",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:hear": {
+   "tries": [
+    {
+     "hash": "bf5c1131a537ed7e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:shout": {
+   "tries": [
+    {
+     "hash": "53a0ac8b7d21dff0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:grab": {
+   "tries": [
+    {
+     "hash": "f3012a8fea4971f7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:clean": {
+   "tries": [
+    {
+     "hash": "f4f1c3004aed4dca",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:awake": {
+   "tries": [
+    {
+     "hash": "f6cdfdb6fc0170ca",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:quiet": {
+   "tries": [
+    {
+     "hash": "7e5d4467d36d4908",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:roomy": {
+   "tries": [
+    {
+     "hash": "21d7e74056615845",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:oneself": {
+   "tries": [
+    {
+     "hash": "f5e01305c4335b63",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:their": {
+   "tries": [
+    {
+     "hash": "62b0b07b94d2c376",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "b7a7914c291c400e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "7c0b0d2c3006ab8c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "53229a94bb28277a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“Het huishouden is nooit gedaan” is wrong in Netherlands Dutch for “is never finished” (it reads as “has never been done”); “gedaan” should be removed."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "b23080e3044f95da",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "3eb8cd084b261cc3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "6348cff012ba5c7f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "ynyyn",
+       "reason": "“woning” is an official word in a message; say “huis” first. The second pattern also drops “uw” and “jullie”, so “Is het in jullie/uw nieuwe huis rustig?” is refused."
+      }
+     }
+    },
+    {
+     "hash": "792cffee081dc903",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“Ik ben op zoek naar een rustige plek om te wonen” is missing, and “een stil huis” / “een stille woning” is not how a native asks for a quiet home; it should be “rustig(e)”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "4065cab33a75de32",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "ynynn",
+       "reason": "“Woning” is a formal, official word for a text message and for A1; it must be “huis”. “Ik heb een klein maar [stil|rustig] huis” is also missing, although the English accepts “I have a small but quiet house”."
+      },
+      "b": {
+       "marks": "ynynn",
+       "reason": "“woning” is a stiff, official word for a text message and for A1, and must be “huis” (the first form shown is “Mijn woning …”). The very common “Ik heb een klein, maar [stil|rustig] huis” is missing, although “huis” and the “Ik heb” construction are each accepted."
+      }
+     }
+    },
+    {
+     "hash": "260066f3de4320ec",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "8b5df46ada1382c7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“Hoor [je|jij] ook dat lawaai?” lacks “dat geluid”, “die herrie”, “Hoort u” and “Horen jullie”; “Hoor je ook dat geluid?” must be accepted."
+      }
+     }
+    },
+    {
+     "hash": "3260015a7fab2ede",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "9d19e96596fe3acc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "e5db6a248b04db12",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "e5a0dfda0d509494",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "923a536d24c226d0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "13479bb1b115d290",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "59e3ffd8fc5218c5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "s5",
+   "life": 1,
+   "text": "A sentence pair. Level A1, channel texting.\nDutch:\n  - Ik zoek {naar} een [stille|rustige] [woning|plek om te wonen].\n  - Ik zoek een [stil|rustig] huis.\n  - Ik ben op zoek naar een [stille|rustige] woning.\n  - Ik ben op zoek naar een [stil|rustig] huis.\nEnglish:\n  - I’m [looking|searching] for a quiet [home|house|place] {to live in}.\n  - I’m looking for a quiet place to live.",
+   "reasons": [
+    "“Ik ben op zoek naar een rustige plek om te wonen” is missing, and “een stil huis” / “een stille woning” is not how a native asks for a quiet home; it should be “rustig(e)”."
+   ]
+  }
+ ],
+ "code": 1
+}

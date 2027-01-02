@@ -1,0 +1,122 @@
+{
+  "id": "city",
+  "kind": "full",
+  "level": "A1",
+  "topic": "city",
+  "channel": "speech",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": { "en": "The way to the centre", "nl": "De weg naar het centrum" },
+  "can": {
+    "en": "I can ask the way in a town and say which way to go.",
+    "nl": "Ik kan in een stad de weg vragen en de weg wijzen."
+  },
+  "words": [
+    { "concept": "city", "pos": "noun", "en": "the city, the town", "nl": "de stad" },
+    { "concept": "centre", "pos": "noun", "en": "the centre", "nl": "het centrum" },
+    { "concept": "village", "pos": "noun", "en": "the village", "nl": "het dorp" },
+    { "concept": "street", "pos": "noun", "en": "the street", "nl": "de straat" },
+    { "concept": "road", "pos": "noun", "en": "the road, the way", "nl": "de weg" },
+    { "concept": "map", "pos": "noun", "en": "the map, the card", "nl": "de kaart" },
+    { "concept": "park", "pos": "noun", "en": "the park", "nl": "het park" },
+    { "concept": "kilometre", "pos": "noun", "en": "the kilometre", "nl": "de kilometer" },
+    { "concept": "walk", "pos": "verb", "en": "to walk", "nl": "lopen" },
+    { "concept": "know-something", "pos": "verb", "en": "to know (something)", "nl": "weten" },
+    { "concept": "stop", "pos": "verb", "en": "to stop", "nl": "stoppen" },
+    { "concept": "left", "pos": "adverb", "en": "left", "nl": "links" },
+    { "concept": "right", "pos": "adverb", "en": "right", "nl": "rechts" },
+    { "concept": "near", "pos": "preposition", "en": "close to, near", "nl": "dicht bij" },
+    { "concept": "far", "pos": "adverb", "en": "far", "nl": "ver" },
+    { "concept": "via", "pos": "preposition", "en": "via", "nl": "via" },
+    { "concept": "through", "pos": "preposition", "en": "through", "nl": "door" },
+    { "concept": "along", "pos": "preposition", "en": "along", "nl": "langs" },
+    { "concept": "over", "pos": "preposition", "en": "over, across, about", "nl": "over" },
+    { "concept": "first", "pos": "adverb", "en": "first", "nl": "eerst" },
+    { "concept": "then", "pos": "adverb", "en": "then", "nl": "dan" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["Where is the [centre|city centre|town centre]?"],
+      "nl": ["Waar [is|ligt] het [centrum|stadscentrum]?"]
+    },
+    {
+      "id": "s2",
+      "en": ["Is the park [far|far away|a long way|a long way away] from here?", "Is it [far|a long way] to the park {from here}?"],
+      "nl": ["[Is|Ligt] het park ver [van hier|hiervandaan]?", "[Is|Ligt] het park hier ver vandaan?", "Is het ver naar het park?"]
+    },
+    {
+      "id": "s3",
+      "en": ["{You} [go|turn] left here, {and} not right."],
+      "nl": [
+        "[Ga|Je gaat|Jij gaat|U gaat] hier links, {en} niet rechts.",
+        "[Ga|Je gaat|Jij gaat|U gaat] hier linksaf, {en} niet rechtsaf.",
+        "[Ga|Je gaat|Jij gaat|U gaat] hier naar links, {en} niet naar rechts.",
+        "[Sla|Je slaat|Jij slaat|U slaat] hier linksaf, {en} niet rechtsaf."
+      ]
+    },
+    {
+      "id": "s4",
+      "en": ["[Do you have|Have you got] a map of the [city|town]?", "[Do you have|Have you got] a [city|town|street] map?"],
+      "nl": ["[Heeft u|Hebt u|Heb je|Heb jij|Hebben jullie] een [kaart van de stad|plattegrond van de stad|stadskaart|stadsplattegrond]?"]
+    },
+    {
+      "id": "s5",
+      "en": ["Does this bus stop [close to|near] the [centre|city centre|town centre]?"],
+      "nl": ["Stopt deze bus [dicht bij|vlak bij|bij|in de buurt van] het [centrum|stadscentrum]?"]
+    },
+    {
+      "id": "s6",
+      "en": ["Do you know where this street is?"],
+      "nl": ["[Weet u|Weet je|Weet jij|Weten jullie] waar deze straat [is|ligt]?"],
+      "tips": { "en-nl": "Dutch has two verbs for “to know”. Use “weten” for a fact, and “kennen” for a person or a place." }
+    },
+    {
+      "id": "s7",
+      "en": ["The village is five kilometres [from here|away|away from here].", "It is five kilometres {from here} to the village."],
+      "nl": [
+        "Het dorp [ligt|is] vijf kilometer [van hier|hiervandaan|verderop].",
+        "Het dorp [is|ligt] hier vijf kilometer vandaan.",
+        "Het dorp ligt op vijf kilometer [van hier|afstand].",
+        "Het is {hier} vijf kilometer [naar|tot] het dorp."
+      ],
+      "tips": { "en-nl": "After a number, “kilometer” stays singular in Dutch: “vijf kilometer”." }
+    },
+    {
+      "id": "s8",
+      "en": ["First {you} [walk|go] through the park."],
+      "nl": [
+        "Eerst [loop|wandel|ga] [je|jij] door het park.",
+        "Eerst [loopt|wandelt|gaat] u door het park.",
+        "[Je|Jij|U] [loopt|wandelt|gaat] eerst door het park.",
+        "Eerst [lopen|wandelen|gaan] jullie door het park.",
+        "Jullie [lopen|wandelen|gaan] eerst door het park.",
+        "[Loop|Wandel|Ga] eerst door het park."
+      ],
+      "tips": { "en-nl": "The verb is always second here. After “eerst” comes “loop”, and then “je”." }
+    },
+    {
+      "id": "s9",
+      "en": ["First [left|go left|turn left], {and} then [over|across] the bridge.", "First [left|go left|turn left], {and} then [go over|go across|cross] the bridge."],
+      "nl": ["Eerst [links|linksaf|naar links], {en} [dan|daarna] over de brug.", "Eerst [links|linksaf|naar links], {en} [dan|daarna] de brug over.", "Ga eerst [links|linksaf|naar links] en [dan|daarna] over de brug.", "Ga eerst [links|linksaf|naar links] en [dan|daarna] de brug over.", "Sla eerst linksaf en ga [dan|daarna] [over de brug|de brug over]."]
+    },
+    {
+      "id": "s10",
+      "en": ["This [road|way|route] [goes|runs] [along|alongside|by|past|beside] the water."],
+      "nl": ["Deze [weg|route] [loopt|gaat|voert|leidt] langs het water."],
+      "tips": { "en-nl": "In Dutch a road can “walk”: “lopen” also says where a road or a street goes." }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "The village? That's not far, about three kilometres. First go to the centre via this road. At the café you go left. Then you walk along the water and over the bridge. Don't go through the park, because it is closed now.",
+      "nl": "Het dorp? Dat is niet ver, ongeveer drie kilometer. Ga eerst via deze weg naar het centrum. Bij het café ga je links. Dan loop je langs het water en over de brug. Ga niet door het park, want dat is nu dicht."
+    },
+    "question": { "en": "Where do you go left?", "nl": "Waar ga je links?" },
+    "options": {
+      "en": ["At the café", "At the bridge", "At the park"],
+      "nl": ["Bij het café", "Bij de brug", "Bij het park"]
+    }
+  }
+}

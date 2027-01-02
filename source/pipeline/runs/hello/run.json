@@ -1,0 +1,704 @@
+{
+ "list": "hello",
+ "plan": {
+  "kind": "full",
+  "level": "A1",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "meeting",
+  "channel": "speech",
+  "title": {
+   "en": "Hello",
+   "nl": "Hallo"
+  },
+  "can": {
+   "en": "I can say hello, give my name and ask who somebody is.",
+   "nl": "Ik kan iemand groeten, mijn naam zeggen en vragen wie iemand is."
+  },
+  "words": [
+   {
+    "concept": "hello",
+    "pos": "interjection",
+    "en": "hello",
+    "nl": "hallo"
+   },
+   {
+    "concept": "good-evening",
+    "pos": "interjection",
+    "en": "good evening",
+    "nl": "goedenavond"
+   },
+   {
+    "concept": "sir",
+    "pos": "noun",
+    "en": "the gentleman, Mr",
+    "nl": "de meneer"
+   },
+   {
+    "concept": "madam",
+    "pos": "noun",
+    "en": "the lady, Mrs, Ms",
+    "nl": "de mevrouw"
+   },
+   {
+    "concept": "name",
+    "pos": "noun",
+    "en": "the name",
+    "nl": "de naam"
+   },
+   {
+    "concept": "i",
+    "pos": "pronoun",
+    "en": "I",
+    "nl": "ik"
+   },
+   {
+    "concept": "you",
+    "pos": "pronoun",
+    "en": "you",
+    "nl": "jij"
+   },
+   {
+    "concept": "you-polite",
+    "pos": "pronoun",
+    "en": "you (polite)",
+    "nl": "u"
+   },
+   {
+    "concept": "my",
+    "pos": "determiner",
+    "en": "my",
+    "nl": "mijn"
+   },
+   {
+    "concept": "be",
+    "pos": "verb",
+    "en": "to be",
+    "nl": "zijn"
+   },
+   {
+    "concept": "be-called",
+    "pos": "verb",
+    "en": "to be called",
+    "nl": "heten"
+   },
+   {
+    "concept": "who",
+    "pos": "pronoun",
+    "en": "who",
+    "nl": "wie"
+   },
+   {
+    "concept": "how",
+    "pos": "adverb",
+    "en": "how",
+    "nl": "hoe"
+   },
+   {
+    "concept": "good",
+    "pos": "adjective",
+    "en": "good",
+    "nl": "goed"
+   },
+   {
+    "concept": "and",
+    "pos": "conjunction",
+    "en": "and",
+    "nl": "en"
+   },
+   {
+    "concept": "also",
+    "pos": "adverb",
+    "en": "also",
+    "nl": "ook"
+   },
+   {
+    "concept": "yes",
+    "pos": "interjection",
+    "en": "yes",
+    "nl": "ja"
+   },
+   {
+    "concept": "no",
+    "pos": "interjection",
+    "en": "no",
+    "nl": "nee"
+   },
+   {
+    "concept": "not",
+    "pos": "adverb",
+    "en": "not",
+    "nl": "niet"
+   },
+   {
+    "concept": "welcome",
+    "pos": "adjective",
+    "en": "welcome",
+    "nl": "welkom"
+   },
+   {
+    "concept": "goodbye",
+    "pos": "interjection",
+    "en": "goodbye",
+    "nl": "tot ziens"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 3,
+  "judge": 2
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 87988,
+   "seconds": 76,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29597,
+   "seconds": 21,
+   "prompt": 2,
+   "with": [
+    "family",
+    "cafe"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29333,
+   "seconds": 21,
+   "prompt": 2,
+   "with": [
+    "family",
+    "cafe"
+   ]
+  }
+ ],
+ "items": {
+  "w:hello": {
+   "tries": [
+    {
+     "hash": "3d72fd328b2bda95",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:good-evening": {
+   "tries": [
+    {
+     "hash": "fd1bc3c48174b2eb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sir": {
+   "tries": [
+    {
+     "hash": "5873fd6dfec23fdd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:madam": {
+   "tries": [
+    {
+     "hash": "29ad25521878fe65",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:name": {
+   "tries": [
+    {
+     "hash": "1b64935ca3eaf18f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:i": {
+   "tries": [
+    {
+     "hash": "618ea9ff1e47b2d6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:you": {
+   "tries": [
+    {
+     "hash": "f1de62528fcc6802",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:you-polite": {
+   "tries": [
+    {
+     "hash": "5a4c98a594a56fec",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:my": {
+   "tries": [
+    {
+     "hash": "1d332038ae1e686b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:be": {
+   "tries": [
+    {
+     "hash": "4bbeff55b6c92bbe",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:be-called": {
+   "tries": [
+    {
+     "hash": "e35524be54632d9d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:who": {
+   "tries": [
+    {
+     "hash": "6232f4597274814c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:how": {
+   "tries": [
+    {
+     "hash": "63210948bdf1a3d7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:good": {
+   "tries": [
+    {
+     "hash": "43067830b1e88647",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:and": {
+   "tries": [
+    {
+     "hash": "0c01e4f13be2aafd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:also": {
+   "tries": [
+    {
+     "hash": "fe29e08a7e7e5a21",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:yes": {
+   "tries": [
+    {
+     "hash": "dad90e68edecfe29",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:no": {
+   "tries": [
+    {
+     "hash": "5b31508c2cef45a0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:not": {
+   "tries": [
+    {
+     "hash": "1086b0a2c9677b1f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:welcome": {
+   "tries": [
+    {
+     "hash": "c8886143c5cbc610",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:goodbye": {
+   "tries": [
+    {
+     "hash": "f53c75cae3dd3bc5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "cf616e770ce9d560",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "9e00ddb1459e6ece",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "72cf897d90597993",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "657e39a99e7ac61f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "41678fbeeb02d8c1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "00c7c461a99c0ab3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "d26129c7b2995e0a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "0dfd9291f62fde22",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "5d07b96d3b27b4ab",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "32f0b4a9cc43b8af",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "5e982e2fc42a1818",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

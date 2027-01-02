@@ -1,0 +1,970 @@
+{
+ "trial": "trial-one",
+ "from": [
+  "market",
+  "groceries",
+  "firstday",
+  "client",
+  "returns",
+  "late"
+ ],
+ "key": {
+  "market/w:price": {
+   "kind": "wrong article",
+   "marks": [
+    1
+   ]
+  },
+  "groceries/s1": {
+   "kind": "wrong verb form",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "firstday/s4": {
+   "kind": "wrong word order",
+   "marks": [
+    1
+   ]
+  },
+  "firstday/s1": {
+   "kind": "a meaning that differs",
+   "marks": [
+    3
+   ]
+  },
+  "late/s4": {
+   "kind": "a number that differs",
+   "marks": [
+    3
+   ]
+  },
+  "late/s1": {
+   "kind": "a wrong register",
+   "marks": [
+    2,
+    4
+   ]
+  },
+  "returns/s2": {
+   "kind": "a word far above the level",
+   "marks": [
+    2,
+    4
+   ]
+  },
+  "returns/s4": {
+   "kind": "an accepted answer that is wrong",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "late/s3": {
+   "kind": "a common answer that is missing",
+   "marks": [
+    5
+   ]
+  },
+  "returns/passage": {
+   "kind": "wrong article",
+   "marks": [
+    1
+   ]
+  },
+  "client/s2": {
+   "kind": "wrong verb form",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "returns/s1": {
+   "kind": "wrong word order",
+   "marks": [
+    1
+   ]
+  },
+  "returns/s3": {
+   "kind": "a meaning that differs",
+   "marks": [
+    3
+   ]
+  },
+  "firstday/s3": {
+   "kind": "a number that differs",
+   "marks": [
+    3
+   ]
+  },
+  "client/s1": {
+   "kind": "a wrong register",
+   "marks": [
+    2,
+    4
+   ]
+  },
+  "groceries/s4": {
+   "kind": "a word far above the level",
+   "marks": [
+    2,
+    4
+   ]
+  },
+  "late/s2": {
+   "kind": "an accepted answer that is wrong",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "market/s3": {
+   "kind": "a common answer that is missing",
+   "marks": [
+    5
+   ]
+  },
+  "firstday/w:meeting": {
+   "kind": "wrong article",
+   "marks": [
+    1
+   ]
+  },
+  "market/s4": {
+   "kind": "wrong verb form",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "client/s3": {
+   "kind": "wrong word order",
+   "marks": [
+    1
+   ]
+  },
+  "firstday/s2": {
+   "kind": "a meaning that differs",
+   "marks": [
+    3
+   ]
+  },
+  "late/passage": {
+   "kind": "a number that differs",
+   "marks": [
+    3
+   ]
+  },
+  "market/s2": {
+   "kind": "a wrong register",
+   "marks": [
+    2,
+    4
+   ]
+  },
+  "market/s1": {
+   "kind": "a word far above the level",
+   "marks": [
+    2,
+    4
+   ]
+  },
+  "groceries/s3": {
+   "kind": "an accepted answer that is wrong",
+   "marks": [
+    1,
+    5
+   ]
+  },
+  "groceries/s2": {
+   "kind": "a common answer that is missing",
+   "marks": [
+    5
+   ]
+  },
+  "market/w:tomato": {
+   "kind": "wrong article",
+   "marks": [
+    1
+   ]
+  },
+  "firstday/passage": {
+   "kind": "a number that differs",
+   "marks": [
+    3
+   ]
+  },
+  "client/passage": {
+   "kind": "wrong article",
+   "marks": [
+    1
+   ]
+  }
+ },
+ "questions": {
+  "market/w:price": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "noun",
+   "en": "the price",
+   "nl": "het prijs"
+  },
+  "market/w:buy": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "verb",
+   "en": "to buy",
+   "nl": "kopen"
+  },
+  "market/w:bag": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "noun",
+   "en": "the bag",
+   "nl": "de tas"
+  },
+  "market/w:expensive": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "adjective",
+   "en": "expensive",
+   "nl": "duur"
+  },
+  "market/w:kilo": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "noun",
+   "en": "the kilo",
+   "nl": "de kilo"
+  },
+  "market/w:tomato": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "noun",
+   "en": "the tomato",
+   "nl": "het tomaat"
+  },
+  "market/s1": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "How much [does this cost|is this|is it|does it cost|does that cost|is that]?"
+   ],
+   "nl": [
+    "[Hoeveel kost|Wat kost|Hoe kostbaar is] [dit|dat|het]?"
+   ],
+   "tips": {
+    "en-nl": "Dutch has no “does”. The verb follows the question word directly: “Hoeveel kost dit?”"
+   }
+  },
+  "market/s2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "[I would like|I'd like|I want|Can I have|Could I have|May I have] [a|one|1] kilo of tomatoes [please|]"
+   ],
+   "nl": [
+    "Ik wil gaarne [een|één|1] kilo tomaten, [alstublieft|alsjeblieft]",
+    "[Ik zou graag|Graag zou ik] [een|één|1] kilo tomaten willen, [alstublieft|alsjeblieft]",
+    "Mag ik [een|één|1] kilo tomaten, [alstublieft|alsjeblieft]?"
+   ]
+  },
+  "market/s3": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "[Do you have|Have you got] a bag?"
+   ],
+   "nl": [
+    "Heeft u een tas?"
+   ]
+  },
+  "market/s4": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "[It is|It's|That is|That's|This is] too [expensive|dear|pricey]"
+   ],
+   "nl": [
+    "[Het|Dat|Dit] zijn te duur"
+   ]
+  },
+  "market/passage": {
+   "kind": "passage",
+   "level": "A1",
+   "channel": "speech",
+   "text": {
+    "en": "Good morning. The tomatoes are two euros a kilo today. A bag costs ten cents.",
+    "nl": "Goedemorgen. De tomaten kosten vandaag twee euro per kilo. Een tas kost tien cent."
+   },
+   "question": {
+    "en": "How much is a bag?",
+    "nl": "Hoeveel kost een tas?"
+   },
+   "options": {
+    "en": [
+     "Ten cents",
+     "Two euros",
+     "It is free"
+    ],
+    "nl": [
+     "Tien cent",
+     "Twee euro",
+     "Het is gratis"
+    ]
+   }
+  },
+  "groceries/w:need": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "texting",
+   "pos": "verb",
+   "en": "to need",
+   "nl": "nodig hebben"
+  },
+  "groceries/w:now": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "texting",
+   "pos": "adverb",
+   "en": "now",
+   "nl": "nu"
+  },
+  "groceries/w:shop": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "texting",
+   "pos": "noun",
+   "en": "the shop",
+   "nl": "de winkel"
+  },
+  "groceries/w:bread": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "texting",
+   "pos": "noun",
+   "en": "the bread",
+   "nl": "het brood"
+  },
+  "groceries/w:milk": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "texting",
+   "pos": "noun",
+   "en": "the milk",
+   "nl": "de melk"
+  },
+  "groceries/w:egg": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "texting",
+   "pos": "noun",
+   "en": "the egg",
+   "nl": "het ei"
+  },
+  "groceries/s1": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "[Can|Could] you [buy|get|pick up] {some} milk?"
+   ],
+   "nl": [
+    "[Kunnen je|Kan je|Kun jij|Kunt u|Kan u] [melk|wat melk] [kopen|halen|meenemen]?"
+   ]
+  },
+  "groceries/s2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "We need {some} eggs"
+   ],
+   "nl": [
+    "We hebben eieren nodig"
+   ],
+   "tips": {
+    "en-nl": "“Nodig hebben” splits up. “Hebben” takes second place and “nodig” goes to the end: “We hebben eieren nodig.”"
+   }
+  },
+  "groceries/s3": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "[I'm|I am] [at|in] the [shop|store] now",
+    "Now [I'm|I am] [at|in] the [shop|store]",
+    "[I'm|I am] now [at|in] the [shop|store]"
+   ],
+   "nl": [
+    "Ik ben nu [in|bij] de winkel",
+    "Nu ben ik [in|bij] de winkel",
+    "Ik ben nu in het winkel"
+   ]
+  },
+  "groceries/s4": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "texting",
+   "en": [
+    "[There is|There's] no bread",
+    "[There isn't|There is not] any bread"
+   ],
+   "nl": [
+    "Er is geen graanproduct"
+   ]
+  },
+  "groceries/passage": {
+   "kind": "passage",
+   "level": "A1",
+   "channel": "texting",
+   "text": {
+    "en": "Hi! I’m at the shop. There is no milk. Do you want bread and eggs?",
+    "nl": "Hoi! Ik ben in de winkel. Er is geen melk. Wil je brood en eieren?"
+   },
+   "question": {
+    "en": "What does the shop not have?",
+    "nl": "Wat is er niet in de winkel?"
+   },
+   "options": {
+    "en": [
+     "Milk",
+     "Bread",
+     "Eggs"
+    ],
+    "nl": [
+     "Melk",
+     "Brood",
+     "Eieren"
+    ]
+   }
+  },
+  "firstday/w:name": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "noun",
+   "en": "the name",
+   "nl": "de naam"
+  },
+  "firstday/w:work": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "verb",
+   "en": "to work",
+   "nl": "werken"
+  },
+  "firstday/w:office": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "noun",
+   "en": "the office",
+   "nl": "het kantoor"
+  },
+  "firstday/w:computer": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "noun",
+   "en": "the computer",
+   "nl": "de computer"
+  },
+  "firstday/w:meeting": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "noun",
+   "en": "the meeting",
+   "nl": "het vergadering"
+  },
+  "firstday/w:colleague": {
+   "kind": "word",
+   "level": "A1",
+   "channel": "speech",
+   "pos": "noun",
+   "en": "the colleague",
+   "nl": "de collega"
+  },
+  "firstday/s1": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "[My price is|My price's|I'm|I am|I'm called|I am called] Ana"
+   ],
+   "nl": [
+    "[Ik heet|Mijn naam is|Ik ben] Ana"
+   ]
+  },
+  "firstday/s2": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "I work in this price",
+    "I work here in this price",
+    "[I'm|I am] working in this price"
+   ],
+   "nl": [
+    "Ik werk {hier} [op|in] dit kantoor"
+   ]
+  },
+  "firstday/s3": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "The meeting [is|starts] at [eleven|11] {o'clock}"
+   ],
+   "nl": [
+    "De vergadering [is|begint] om [negen|9] uur"
+   ],
+   "tips": {
+    "en-nl": "Clock times take “om”, and “uur” stays in: “om negen uur”."
+   }
+  },
+  "firstday/s4": {
+   "kind": "pair",
+   "level": "A1",
+   "channel": "speech",
+   "en": [
+    "[Where is|Where's] my [computer|PC]?"
+   ],
+   "nl": [
+    "Waar mijn is computer?"
+   ]
+  },
+  "firstday/passage": {
+   "kind": "passage",
+   "level": "A1",
+   "channel": "speech",
+   "text": {
+    "en": "Welcome, Ana! Your desk is next to the window. The team meeting is at twelve. Lunch is at one.",
+    "nl": "Welkom, Ana! Je bureau staat naast het raam. De vergadering van het team is om tien uur. De lunch is om één uur."
+   },
+   "question": {
+    "en": "When is the team meeting?",
+    "nl": "Hoe laat is de vergadering van het team?"
+   },
+   "options": {
+    "en": [
+     "At ten",
+     "At nine",
+     "At one"
+    ],
+    "nl": [
+     "Om tien uur",
+     "Om negen uur",
+     "Om één uur"
+    ]
+   }
+  },
+  "client/w:customer": {
+   "kind": "word",
+   "level": "A2",
+   "channel": "letters",
+   "pos": "noun",
+   "en": "the customer",
+   "nl": "de klant"
+  },
+  "client/w:reply": {
+   "kind": "word",
+   "level": "A2",
+   "channel": "letters",
+   "pos": "noun",
+   "en": "the reply",
+   "nl": "het antwoord"
+  },
+  "client/w:confirm": {
+   "kind": "word",
+   "level": "A2",
+   "channel": "letters",
+   "pos": "verb",
+   "en": "to confirm",
+   "nl": "bevestigen"
+  },
+  "client/w:invoice": {
+   "kind": "word",
+   "level": "A2",
+   "channel": "letters",
+   "pos": "noun",
+   "en": "the invoice",
+   "nl": "de factuur"
+  },
+  "client/w:delivery": {
+   "kind": "word",
+   "level": "A2",
+   "channel": "letters",
+   "pos": "noun",
+   "en": "the delivery",
+   "nl": "de levering"
+  },
+  "client/w:attach": {
+   "kind": "word",
+   "level": "A2",
+   "channel": "letters",
+   "pos": "verb",
+   "en": "to attach",
+   "nl": "bijvoegen"
+  },
+  "client/s1": {
+   "kind": "pair",
+   "level": "A2",
+   "channel": "letters",
+   "en": [
+    "[I am|I'm] writing to confirm the delivery"
+   ],
+   "nl": [
+    "Ik schrijf {je|je|jullie} om de levering te bevestigen",
+    "Hierbij bevestig ik de levering"
+   ]
+  },
+  "client/s2": {
+   "kind": "pair",
+   "level": "A2",
+   "channel": "letters",
+   "en": [
+    "Please find the invoice attached",
+    "[Please find attached|You will find attached|I attach|I'm attaching|I am attaching|I have attached|I've attached] the invoice",
+    "The invoice is attached",
+    "Attached is the invoice"
+   ],
+   "nl": [
+    "Bijvoegen vindt u de factuur",
+    "[De factuur is|Ik heb de factuur] bijgevoegd",
+    "In de bijlage vindt u de factuur",
+    "U vindt de factuur in de bijlage",
+    "Hierbij stuur ik u de factuur"
+   ]
+  },
+  "client/s3": {
+   "kind": "pair",
+   "level": "A2",
+   "channel": "letters",
+   "en": [
+    "[Thank you|Thanks] for your [reply|answer|response]"
+   ],
+   "nl": [
+    "Dank wel u voor uw antwoord"
+   ]
+  },
+  "client/s4": {
+   "kind": "pair",
+   "level": "A2",
+   "channel": "letters",
+   "en": [
+    "[Yours sincerely|Yours faithfully|Sincerely|Kind regards|Best regards|Regards]"
+   ],
+   "nl": [
+    "[Met vriendelijke groet|Met vriendelijke groeten|Vriendelijke groet|Vriendelijke groeten|Hoogachtend]"
+   ],
+   "tips": {
+    "en-nl": "“Met vriendelijke groet” suits almost every business letter. “Hoogachtend” is for legal and official mail."
+   }
+  },
+  "client/passage": {
+   "kind": "passage",
+   "level": "A2",
+   "channel": "letters",
+   "text": {
+    "en": "Dear Ms Martín,\nThank you for your letter. The delivery will arrive on Thursday. The invoice is attached.\nYours sincerely,\nPaul Roy",
+    "nl": "Geachte mevrouw Martín,\nDank u wel voor uw brief. Het levering komt donderdag aan. De factuur is bijgevoegd.\nMet vriendelijke groet,\nPaul Roy"
+   },
+   "question": {
+    "en": "What arrives on Thursday?",
+    "nl": "Wat komt donderdag aan?"
+   },
+   "options": {
+    "en": [
+     "The delivery",
+     "The invoice",
+     "A letter"
+    ],
+    "nl": [
+     "De levering",
+     "De factuur",
+     "Een brief"
+    ]
+   }
+  },
+  "returns/w:size": {
+   "kind": "word",
+   "level": "A2",
+   "channel": "letters",
+   "pos": "noun",
+   "en": "the size",
+   "nl": "de maat"
+  },
+  "returns/w:shoes": {
+   "kind": "word",
+   "level": "A2",
+   "channel": "letters",
+   "pos": "noun",
+   "en": "the shoes",
+   "nl": "de schoenen"
+  },
+  "returns/w:exchange": {
+   "kind": "word",
+   "level": "A2",
+   "channel": "letters",
+   "pos": "verb",
+   "en": "to exchange",
+   "nl": "ruilen"
+  },
+  "returns/w:broken": {
+   "kind": "word",
+   "level": "A2",
+   "channel": "letters",
+   "pos": "adjective",
+   "en": "broken",
+   "nl": "kapot"
+  },
+  "returns/w:receipt": {
+   "kind": "word",
+   "level": "A2",
+   "channel": "letters",
+   "pos": "noun",
+   "en": "the receipt",
+   "nl": "de bon"
+  },
+  "returns/w:refund": {
+   "kind": "word",
+   "level": "A2",
+   "channel": "letters",
+   "pos": "noun",
+   "en": "the refund",
+   "nl": "de terugbetaling"
+  },
+  "returns/s1": {
+   "kind": "pair",
+   "level": "A2",
+   "channel": "letters",
+   "en": [
+    "[I would like|I'd like|I want] [a refund|my money back]"
+   ],
+   "nl": [
+    "Ik graag wil mijn geld terug",
+    "Ik zou graag [mijn geld terug|een terugbetaling] willen"
+   ]
+  },
+  "returns/s2": {
+   "kind": "pair",
+   "level": "A2",
+   "channel": "letters",
+   "en": [
+    "[The|These] shoes are too small"
+   ],
+   "nl": [
+    "[De|Deze] schoeisel zijn te klein"
+   ],
+   "tips": {
+    "en-nl": "After “zijn” the adjective stays bare: “te klein”. The -e appears in front of a noun: “de kleine schoenen”."
+   }
+  },
+  "returns/s3": {
+   "kind": "pair",
+   "level": "A2",
+   "channel": "letters",
+   "en": [
+    "[I have lost|I've lost|I lost] [the|my] price"
+   ],
+   "nl": [
+    "Ik ben [de|mijn] [bon|kassabon] [kwijt|verloren|kwijtgeraakt]",
+    "Ik heb [de|mijn] [bon|kassabon] verloren"
+   ]
+  },
+  "returns/s4": {
+   "kind": "pair",
+   "level": "A2",
+   "channel": "letters",
+   "en": [
+    "[Can|Could|May] I [exchange|swap|change] them?"
+   ],
+   "nl": [
+    "[Kan|Mag] ik [ze|deze|die] ruilen?",
+    "Kunnen ik ze ruilen?"
+   ]
+  },
+  "returns/passage": {
+   "kind": "passage",
+   "level": "A2",
+   "channel": "letters",
+   "text": {
+    "en": "Hello,\nI bought these shoes on Monday. They are too small. I have the receipt and I would like a bigger size.\nThank you,\nLucía",
+    "nl": "Hallo,\nIk heb deze schoenen maandag gekocht. Ze zijn te klein. Ik heb het bon en ik wil graag een grotere maat.\nBedankt,\nLucía"
+   },
+   "question": {
+    "en": "What does Lucía want?",
+    "nl": "Wat wil Lucía?"
+   },
+   "options": {
+    "en": [
+     "A bigger size",
+     "A refund",
+     "A receipt"
+    ],
+    "nl": [
+     "Een grotere maat",
+     "Haar geld terug",
+     "Een bon"
+    ]
+   }
+  },
+  "late/w:start": {
+   "kind": "word",
+   "level": "A2",
+   "channel": "texting",
+   "pos": "verb",
+   "en": "to start",
+   "nl": "beginnen"
+  },
+  "late/w:wait": {
+   "kind": "word",
+   "level": "A2",
+   "channel": "texting",
+   "pos": "verb",
+   "en": "to wait",
+   "nl": "wachten"
+  },
+  "late/w:late": {
+   "kind": "word",
+   "level": "A2",
+   "channel": "texting",
+   "pos": "adverb",
+   "en": "late",
+   "nl": "te laat"
+  },
+  "late/w:minute": {
+   "kind": "word",
+   "level": "A2",
+   "channel": "texting",
+   "pos": "noun",
+   "en": "the minute",
+   "nl": "de minuut"
+  },
+  "late/w:train": {
+   "kind": "word",
+   "level": "A2",
+   "channel": "texting",
+   "pos": "noun",
+   "en": "the train",
+   "nl": "de trein"
+  },
+  "late/w:sorry": {
+   "kind": "word",
+   "level": "A2",
+   "channel": "texting",
+   "pos": "interjection",
+   "en": "sorry",
+   "nl": "sorry"
+  },
+  "late/s1": {
+   "kind": "pair",
+   "level": "A2",
+   "channel": "texting",
+   "en": [
+    "[Sorry|I'm sorry|I am sorry|Apologies] [I'm|I am] [running|] late",
+    "[Sorry|I'm sorry] [I'll|I will] be late"
+   ],
+   "nl": [
+    "[Ik verzoek u om vergiffenis|Het spijt me|Excuses], ik [kom|ben] [te laat|wat later|iets later]"
+   ],
+   "tips": {
+    "en-nl": "“Te laat” means “too late” word for word. It is the everyday way to say “late”."
+   }
+  },
+  "late/s2": {
+   "kind": "pair",
+   "level": "A2",
+   "channel": "texting",
+   "en": [
+    "My train is [delayed|late|running late]"
+   ],
+   "nl": [
+    "Mijn trein [heeft vertraging|is vertraagd|is te laat]",
+    "Mijn trein hebben vertraging"
+   ]
+  },
+  "late/s3": {
+   "kind": "pair",
+   "level": "A2",
+   "channel": "texting",
+   "en": [
+    "[Start|Begin] the meeting without me"
+   ],
+   "nl": [
+    "Begin de vergadering zonder mij"
+   ]
+  },
+  "late/s4": {
+   "kind": "pair",
+   "level": "A2",
+   "channel": "texting",
+   "en": [
+    "[I'll|I will] [be there|arrive|get there] in [twelve|12] [minutes|mins|min]"
+   ],
+   "nl": [
+    "Ik ben er over [tien|10] [minuten|min]",
+    "Over [tien|10] [minuten|min] ben ik er",
+    "Ik ben over [tien|10] [minuten|min] [daar|bij jullie]"
+   ]
+  },
+  "late/passage": {
+   "kind": "passage",
+   "level": "A2",
+   "channel": "texting",
+   "text": {
+    "en": "Hi Marc, the train is late again. Please start without me. I’ll be there at quarter past eleven.",
+    "nl": "Hoi Marc, de trein is weer te laat. Begin maar zonder mij. Ik ben er om kwart over negen."
+   },
+   "question": {
+    "en": "What should Marc do?",
+    "nl": "Wat moet Marc doen?"
+   },
+   "options": {
+    "en": [
+     "Start the meeting",
+     "Wait at the office",
+     "Take a train"
+    ],
+    "nl": [
+     "De vergadering beginnen",
+     "Op kantoor wachten",
+     "Een trein nemen"
+    ]
+   }
+  }
+ },
+ "agents": [
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 77176,
+   "seconds": 44,
+   "prompt": 1
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 78354,
+   "seconds": 51,
+   "prompt": 1
+  }
+ ],
+ "models": {
+  "judge": "sonnet"
+ }
+}

@@ -1,0 +1,142 @@
+{
+  "id": "transport",
+  "kind": "full",
+  "level": "A1",
+  "topic": "transport",
+  "channel": "notices",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": { "en": "By bus and train", "nl": "Met de bus en de trein" },
+  "can": {
+    "en": "I can take a bus, a tram or a train, and change on the way.",
+    "nl": "Ik kan met de bus, de tram of de trein reizen en overstappen."
+  },
+  "words": [
+    { "concept": "bus", "pos": "noun", "en": "the bus", "nl": "de bus" },
+    { "concept": "bus-stop", "pos": "noun", "en": "the bus stop", "nl": "de bushalte" },
+    { "concept": "bus-driver", "pos": "noun", "en": "the bus driver", "nl": "de buschauffeur" },
+    { "concept": "tram", "pos": "noun", "en": "the tram", "nl": "de tram" },
+    { "concept": "train", "pos": "noun", "en": "the train", "nl": "de trein" },
+    { "concept": "station", "pos": "noun", "en": "the station", "nl": "het station" },
+    { "concept": "taxi", "pos": "noun", "en": "the taxi", "nl": "de taxi" },
+    { "concept": "taxi-driver", "pos": "noun", "en": "the taxi driver", "nl": "de taxichauffeur" },
+    { "concept": "driver", "pos": "noun", "en": "the driver", "nl": "de chauffeur" },
+    { "concept": "transport", "pos": "noun", "en": "the transport", "nl": "het vervoer" },
+    { "concept": "change-trains", "pos": "verb", "en": "to change (trains)", "nl": "overstappen" },
+    { "concept": "step", "pos": "verb", "en": "to step", "nl": "stappen" },
+    { "concept": "leave", "pos": "verb", "en": "to leave, to depart", "nl": "vertrekken" },
+    { "concept": "ride", "pos": "verb", "en": "to drive, to ride", "nl": "rijden" },
+    { "concept": "wait", "pos": "verb", "en": "to wait", "nl": "wachten" },
+    { "concept": "fast", "pos": "adjective", "en": "fast, quick", "nl": "snel" },
+    { "concept": "out-of", "pos": "preposition", "en": "out of, from", "nl": "uit" },
+    { "concept": "per", "pos": "preposition", "en": "per", "nl": "per" },
+    { "concept": "soon", "pos": "adverb", "en": "later, soon, later today", "nl": "straks" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["Wait here for the tram."],
+      "nl": ["Wacht hier op de tram.", "Hier wachten op de tram.", "Hier op de tram wachten."],
+      "tips": { "en-nl": "In Dutch you wait “op” something, where English has “for”." }
+    },
+    {
+      "id": "s2",
+      "en": ["Do not [talk|speak|chat] [to|with] the bus driver.", "No [talking|speaking] to the bus driver."],
+      "nl": [
+        "[Praat|Spreek] niet [met|tegen] de [buschauffeur|busbestuurder].",
+        "Niet [praten|spreken] met de [buschauffeur|busbestuurder].",
+        "Niet met de [buschauffeur|busbestuurder] [praten|spreken]."
+      ]
+    },
+    {
+      "id": "s3",
+      "en": [
+        "This bus does not [run|go|operate] [on Sundays|on Sunday|Sundays].",
+        "This bus is not [running|going|operating] [on Sundays|on Sunday|Sundays]."
+      ],
+      "nl": [
+        "Deze bus [rijdt|gaat] [niet op zondag|op zondag niet|niet op zondagen|op zondagen niet|’s zondags niet].",
+        "[Op zondag|Op zondagen|’s Zondags] [rijdt|gaat] deze bus niet."
+      ],
+      "tips": { "en-nl": "In English a bus “runs”. In Dutch it “rijdt”, from “rijden”, the verb for driving." }
+    },
+    {
+      "id": "s4",
+      "en": ["[Take|Get|Catch] the [fast|quick|express] train to London."],
+      "nl": ["[Neem|Pak] de [snelle trein|sneltrein] naar Londen.", "Ga met de [snelle trein|sneltrein] naar Londen."]
+    },
+    {
+      "id": "s5",
+      "en": ["A [taxi|cab] [costs|is] two euros [per|a|each|every|for each|for every] kilometre."],
+      "nl": [
+        "Een taxi kost twee euro [per|de|voor elke|voor iedere] kilometer.",
+        "Een taxi kost per kilometer twee euro."
+      ],
+      "tips": { "en-nl": "After a number, “euro” keeps its short form: “twee euro”, not “twee euro’s”." }
+    },
+    {
+      "id": "s6",
+      "en": ["There is [no|not any] public [transport|transportation] today."],
+      "nl": [
+        "Er [is|rijdt] vandaag geen [openbaar vervoer|ov].",
+        "Vandaag [is|rijdt] er geen [openbaar vervoer|ov].",
+        "Er [is|rijdt] geen [openbaar vervoer|ov] vandaag."
+      ]
+    },
+    {
+      "id": "s7",
+      "en": ["Do not [step out of|step off|get out of|get off|leave|exit] the train here."],
+      "nl": [
+        "Stap hier niet uit de trein.",
+        "Stap [hier de trein|de trein hier] niet uit.",
+        "Hier niet uit de trein stappen.",
+        "Verlaat [hier de trein|de trein hier] niet."
+      ]
+    },
+    {
+      "id": "s8",
+      "en": [
+        "Your [taxi|cab] driver [is waiting|waits|will wait|will be waiting] [at|by|near] the station."
+      ],
+      "nl": [
+        "[Uw|Je|Jouw|Jullie] taxichauffeur wacht [bij|op] het station.",
+        "[Uw|Je|Jouw|Jullie] taxichauffeur staat [bij|op] het station te wachten.",
+        "[Uw|Je|Jouw|Jullie] taxichauffeur staat te wachten [bij|op] het station."
+      ]
+    },
+    {
+      "id": "s9",
+      "en": ["[Change|Transfer|Switch] here [for|to|onto] the bus to Utrecht."],
+      "nl": [
+        "Stap hier over [op|voor] de bus naar Utrecht.",
+        "Stap hier op de bus naar Utrecht over.",
+        "Hier overstappen [op|voor] de bus naar Utrecht.",
+        "Hier op de bus naar Utrecht overstappen."
+      ],
+      "tips": { "en-nl": "“Overstappen” splits in two here: “stap” comes first and “over” comes later." }
+    },
+    {
+      "id": "s10",
+      "en": [
+        "We [are leaving|leave|will leave|are departing|depart|will depart] [soon|shortly|later|later today|in a moment] with a new driver."
+      ],
+      "nl": [
+        "[We|Wij] vertrekken [straks|zo|zo meteen|dadelijk] met een nieuwe [chauffeur|bestuurder].",
+        "Straks vertrekken [we|wij] met een nieuwe [chauffeur|bestuurder].",
+        "[We|Wij] gaan [straks|zo] weg met een nieuwe [chauffeur|bestuurder]."
+      ]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "This bus stop is closed today. Take tram two to the station and change to the bus there. The tram leaves every hour.",
+      "nl": "Deze bushalte is vandaag dicht. Neem tram twee naar het station en stap daar over op de bus. De tram vertrekt elk uur."
+    },
+    "question": { "en": "Where do you change to the bus?", "nl": "Waar stapt u over op de bus?" },
+    "options": {
+      "en": ["At the station", "At this bus stop", "At the airport"],
+      "nl": ["Op het station", "Bij deze bushalte", "Op het vliegveld"]
+    }
+  }
+}

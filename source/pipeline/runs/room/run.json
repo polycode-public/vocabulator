@@ -1,0 +1,765 @@
+{
+ "list": "room",
+ "plan": {
+  "kind": "full",
+  "level": "A1",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "housing",
+  "channel": "speech",
+  "title": {
+   "en": "In the living room",
+   "nl": "In de woonkamer"
+  },
+  "can": {
+   "en": "I can say where things are in a room and put them in their place.",
+   "nl": "Ik kan zeggen waar dingen in een kamer staan en ze op hun plaats zetten."
+  },
+  "words": [
+   {
+    "concept": "table",
+    "pos": "noun",
+    "en": "the table",
+    "nl": "de tafel"
+   },
+   {
+    "concept": "bed",
+    "pos": "noun",
+    "en": "the bed",
+    "nl": "het bed"
+   },
+   {
+    "concept": "sofa",
+    "pos": "noun",
+    "en": "the sofa",
+    "nl": "de bank"
+   },
+   {
+    "concept": "chair",
+    "pos": "noun",
+    "en": "the chair",
+    "nl": "de stoel"
+   },
+   {
+    "concept": "door",
+    "pos": "noun",
+    "en": "the door",
+    "nl": "de deur"
+   },
+   {
+    "concept": "window",
+    "pos": "noun",
+    "en": "the window",
+    "nl": "het raam"
+   },
+   {
+    "concept": "rug",
+    "pos": "noun",
+    "en": "the rug",
+    "nl": "het kleed"
+   },
+   {
+    "concept": "floor",
+    "pos": "noun",
+    "en": "the floor",
+    "nl": "de vloer"
+   },
+   {
+    "concept": "television",
+    "pos": "noun",
+    "en": "the television",
+    "nl": "de televisie"
+   },
+   {
+    "concept": "cat",
+    "pos": "noun",
+    "en": "the cat",
+    "nl": "de kat"
+   },
+   {
+    "concept": "space",
+    "pos": "noun",
+    "en": "the space",
+    "nl": "de ruimte"
+   },
+   {
+    "concept": "stand",
+    "pos": "verb",
+    "en": "to stand",
+    "nl": "staan"
+   },
+   {
+    "concept": "lie",
+    "pos": "verb",
+    "en": "to lie",
+    "nl": "liggen"
+   },
+   {
+    "concept": "sit",
+    "pos": "verb",
+    "en": "to sit",
+    "nl": "zitten"
+   },
+   {
+    "concept": "put-upright",
+    "pos": "verb",
+    "en": "to put down upright",
+    "nl": "zetten"
+   },
+   {
+    "concept": "open",
+    "pos": "adjective",
+    "en": "open",
+    "nl": "open"
+   },
+   {
+    "concept": "closed",
+    "pos": "adjective",
+    "en": "closed",
+    "nl": "dicht"
+   },
+   {
+    "concept": "next-to",
+    "pos": "preposition",
+    "en": "next to",
+    "nl": "naast"
+   },
+   {
+    "concept": "behind",
+    "pos": "preposition",
+    "en": "behind",
+    "nl": "achter"
+   },
+   {
+    "concept": "between",
+    "pos": "preposition",
+    "en": "between",
+    "nl": "tussen"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 4,
+  "judge": 2,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "opus",
+  "judge": "sonnet",
+  "corrector": "opus"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "opus",
+   "tokens": 86635,
+   "seconds": 70,
+   "prompt": 4
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29175,
+   "seconds": 24,
+   "prompt": 2,
+   "with": [
+    "breakfast",
+    "house"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28777,
+   "seconds": 22,
+   "prompt": 2,
+   "with": [
+    "breakfast",
+    "house"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "opus",
+   "tokens": 83318,
+   "seconds": 28,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 18898,
+   "seconds": 7,
+   "prompt": 2,
+   "with": [
+    "breakfast",
+    "house"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 18776,
+   "seconds": 6,
+   "prompt": 2,
+   "with": [
+    "breakfast",
+    "house"
+   ]
+  }
+ ],
+ "items": {
+  "w:table": {
+   "tries": [
+    {
+     "hash": "af5a8b004ef2d85d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:bed": {
+   "tries": [
+    {
+     "hash": "d85cfbfc5cd3348f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sofa": {
+   "tries": [
+    {
+     "hash": "b2e7fa0b07f5b136",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“couch” (also “settee”) is missing beside “sofa”; many would give it first, and “de bank” is accepted as all three elsewhere in the set."
+      }
+     }
+    },
+    {
+     "hash": "bc3d436f428929ba",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:chair": {
+   "tries": [
+    {
+     "hash": "9c366a93ea644bc7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:door": {
+   "tries": [
+    {
+     "hash": "37075ba45e2a056f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:window": {
+   "tries": [
+    {
+     "hash": "f020c925055a363f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:rug": {
+   "tries": [
+    {
+     "hash": "465e1716052cc25a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "For “the rug” many natives first say “het vloerkleed”, which is missing beside “het kleed”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "40d41f0107bdadde",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:floor": {
+   "tries": [
+    {
+     "hash": "bb02e4b3c14291c9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:television": {
+   "tries": [
+    {
+     "hash": "d85c60a4be00bef2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“the TV” is missing beside “the television”; many would give it first."
+      }
+     }
+    },
+    {
+     "hash": "5b23d51f1f1be6e5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:cat": {
+   "tries": [
+    {
+     "hash": "d17c48966b1b6bb2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:space": {
+   "tries": [
+    {
+     "hash": "4d66a12299228ef5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:stand": {
+   "tries": [
+    {
+     "hash": "ff57ae9be0700db4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:lie": {
+   "tries": [
+    {
+     "hash": "49befa61e06aff7a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sit": {
+   "tries": [
+    {
+     "hash": "62f4330f06b780f3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:put-upright": {
+   "tries": [
+    {
+     "hash": "931c365a7b3319a4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“to put” is missing; it is what most would give first for “zetten”, and “to put down upright” alone would reject it."
+      }
+     }
+    },
+    {
+     "hash": "6c252796b98a9210",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:open": {
+   "tries": [
+    {
+     "hash": "dcef290e278ccf6f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:closed": {
+   "tries": [
+    {
+     "hash": "4291e749dff6072c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:next-to": {
+   "tries": [
+    {
+     "hash": "7d1567cc44a2e4b0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:behind": {
+   "tries": [
+    {
+     "hash": "c2076b283ef359cf",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:between": {
+   "tries": [
+    {
+     "hash": "e502927d4bcf0c1b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "728b68b7dc3e1d00",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "af9fb5b53fa5fd75",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "7ed6309e5d74cfb6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "f94bcb77ef4e4416",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "319dac99e8654e11",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "ba57852920b7fff2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "76cab7d3e454b329",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "59a409a3668d8819",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "f47d93acbac55e88",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "e996e2ca2f4fcea3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "c797611dcae26163",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

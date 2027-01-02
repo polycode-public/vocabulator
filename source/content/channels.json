@@ -1,0 +1,11 @@
+{
+  "scheme": "channel",
+  "label": { "en": "Channel", "nl": "Kanaal", "es": "Canal", "fr": "Canal" },
+  "concepts": {
+    "speech": { "en": "Speech", "nl": "Spreektaal", "es": "Conversación", "fr": "Conversation" },
+    "texting": { "en": "Texting", "nl": "Appen", "es": "Mensajes", "fr": "SMS" },
+    "letters": { "en": "Letters", "nl": "Brieven", "es": "Cartas", "fr": "Lettres" },
+    "email": { "en": "Email", "nl": "E-mail", "es": "Correo electrónico", "fr": "E-mail" },
+    "notices": { "en": "Signs and notices", "nl": "Borden en berichten", "es": "Carteles y avisos", "fr": "Panneaux et avis" }
+  }
+}

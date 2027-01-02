@@ -1,0 +1,273 @@
+{
+  "id": "restaurant",
+  "kind": "full",
+  "level": "A1",
+  "topic": "food",
+  "channel": "speech",
+  "courses": [
+    "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": {
+    "en": "Eating out",
+    "nl": "Uit eten"
+  },
+  "can": {
+    "en": "I can talk about a meal in a restaurant and say what I think of it.",
+    "nl": "Ik kan over een maaltijd in een restaurant praten en zeggen wat ik ervan vind."
+  },
+  "words": [
+    {
+      "concept": "restaurant",
+      "pos": "noun",
+      "en": "the restaurant",
+      "nl": "het restaurant"
+    },
+    {
+      "concept": "pizza",
+      "pos": "noun",
+      "en": "the pizza",
+      "nl": "de pizza"
+    },
+    {
+      "concept": "hamburger",
+      "pos": "noun",
+      "en": "the hamburger",
+      "nl": "de hamburger"
+    },
+    {
+      "concept": "toilet",
+      "pos": "noun",
+      "en": "the toilet",
+      "nl": "het toilet"
+    },
+    {
+      "concept": "calorie",
+      "pos": "noun",
+      "en": "the calorie",
+      "nl": "de calorie"
+    },
+    {
+      "concept": "thanks",
+      "pos": "noun",
+      "en": "the thanks",
+      "nl": "de dank"
+    },
+    {
+      "concept": "occasion",
+      "pos": "noun",
+      "en": "the time (as in “the first time”)",
+      "nl": "de keer"
+    },
+    {
+      "concept": "burn",
+      "pos": "verb",
+      "en": "to burn",
+      "nl": "verbranden"
+    },
+    {
+      "concept": "let",
+      "pos": "verb",
+      "en": "to let, to leave",
+      "nl": "laten"
+    },
+    {
+      "concept": "seem",
+      "pos": "verb",
+      "en": "to seem, to look like",
+      "nl": "lijken"
+    },
+    {
+      "concept": "dirty",
+      "pos": "adjective",
+      "en": "dirty",
+      "nl": "vies"
+    },
+    {
+      "concept": "special",
+      "pos": "adjective",
+      "en": "special",
+      "nl": "speciaal"
+    },
+    {
+      "concept": "me",
+      "pos": "pronoun",
+      "en": "me (without stress)",
+      "nl": "me"
+    },
+    {
+      "concept": "him",
+      "pos": "pronoun",
+      "en": "him",
+      "nl": "hem"
+    },
+    {
+      "concept": "some",
+      "pos": "determiner",
+      "en": "some",
+      "nl": "sommige"
+    },
+    {
+      "concept": "same",
+      "pos": "determiner",
+      "en": "the same",
+      "nl": "dezelfde"
+    },
+    {
+      "concept": "inside",
+      "pos": "adverb",
+      "en": "inside",
+      "nl": "binnen"
+    },
+    {
+      "concept": "completely",
+      "pos": "adverb",
+      "en": "completely",
+      "nl": "helemaal"
+    },
+    {
+      "concept": "all-the-same",
+      "pos": "adverb",
+      "en": "all the same, still",
+      "nl": "toch"
+    },
+    {
+      "concept": "surprise",
+      "pos": "verb",
+      "en": "to surprise",
+      "nl": "verbazen"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["[Shall|Should] we {go and} sit [inside|indoors]?", "[Shall|Should] we take a seat [inside|indoors]?", "[Shall|Should] we sit down [inside|indoors]?"],
+      "nl": [
+        "Zullen [we|wij] binnen {gaan} zitten?"
+      ],
+      "tips": {
+        "en-nl": "After “zullen”, the other verb goes to the end: “binnen zitten”."
+      }
+    },
+    {
+      "id": "s2",
+      "en": [
+        "[Sorry|I'm sorry|Excuse me], but the [toilet|loo|bathroom|lavatory] is [dirty|filthy]."
+      ],
+      "nl": [
+        "[Sorry|Pardon|Het spijt me], maar [het toilet|de wc] is [vies|vuil|smerig]."
+      ]
+    },
+    {
+      "id": "s3",
+      "en": [
+        "My pizza is [completely|totally|entirely|all] [burnt|burned]!"
+      ],
+      "nl": [
+        "Mijn pizza is [helemaal|volledig|compleet|totaal] [verbrand|aangebrand]!"
+      ]
+    },
+    {
+      "id": "s4",
+      "en": [
+        "How many calories are {there} in this [hamburger|burger]?",
+        "How many calories does this [hamburger|burger] [have|contain]?"
+      ],
+      "nl": [
+        "Hoeveel calorieën [zitten er|zitten|zijn er] in deze [hamburger|burger]?",
+        "Hoeveel calorieën [heeft|bevat] deze [hamburger|burger]?"
+      ],
+      "tips": {
+        "en-nl": "In Dutch, calories “sit” in food: “zitten er in”. People say this about anything that is inside something else."
+      }
+    },
+    {
+      "id": "s5",
+      "en": [
+        "This time [we both|both of us] [want|would like] the same pizza."
+      ],
+      "nl": [
+        "[Deze|Dit] keer willen [we|wij] [allebei|beiden] {graag} dezelfde pizza.",
+        "[We|Wij] willen [deze|dit] keer [allebei|beiden] {graag} dezelfde pizza."
+      ],
+      "tips": {
+        "en-nl": "The sentence starts with “deze keer”, so the verb comes before “we”: “willen we”."
+      }
+    },
+    {
+      "id": "s6",
+      "en": [
+        "Jan [wants|would like] to pay. {Just} let him {pay}!",
+        "Jan [wants|would like] to pay. {Just} let him do [it|that]!"
+      ],
+      "nl": [
+        "Jan wil {graag} betalen. Laat hem [maar|]!",
+        "Jan wil {graag} betalen. Laat hem {maar} betalen!",
+        "Jan wil {graag} betalen. Laat hem [dat|het] {maar} doen!",
+        "Jan wil {graag} betalen. Laat hem {maar} zijn gang gaan!"
+      ],
+      "tips": {
+        "en-nl": "Here “maar” does not mean “but”. It makes “laat hem” sound friendly and relaxed."
+      }
+    },
+    {
+      "id": "s7",
+      "en": [
+        "The price doesn't [surprise|amaze|astonish] me [at all|in the least|in the slightest|one bit].",
+        "I'm not [surprised at all|at all surprised] [by|at|about] the price."
+      ],
+      "nl": [
+        "De prijs [verbaast|verrast] [me|mij] [helemaal|totaal|absoluut] niet.",
+        "Ik ben [helemaal|totaal|absoluut] niet [verbaasd over|verrast door] de prijs.",
+        "Ik verbaas me [helemaal|totaal|absoluut] niet over de prijs."
+      ],
+      "tips": {
+        "en-nl": "“Helemaal niet” is “not at all”. The two words stay together."
+      }
+    },
+    {
+      "id": "s8",
+      "en": ["The meat was cold, but {it was} still [nice|tasty|good|lovely|delicious].", "The meat was cold, but it still tasted [nice|good|lovely|delicious].", "The meat was cold, but {it was} [nice|tasty|good|lovely|delicious] anyway.", "The meat was cold, but [nice|tasty|good|lovely|delicious] all the same."],
+      "nl": [
+        "Het vlees was koud, maar {het was} [toch|nog steeds|toch nog] [lekker|goed].",
+        "Het vlees was koud, maar het smaakte [toch|nog steeds|toch nog] [lekker|goed]."
+      ]
+    },
+    {
+      "id": "s9",
+      "en": ["[Many thanks|Thank you very much|Thank you so much|Thank you|Thanks a lot|Thanks] for the [lovely|nice|delicious|tasty] [food|meal]."],
+      "nl": ["[Hartelijk dank|Veel dank|Hartelijk bedankt|Heel erg bedankt|Bedankt|Dank u wel|Dank je wel|Dank jullie wel] voor [het lekkere eten|het heerlijke eten|de lekkere maaltijd|de heerlijke maaltijd]."]
+    },
+    {
+      "id": "s10",
+      "en": ["Some restaurants [look|seem|appear|seem to be|appear to be] [expensive|pricey]."],
+      "nl": ["Sommige restaurants lijken duur {te zijn}.", "Sommige restaurants zien er duur uit."],
+      "tips": {
+        "en-nl": "“Sommige” means “some, and not all”. In “some bread”, Dutch uses “wat” or no word at all."
+      }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Hi Emma, it's Bart. I'm in a new restaurant with Lisa. It looks very special, but my hamburger is cold. Lisa's pizza is really nice, though. I'm coming back tomorrow, and then I'll have the same pizza!",
+      "nl": "Hallo Emma, met Bart. Ik zit met Lisa in een nieuw restaurant. Het lijkt heel speciaal, maar mijn hamburger is koud. De pizza van Lisa is wel heel lekker. Morgen kom ik terug, en dan neem ik dezelfde pizza!"
+    },
+    "question": {
+      "en": "What does Bart want to eat tomorrow?",
+      "nl": "Wat wil Bart morgen eten?"
+    },
+    "options": {
+      "en": [
+        "A pizza",
+        "A hamburger",
+        "An egg"
+      ],
+      "nl": [
+        "Een pizza",
+        "Een hamburger",
+        "Een ei"
+      ]
+    }
+  }
+}

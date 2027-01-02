@@ -1,0 +1,105 @@
+{
+  "id": "holiday",
+  "kind": "full",
+  "level": "A1",
+  "topic": "travel",
+  "channel": "letters",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": { "en": "Sun and sea", "nl": "Zon en zee" },
+  "can": {
+    "en": "I can write from my holiday about the weather and the place.",
+    "nl": "Ik kan vanaf mijn vakantie over het weer en de plaats schrijven."
+  },
+  "words": [
+    { "concept": "sun", "pos": "noun", "en": "the sun", "nl": "de zon" },
+    { "concept": "winter", "pos": "noun", "en": "the winter", "nl": "de winter" },
+    { "concept": "summer", "pos": "noun", "en": "the summer", "nl": "de zomer" },
+    { "concept": "beach", "pos": "noun", "en": "the beach", "nl": "het strand" },
+    { "concept": "sea", "pos": "noun", "en": "the sea", "nl": "de zee" },
+    { "concept": "island", "pos": "noun", "en": "the island", "nl": "het eiland" },
+    { "concept": "country", "pos": "noun", "en": "the country", "nl": "het land" },
+    { "concept": "holiday", "pos": "noun", "en": "the holiday", "nl": "de vakantie" },
+    { "concept": "journey", "pos": "noun", "en": "the journey, the trip", "nl": "de reis" },
+    { "concept": "month", "pos": "noun", "en": "the month", "nl": "de maand" },
+    { "concept": "rain", "pos": "verb", "en": "to rain", "nl": "regenen" },
+    { "concept": "shine", "pos": "verb", "en": "to shine", "nl": "schijnen" },
+    { "concept": "stay", "pos": "verb", "en": "to stay", "nl": "blijven" },
+    { "concept": "see", "pos": "verb", "en": "to see", "nl": "zien" },
+    { "concept": "cold", "pos": "adjective", "en": "cold", "nl": "koud" },
+    { "concept": "soft", "pos": "adjective", "en": "soft, mild", "nl": "zacht" },
+    { "concept": "everywhere", "pos": "adverb", "en": "everywhere", "nl": "overal" },
+    { "concept": "outside", "pos": "adverb", "en": "outside (going there)", "nl": "naar buiten" },
+    { "concept": "after", "pos": "preposition", "en": "after", "nl": "na" },
+    { "concept": "ago", "pos": "adverb", "en": "ago", "nl": "geleden" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["We are on [holiday|vacation] in [the Netherlands|Holland]."],
+      "nl": ["[We|Wij] zijn [op|met] vakantie in Nederland.", "[We|Wij] zijn in Nederland [op|met] vakantie."]
+    },
+    {
+      "id": "s2",
+      "en": ["The sea is cold, but [beautiful|lovely|pretty]."],
+      "nl": ["De zee is koud, maar [mooi|prachtig]."]
+    },
+    {
+      "id": "s3",
+      "en": ["You can [cycle|ride a bike|ride a bicycle|bike] [everywhere|anywhere] here."],
+      "nl": ["[U kunt|U kan|Je kunt|Je kan|Jij kunt|Jij kan|Jullie kunnen] hier overal fietsen.", "Hier [kunt u|kan u|kun je|kan je|kun jij|kan jij|kunnen jullie] overal fietsen."]
+    },
+    {
+      "id": "s4",
+      "en": ["We [are staying|stay|will stay|will be staying] on the island {for} [a|one] month."],
+      "nl": ["[We|Wij] [blijven|verblijven] een maand op het eiland.", "[We|Wij] zullen een maand op het eiland [blijven|verblijven]."],
+      "tips": { "en-nl": "Dutch has no word for “for” here. “Een maand” alone says how long you stay." }
+    },
+    {
+      "id": "s5",
+      "en": ["From my balcony I can see the beach.", "From my balcony I see the beach."],
+      "nl": ["Vanaf mijn balkon zie ik het strand.", "Vanaf mijn balkon kan ik het strand zien.", "Ik zie het strand vanaf mijn balkon.", "Ik zie vanaf mijn balkon het strand.", "Ik kan het strand vanaf mijn balkon zien.", "Ik kan vanaf mijn balkon het strand zien."],
+      "tips": { "en-nl": "English likes “I can see” for a view. In Dutch, “ik zie” is enough." }
+    },
+    {
+      "id": "s6",
+      "en": ["After the summer it [often|frequently] rains here."],
+      "nl": ["Na de zomer regent het hier [vaak|dikwijls].", "Het regent hier [vaak|dikwijls] na de zomer.", "Het regent hier na de zomer [vaak|dikwijls].", "Hier regent het [vaak|dikwijls] na de zomer.", "Hier regent het na de zomer [vaak|dikwijls]."],
+      "tips": { "en-nl": "The verb stays in second place. After “na de zomer” comes “regent”, and then “het”." }
+    },
+    {
+      "id": "s7",
+      "en": ["We [are going|go|will go] outside, [because|as|since] the sun [is shining|shines|is out].", "We are going [out|outdoors], because the sun is shining."],
+      "nl": ["[We|Wij] gaan naar buiten, [want|omdat] de zon schijnt.", "Omdat de zon schijnt, gaan [we|wij] naar buiten."]
+    },
+    {
+      "id": "s8",
+      "en": ["The [journey|trip] was long, but we are [happy|glad|pleased].", "The [journey|trip] took a long time, but we are [happy|glad|pleased]."],
+      "nl": ["De reis [was|duurde] lang, maar [we|wij] zijn [blij|gelukkig]."]
+    },
+    {
+      "id": "s9",
+      "en": ["In this country the winter is [very|really] mild."],
+      "nl": ["In dit land is de winter [heel|erg|zeer] [zacht|mild].", "De winter is in dit land [heel|erg|zeer] [zacht|mild].", "De winter is [heel|erg|zeer] [zacht|mild] in dit land."],
+      "tips": { "en-nl": "“Zacht” is “soft”, as a bed can be. For the weather or a winter, it means “mild”." }
+    },
+    {
+      "id": "s10",
+      "en": ["I was here ten years ago [too|as well].", "I was also here ten years ago."],
+      "nl": ["Ik was hier tien jaar geleden ook {al}.", "Tien jaar geleden was ik hier ook {al}.", "Ik was tien jaar geleden ook {al} hier.", "Tien jaar geleden was ik ook {al} hier.", "Ik ben hier tien jaar geleden ook {al} geweest.", "Tien jaar geleden ben ik hier ook {al} geweest."],
+      "tips": { "en-nl": "After a number, “jaar” stays singular: “tien jaar”. “Maand” does not: “tien maanden”." }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Dear neighbours, We are on the island now. In the morning it often rains, so we stay inside. After twelve o’clock the sun shines and we go to the beach. The sea is still cold, but the children like swimming. Regards, Sara",
+      "nl": "Beste buren, We zijn nu op het eiland. ’s Morgens regent het vaak, dus dan blijven we binnen. Na twaalf uur schijnt de zon en gaan we naar het strand. De zee is nog koud, maar de kinderen zwemmen graag. Groeten, Sara"
+    },
+    "question": { "en": "When does Sara go to the beach?", "nl": "Wanneer gaat Sara naar het strand?" },
+    "options": {
+      "en": ["After twelve o’clock", "Early in the morning", "Late in the evening"],
+      "nl": ["Na twaalf uur", "’s Morgens vroeg", "’s Avonds laat"]
+    }
+  }
+}

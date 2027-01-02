@@ -1,0 +1,102 @@
+{
+  "id": "clock",
+  "kind": "full",
+  "level": "A1",
+  "topic": "time",
+  "channel": "texting",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": { "en": "What time is it?", "nl": "Hoe laat is het?" },
+  "can": { "en": "I can say what time it is and make an appointment.", "nl": "Ik kan zeggen hoe laat het is en een afspraak maken." },
+  "words": [
+    { "concept": "hour", "pos": "noun", "en": "the hour", "nl": "het uur" },
+    { "concept": "minute", "pos": "noun", "en": "the minute", "nl": "de minuut" },
+    { "concept": "quarter", "pos": "noun", "en": "the quarter", "nl": "het kwart" },
+    { "concept": "appointment", "pos": "noun", "en": "the appointment", "nl": "de afspraak" },
+    { "concept": "half-past-four", "pos": "adverb", "en": "half past four, half four", "nl": "half vijf" },
+    { "concept": "half-past-five", "pos": "adverb", "en": "half past five, half five", "nl": "half zes" },
+    { "concept": "eleven", "pos": "numeral", "en": "eleven", "nl": "elf" },
+    { "concept": "in-the-morning", "pos": "adverb", "en": "in the morning", "nl": "’s morgens" },
+    { "concept": "start", "pos": "verb", "en": "to begin, to start", "nl": "beginnen" },
+    { "concept": "come", "pos": "verb", "en": "to come", "nl": "komen" },
+    { "concept": "last", "pos": "verb", "en": "to last, to take (time)", "nl": "duren" },
+    { "concept": "late-not-early", "pos": "adjective", "en": "late", "nl": "laat" },
+    { "concept": "early", "pos": "adjective", "en": "early", "nl": "vroeg" },
+    { "concept": "ready", "pos": "adjective", "en": "ready", "nl": "klaar" },
+    { "concept": "at-a-time", "pos": "preposition", "en": "at (a time)", "nl": "om" },
+    { "concept": "until", "pos": "preposition", "en": "until", "nl": "tot" },
+    { "concept": "too", "pos": "adverb", "en": "too", "nl": "te" },
+    { "concept": "almost", "pos": "adverb", "en": "almost, nearly", "nl": "bijna" },
+    { "concept": "about", "pos": "adverb", "en": "about, roughly", "nl": "ongeveer" },
+    { "concept": "right-away", "pos": "adverb", "en": "right away, straight away, immediately", "nl": "meteen" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["I’m [almost|nearly] [ready|done|finished]."],
+      "nl": ["Ik ben [bijna|haast] klaar."]
+    },
+    {
+      "id": "s2",
+      "en": ["I’m coming [right away|immediately|straight away|at once|right now].", "I’ll come [right away|immediately|straight away|at once|right now]."],
+      "nl": ["Ik kom [meteen|direct|gelijk|onmiddellijk|nu meteen].", "Ik kom er [meteen|direct|gelijk|onmiddellijk] aan."],
+      "tips": { "en-nl": "Dutch uses the simple present here: “ik kom” is also “I’m coming”." }
+    },
+    {
+      "id": "s3",
+      "en": ["[What time|When] does the party [begin|start]?"],
+      "nl": ["{Om} hoe laat [begint|start] het [feest|feestje]?", "Wanneer [begint|start] het [feest|feestje]?"],
+      "tips": { "en-nl": "“Hoe laat” is literally “how late”. It is the normal way to ask “what time”." }
+    },
+    {
+      "id": "s4",
+      "en": ["We’re [eating|having dinner] at [half past five|half five|five thirty].", "We [eat|have dinner|will eat|will have dinner] at [half past five|half five|five thirty].", "We’ll [eat|have dinner] at [half past five|half five|five thirty].", "We’re going to [eat|have dinner] at [half past five|half five|five thirty]."],
+      "nl": ["[We|Wij] eten om half zes.", "[We|Wij] gaan om half zes eten.", "Om half zes [eten we|eten wij|gaan we eten|gaan wij eten]."],
+      "tips": { "en-nl": "“Half zes” is half an hour before six, so it is half past five. Dutch counts towards the next hour." }
+    },
+    {
+      "id": "s5",
+      "en": ["I’m always tired [in the morning|in the mornings]."],
+      "nl": ["Ik ben [’s morgens|’s ochtends|in de ochtend] altijd moe.", "Ik ben altijd moe [’s morgens|’s ochtends|in de ochtend].", "[’s Morgens|’s Ochtends|In de ochtend] ben ik altijd moe."]
+    },
+    {
+      "id": "s6",
+      "en": ["[What time is it|What's the time|What is the time]? [It is|It's] {a} quarter to eleven.", "[What time is it|What's the time|What is the time]? [It is|It's] ten forty-five."],
+      "nl": ["Hoe laat is het? Het is kwart voor elf."],
+      "tips": { "en-nl": "“Hoe laat is het?” is “How late is it?”, word for word. “Kwart voor” is “quarter to”, and “kwart over” is “quarter past”." }
+    },
+    {
+      "id": "s7",
+      "en": ["I’m working [until|till] [half past four|half four|four thirty] tomorrow.", "I [work|will work] [until|till] [half past four|half four|four thirty] tomorrow."],
+      "nl": ["Ik werk morgen tot half vijf.", "Morgen werk ik tot half vijf."],
+      "tips": { "en-nl": "When “morgen” comes first, the verb stays in second place: “Morgen werk ik”." }
+    },
+    {
+      "id": "s8",
+      "en": ["Is eight {o’clock} too early for you?"],
+      "nl": ["Is acht uur te vroeg voor [jou|je|u|jullie]?", "Is acht uur voor [jou|je|u|jullie] te vroeg?"]
+    },
+    {
+      "id": "s9",
+      "en": ["The [lesson|class] [lasts|takes|will last|will take] [about|roughly|around|approximately] forty minutes."],
+      "nl": ["De les duurt [ongeveer|zo’n|circa|rond de] veertig minuten.", "De les duurt een minuut of veertig."]
+    },
+    {
+      "id": "s10",
+      "en": ["I [have|have got] an appointment in Utrecht at eleven {o’clock}."],
+      "nl": ["Ik heb om elf uur een afspraak in Utrecht.", "Ik heb een afspraak in Utrecht om elf uur.", "Ik heb om elf uur in Utrecht een afspraak.", "Om elf uur heb ik een afspraak in Utrecht.", "Ik heb een afspraak om elf uur in Utrecht."]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Hello Daan, we’re meeting at half past four tomorrow, but that’s too early for me. I’m working until five o’clock. Can you come at half past five? I’ll be ready then. It will take about an hour, so it won’t be late. Eva",
+      "nl": "Hallo Daan, we hebben morgen om half vijf een afspraak, maar dat is te vroeg voor mij. Ik werk tot vijf uur. Kun je om half zes komen? Dan ben ik klaar. Het duurt ongeveer een uur, dus het wordt niet laat. Eva"
+    },
+    "question": { "en": "What time does Eva want Daan to come?", "nl": "Hoe laat wil Eva dat Daan komt?" },
+    "options": {
+      "en": ["At half past five", "At half past four", "At five o’clock"],
+      "nl": ["Om half zes", "Om half vijf", "Om vijf uur"]
+    }
+  }
+}

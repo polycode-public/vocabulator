@@ -1,0 +1,86 @@
+{
+  "id": "market",
+  "kind": "short",
+  "level": "A1",
+  "topic": "shopping",
+  "channel": "speech",
+  "title": {
+    "en": "At the market",
+    "nl": "Op de markt",
+    "es": "En el mercado",
+    "fr": "Au marché"
+  },
+  "can": {
+    "en": "I can ask the price at a market and buy something by the kilo.",
+    "nl": "Ik kan op de markt naar de prijs vragen en iets per kilo kopen.",
+    "es": "Puedo preguntar el precio en un mercado y comprar algo por kilos.",
+    "fr": "Je peux demander le prix au marché et acheter quelque chose au kilo."
+  },
+  "words": [
+    { "concept": "price", "pos": "noun", "en": "the price", "nl": "de prijs", "es": "el precio", "fr": "le prix" },
+    { "concept": "buy", "pos": "verb", "en": "to buy", "nl": "kopen", "es": "comprar", "fr": "acheter" },
+    { "concept": "bag", "pos": "noun", "en": "the bag", "nl": "de tas", "es": "la bolsa", "fr": "le sac" },
+    { "concept": "expensive", "pos": "adjective", "en": "expensive", "nl": "duur", "es": "caro", "fr": "cher" },
+    { "concept": "kilo", "pos": "noun", "en": "the kilo", "nl": "de kilo", "es": "el kilo", "fr": "le kilo" },
+    { "concept": "tomato", "pos": "noun", "en": "the tomato", "nl": "de tomaat", "es": "el tomate", "fr": "la tomate" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["How much [does this cost|is this|is it|does it cost|does that cost|is that]?"],
+      "nl": ["[Hoeveel kost|Wat kost|Hoe duur is] [dit|dat|het]?"],
+      "es": ["¿Cuánto [cuesta|vale] [esto|]?", "¿Cuánto es {esto}?"],
+      "fr": ["[Combien ça coûte|Ça coûte combien|Combien est-ce que ça coûte|Combien cela coûte-t-il|C’est combien|Combien coûte ceci] ?"],
+      "tips": {
+        "en-es": "“Cuesta” already means “it costs”, so Spanish needs no word for “does”.",
+        "fr-es": "« Cuesta » suffit : pas besoin de pronom sujet comme « ça ».",
+        "en-fr": "“Ça coûte combien ?” is everyday speech. “Combien cela coûte-t-il ?” is the formal form.",
+        "es-fr": "«Ça» funciona como «esto» y el francés siempre necesita sujeto.",
+        "es-en": "El inglés usa el auxiliar «does» en la pregunta, y entonces el verbo pierde la -s: «cost».",
+        "fr-en": "La question prend « does », et le verbe perd alors son -s : « cost ».",
+        "en-nl": "Dutch has no “does”. The verb follows the question word directly: “Hoeveel kost dit?”"
+      }
+    },
+    {
+      "id": "s2",
+      "en": ["[I would like|I'd like|I want|Can I have|Could I have|May I have] [a|one|1] kilo of tomatoes [please|]"],
+      "nl": ["Ik wil graag [een|één|1] kilo tomaten, [alstublieft|alsjeblieft]", "[Ik zou graag|Graag zou ik] [een|één|1] kilo tomaten willen, [alstublieft|alsjeblieft]", "Mag ik [een|één|1] kilo tomaten, [alstublieft|alsjeblieft]?"],
+      "es": ["[Quisiera|Quiero|Me gustaría|Querría|Me pone] un kilo de tomates, por favor"],
+      "fr": ["[Je voudrais|J’aimerais|Je veux|Je prends] un kilo de tomates, [s’il vous plaît|s’il te plaît]"]
+    },
+    {
+      "id": "s3",
+      "en": ["[Do you have|Have you got] a bag?"],
+      "nl": ["[Heeft u|Hebt u|Heb je|Heb jij|Hebben jullie] een [tas|tasje|zak|zakje]?"],
+      "es": ["¿[Tiene|Tienes|Tienen] una bolsa?"],
+      "fr": ["[Avez-vous|Vous avez|Est-ce que vous avez|As-tu|Tu as] un sac ?"]
+    },
+    {
+      "id": "s4",
+      "en": ["[It is|It's|That is|That's|This is] too [expensive|dear|pricey]"],
+      "nl": ["[Het|Dat|Dit] is te duur"],
+      "es": ["Es demasiado [caro|cara]", "Está demasiado [caro|cara]"],
+      "fr": ["[C’est|Il est|Ça coûte] trop cher", "Elle est trop chère"]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Good morning. The tomatoes are two euros a kilo today. A bag costs ten cents.",
+      "nl": "Goedemorgen. De tomaten kosten vandaag twee euro per kilo. Een tas kost tien cent.",
+      "es": "Buenos días. Hoy los tomates cuestan dos euros el kilo. La bolsa cuesta diez céntimos.",
+      "fr": "Bonjour. Aujourd’hui, les tomates sont à deux euros le kilo. Le sac coûte dix centimes."
+    },
+    "question": {
+      "en": "How much is a bag?",
+      "nl": "Hoeveel kost een tas?",
+      "es": "¿Cuánto cuesta la bolsa?",
+      "fr": "Combien coûte le sac ?"
+    },
+    "options": {
+      "en": ["Ten cents", "Two euros", "It is free"],
+      "nl": ["Tien cent", "Twee euro", "Het is gratis"],
+      "es": ["Diez céntimos", "Dos euros", "Es gratis"],
+      "fr": ["Dix centimes", "Deux euros", "C’est gratuit"]
+    }
+  }
+}

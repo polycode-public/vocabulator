@@ -1,7 +1,7 @@
 // Turns one message into additions to totals. The message itself is never stored, so its parts can't be joined up again.
 import brands from '../app/brands/brands.json' with { type: 'json' };
 import { day, EVENTS, month, week } from '../app/count.js';
-import { UI } from '../app/strings.js';
+import { UI } from '../app/ui.js';
 
 // Each value is one of a known list. A free value would let anybody fill the day's item in the table, and then nothing more counts.
 const ABOUT = {

@@ -1,0 +1,86 @@
+{
+  "id": "groceries",
+  "kind": "short",
+  "level": "A1",
+  "topic": "shopping",
+  "channel": "texting",
+  "title": {
+    "en": "Groceries by text",
+    "nl": "Boodschappen appen",
+    "es": "La compra por mensaje",
+    "fr": "Les courses par SMS"
+  },
+  "can": {
+    "en": "I can write a short message about what we need from the shop.",
+    "nl": "Ik kan een kort bericht schrijven over wat we uit de winkel nodig hebben.",
+    "es": "Puedo escribir un mensaje corto sobre lo que necesitamos de la tienda.",
+    "fr": "Je peux écrire un court message sur ce qu’il nous faut au magasin."
+  },
+  "words": [
+    { "concept": "need", "pos": "verb", "en": "to need", "nl": "nodig hebben", "es": "necesitar", "fr": "avoir besoin de" },
+    { "concept": "now", "pos": "adverb", "en": "now", "nl": "nu", "es": "ahora", "fr": "maintenant" },
+    { "concept": "shop", "pos": "noun", "en": "the shop", "nl": "de winkel", "es": "la tienda", "fr": "le magasin" },
+    { "concept": "bread", "pos": "noun", "en": "the bread", "nl": "het brood", "es": "el pan", "fr": "le pain" },
+    { "concept": "milk", "pos": "noun", "en": "the milk", "nl": "de melk", "es": "la leche", "fr": "le lait" },
+    { "concept": "egg", "pos": "noun", "en": "the egg", "nl": "het ei", "es": "el huevo", "fr": "l’œuf" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["[Can|Could] you [buy|get|pick up] {some} milk?"],
+      "nl": ["[Kun je|Kan je|Kun jij|Kunt u|Kan u] [melk|wat melk] [kopen|halen|meenemen]?"],
+      "es": ["¿[Puedes|Puede|Podrías] comprar leche?"],
+      "fr": ["[Tu peux|Peux-tu|Est-ce que tu peux|Vous pouvez|Pouvez-vous] [acheter|prendre] du lait ?"]
+    },
+    {
+      "id": "s2",
+      "en": ["We need {some} eggs"],
+      "nl": ["[We|Wij] hebben eieren nodig"],
+      "es": ["{Nosotros|Nosotras} necesitamos huevos", "Nos hacen falta huevos"],
+      "fr": ["[On a|Nous avons] besoin d’œufs", "Il nous faut des œufs"],
+      "tips": {
+        "en-es": "The ending -amos already says “we”, so “nosotros” is optional.",
+        "fr-es": "La terminaison -amos indique « nous » : « nosotros » est facultatif.",
+        "en-fr": "French says “have need of”: “avoir besoin de”, and “de” shortens to d’ before a vowel.",
+        "es-fr": "«Necesitar» se dice «avoir besoin de», y «de» pasa a d’ ante vocal.",
+        "es-en": "En inglés el sujeto es obligatorio: «We need», nunca solo «need».",
+        "fr-en": "« Need » est un verbe simple : pas de « have » ni de « of ».",
+        "en-nl": "“Nodig hebben” splits up. “Hebben” takes second place and “nodig” goes to the end: “We hebben eieren nodig.”"
+      }
+    },
+    {
+      "id": "s3",
+      "en": ["[I'm|I am] [at|in] the [shop|store] now", "Now [I'm|I am] [at|in] the [shop|store]", "[I'm|I am] now [at|in] the [shop|store]"],
+      "nl": ["Ik ben nu [in|bij] de winkel", "Nu ben ik [in|bij] de winkel"],
+      "es": ["{Yo} estoy en la tienda ahora", "Ahora {yo} estoy en la tienda", "{Yo} estoy ahora en la tienda"],
+      "fr": ["Je suis au magasin maintenant", "Maintenant je suis au magasin", "Je suis maintenant au magasin"]
+    },
+    {
+      "id": "s4",
+      "en": ["[There is|There's] no bread", "[There isn't|There is not] any bread"],
+      "nl": ["Er is geen brood"],
+      "es": ["No hay pan"],
+      "fr": ["Il n’y a pas de pan", "[Y a|Y’a] pas de pan"]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Hi! I’m at the shop. There is no milk. Do you want bread and eggs?",
+      "nl": "Hoi! Ik ben in de winkel. Er is geen melk. Wil je brood en eieren?",
+      "es": "¡Hola! Estoy en la tienda. No hay leche. ¿Quieres pan y huevos?",
+      "fr": "Salut ! Je suis au magasin. Il n’y a pas de lait. Tu veux du pain et des œufs ?"
+    },
+    "question": {
+      "en": "What does the shop not have?",
+      "nl": "Wat is er niet in de winkel?",
+      "es": "¿Qué no hay en la tienda?",
+      "fr": "Que manque-t-il au magasin ?"
+    },
+    "options": {
+      "en": ["Milk", "Bread", "Eggs"],
+      "nl": ["Melk", "Brood", "Eieren"],
+      "es": ["Leche", "Pan", "Huevos"],
+      "fr": ["Du lait", "Du pain", "Des œufs"]
+    }
+  }
+}

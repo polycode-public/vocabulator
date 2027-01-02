@@ -1,0 +1,901 @@
+{
+ "list": "airport",
+ "plan": {
+  "kind": "full",
+  "level": "A1",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "travel",
+  "channel": "notices",
+  "title": {
+   "en": "At the airport",
+   "nl": "Op het vliegveld"
+  },
+  "can": {
+   "en": "I can find my plane, show my ticket and pack my things.",
+   "nl": "Ik kan mijn vliegtuig vinden, mijn ticket laten zien en mijn spullen pakken."
+  },
+  "words": [
+   {
+    "concept": "plane",
+    "pos": "noun",
+    "en": "the plane",
+    "nl": "het vliegtuig"
+   },
+   {
+    "concept": "airport",
+    "pos": "noun",
+    "en": "the airport",
+    "nl": "het vliegveld"
+   },
+   {
+    "concept": "plane-ticket",
+    "pos": "noun",
+    "en": "the plane ticket",
+    "nl": "het vliegticket"
+   },
+   {
+    "concept": "terminal",
+    "pos": "noun",
+    "en": "the terminal",
+    "nl": "de terminal"
+   },
+   {
+    "concept": "airline",
+    "pos": "noun",
+    "en": "the airline",
+    "nl": "de luchtvaartmaatschappij"
+   },
+   {
+    "concept": "pass",
+    "pos": "noun",
+    "en": "the pass, the card",
+    "nl": "de pas"
+   },
+   {
+    "concept": "dollar",
+    "pos": "noun",
+    "en": "the dollar",
+    "nl": "de dollar"
+   },
+   {
+    "concept": "thing",
+    "pos": "noun",
+    "en": "the thing",
+    "nl": "het ding"
+   },
+   {
+    "concept": "go-away",
+    "pos": "verb",
+    "en": "to go away",
+    "nl": "weggaan"
+   },
+   {
+    "concept": "pack",
+    "pos": "verb",
+    "en": "to take, to pack",
+    "nl": "pakken"
+   },
+   {
+    "concept": "american",
+    "pos": "adjective",
+    "en": "American",
+    "nl": "Amerikaans"
+   },
+   {
+    "concept": "thirteen",
+    "pos": "numeral",
+    "en": "thirteen",
+    "nl": "dertien"
+   },
+   {
+    "concept": "fourteen",
+    "pos": "numeral",
+    "en": "fourteen",
+    "nl": "veertien"
+   },
+   {
+    "concept": "fifteen",
+    "pos": "numeral",
+    "en": "fifteen",
+    "nl": "vijftien"
+   },
+   {
+    "concept": "sixteen",
+    "pos": "numeral",
+    "en": "sixteen",
+    "nl": "zestien"
+   },
+   {
+    "concept": "seventeen",
+    "pos": "numeral",
+    "en": "seventeen",
+    "nl": "zeventien"
+   },
+   {
+    "concept": "eighteen",
+    "pos": "numeral",
+    "en": "eighteen",
+    "nl": "achttien"
+   },
+   {
+    "concept": "nineteen",
+    "pos": "numeral",
+    "en": "nineteen",
+    "nl": "negentien"
+   },
+   {
+    "concept": "thirty",
+    "pos": "numeral",
+    "en": "thirty",
+    "nl": "dertig"
+   },
+   {
+    "concept": "up-to-and-including",
+    "pos": "preposition",
+    "en": "up to and including",
+    "nl": "tot en met"
+   },
+   {
+    "concept": "back",
+    "pos": "adverb",
+    "en": "back",
+    "nl": "terug"
+   },
+   {
+    "concept": "they",
+    "pos": "pronoun",
+    "en": "they, she (without stress)",
+    "nl": "ze"
+   },
+   {
+    "concept": "towards",
+    "pos": "adverb",
+    "en": "to, in “naar … toe”",
+    "nl": "toe"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 4,
+  "corrector": 3,
+  "judge": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 91002,
+   "seconds": 87,
+   "prompt": 4
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 33885,
+   "seconds": 34,
+   "prompt": 2,
+   "with": [
+    "neighbours",
+    "kingsday"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 31575,
+   "seconds": 22,
+   "prompt": 2,
+   "with": [
+    "neighbours",
+    "kingsday"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 22931,
+   "seconds": 9,
+   "prompt": 2,
+   "with": [
+    "kingsday",
+    "neighbours"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 23286,
+   "seconds": 11,
+   "prompt": 2,
+   "with": [
+    "kingsday",
+    "neighbours"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 7034,
+   "seconds": 2,
+   "prompt": 3,
+   "with": [
+    "city",
+    "feelings",
+    "health",
+    "house",
+    "kingsday",
+    "office",
+    "online",
+    "party",
+    "people",
+    "sport"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 7084,
+   "seconds": 2,
+   "prompt": 3,
+   "with": [
+    "city",
+    "feelings",
+    "health",
+    "house",
+    "kingsday",
+    "office",
+    "online",
+    "party",
+    "people",
+    "sport"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 71324,
+   "seconds": 8,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 71216,
+   "seconds": 7,
+   "prompt": 3
+  }
+ ],
+ "items": {
+  "w:plane": {
+   "tries": [
+    {
+     "hash": "cbfd9debdd592a64",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:airport": {
+   "tries": [
+    {
+     "hash": "9b52ca58b0b00cd0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:plane-ticket": {
+   "tries": [
+    {
+     "hash": "9e0af6fcc13cf9ce",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:terminal": {
+   "tries": [
+    {
+     "hash": "3a72d2592cebfa8e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:airline": {
+   "tries": [
+    {
+     "hash": "08a3f630ace2e248",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:pass": {
+   "tries": [
+    {
+     "hash": "5f540df51e9bf22d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:dollar": {
+   "tries": [
+    {
+     "hash": "bcf3681b68304006",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:thing": {
+   "tries": [
+    {
+     "hash": "d341807286aa47ba",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:go-away": {
+   "tries": [
+    {
+     "hash": "208f711cc56ea4dd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:pack": {
+   "tries": [
+    {
+     "hash": "177fc400958bf08d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:american": {
+   "tries": [
+    {
+     "hash": "44301f632d3a89e3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:thirteen": {
+   "tries": [
+    {
+     "hash": "a3e55377e11a974c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:fourteen": {
+   "tries": [
+    {
+     "hash": "c00c8f35cfb34f20",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:fifteen": {
+   "tries": [
+    {
+     "hash": "5cc86d896a361391",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sixteen": {
+   "tries": [
+    {
+     "hash": "ecf9eb83a275f1af",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:seventeen": {
+   "tries": [
+    {
+     "hash": "ffeb1453bcb8d83e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:eighteen": {
+   "tries": [
+    {
+     "hash": "f9a630ffe38ce6d7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:nineteen": {
+   "tries": [
+    {
+     "hash": "9ffa6e170cd1e435",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:thirty": {
+   "tries": [
+    {
+     "hash": "123ef71079ecfc8b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:up-to-and-including": {
+   "tries": [
+    {
+     "hash": "88da26c95b92d557",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:back": {
+   "tries": [
+    {
+     "hash": "f32760d3b1b57594",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:they": {
+   "tries": [
+    {
+     "hash": "c1bf2c6e01d7a79c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:towards": {
+   "tries": [
+    {
+     "hash": "ea9b52d4d05c0f71",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "7eab4097321d571b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "d9fdb7daf908462f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "ad4fa84c6bd994c6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "In “Pak zelf uw tas {in}” and “Pak uw tas zelf {in}”, “in” must not be optional: without it the sentence means “get your bag”, not “pack your bag”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The third pattern “Pak [uw|je] eigen tas {in}” leaves out “jouw”; “Pak jouw eigen tas in” must be accepted, as in the other two patterns."
+      }
+     }
+    },
+    {
+     "hash": "d84f074d42099d7a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "5bd8e20ffcfbeaca",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "25a22743ff913d09",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "314f499d5fea9622",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“Ga niet zonder uw/je pas weg” is missing; it is as natural as “Ga niet weg zonder je pas”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "071b6f171719c3f8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "923fee5a33fa8723",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "bb35bc1325367117",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "2a79fe08bc3e6ea2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "0aa46abb1b6467d4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "27d76da0404d550f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "ynyyy",
+       "reason": "At an airport “deur(en)” must be “gate(s)”, and in English “door(s)” must be “gate(s)”."
+      },
+      "b": {
+       "marks": "ynyyy",
+       "reason": "At an airport “deur(en)” and “door(s)” must be “gate(s)” in both languages, e.g. “Ga naar gate achttien” / “Go to gate eighteen”."
+      }
+     }
+    },
+    {
+     "hash": "9e941a90e6ab8a42",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "34ae0587fc16ebdc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "ynyyy",
+       "reason": "Seats do not “go inside”: “De stoelen dertien tot en met zestien gaan eerst naar binnen” / “Seats thirteen … go inside first” must be, for example, “Passagiers op stoel dertien tot en met zestien gaan eerst aan boord” / “Passengers in seats thirteen to sixteen board first” (the same for seats seventeen to nineteen)."
+      },
+      "b": {
+       "marks": "ynyyy",
+       "reason": "“De stoelen … gaan eerst naar binnen” says the chairs themselves board; it should be e.g. “De passagiers op stoel dertien tot en met zestien gaan eerst aan boord”. Likewise “Seats … go inside first” should be “Passengers in seats thirteen to sixteen board first”."
+      }
+     }
+    },
+    {
+     "hash": "16137645a123ff88",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "passage",
+   "life": 1,
+   "text": "A passage. Level A1, channel notices.\nDutch text:\n  > Welkom op het vliegveld! Het vliegtuig naar Londen vertrekt over dertig minuten van gate veertien. De stoelen dertien tot en met zestien gaan eerst naar binnen. Daarna gaan de stoelen zeventien tot en met negentien naar binnen. Het vliegtuig naar Amsterdam vertrekt van gate achttien, in terminal twee.\nDutch question: Van welke gate vertrekt het vliegtuig naar Londen?\nDutch answers: right: “Gate veertien”; wrong: “Gate achttien”; wrong: “Gate dertien”\nEnglish text:\n  > Welcome to the airport! The plane to London leaves from gate fourteen in thirty minutes. Seats thirteen up to and including sixteen go inside first. After that, seats seventeen up to and including nineteen go inside. The plane to Amsterdam leaves from gate eighteen, in terminal two.\nEnglish question: Which gate does the plane to London leave from?\nEnglish answers: right: “Gate fourteen”; wrong: “Gate eighteen”; wrong: “Gate thirteen”",
+   "reasons": [
+    "Seats do not “go inside”: “De stoelen dertien tot en met zestien gaan eerst naar binnen” / “Seats thirteen … go inside first” must be, for example, “Passagiers op stoel dertien tot en met zestien gaan eerst aan boord” / “Passengers in seats thirteen to sixteen board first” (the same for seats seventeen to nineteen).",
+    "“De stoelen … gaan eerst naar binnen” says the chairs themselves board; it should be e.g. “De passagiers op stoel dertien tot en met zestien gaan eerst aan boord”. Likewise “Seats … go inside first” should be “Passengers in seats thirteen to sixteen board first”."
+   ]
+  }
+ ],
+ "code": 1
+}

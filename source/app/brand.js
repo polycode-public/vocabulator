@@ -13,4 +13,5 @@ export function palette(base) {
   const seek = (l, step, bgs) => { for (; l > .05 && l < .99; l += step) { const h = hex(l, C0, H); if (bgs.every(b => contrast(h, b) >= 4.6)) return h; } return hex(l, C0, H); };
   v.blue = [seek(Math.min(L0, .62), -.01, ['#ffffff', v.pale[0], v.okbg[0]]), seek(Math.max(L0, .6), .01, [v.bg[1], v.pale[1], v.okbg[1]])]; v.onblue = ['#ffffff', v.bg[1]]; return v;
 }
-export const css = v => Object.entries(v).map(([k, [a, b]]) => `--${k}:light-dark(${a},${b})`).join(';');
+/** The palette as CSS, for light and for dark. light-dark() would be one list, and a browser of 2023 does not know it. */
+export const css = v => { const list = i => `:root{${Object.entries(v).map(([k, pair]) => `--${k}:${pair[i]}`).join(';')}}`; return `${list(0)}@media(prefers-color-scheme:dark){${list(1)}}`; };

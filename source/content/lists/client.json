@@ -1,0 +1,86 @@
+{
+  "id": "client",
+  "kind": "short",
+  "level": "A2",
+  "topic": "corporate",
+  "channel": "letters",
+  "title": {
+    "en": "Writing to a client",
+    "nl": "Een klant schrijven",
+    "es": "Escribir a un cliente",
+    "fr": "Écrire à un client"
+  },
+  "can": {
+    "en": "I can write a short, polite letter to a client about a delivery and an invoice.",
+    "nl": "Ik kan een klant een korte, beleefde brief schrijven over een levering en een factuur.",
+    "es": "Puedo escribir a un cliente una carta corta y cortés sobre una entrega y una factura.",
+    "fr": "Je peux écrire à un client une lettre courte et polie sur une livraison et une facture."
+  },
+  "words": [
+    { "concept": "customer", "pos": "noun", "en": "the customer", "nl": "de klant", "es": "el cliente", "fr": "le client" },
+    { "concept": "reply", "pos": "noun", "en": "the reply", "nl": "het antwoord", "es": "la respuesta", "fr": "la réponse" },
+    { "concept": "confirm", "pos": "verb", "en": "to confirm", "nl": "bevestigen", "es": "confirmar", "fr": "confirmer" },
+    { "concept": "invoice", "pos": "noun", "en": "the invoice", "nl": "de factuur", "es": "la factura", "fr": "la facture" },
+    { "concept": "delivery", "pos": "noun", "en": "the delivery", "nl": "de levering", "es": "la entrega", "fr": "la livraison" },
+    { "concept": "attach", "pos": "verb", "en": "to attach", "nl": "bijvoegen", "es": "adjuntar", "fr": "joindre" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["[I am|I'm] writing to confirm the delivery"],
+      "nl": ["Ik schrijf {u|je|jullie} om de levering te bevestigen", "Hierbij bevestig ik de levering"],
+      "es": ["[Le|Les|Te] escribo para confirmar la entrega", "Escribo para confirmar la entrega"],
+      "fr": ["Je [vous écris|t’écris|écris] pour confirmer la livraison"]
+    },
+    {
+      "id": "s2",
+      "en": ["Please find the invoice attached", "[Please find attached|You will find attached|I attach|I'm attaching|I am attaching|I have attached|I've attached] the invoice", "The invoice is attached", "Attached is the invoice"],
+      "nl": ["Bijgevoegd vindt u de factuur", "[De factuur is|Ik heb de factuur] bijgevoegd", "In de bijlage vindt u de factuur", "U vindt de factuur in de bijlage", "Hierbij stuur ik u de factuur"],
+      "es": ["[Le adjunto|Les adjunto|Te adjunto|Adjunto] la factura", "Adjunta encontrará la factura"],
+      "fr": ["Veuillez trouver la facture ci-jointe", "[Veuillez trouver|Vous trouverez] ci-joint la facture", "Je [vous joins|joins] la facture"]
+    },
+    {
+      "id": "s3",
+      "en": ["[Thank you|Thanks] for your [reply|answer|response]"],
+      "nl": ["[Dank u wel|Dank je wel|Bedankt|Hartelijk dank] voor [uw|je|jouw|jullie] [antwoord|reactie]"],
+      "es": ["[Gracias|Muchas gracias] por [su|tu|vuestra] respuesta"],
+      "fr": ["[Merci|Merci beaucoup] [pour|de] [votre|ta] réponse", "Je vous remercie [de|pour] votre réponse"]
+    },
+    {
+      "id": "s4",
+      "en": ["[Yours sincerely|Yours faithfully|Sincerely|Kind regards|Best regards|Regards]"],
+      "nl": ["[Met vriendelijke groet|Met vriendelijke groeten|Vriendelijke groet|Vriendelijke groeten|Hoogachtend]"],
+      "es": ["[Atentamente|Un cordial saludo|Saludos cordiales|Cordialmente]"],
+      "fr": ["[Cordialement|Bien cordialement|Sincères salutations|Salutations distinguées]"],
+      "tips": {
+        "en-es": "“Atentamente” closes a formal letter. A word-for-word “sinceramente suyo” reads as odd.",
+        "fr-es": "« Atentamente » joue le rôle de « Cordialement » dans une lettre formelle.",
+        "en-fr": "“Cordialement” is the safe business close. “Sincèrement” sounds personal.",
+        "es-fr": "«Cordialement» equivale a «Atentamente» en una carta de empresa.",
+        "es-en": "«Yours sincerely» se usa cuando la carta nombra a la persona; con «Dear Sir or Madam» va «Yours faithfully».",
+        "fr-en": "« Yours sincerely » si la lettre nomme la personne, « Yours faithfully » après « Dear Sir or Madam ».",
+        "en-nl": "“Met vriendelijke groet” suits almost every business letter. “Hoogachtend” is for legal and official mail."
+      }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Dear Ms Martín,\nThank you for your letter. The delivery will arrive on Thursday. The invoice is attached.\nYours sincerely,\nPaul Roy",
+      "nl": "Geachte mevrouw Martín,\nDank u wel voor uw brief. De levering komt donderdag aan. De factuur is bijgevoegd.\nMet vriendelijke groet,\nPaul Roy",
+      "es": "Estimada señora Martín:\nGracias por su carta. La entrega llegará el jueves. Le adjunto la factura.\nAtentamente,\nPaul Roy",
+      "fr": "Madame Martín,\nJe vous remercie de votre lettre. La livraison arrivera jeudi. Vous trouverez ci-joint la facture.\nCordialement,\nPaul Roy"
+    },
+    "question": {
+      "en": "What arrives on Thursday?",
+      "nl": "Wat komt donderdag aan?",
+      "es": "¿Qué llega el jueves?",
+      "fr": "Qu’est-ce qui arrive jeudi ?"
+    },
+    "options": {
+      "en": ["The delivery", "The invoice", "A letter"],
+      "nl": ["De levering", "De factuur", "Een brief"],
+      "es": ["La entrega", "La factura", "Una carta"],
+      "fr": ["La livraison", "La facture", "Une lettre"]
+    }
+  }
+}

@@ -1,6 +1,6 @@
 // Drives dist/ in Chromium, with no model, no download helper and no server function.
 import { test, before, after } from 'node:test'; import assert from 'node:assert/strict'; import { createServer } from 'node:http'; import { mkdtemp, readFile, rm } from 'node:fs/promises'; import { tmpdir } from 'node:os'; import { extname, join } from 'node:path'; import { chromium } from 'playwright';
-import { lists } from '../../build/source.mjs'; import { canonical } from '../../app/core.js'; import { make, UI } from '../../app/strings.js';
+import { lists } from '../../build/content.mjs'; import { canonical } from '../../app/core.js'; import { make, UI } from '../../app/strings.js';
 const dist = new URL('../../dist/', import.meta.url), TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
 const late = lists.find(l => l.id === 'late'), said = (s, g) => canonical(late.sents.find(x => x.id === s).t[g]), en = make('en'); let server, browser, home;
 before(async () => { server = createServer(async (q, r) => { const p = new URL(q.url, 'http://x').pathname; try { const b = await readFile(new URL('.' + (p === '/' ? '/index.html' : p), dist)); r.writeHead(200, { 'content-type': TYPE[extname(p) || '.html'] || 'application/octet-stream' }).end(b); } catch { r.writeHead(404).end(); } });
@@ -14,7 +14,7 @@ test('the header, the preview mark and the sentence on the Dutch show in every a
 test('a lesson runs to its end with no model: notes show, the written rules mark speech, the file downloads, and nothing goes to /signal', async () => {
   const { c, page, seen, errors } = await visit('', () => { window.SpeechRecognition = window.webkitSpeechRecognition = class { start() { setTimeout(() => this.onresult({ results: [[{ transcript: window.heard }]] }), 0); } }; });
   await page.goto(home + '#more'); await page.locator('#on').check(); await page.getByText(en('ct_off')).waitFor(); await page.goto(home + '#learn');
-  await page.locator('[data-l=late]').click(); await page.getByText(en('unread', { t: en('nl') })).waitFor(); await page.locator('#go').click();
+  await page.locator('.book[data-l=late]').click(); await page.getByText(en('unread', { t: en('nl') })).waitFor(); await page.locator('#go').click();
   const next = async res => { await page.locator('.fb.' + res).waitFor(); await page.locator('#nx').click(); }, type = async (x, res) => { await page.locator('#ans').fill(x); await page.locator('#ok').click(); if (res) await next(res); };
   await type(said('s1', 'en'), 'ok');
   for (const w of said('s2', 'nl').replace(/[.,!?]/g, '').split(' ')) await page.locator('#pool button').getByText(w, { exact: true }).first().click(); await page.locator('#ok').click(); await next('ok');

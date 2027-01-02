@@ -1,0 +1,104 @@
+{
+  "id": "room",
+  "kind": "full",
+  "level": "A1",
+  "topic": "housing",
+  "channel": "speech",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": { "en": "In the living room", "nl": "In de woonkamer" },
+  "can": {
+    "en": "I can say where things are in a room and put them in their place.",
+    "nl": "Ik kan zeggen waar dingen in een kamer staan en ze op hun plaats zetten."
+  },
+  "words": [
+    { "concept": "table", "pos": "noun", "en": "the table", "nl": "de tafel" },
+    { "concept": "bed", "pos": "noun", "en": "the bed", "nl": "het bed" },
+    { "concept": "sofa", "pos": "noun", "en": "the sofa, the couch, the settee", "nl": "de bank" },
+    { "concept": "chair", "pos": "noun", "en": "the chair", "nl": "de stoel" },
+    { "concept": "door", "pos": "noun", "en": "the door", "nl": "de deur" },
+    { "concept": "window", "pos": "noun", "en": "the window", "nl": "het raam" },
+    { "concept": "rug", "pos": "noun", "en": "the rug, the carpet", "nl": "het kleed" },
+    { "concept": "floor", "pos": "noun", "en": "the floor", "nl": "de vloer" },
+    { "concept": "television", "pos": "noun", "en": "the television, the TV, the telly", "nl": "de televisie" },
+    { "concept": "cat", "pos": "noun", "en": "the cat", "nl": "de kat" },
+    { "concept": "space", "pos": "noun", "en": "the space", "nl": "de ruimte" },
+    { "concept": "stand", "pos": "verb", "en": "to stand", "nl": "staan" },
+    { "concept": "lie", "pos": "verb", "en": "to lie", "nl": "liggen" },
+    { "concept": "sit", "pos": "verb", "en": "to sit", "nl": "zitten" },
+    { "concept": "put-upright", "pos": "verb", "en": "to put, to place, to put down upright", "nl": "zetten" },
+    { "concept": "open", "pos": "adjective", "en": "open", "nl": "open" },
+    { "concept": "closed", "pos": "adjective", "en": "closed, shut", "nl": "dicht" },
+    { "concept": "next-to", "pos": "preposition", "en": "next to", "nl": "naast" },
+    { "concept": "behind", "pos": "preposition", "en": "behind", "nl": "achter" },
+    { "concept": "between", "pos": "preposition", "en": "between", "nl": "tussen" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["The door is open."],
+      "nl": ["De deur [is|staat] open."]
+    },
+    {
+      "id": "s2",
+      "en": ["Is the window [closed|shut]?"],
+      "nl": ["Is het raam [dicht|gesloten]?", "Zit het raam dicht?"]
+    },
+    {
+      "id": "s3",
+      "en": ["Your [phone|mobile|mobile phone|telephone] is {lying} on the [sofa|couch|settee]."],
+      "nl": ["[Je|Jouw|Uw] [telefoon|mobiel|mobieltje] ligt op de [bank|sofa]."],
+      "tips": { "en-nl": "A phone lies flat, so Dutch says “ligt” where English just says “is”." }
+    },
+    {
+      "id": "s4",
+      "en": ["Where is the [television|TV|telly]?"],
+      "nl": ["Waar [staat|is] de [televisie|tv]?"],
+      "tips": { "en-nl": "Dutch likes to say how a thing is placed. A television stands, so the verb is “staat”." }
+    },
+    {
+      "id": "s5",
+      "en": ["The table [is|stands|is standing] {in} between two chairs."],
+      "nl": ["De tafel staat tussen twee stoelen."]
+    },
+    {
+      "id": "s6",
+      "en": ["Come and sit {down} [next to|beside|by] me.", "Come sit {down} [next to|beside|by] me."],
+      "nl": ["Kom {maar} naast [me|mij] zitten.", "Komt u {maar} naast [me|mij] zitten."],
+      "tips": { "en-nl": "Dutch has no “and” here. The second verb, “zitten”, goes to the end." }
+    },
+    {
+      "id": "s7",
+      "en": ["The cat [is sitting|sits|is] behind the door."],
+      "nl": ["De [kat|poes] zit achter de deur."]
+    },
+    {
+      "id": "s8",
+      "en": ["There is a [big|large] [rug|carpet] {lying} on the floor.", "A [big|large] [rug|carpet] is {lying} on the floor."],
+      "nl": ["Er ligt een groot [kleed|vloerkleed|tapijt] op de [vloer|grond].", "Op de [vloer|grond] ligt een groot [kleed|vloerkleed|tapijt]."]
+    },
+    {
+      "id": "s9",
+      "en": ["There [is no|isn't any|is not any] [space|room] for a bed here."],
+      "nl": ["Er is hier geen [ruimte|plaats|plek] voor een bed.", "Hier is geen [ruimte|plaats|plek] voor een bed.", "Voor een bed is hier geen [ruimte|plaats|plek]."]
+    },
+    {
+      "id": "s10",
+      "en": ["[Can|Could] you [put|place] the chair [next to|beside|by] the table?"],
+      "nl": ["[Kun je|Kan je|Kun jij|Kan jij|Kunt u|Kunnen jullie] de stoel {even} naast de tafel [zetten|neerzetten]?"],
+      "tips": { "en-nl": "Use “zetten” when you put a thing upright. For a thing that lies flat, Dutch has “leggen”." }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Hello Emma, it's Daan! I'm in my new living room. The sofa is between the door and the window, and the rug is already on the floor. There is no space here for the television, so I'm putting it in the bedroom, next to my bed. The cat is already lying on the sofa!",
+      "nl": "Hallo Emma, met Daan! Ik ben in mijn nieuwe woonkamer. De bank staat tussen de deur en het raam, en het kleed ligt al op de vloer. Er is hier geen ruimte voor de televisie, dus die zet ik in de slaapkamer, naast mijn bed. De kat ligt al op de bank!"
+    },
+    "question": { "en": "Where is Daan putting the television?", "nl": "Waar zet Daan de televisie?" },
+    "options": {
+      "en": ["In the bedroom", "Next to the sofa", "Behind the door"],
+      "nl": ["In de slaapkamer", "Naast de bank", "Achter de deur"]
+    }
+  }
+}

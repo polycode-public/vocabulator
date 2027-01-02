@@ -1,0 +1,11 @@
+[
+ {"trial":"trial-one","judge":"a","model":"sonnet","prompt":1,"planted":30,"named":29,"share":0.967,"good":36,"refused":0,"refusedShare":0},
+ {"trial":"trial-one","judge":"b","model":"sonnet","prompt":1,"planted":30,"named":28,"share":0.933,"good":36,"refused":0,"refusedShare":0},
+ {"trial":"trial-two","judge":"a","model":"sonnet","prompt":2,"planted":44,"named":44,"share":1,"good":53,"refused":0,"refusedShare":0},
+ {"trial":"trial-two","judge":"b","model":"sonnet","prompt":2,"planted":44,"named":44,"share":1,"good":53,"refused":0,"refusedShare":0},
+ {"trial":"reports-one","role":"reports","model":"sonnet","prompt":1,"cases":60,"right":60,"share":1},
+ {"trial":"trial-pilot","judge":"a","model":"sonnet","prompt":2,"planted":150,"named":149,"share":0.993,"good":150,"refused":2,"refusedShare":0.013},
+ {"trial":"trial-pilot","judge":"b","model":"sonnet","prompt":2,"planted":150,"named":150,"share":1,"good":150,"refused":2,"refusedShare":0.013},
+ {"trial":"trial-words","judge":"a","model":"sonnet","prompt":3,"planted":50,"named":50,"share":1,"good":50,"refused":0,"refusedShare":0},
+ {"trial":"trial-words","judge":"b","model":"sonnet","prompt":3,"planted":50,"named":50,"share":1,"good":50,"refused":1,"refusedShare":0.02}
+]

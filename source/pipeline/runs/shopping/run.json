@@ -1,0 +1,799 @@
+{
+ "list": "shopping",
+ "plan": {
+  "kind": "full",
+  "level": "A1",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "shopping",
+  "channel": "speech",
+  "title": {
+   "en": "Doing the shopping",
+   "nl": "Boodschappen doen"
+  },
+  "can": {
+   "en": "I can buy food, ask for the price and pay.",
+   "nl": "Ik kan eten kopen, naar de prijs vragen en betalen."
+  },
+  "words": [
+   {
+    "concept": "shop",
+    "pos": "noun",
+    "en": "the shop",
+    "nl": "de winkel"
+   },
+   {
+    "concept": "greengrocer",
+    "pos": "noun",
+    "en": "the greengrocer’s",
+    "nl": "de groentewinkel"
+   },
+   {
+    "concept": "vegetables",
+    "pos": "noun",
+    "en": "the vegetables",
+    "nl": "de groente"
+   },
+   {
+    "concept": "potato",
+    "pos": "noun",
+    "en": "the potato",
+    "nl": "de aardappel"
+   },
+   {
+    "concept": "meat",
+    "pos": "noun",
+    "en": "the meat",
+    "nl": "het vlees"
+   },
+   {
+    "concept": "bottle",
+    "pos": "noun",
+    "en": "the bottle",
+    "nl": "de fles"
+   },
+   {
+    "concept": "errand",
+    "pos": "noun",
+    "en": "the errand, the shopping",
+    "nl": "de boodschap"
+   },
+   {
+    "concept": "product",
+    "pos": "noun",
+    "en": "the product",
+    "nl": "het product"
+   },
+   {
+    "concept": "money",
+    "pos": "noun",
+    "en": "the money",
+    "nl": "het geld"
+   },
+   {
+    "concept": "euro",
+    "pos": "noun",
+    "en": "the euro",
+    "nl": "de euro"
+   },
+   {
+    "concept": "twenty",
+    "pos": "numeral",
+    "en": "twenty",
+    "nl": "twintig"
+   },
+   {
+    "concept": "price",
+    "pos": "noun",
+    "en": "the price",
+    "nl": "de prijs"
+   },
+   {
+    "concept": "buy",
+    "pos": "verb",
+    "en": "to buy",
+    "nl": "kopen"
+   },
+   {
+    "concept": "sell",
+    "pos": "verb",
+    "en": "to sell",
+    "nl": "verkopen"
+   },
+   {
+    "concept": "cost",
+    "pos": "verb",
+    "en": "to cost",
+    "nl": "kosten"
+   },
+   {
+    "concept": "pay",
+    "pos": "verb",
+    "en": "to pay",
+    "nl": "betalen"
+   },
+   {
+    "concept": "look-for",
+    "pos": "verb",
+    "en": "to look for",
+    "nl": "zoeken"
+   },
+   {
+    "concept": "expensive",
+    "pos": "adjective",
+    "en": "expensive",
+    "nl": "duur"
+   },
+   {
+    "concept": "needed",
+    "pos": "adjective",
+    "en": "needed",
+    "nl": "nodig"
+   },
+   {
+    "concept": "enough",
+    "pos": "determiner",
+    "en": "enough",
+    "nl": "genoeg"
+   },
+   {
+    "concept": "so-much",
+    "pos": "determiner",
+    "en": "so much, so many",
+    "nl": "zoveel"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 4,
+  "judge": 2,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "opus",
+  "judge": "sonnet"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "opus",
+   "tokens": 91003,
+   "seconds": 101,
+   "prompt": 4
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 29793,
+   "seconds": 14,
+   "prompt": 2,
+   "with": [
+    "clothes",
+    "people"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 30490,
+   "seconds": 18,
+   "prompt": 2,
+   "with": [
+    "clothes",
+    "people"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 24746,
+   "seconds": 8,
+   "prompt": 2,
+   "with": [
+    "city",
+    "clothes"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 24740,
+   "seconds": 7,
+   "prompt": 2,
+   "with": [
+    "city",
+    "clothes"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 23885,
+   "seconds": 5,
+   "prompt": 2,
+   "with": [
+    "clothes",
+    "breakfast"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 23900,
+   "seconds": 4,
+   "prompt": 2,
+   "with": [
+    "clothes",
+    "breakfast"
+   ]
+  }
+ ],
+ "items": {
+  "w:shop": {
+   "tries": [
+    {
+     "hash": "2096197a52130d36",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:greengrocer": {
+   "tries": [
+    {
+     "hash": "c36e5007054e16be",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:vegetables": {
+   "tries": [
+    {
+     "hash": "287e3d9f07f09e3f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:potato": {
+   "tries": [
+    {
+     "hash": "6ea1056cf66bad33",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:meat": {
+   "tries": [
+    {
+     "hash": "3c7a78d7b26aa031",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:bottle": {
+   "tries": [
+    {
+     "hash": "5cd32b7abdd785eb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:errand": {
+   "tries": [
+    {
+     "hash": "ce65e1a1334da6c8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yynyy",
+       "reason": "“De boodschap” does not mean “the shopping”; that is the plural “de boodschappen” (singular “de boodschap” is an errand, a purchase or a message)."
+      },
+      "b": {
+       "marks": "yynyy",
+       "reason": "“The shopping” is “de boodschappen” (plural), not the singular “de boodschap”; the English for “de boodschap” must not include “the shopping” (it can be “the errand” or “the message”)."
+      }
+     }
+    },
+    {
+     "hash": "68de15a78359d67a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "For “de boodschap” the accepted meaning lacks “message”, which many natives would give first; add “message” beside “errand”."
+      }
+     }
+    },
+    {
+     "hash": "0020520d36c4bbf8",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:product": {
+   "tries": [
+    {
+     "hash": "1b1351295da8d275",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:money": {
+   "tries": [
+    {
+     "hash": "af034a7acb1e3648",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:euro": {
+   "tries": [
+    {
+     "hash": "e1ad97d093c880a9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:twenty": {
+   "tries": [
+    {
+     "hash": "c81380087a9b01d1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:price": {
+   "tries": [
+    {
+     "hash": "9ea52338f230da51",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:buy": {
+   "tries": [
+    {
+     "hash": "63b6d2c0c39364ff",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sell": {
+   "tries": [
+    {
+     "hash": "f167b3fe4e8f5c41",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:cost": {
+   "tries": [
+    {
+     "hash": "a1bfd5619be9433b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:pay": {
+   "tries": [
+    {
+     "hash": "2a3e0232905c21e3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:look-for": {
+   "tries": [
+    {
+     "hash": "9aa4f2f8a3fbe134",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:expensive": {
+   "tries": [
+    {
+     "hash": "f53b5ebda023dea4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:needed": {
+   "tries": [
+    {
+     "hash": "733c575c998afb33",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:enough": {
+   "tries": [
+    {
+     "hash": "74b3f9407caad350",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:so-much": {
+   "tries": [
+    {
+     "hash": "63bf528d2b096fbc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "ac067228641523b0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "900ba21b87ef46fd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "674d2ca5cc49f034",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "b4d34608491f86e7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "8db19ba3fac3e1f8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "713ab3a79f79548d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "554f12bb2dde1740",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "947c1cf59f367fce",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "0fff1b64cbec03f1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The common Dutch answer “Op zaterdag ga ik altijd boodschappen doen” is missing; “ga … boodschappen doen” is accepted only with the subject first."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The pattern accepts “I always do the shopping Saturday” (“{on}” left out before the singular), which is wrong in British English: it must be “on Saturday” or “Saturdays”. “Op zaterdag ga ik altijd boodschappen doen” is also missing."
+      }
+     }
+    },
+    {
+     "hash": "022541feeb81b378",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "1391712e9495f0cb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "cad29fbb528492ac",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "w:errand",
+   "life": 1,
+   "text": "A word (noun). Level A1, channel speech.\nDutch: de boodschap\nEnglish: the errand (in the plural: the shopping)",
+   "reasons": [
+    "For “de boodschap” the accepted meaning lacks “message”, which many natives would give first; add “message” beside “errand”."
+   ]
+  }
+ ]
+}

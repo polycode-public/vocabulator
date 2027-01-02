@@ -1,0 +1,20 @@
+{
+  "scheme": "topic",
+  "label": { "en": "Topic", "nl": "Onderwerp", "es": "Tema", "fr": "Thème" },
+  "concepts": {
+    "shopping": { "en": "Shopping", "nl": "Winkelen", "es": "Compras", "fr": "Achats" },
+    "corporate": { "en": "Corporate life", "nl": "Kantoorleven", "es": "Vida de empresa", "fr": "Vie de bureau" },
+    "meeting": { "en": "Meeting people", "nl": "Mensen ontmoeten", "es": "Conocer gente", "fr": "Rencontres" },
+    "family": { "en": "Family", "nl": "Familie", "es": "Familia", "fr": "Famille" },
+    "food": { "en": "Food and drink", "nl": "Eten en drinken", "es": "Comida y bebida", "fr": "Manger et boire" },
+    "time": { "en": "Days and times", "nl": "Dagen en tijden", "es": "Días y horas", "fr": "Jours et heures" },
+    "housing": { "en": "At home", "nl": "Wonen", "es": "En casa", "fr": "À la maison" },
+    "city": { "en": "In town", "nl": "In de stad", "es": "En la ciudad", "fr": "En ville" },
+    "transport": { "en": "Transport", "nl": "Vervoer", "es": "Transporte", "fr": "Transports" },
+    "education": { "en": "School", "nl": "School", "es": "Escuela", "fr": "École" },
+    "correspondence": { "en": "Letters and forms", "nl": "Brieven en formulieren", "es": "Cartas y formularios", "fr": "Lettres et formulaires" },
+    "leisure": { "en": "Free time", "nl": "Vrije tijd", "es": "Tiempo libre", "fr": "Loisirs" },
+    "travel": { "en": "Travel", "nl": "Reizen", "es": "Viajes", "fr": "Voyages" },
+    "health": { "en": "Health", "nl": "Gezondheid", "es": "Salud", "fr": "Santé" }
+  }
+}

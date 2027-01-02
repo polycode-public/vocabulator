@@ -173,7 +173,7 @@ test('the trust is main of our repository with the audience of AWS, and nothing 
   });
 });
 
-test('the policy is the deploy, the publishing and the outputs, and it deletes nothing', () => {
+test('the policy is the deploy, the publishing, the outputs and two reads, and it deletes nothing', () => {
   const policy = done().roles[ROLE].inline[ROLE], bucket = `arn:aws:s3:::vocabulator-site-${ACCOUNT}`;
   const bootstrap = region => ['deploy', 'file-publishing', 'lookup'].map(r => `arn:aws:iam::${ACCOUNT}:role/cdk-hnb659fds-${r}-role-${ACCOUNT}-${region}`);
   assert.deepEqual(policy.Statement.map(({ Sid, ...s }) => s), [
@@ -182,8 +182,24 @@ test('the policy is the deploy, the publishing and the outputs, and it deletes n
     { Effect: 'Allow', Action: ['s3:GetObject', 's3:GetObjectVersion', 's3:PutObject'], Resource: `${bucket}/*` },
     { Effect: 'Allow', Action: ['cloudfront:CreateInvalidation', 'cloudfront:GetInvalidation'], Resource: `arn:aws:cloudfront::${ACCOUNT}:distribution/*`, Condition: { StringEquals: { 'aws:ResourceTag/project': 'vocabulator' } } },
     { Effect: 'Allow', Action: 'cloudformation:DescribeStacks', Resource: ['eu-west-2', 'us-east-1'].map(r => `arn:aws:cloudformation:${r}:${ACCOUNT}:stack/vocabulator-*/*`) },
+    { Effect: 'Allow', Action: 'cloudwatch:DescribeAlarms', Resource: ['eu-west-2', 'us-east-1'].map(r => `arn:aws:cloudwatch:${r}:${ACCOUNT}:alarm:vocabulator-*`) },
+    { Effect: 'Allow', Action: 'dynamodb:Scan', Resource: `arn:aws:dynamodb:eu-west-2:${ACCOUNT}:table/vocabulator-reports` },
   ]);
   assert.doesNotMatch(JSON.stringify(policy), /Delete|"\*"|s3:\*/);
+});
+
+test('a policy that is wider than the file is put back, for each of the two reads', () => {
+  const wider = {
+    'every alarm': s => { s.ReadTheAlarms.Resource = '*'; }, 'a change of an alarm': s => { s.ReadTheAlarms.Action = ['cloudwatch:DescribeAlarms', 'cloudwatch:DisableAlarmActions']; },
+    'every table': s => { s.ReadTheReports.Resource = s.ReadTheReports.Resource.replace('vocabulator-reports', '*'); }, 'a write to the reports': s => { s.ReadTheReports.Action = 'dynamodb:*'; },
+  };
+  for (const [name, edit] of Object.entries(wider)) {
+    const right = done(), wrong = structuredClone(right);
+    edit(Object.fromEntries(wrong.roles[ROLE].inline[ROLE].Statement.map(s => [s.Sid, s])));
+    const r = run(wrong);
+    assert.deepEqual(r.writes, ['aws iam put-role-policy'], name);
+    assert.deepEqual(r.state, right, name);
+  }
 });
 
 test('a trust, a policy or a tag that is not right is put right, and nothing else is written', () => {
@@ -239,6 +255,8 @@ test('a budget that is not right is put right in its part alone', () => {
   assert.deepEqual(run(limit).writes, ['aws budgets update-budget']);
   const same = done(); same.budget.BudgetLimit.Amount = '10.0';
   assert.deepEqual(run(same).writes, []);
+  const dollars = done(); dollars.notifications[0].Notification.ThresholdType = 'ABSOLUTE_VALUE';
+  assert.deepEqual(run(dollars).writes, ['aws budgets create-notification']);
   const silent = done(); silent.notifications = [];
   assert.deepEqual(run(silent).writes, ['aws budgets create-notification']);
   assert.deepEqual(run(done(), '--budget-mail', 'other@example.com').writes, ['aws budgets create-subscriber']);

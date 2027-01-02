@@ -1,0 +1,9 @@
+/* Levels of Dutch words, from NT2Lex. Its word classes are added together, and a word takes the lowest level with at least 5 uses per million.
+   What comes out is adapted material under CC BY-NC-SA 4.0, and nothing of another licence goes in. */
+import { readFileSync } from 'node:fs'; import { here } from './download.mjs';
+export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'], LEAST = 5;
+export function readNT2Lex(text) { const [head, ...rows] = text.split(/\r?\n/).filter(Boolean).map(l => l.split('\t')), at = (k, l) => { const i = head.indexOf(`${k}@${l}`); if (i < 0) throw Error(`NT2Lex has no column ${k}@${l}`); return i; }, U = LEVELS.map(l => at('U', l)), D = at('D', 'A1'), words = new Map();
+  for (const r of rows) { const w = r[0].toLowerCase(), e = words.get(w) || { use: [0, 0, 0, 0, 0], classes: [], spread: 0 }; U.forEach((c, i) => { e.use[i] += +r[c] || 0; }); if (+r[U[0]]) e.spread = Math.max(e.spread, +r[D] || 0); if (!e.classes.includes(r[1])) e.classes.push(r[1]); words.set(w, e); }
+  for (const e of words.values()) { const i = e.use.findIndex(u => u >= LEAST); e.level = i < 0 ? null : LEVELS[i]; } return words; }
+// Words that may be no lesson word. Nothing is written off: each one still goes in a list, or a person decides.
+export function doubts(words) { const own = JSON.parse(readFileSync(here('doubts.json'), 'utf8')), out = []; for (const [w, e] of words) { if (e.level !== 'A1') continue; const why = []; if (own[w]) why.push(own[w]); if (/ /.test(w)) why.push('more than one word'); if (e.classes.every(c => /^SPEC/.test(c))) why.push('NT2Lex has it as a part of a name alone'); if (!e.spread) why.push('at A1 it stands in one text alone'); if (why.length) out.push([w, e.classes.join(', '), why.join('; ')]); } return out.sort((a, b) => a[0].localeCompare(b[0], 'nl')); }

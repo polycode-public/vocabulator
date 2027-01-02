@@ -54,7 +54,7 @@ const same = ([a, b]) => !!a && !!b && a.k === b.k && !a.slip, shown = pairs => 
      one: an article that can also mean one. parts: halves and quarters. solid: numbers are written as one word.
    persons: subject/object/possessive for "1s", "2", "3m", "3f", "3n", "1p" and "3p". pointers: words that are a person before a word in be.
      either: a word that is a person or a verb. idioms: two words of which the second is no person.
-   contractions: whole words, endings, and the words that an ending has to follow. */
+   contractions: whole words, endings, and the words that an ending has to follow. twin: a whole word that is another word too. */
 const languages = {}, codeOf = tag => tag.split('-')[0];
 export function learnLanguage(data) { const code = codeOf(data.tag); if (languages[code] && languages[code].tag !== data.tag) throw Error(`two languages for ${code}`); languages[code] = data; for (const f of [true, false]) delete lexicons[code + f]; }
 const wordsOf = s => (s || '').split(' ').filter(Boolean), strips = f => s => f ? strip(s) : s;
@@ -64,7 +64,7 @@ function lexicon(lang, flat) {                     // flat: with the accents tak
     const put = (map, s, n) => s.split('/').forEach((forms, i) => forms.split('|').forEach(w => { w = f(w).replace(/-/g, ' '); if (!one.has(w)) map.set(w, { n, form: "'".repeat(i) }); }));
     wordsOf(L.names).forEach((s, n) => put(names, s, n)); for (const [n, s] of Object.entries(L.more || {})) put(names, s, +n); wordsOf(L.ordinals).forEach((s, i) => put(ordinals, s, i + 1));
     const persons = new Map(); for (const [who, s] of Object.entries(D.persons || {})) s.split('/').forEach((ws, role) => wordsOf(ws).forEach(w => { const p = persons.get(w) || { who: [], roles: [] }; persons.set(w, { who: [...new Set([...p.who, who])], roles: [...p.roles, who + role] }); }));
-    return { solid: L.solid, idioms: (D.idioms || []).map(p => p.split(' ')), whole: C.whole || {}, endings: Object.entries(C.endings || {}).map(([e, w]) => [e, w, C.after?.[e] && new Set(wordsOf(C.after[e]))]), real: set(D.real), names, ordinals, one, persons, times: new Map(Object.entries(L.times || {}).map(([w, n]) => [f(w), n])), alone: set(L.alone), article: set(L.article), and: set(L.and), parts: set(L.parts), suffix: set(L.suffix), small: set(D.small), hard: set(D.hard), be: set(D.be), either: set(D.either),
+    return { solid: L.solid, idioms: (D.idioms || []).map(p => p.split(' ')), whole: C.whole || {}, twin: set(C.twin), endings: Object.entries(C.endings || {}).map(([e, w]) => [e, w, C.after?.[e] && new Set(wordsOf(C.after[e]))]), real: set(D.real), names, ordinals, one, persons, times: new Map(Object.entries(L.times || {}).map(([w, n]) => [f(w), n])), alone: set(L.alone), article: set(L.article), and: set(L.and), parts: set(L.parts), suffix: set(L.suffix), small: set(D.small), hard: set(D.hard), be: set(D.be), either: set(D.either),
       pointers: new Map(Object.entries(D.pointers || {}).flatMap(([who, s]) => wordsOf(s).map(w => [w, who]))) }; })();
 }
 const phrase = (map, ws, i) => { for (let n = Math.min(4, ws.length - i); n > 0; n--) { const v = map.get(ws.slice(i, i + n).join(' ').replace(/-/g, ' ')); if (v) return { ...v, len: n }; } return null; };
@@ -103,11 +103,13 @@ function mend(ws, want, lang, known) {
 }
 /* ---------- meaning, for the home language ---------- */
 const long = (w, X) => { if (Object.hasOwn(X.whole, w)) return X.whole[w]; for (const [e, full, after] of X.endings) { const stem = w.slice(0, -e.length); if (stem && w.endsWith(e) && (!after || after.has(stem))) return `${stem} ${full}`; } return w; };
-const loose = (text, lang) => { const X = lexicon(lang, false); return split(text).map(w => long(strip(w), X)).join(' ').replace(/['-]/g, ' ').split(' ').filter(Boolean); };
-function meaning(ts, X) {                          // the words that carry the meaning, and each person with its place among them
+/* "ill" is a word, and it is "I'll" with no apostrophe. In an accepted answer it is the word. In what a learner typed it is the word as often as the
+   accepted answer has it. */
+const loose = (text, lang, model) => { const X = lexicon(lang, false), ws = split(text).map(strip), left = (model === undefined ? ws : split(model).map(strip)).filter(w => X.twin.has(w)); return ws.map(w => { const i = left.indexOf(w); if (i < 0) return long(w, X); left.splice(i, 1); return w; }).join(' ').replace(/['-]/g, ' ').split(' ').filter(Boolean); };
+function meaning(ts, X, apart = new Set()) {       // the words that carry the meaning, and each person with its place among them. apart: words that a comma parts from the one before
   const words = [], persons = []; ts.forEach((t, i) => { const next = ts[i + 1]?.k, k = t.k.replace(/^#x?/, '#').replace(/'+$/, '');
     if (X.pointers.has(t.k) && X.be.has(next)) persons.push({ who: [X.pointers.get(t.k)], roles: [X.pointers.get(t.k) + 0], at: words.length });
-    else if (X.persons.has(t.k)) { if (!X.idioms.some(([a, b]) => b === t.k && i && dist(ts[i - 1].k, a) <= 1)) persons.push({ ...X.persons.get(t.k), at: words.length, either: X.either.has(t.k) }); }
+    else if (X.persons.has(t.k)) { if (!X.idioms.some(([a, b]) => b === t.k && i && (ts[i - 1].k === a || (!apart.has(b) && dist(ts[i - 1].k, a) <= 1)))) persons.push({ ...X.persons.get(t.k), at: words.length, either: X.either.has(t.k) }); }
     else if (!X.small.has(t.k)) words.push({ k, hard: k[0] === '#' || X.hard.has(k) || X.parts.has(k) || /\d/.test(k) }); });
   return { words, persons }; }
 // An article can stand for "one" before the same word, and the other way round.
@@ -141,10 +143,10 @@ export function mark(answer, patterns, { side, lang, words = [] }) {
   const off = best.pairs.filter(p => !same(p)), out = (res, why) => ({ res, why, best: best.best, pairs: shown(best.pairs) });
 
   if (side === 'h') {
-    const slip = (a, b) => a.k === b.k || (!a.hard && !b.hard && dist(a.k, b.k) <= (b.k.length >= 7 ? 2 : b.k.length >= 4 ? 1 : 0)), wrote = loose(answer, lang); let fits = false;
+    const slip = (a, b) => a.k === b.k || (!a.hard && !b.hard && dist(a.k, b.k) <= (b.k.length >= 7 ? 2 : b.k.length >= 4 ? 1 : 0)), apart = new Set(F.idioms.map(p => p[1]).filter(b => new RegExp(`[,.;:!?]\\s*${b}(?!\\p{L})`, 'iu').test(answer))); let fits = false; // "thanks you" is a slip of "thank you", and "thanks, you" is not
     for (const x of all) {
-      const e = tokens(loose(x, lang), lang, true), E = meaning(e, F), who = e.map(t => t.k).filter(k => k.length >= 4 && F.persons.has(k)), typed = wrote.map(w => w.length < 3 || known.has(w) ? w : who.find(p => dist(w, p) <= 1) || w); // "yors" is "yours"
-      for (const t of [tokens(typed, lang, true), mend(typed, e, lang, known)]) { if (!t) continue; const a = article(t, e, F), G = meaning(a, F), left = [...G.words];
+      const wrote = loose(answer, lang, x), e = tokens(loose(x, lang), lang, true), E = meaning(e, F), who = e.map(t => t.k).filter(k => k.length >= 4 && F.persons.has(k)), typed = wrote.map(w => w.length < 3 || known.has(w) ? w : who.find(p => dist(w, p) <= 1) || w); // "yors" is "yours"
+      for (const t of [tokens(typed, lang, true), mend(typed, e, lang, known)]) { if (!t) continue; const a = article(t, e, F), G = meaning(a, F, apart), left = [...G.words];
         const every = E.words.every(w => { const i = left.findIndex(v => slip(v, w)); return i >= 0 && left.splice(i, 1); });
         const inOrder = G.words.length === E.words.length && G.words.every((w, i) => slip(w, E.words[i]));
         if (every && !left.length && (E.words.length || equal(a, e)) && samePersons(G.persons, E.persons, inOrder)) return { ...out('ok', 'meaning'), best: x };
@@ -228,6 +230,9 @@ export function gaps(log) {                        // each device numbers its an
    falls on the same day on each device. A step can also be only "reached": a QR code says that, and nothing more.
    All three export formats come from this, so a coarser one never contradicts a finer one. */
 const byId = new WeakMap(), listOf = (lists, id) => { let m = byId.get(lists); if (!m) byId.set(lists, m = new Map(lists.map(l => [l.id, l]))); return m.get(id); };
+/* A correction can take a question out of a list. Its steps keep their place, and they hold nothing, ask nothing and count for nothing. "withdrawn" of a
+   list is { course: a set of places }. It comes with the release, and never with a link, a code or a file. */
+const isOut = (lists, section, i) => { const [course, id] = section.split('/'); return !!listOf(lists, id)?.withdrawn?.[course]?.has(i); };
 const alias = s => s === 'passage' ? 'passage-passage' : s.replace(/-listen$/, '-write'); // the same step, asked in the way the device allows
 const fsrs = new FSRS6Algorithm([...FSRS6_DEFAULT_WEIGHTS], true, FSRS6_MODEL_BOUNDS), GRADE = { ok: Rating.Good, near: Rating.Hard, no: Rating.Again }, KNOWN = .9, LONGEST = 365; // the share still known at a review, and the longest wait in days
 // Stability has 4,096 codes, even in its logarithm, from 0.01 to 4,000 days. Under half a day the wait is one day anyway, and from 365 days on
@@ -252,25 +257,47 @@ const whole = (x, top) => Number.isInteger(x) && x >= 0 && x <= top, isStep = x 
 const stepIn = (x, day) => !x || !isStep(x) ? null : x.length === 4 ? { s: x[0], d: x[1], seen: x[2], day: x[3] } : { seed: true, seen: 0, day };
 export function fold(log, lists) {                 // progress is always worked out from the log, in the order of time
   const days = {}, all = merge(log), gone = new Set(all.filter(e => e.verb.id === VERB.voided).map(e => e.object.id)), S = {}, items = {}; let right = 0, known = 0, total = 0;
-  const stepsOf = k => listOf(lists, k.split('/')[1])?.steps || [], at = k => (S[k] ??= stepsOf(k).map(() => null));
+  const stepsOf = k => listOf(lists, k.split('/')[1])?.steps || [], out = (k, i) => isOut(lists, k, i), at = k => (S[k] ??= stepsOf(k).map(() => null));
   for (const e of all) { const day = dayOf(clockOf(e));
-    if (e.verb.id === VERB.progressed) { const k = e.object.id.slice((NS + 'list/').length), n = stepsOf(k).length, told = e.result?.extensions?.[STATE]; if (Array.isArray(told)) told.slice(0, n).forEach((x, i) => { const st = stepIn(x, day), old = S[k]?.[i]; if (st && (!old || newer(st, old))) at(k)[i] = st; }); continue; }
+    if (e.verb.id === VERB.progressed) { const k = e.object.id.slice((NS + 'list/').length), n = stepsOf(k).length, told = e.result?.extensions?.[STATE]; if (Array.isArray(told)) told.slice(0, n).forEach((x, i) => { const st = !out(k, i) && stepIn(x, day), old = S[k]?.[i]; if (st && (!old || newer(st, old))) at(k)[i] = st; }); continue; }
     if (e.verb.id !== VERB.answered || gone.has(e.id)) continue;
-    const res = resOf(e), item = itemOf(e), w = where(item, lists); known++; if (res !== 'no') right++; days[e.timestamp.slice(0, 10)] = (days[e.timestamp.slice(0, 10)] || 0) + 1;
+    const res = resOf(e), item = itemOf(e), w = where(item, lists); if (w && out(w.section, w.step)) continue; if (whyOf(e) !== 'empty') { known++; if (res !== 'no') right++; } days[e.timestamp.slice(0, 10)] = (days[e.timestamp.slice(0, 10)] || 0) + 1;
     items[item] = { last: res }; if (!w) total++; else if (whyOf(e) !== 'empty') { const st = at(w.section); st[w.step] = nextState(st[w.step], res, day); } }
-  const sections = {}; for (const [k, steps] of Object.entries(S)) { let mark = 0; while (steps[mark]) mark++; sections[k] = { steps, mark }; total += steps.reduce((a, x) => a + (x?.seen || 0), 0); }
+  const sections = {}; for (const [k, steps] of Object.entries(S)) { let mark = 0; while (steps[mark] || out(k, mark)) mark++; sections[k] = { steps, mark }; total += steps.reduce((a, x) => a + (x?.seen || 0), 0); }
   return { sections, items, days, right, known, total };
 }
 export const standing = (log, lists) => Object.fromEntries(Object.entries(fold(log, lists).sections).map(([k, v]) => [k, v.steps.map(s => s && (s.seed ? 1 : [s.s, s.d, s.seen, s.day]))]));
 /* What an import adds: one "progressed" statement per list, holding only the steps that move this device forward. Nothing to add, nothing written. */
 export function learnFrom(log, dev, found, lists, now = Date.now()) { const mine = fold(log, lists).sections, news = []; let moved = 0;
-  for (const [section, steps] of Object.entries(found)) { const st = mine[section]?.steps || [], add = steps.map((x, i) => !x || !isStep(x) ? 0 : x === 1 ? (st[i] ? 0 : 1) : newer(stepIn(x), st[i]) ? x : 0); const n = add.filter(Boolean).length; if (n) { moved += n; const r = append(log, dev, { section, steps: add }, now); log = r.log; news.push(r.event); } }
+  for (const [section, steps] of Object.entries(found)) { const st = mine[section]?.steps || [], add = steps.map((x, i) => !x || !isStep(x) || isOut(lists, section, i) ? 0 : x === 1 ? (st[i] ? 0 : 1) : newer(stepIn(x), st[i]) ? x : 0); const n = add.filter(Boolean).length; if (n) { moved += n; const r = append(log, dev, { section, steps: add }, now); log = r.log; news.push(r.event); } }
   return { log, news, moved, lists: news.length }; }
 export function fingerprint(x) {                   // short stable hash for comparing two devices on screen
   const sort = v => v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map(k => [k, sort(v[k])])) : v;
   let h = 0x811c9dc5; for (const c of JSON.stringify(sort(x))) h = Math.imul(h ^ c.codePointAt(0), 0x01000193) >>> 0;
   return h.toString(16).padStart(8, '0');
 }
+
+/* ---------- corrections: what the reports of learners changed in lists that are published ----------
+   A change names a list, a step and a course. Build, write, speak and listen of one sentence are one question, and read is another.
+   content/README.md describes the file. A reader that meets another format leaves the file alone. */
+const questionOf = (course, list, step) => { const [sid, mode] = step.split('-'); return `${course}/${list}-${sid}-${sid === 'passage' ? 'passage' : mode === 'read' ? 'read' : 'write'}`; };
+const questionOfItem = item => { const m = item.match(/^([a-z]{2,3}-[A-Z]{2}-[a-z]{2,3}-[A-Z]{2})\/([a-z]+)-(.+)\/\d+$/); return m && questionOf(m[1], m[2], m[3]); };
+export const changesIn = file => file?.format === 1 && Array.isArray(file.changes) ? file.changes : [];
+/** Puts the withdrawn steps on the lists. The same changes two times give the same lists. */
+export function withdraw(lists, changes) { const out = new Set(changes.filter(c => c.kind === 'withdraw').map(c => questionOf(c.course, c.list, c.step)));
+  for (const l of lists) { l.withdrawn = {}; for (const c of changes) if (c.kind === 'withdraw' && c.list === l.id) l.withdrawn[c.course] = new Set(l.steps.flatMap((s, i) => out.has(questionOf(c.course, l.id, s)) ? [i] : [])); } return lists; }
+export const isWithdrawn = (changes, course, list, step) => changes.some(c => c.kind === 'withdraw' && questionOf(c.course, c.list, c.step) === questionOf(course, list, step));
+/** The answers that the changes add to the question of a step. */
+export const addedAnswers = (changes, course, list, step) => { const q = questionOf(course, list, step); return changes.filter(c => c.kind === 'accept' && questionOf(c.course, c.list, c.step) === q).map(c => c.answer); };
+/* Marks the learner's own old answers again. "texts" has what was typed, by the id of the statement, and only the device where it was typed has it. A wrong
+   answer that a change makes right is taken back, and a right one of today takes its place. A later day wins on each other device too, so a link, a code or a
+   file from before the correction never brings the wrong one back. That is also why a step waits for tomorrow when it has an answer of today. */
+export function markAgain(log, dev, texts, changes, lists, now = Date.now()) { const added = new Map(), news = []; for (const c of changes) if (c.kind === 'accept') { const q = questionOf(c.course, c.list, c.step); added.set(q, [...added.get(q) || [], c.answer]); } if (!added.size) return { log, news };
+  const gone = new Set(log.filter(e => e.verb.id === VERB.voided).map(e => e.object.id)), { sections } = fold(log, lists), day = dayOf(now / 1000), old = log.filter(e => e.verb.id === VERB.answered && !gone.has(e.id) && resOf(e) !== 'ok' && texts[e.id]);
+  for (const e of old) { const item = itemOf(e), q = questionOfItem(item), w = added.has(q) && where(item, lists); if (!w || isOut(lists, w.section, w.step) || sections[w.section]?.steps[w.step]?.day >= day) continue;
+    const [, home, target] = item.match(/^([a-z]{2,3})-[A-Z]{2}-([a-z]{2,3})-/), read = q.endsWith('-read'), r = mark(texts[e.id], added.get(q), { side: read ? 'h' : 't', lang: read ? home : target }); if (r.res !== 'ok') continue;
+    for (const body of [voided(e.id), answered({ item, res: 'ok', why: r.why, ms: secsOf(e) * 1000 })]) { const a = append(log, dev, body, now); log = a.log; news.push(a.event); } texts[news.at(-1).id] = texts[e.id]; }
+  return { log, news }; }
 
 /* ---------- the two links, one per course ----------
    b2.<course>.<data>  bookmark, for a QR code: the furthest point of each list.

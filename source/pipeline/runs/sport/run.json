@@ -1,0 +1,842 @@
+{
+ "list": "sport",
+ "plan": {
+  "kind": "full",
+  "level": "A1",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "leisure",
+  "channel": "texting",
+  "title": {
+   "en": "Sport and music",
+   "nl": "Sport en muziek"
+  },
+  "can": {
+   "en": "I can say what I do in my free time and who joins me.",
+   "nl": "Ik kan zeggen wat ik in mijn vrije tijd doe en wie er meedoet."
+  },
+  "words": [
+   {
+    "concept": "hobby",
+    "pos": "noun",
+    "en": "the hobby",
+    "nl": "de hobby"
+   },
+   {
+    "concept": "sport",
+    "pos": "noun",
+    "en": "the sport",
+    "nl": "de sport"
+   },
+   {
+    "concept": "gym",
+    "pos": "noun",
+    "en": "the gym",
+    "nl": "de sportschool"
+   },
+   {
+    "concept": "football",
+    "pos": "noun",
+    "en": "football",
+    "nl": "het voetbal"
+   },
+   {
+    "concept": "tennis",
+    "pos": "noun",
+    "en": "tennis",
+    "nl": "het tennis"
+   },
+   {
+    "concept": "swimming-pool",
+    "pos": "noun",
+    "en": "the swimming pool",
+    "nl": "het zwembad"
+   },
+   {
+    "concept": "game",
+    "pos": "noun",
+    "en": "the game",
+    "nl": "het spel"
+   },
+   {
+    "concept": "music",
+    "pos": "noun",
+    "en": "the music",
+    "nl": "de muziek"
+   },
+   {
+    "concept": "radio",
+    "pos": "noun",
+    "en": "the radio",
+    "nl": "de radio"
+   },
+   {
+    "concept": "play",
+    "pos": "verb",
+    "en": "to play",
+    "nl": "spelen"
+   },
+   {
+    "concept": "swim",
+    "pos": "verb",
+    "en": "to swim",
+    "nl": "zwemmen"
+   },
+   {
+    "concept": "dance",
+    "pos": "verb",
+    "en": "to dance",
+    "nl": "dansen"
+   },
+   {
+    "concept": "run",
+    "pos": "verb",
+    "en": "to run",
+    "nl": "rennen"
+   },
+   {
+    "concept": "throw",
+    "pos": "verb",
+    "en": "to throw",
+    "nl": "gooien"
+   },
+   {
+    "concept": "like-hold",
+    "pos": "verb",
+    "en": "to hold, to love (with “van”)",
+    "nl": "houden"
+   },
+   {
+    "concept": "sporty",
+    "pos": "adjective",
+    "en": "sporty",
+    "nl": "sportief"
+   },
+   {
+    "concept": "pleasant",
+    "pos": "adjective",
+    "en": "pleasant",
+    "nl": "fijn"
+   },
+   {
+    "concept": "both",
+    "pos": "pronoun",
+    "en": "both",
+    "nl": "allebei"
+   },
+   {
+    "concept": "we-stressed",
+    "pos": "pronoun",
+    "en": "we",
+    "nl": "wij"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 4,
+  "judge": 3,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 98411,
+   "seconds": 127,
+   "prompt": 4
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 30679,
+   "seconds": 27,
+   "prompt": 2,
+   "with": [
+    "holiday",
+    "restaurant"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 30014,
+   "seconds": 26,
+   "prompt": 2,
+   "with": [
+    "holiday",
+    "restaurant"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 25173,
+   "seconds": 9,
+   "prompt": 2,
+   "with": [
+    "online",
+    "holiday"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 24987,
+   "seconds": 9,
+   "prompt": 2,
+   "with": [
+    "online",
+    "holiday"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 14807,
+   "seconds": 5,
+   "prompt": 2,
+   "with": [
+    "party",
+    "restaurant"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 14914,
+   "seconds": 6,
+   "prompt": 2,
+   "with": [
+    "party",
+    "restaurant"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 12565,
+   "seconds": 5,
+   "prompt": 2,
+   "with": [
+    "kingsday",
+    "party"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 12541,
+   "seconds": 4,
+   "prompt": 2,
+   "with": [
+    "kingsday",
+    "party"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 7034,
+   "seconds": 2,
+   "prompt": 3,
+   "with": [
+    "airport",
+    "city",
+    "feelings",
+    "health",
+    "house",
+    "kingsday",
+    "office",
+    "online",
+    "party",
+    "people"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 7084,
+   "seconds": 2,
+   "prompt": 3,
+   "with": [
+    "airport",
+    "city",
+    "feelings",
+    "health",
+    "house",
+    "kingsday",
+    "office",
+    "online",
+    "party",
+    "people"
+   ]
+  }
+ ],
+ "items": {
+  "w:hobby": {
+   "tries": [
+    {
+     "hash": "daf4e84cf5893775",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sport": {
+   "tries": [
+    {
+     "hash": "a78b5e42d964e755",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:gym": {
+   "tries": [
+    {
+     "hash": "eb9c4a3133a5d54c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:football": {
+   "tries": [
+    {
+     "hash": "594a847898ba1711",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:tennis": {
+   "tries": [
+    {
+     "hash": "57d9be72a230c471",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:swimming-pool": {
+   "tries": [
+    {
+     "hash": "aa7465eac9cb8984",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:game": {
+   "tries": [
+    {
+     "hash": "b268c0fda69aa588",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:music": {
+   "tries": [
+    {
+     "hash": "ab3c94dfbc0ac59c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:radio": {
+   "tries": [
+    {
+     "hash": "2c796111dd195e49",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:play": {
+   "tries": [
+    {
+     "hash": "47b6309d99733072",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:swim": {
+   "tries": [
+    {
+     "hash": "06171fc14db70d1c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:dance": {
+   "tries": [
+    {
+     "hash": "ffc52cba4257770f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:run": {
+   "tries": [
+    {
+     "hash": "3ff9ecbbb7f9c174",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:throw": {
+   "tries": [
+    {
+     "hash": "b9fa8a9331edb5c4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:like-hold": {
+   "tries": [
+    {
+     "hash": "658a8c85019ea43b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sporty": {
+   "tries": [
+    {
+     "hash": "709d58068aa8b193",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:pleasant": {
+   "tries": [
+    {
+     "hash": "96dc6a2820452a6c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:both": {
+   "tries": [
+    {
+     "hash": "47acc00e1f22fca6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:we-stressed": {
+   "tries": [
+    {
+     "hash": "2a22face2043016d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "23d1b38cd9b52c02",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "4a6ede1aff86493a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "b3c5cb5248807cc2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "fbc8366bde218688",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "d1c0abe6848053b2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "7462e9143cdb8b1b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "8d407d6a4e4a968b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "3b7b96b1a3aff886",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "813de37a48e4ffd6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "5f4e56b8ad5f1b22",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The Dutch accepts “We gaan … voetballen”, but “We are going to play football on Sunday” is missing from the English."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The pattern “{Op} zondag gaan we voetballen. Doe je mee?” accepts only “we” and “je”, so “Zondag gaan wij voetballen” and this form with “Doe jij mee?” are rejected; it must be “[we|wij]” and “[je|jij]”."
+      }
+     }
+    },
+    {
+     "hash": "a75688f949a6cc47",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“We voetballen. [Doe je …] mee?” is missing; it is a very common answer for “We are playing football” and must be accepted beside “We spelen voetbal”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The second English pattern (“We are going to play football. …”) lacks “Do you want to join in”, which many natives would give first for “Doe je mee?” and which the first pattern accepts; “Do you want to join us” should be accepted too."
+      }
+     }
+    },
+    {
+     "hash": "8c552954b5d72b43",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yynyn",
+       "reason": "“Voetbal is een leuke sport” / “Football is a fun sport” and “Ik vind voetbal een leuke sport” / “I think football is a fun sport” are accepted for each other; the plain statement must not accept the forms with “Ik vind” / “I think”, or the reverse."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "13722b0ba4899002",
+     "life": 2,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "53c2d7b6e9669303",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "8aea2c7a0fbc184e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "nyyyy",
+       "reason": "“Daanorrow I'm playing tennis” must be “Tomorrow I'm playing tennis”."
+      },
+      "b": {
+       "marks": "nyyyy",
+       "reason": "In the English text, “Daanorrow” is not a word; it must be “Tomorrow”."
+      }
+     }
+    },
+    {
+     "hash": "30f0075c17a7c383",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "item": "s9",
+   "life": 1,
+   "text": "A sentence pair. Level A1, channel texting.\nDutch:\n  - [We|Wij] spelen voetbal. [Doe je|Doe jij|Doet u|Doen jullie|Speel je|Spelen jullie] mee?\n  - [We|Wij] gaan [voetballen|voetbal spelen]. [Doe je|Doe jij|Doet u|Doen jullie] mee?\n  - [We|Wij] zijn aan het voetballen. [Doe je|Doe jij|Doet u|Doen jullie] mee?\nEnglish:\n  - We are playing [football|soccer]. [Are you joining in|Are you joining us|Will you join us|Will you join in|Do you want to join in|Do you want to play|Are you playing too]?\n  - We are going to play football. [Are you joining in|Are you joining us|Will you join us|Will you join in]?\nTip for the learner: “Meedoen” means “to join in”. In a question it splits, and “mee” goes to the end: “Doe je mee?”",
+   "reasons": [
+    "“We voetballen. [Doe je …] mee?” is missing; it is a very common answer for “We are playing football” and must be accepted beside “We spelen voetbal”.",
+    "The second English pattern (“We are going to play football. …”) lacks “Do you want to join in”, which many natives would give first for “Doe je mee?” and which the first pattern accepts; “Do you want to join us” should be accepted too."
+   ]
+  }
+ ]
+}

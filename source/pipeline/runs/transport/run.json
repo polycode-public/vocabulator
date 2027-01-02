@@ -1,0 +1,738 @@
+{
+ "list": "transport",
+ "plan": {
+  "kind": "full",
+  "level": "A1",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "transport",
+  "channel": "notices",
+  "title": {
+   "en": "By bus and train",
+   "nl": "Met de bus en de trein"
+  },
+  "can": {
+   "en": "I can take a bus, a tram or a train, and change on the way.",
+   "nl": "Ik kan met de bus, de tram of de trein reizen en overstappen."
+  },
+  "words": [
+   {
+    "concept": "bus",
+    "pos": "noun",
+    "en": "the bus",
+    "nl": "de bus"
+   },
+   {
+    "concept": "bus-stop",
+    "pos": "noun",
+    "en": "the bus stop",
+    "nl": "de bushalte"
+   },
+   {
+    "concept": "bus-driver",
+    "pos": "noun",
+    "en": "the bus driver",
+    "nl": "de buschauffeur"
+   },
+   {
+    "concept": "tram",
+    "pos": "noun",
+    "en": "the tram",
+    "nl": "de tram"
+   },
+   {
+    "concept": "train",
+    "pos": "noun",
+    "en": "the train",
+    "nl": "de trein"
+   },
+   {
+    "concept": "station",
+    "pos": "noun",
+    "en": "the station",
+    "nl": "het station"
+   },
+   {
+    "concept": "taxi",
+    "pos": "noun",
+    "en": "the taxi",
+    "nl": "de taxi"
+   },
+   {
+    "concept": "taxi-driver",
+    "pos": "noun",
+    "en": "the taxi driver",
+    "nl": "de taxichauffeur"
+   },
+   {
+    "concept": "driver",
+    "pos": "noun",
+    "en": "the driver",
+    "nl": "de chauffeur"
+   },
+   {
+    "concept": "transport",
+    "pos": "noun",
+    "en": "the transport",
+    "nl": "het vervoer"
+   },
+   {
+    "concept": "change-trains",
+    "pos": "verb",
+    "en": "to change (trains)",
+    "nl": "overstappen"
+   },
+   {
+    "concept": "step",
+    "pos": "verb",
+    "en": "to step",
+    "nl": "stappen"
+   },
+   {
+    "concept": "leave",
+    "pos": "verb",
+    "en": "to leave, to depart",
+    "nl": "vertrekken"
+   },
+   {
+    "concept": "ride",
+    "pos": "verb",
+    "en": "to drive, to ride",
+    "nl": "rijden"
+   },
+   {
+    "concept": "wait",
+    "pos": "verb",
+    "en": "to wait",
+    "nl": "wachten"
+   },
+   {
+    "concept": "fast",
+    "pos": "adjective",
+    "en": "fast",
+    "nl": "snel"
+   },
+   {
+    "concept": "out-of",
+    "pos": "preposition",
+    "en": "out of, from",
+    "nl": "uit"
+   },
+   {
+    "concept": "per",
+    "pos": "preposition",
+    "en": "per",
+    "nl": "per"
+   },
+   {
+    "concept": "soon",
+    "pos": "adverb",
+    "en": "soon, later today",
+    "nl": "straks"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 4,
+  "judge": 2,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "opus",
+  "judge": "sonnet"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "opus",
+   "tokens": 90491,
+   "seconds": 91,
+   "prompt": 4
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28852,
+   "seconds": 21,
+   "prompt": 2,
+   "with": [
+    "city",
+    "feelings"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 27573,
+   "seconds": 16,
+   "prompt": 2,
+   "with": [
+    "city",
+    "feelings"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 5118,
+   "seconds": 4,
+   "prompt": 2,
+   "with": [
+    "road",
+    "school"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 5026,
+   "seconds": 3,
+   "prompt": 2,
+   "with": [
+    "road",
+    "school"
+   ]
+  }
+ ],
+ "items": {
+  "w:bus": {
+   "tries": [
+    {
+     "hash": "db33e9f073d26ca5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:bus-stop": {
+   "tries": [
+    {
+     "hash": "623960096e818c37",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:bus-driver": {
+   "tries": [
+    {
+     "hash": "b42fae9674a3ea65",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:tram": {
+   "tries": [
+    {
+     "hash": "49b8a3d650788558",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:train": {
+   "tries": [
+    {
+     "hash": "2805bc2da446f487",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:station": {
+   "tries": [
+    {
+     "hash": "46d44a2cfd50b2e4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:taxi": {
+   "tries": [
+    {
+     "hash": "c7aaa91d93e50717",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:taxi-driver": {
+   "tries": [
+    {
+     "hash": "69b9bafb4a858bbd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:driver": {
+   "tries": [
+    {
+     "hash": "cd31a9c979e44cd1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:transport": {
+   "tries": [
+    {
+     "hash": "dce5d08f6c129e56",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:change-trains": {
+   "tries": [
+    {
+     "hash": "b276d720e8cdfde2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:step": {
+   "tries": [
+    {
+     "hash": "9b2b6d9f6c5f8a93",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:leave": {
+   "tries": [
+    {
+     "hash": "e8fba89041ea5147",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:ride": {
+   "tries": [
+    {
+     "hash": "c64f590d9aee7e44",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:wait": {
+   "tries": [
+    {
+     "hash": "0e9515ed6ea35bb9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:fast": {
+   "tries": [
+    {
+     "hash": "52c558ac362a47f0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“Snel” is accepted only as “fast”; “quick” must be accepted too."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“quick” is missing: it is as common as “fast” for “snel” and must be accepted."
+      }
+     }
+    },
+    {
+     "hash": "6c572916c18599b4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:out-of": {
+   "tries": [
+    {
+     "hash": "712c3a1c708abf69",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:per": {
+   "tries": [
+    {
+     "hash": "7127ebae4fdb4914",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:soon": {
+   "tries": [
+    {
+     "hash": "5773cc1e3de2de93",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“Straks” lacks the plain answer “later”, which many natives would give first; only “soon” and “later today” are accepted."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“later” is missing: it is what many natives would give first for “straks”, and only “later today” and “soon” are accepted."
+      }
+     }
+    },
+    {
+     "hash": "5fe54ee02826c09b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "af575e9e452881d3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "ccd60c73b57081d4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "392945b91ff35c36",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The accepted forms “This bus does not drive” and “is not driving” are wrong English for a bus service; “drive” and “driving” must be removed."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "Accepted “This bus does not drive on Sundays” and “This bus is not driving on Sundays” are not natural British English for a bus service; drop “drive/driving” (a bus “runs”)."
+      }
+     }
+    },
+    {
+     "hash": "85509876d4094072",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "866c49eae63861d0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "f5d0f6cbecc95e6e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "64847145047c30c6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "ddd7968a8590a10b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "79d86c296caaa8bc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "1a3fa7452f36c3cb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "7544e04b00bb3e98",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "Accepted “binnenkort” means in the coming days or weeks, not “in a moment”, “shortly” or “later today” as the English allows; remove “binnenkort” from the Dutch patterns."
+      }
+     }
+    },
+    {
+     "hash": "a10d1cc87fe87f85",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "acda053e86370e72",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

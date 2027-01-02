@@ -1,0 +1,103 @@
+{
+  "id": "health",
+  "kind": "full",
+  "level": "A1",
+  "topic": "health",
+  "channel": "speech",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": { "en": "In hospital", "nl": "In het ziekenhuis" },
+  "can": {
+    "en": "I can say that somebody is ill, and since when.",
+    "nl": "Ik kan zeggen dat iemand ziek is, en sinds wanneer."
+  },
+  "words": [
+    { "concept": "hospital", "pos": "noun", "en": "the hospital", "nl": "het ziekenhuis" },
+    { "concept": "drug", "pos": "noun", "en": "the drug", "nl": "de drug" },
+    { "concept": "arm", "pos": "noun", "en": "the arm", "nl": "de arm" },
+    { "concept": "voice", "pos": "noun", "en": "the voice", "nl": "de stem" },
+    { "concept": "parent", "pos": "noun", "en": "the parent", "nl": "de ouder" },
+    { "concept": "live", "pos": "verb", "en": "to live (be alive)", "nl": "leven" },
+    { "concept": "follow", "pos": "verb", "en": "to follow", "nl": "volgen" },
+    { "concept": "ill", "pos": "adjective", "en": "ill, sick", "nl": "ziek" },
+    { "concept": "strange", "pos": "adjective", "en": "strange, weird", "nl": "vreemd" },
+    { "concept": "empty", "pos": "adjective", "en": "empty", "nl": "leeg" },
+    { "concept": "on-to", "pos": "preposition", "en": "on, to", "nl": "aan" },
+    { "concept": "busy-doing", "pos": "particle", "en": "in the middle of (doing something)", "nl": "aan het" },
+    { "concept": "at", "pos": "preposition", "en": "at, with", "nl": "bij" },
+    { "concept": "since", "pos": "preposition", "en": "since", "nl": "sinds" },
+    { "concept": "according-to", "pos": "preposition", "en": "according to", "nl": "volgens" },
+    { "concept": "during", "pos": "preposition", "en": "during", "nl": "tijdens" },
+    { "concept": "them", "pos": "pronoun", "en": "them", "nl": "hen" },
+    { "concept": "at-home", "pos": "adverb", "en": "at home", "nl": "thuis" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["Is your [father|dad] [back home|home again|back at home|at home again]?"],
+      "nl": ["Is [je|jouw|uw] [vader|papa|pa] weer thuis?"]
+    },
+    {
+      "id": "s2",
+      "en": ["How long have you been [ill|sick|unwell|poorly]?", "Since when have you been [ill|sick|unwell|poorly]?"],
+      "nl": ["[Hoe lang|Hoelang] [ben je|ben jij|bent u|zijn jullie] al ziek?", "[Hoe lang|Hoelang] [ben je|ben jij|bent u|zijn jullie] ziek?", "Sinds wanneer [ben je|ben jij|bent u|zijn jullie] {al} ziek?"]
+    },
+    {
+      "id": "s3",
+      "en": ["Anna has been in hospital since Monday."],
+      "nl": ["Anna [ligt|is] {al} sinds maandag in het ziekenhuis.", "Anna [ligt|is] in het ziekenhuis sinds maandag.", "Sinds maandag [ligt|is] Anna in het ziekenhuis."],
+      "tips": { "en-nl": "With “sinds”, Dutch uses the present: “Anna ligt”. English says “has been”. A patient in hospital “lies” there in Dutch." }
+    },
+    {
+      "id": "s4",
+      "en": ["The bed [by|near|at|next to|beside] the window is empty."],
+      "nl": ["Het bed [bij|aan|naast] het raam is leeg."]
+    },
+    {
+      "id": "s5",
+      "en": ["Your voice sounds [strange|weird|odd|funny] today."],
+      "nl": ["[Je|Jouw|Uw] stem klinkt vandaag [vreemd|raar|gek].", "[Je|Jouw|Uw] stem klinkt [vreemd|raar|gek] vandaag.", "Vandaag klinkt [je|jouw|uw] stem [vreemd|raar|gek]."]
+    },
+    {
+      "id": "s6",
+      "en": ["Tom [fell|has fallen] [on|onto] his arm."],
+      "nl": ["Tom is op [zijn|z'n] arm gevallen.", "Tom viel op [zijn|z'n] arm."],
+      "tips": { "en-nl": "“Vallen” makes its past with “is”, not with “heeft”: “Tom is gevallen”." }
+    },
+    {
+      "id": "s7",
+      "en": ["My [mother|mum] is still [sleeping|asleep]."],
+      "nl": ["[Mijn|M'n] [moeder|mama|ma] is nog {steeds} aan het slapen.", "[Mijn|M'n] [moeder|mama|ma] slaapt nog {steeds}."],
+      "tips": { "en-nl": "“Aan het” with the whole verb says that somebody is busy with it now. The verb goes to the end." }
+    },
+    {
+      "id": "s8",
+      "en": ["Is your [gran|grandma|grandmother|granny|nan|nana] still [alive|living]?"],
+      "nl": ["Leeft [je|jouw|uw] [oma|grootmoeder] nog {steeds}?", "Is [je|jouw|uw] [oma|grootmoeder] nog {steeds} in leven?"],
+      "tips": { "en-nl": "“Leven” is to be alive. To live in a place is “wonen”." }
+    },
+    {
+      "id": "s9",
+      "en": ["My parents are [ill|sick|unwell], so [I'll|I'm going to] [phone|call|ring] them.", "My parents are [ill|sick|unwell], so I'm [phoning|calling|ringing] them."],
+      "nl": ["Mijn ouders zijn ziek, dus ik bel [hen|ze] {op}.", "Mijn ouders zijn ziek, [dus|daarom] bel ik [hen|ze] {op}.", "Mijn ouders zijn ziek, dus ik [ga|zal] [hen|ze] bellen.", "Mijn ouders zijn ziek, [dus|daarom] [ga|zal] ik [hen|ze] bellen."]
+    },
+    {
+      "id": "s10",
+      "en": ["The doctor says {that} drugs are [not good|bad] for you.", "According to the doctor, drugs are [not good|bad] for you.", "Drugs are [not good|bad] for you, according to the doctor."],
+      "nl": ["Volgens de [dokter|arts] zijn drugs [niet goed|slecht] voor [je|jou|u|jullie].", "Drugs zijn volgens de [dokter|arts] [niet goed|slecht] voor [je|jou|u|jullie].", "De [dokter|arts] zegt dat drugs [niet goed|slecht] voor [je|jou|u|jullie] zijn."],
+      "tips": { "en-nl": "The verb is the second part of a Dutch sentence. So after “Volgens de dokter” comes “zijn”, and then “drugs”." }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Hello Yara, I'm calling about Sem. He had a bad fall during football. He has been in hospital since Tuesday, and I'm staying with him today. He can't go to any lessons this week. Can you tell his teacher?",
+      "nl": "Hallo Yara, ik bel je over Sem. Hij is tijdens het voetbal hard gevallen. Hij ligt sinds dinsdag in het ziekenhuis, en ik blijf vandaag bij hem. Hij kan deze week geen lessen volgen. Kun je dat aan zijn leraar vertellen?"
+    },
+    "question": { "en": "Since when has Sem been in hospital?", "nl": "Sinds wanneer ligt Sem in het ziekenhuis?" },
+    "options": {
+      "en": ["Since Tuesday", "Since Saturday", "Since today"],
+      "nl": ["Sinds dinsdag", "Sinds zaterdag", "Sinds vandaag"]
+    }
+  }
+}

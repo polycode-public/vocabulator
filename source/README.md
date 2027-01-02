@@ -1,16 +1,24 @@
 # Source
 
-The product. Nothing here writes outside this folder.
+The product. The course is Dutch from English: the whole of level A1 in the lists 7 to 34, and the six short lists 1 to 6. It is still a preview. Nothing here writes outside this folder.
 
 | Folder | What it holds |
 |---|---|
+| `accessibility/` | The checks of the app against WCAG 2.2 AA, and the text of the page on accessibility |
 | `app/` | The browser app: plain JavaScript modules, styles and brands. `languages/` holds the words of each language that marking needs, and `fsrs.js` the schedule of the reviews. The build adds `catalogue.json`, `packs/` and `preview/` |
-| `build/` | Lesson content, quirk posts, open definitions, word levels, and the scripts that turn them into files. `lists.json` is the permanent register of lists and steps |
+| `build/` | Quirk posts, and the scripts that turn the content into files. `lists.json` is the permanent register of lists and steps |
 | `channel/` | Script, captions and description for each of six videos, written by the build |
+| `content/` | The lessons as records: lists, topics, channels, levels and corrections. [Its own README](content/README.md) says how to write them |
 | `dist/` | The site, made by `npm run site`. It holds everything that the address serves, and nothing else |
+| `levels/` | The levels of Dutch words, from NT2Lex. CC BY-NC-SA 4.0, for non-commercial use only |
 | `mcp/` | The MCP server for AI assistants |
-| `signal/` | The server function for the visit counts, and the program that prints the totals |
+| `pipeline/` | The open sources: one command fetches them, checks them and makes our files. [Its README](pipeline/README.md) says how |
+| `privacy/` | The privacy page of the site, and two records that set the app beside the rules |
+| `signal/` | The server functions for the visit counts, the reports and the language requests, and the program that prints the totals |
+| `stats/` | The private stats page |
+| `studio/` | The studio, a page on your own computer to review lists and reports. It is not on the site |
 | `test/` | Tests for marking, progress formats, branding, episodes, counting, the site and the MCP server |
+| `text/` | The tools for the texts of the app: export, import and a pretended language. The texts are in `app/text/`. [Its README](text/README.md) says how |
 
 Git ignores `dist/` and the files that the build makes in `app/`, `mcp/` and `signal/`.
 
@@ -25,7 +33,24 @@ npm run site
 npx serve dist
 ```
 
+## Browsers
+
+The app needs Safari 16.4, also on an iPhone, Firefox 113 or Chrome 113, or a later one. What holds it there:
+
+- `CompressionStream` with `deflate-raw` makes the code and the link of the progress. Safari has it since 16.4, Firefox since 113 and Chrome since 103, by the compatibility data of MDN. In Firefox 112 a lesson works, and the Share page stays empty.
+- The engines WebKit 16.4, Firefox 113 and Chromium 113, from Playwright 1.33 and 1.35, each opened the built site, ran a lesson to its end and showed every view and a link. No older Chrome was tried.
+- The colours are two lists, for light and for dark, in `theme.css` and in what `brand.js` writes. `light-dark()` would be shorter, and Safari has it since 17.5 alone.
+- What only some browsers have is asked for first: speech recognition, a model on the device, the free space, and the share menu.
+
+`test/browsers.test.mjs` refuses a script of the site with an import attribute, or with a call that Safari 16.4 does not have, and a style that is newer than these browsers. It knows the calls and the styles in its lists and no others, so try an old engine after a large change.
+
 ## Test
+
+The browser tests of the full course make a site of their own with the drafts of `build/lists.json`. To look at it, give the site build a new folder:
+
+```bash
+node build/site.mjs --drafts --out /tmp/full
+```
 
 The MCP server's packages are needed once:
 
@@ -128,7 +153,7 @@ A reader refuses a checksum that does not match, a number out of its range, a la
 
 ## Visit counts
 
-The app counts visits with no identifier. The device keeps the date of its last visit. On the first visit of a day it sends one message, and the function adds it to totals and drops it. No totals can be joined up into one person.
+The app counts visits with no identifier. The device keeps the date of its last visit. On the first visit of a day it sends one message, and one more for each event. The function adds them to totals and drops them. When the server refuses a message for now, the device keeps it and sends it later. No totals can be joined up into one person.
 
 A message can hold these fields and no other:
 
@@ -148,14 +173,60 @@ To read the totals, sign in to AWS and run this from the root of the repository:
 AWS_PROFILE=polycode-sandbox node source/signal/totals.mjs
 ```
 
-It prints the visitors and the new visitors of today, this week and this month, the visits of each of the last 30 days, and the events. `--json` prints JSON. It needs the `aws` command.
+It prints the visitors and the new visitors of today, this week and this month, the visits of each of the last 30 days, and the events. `--json` prints JSON. It needs the `aws` command. A page shows more, and the next section says how to open it.
 
 A visitor is one browser on one device. A phone and a laptop count as two, and a cleared browser counts as new. Anybody can send false counts to a public address, so the numbers are a guide.
 
+## The stats page
+
+https://vocabulator.polycode.co.uk/stats.html shows the visitors of today, this week and this month, the new visitors, the visits of each of 30 or 90 days, the events, the visits by course, look, app language and way in, and the language requests by pair. It is not in the app's menu, and the service worker does not store it.
+
+The page opens with a key. AWS made the key, and it is in Secrets Manager under the name `vocabulator/stats-key`. Sign in to AWS, and copy the key with this command. On macOS `pbcopy` puts it on the clipboard, so the terminal does not show it:
+
+```bash
+aws secretsmanager get-secret-value --secret-id vocabulator/stats-key --query SecretString --output text --region eu-west-2 --profile polycode-sandbox | pbcopy
+```
+
+- The key goes in the header `x-stats-key` and never in an address. The page keeps it in the session storage of the tab, and it goes when the tab closes.
+- A wrong key gets 401. The address takes one try a second, so nobody can try many keys. Somebody who floods it can also keep you out for that time. `node source/signal/totals.mjs` works all the same.
+- `secrets.toml` in the root of the repository says how to replace the key. The new one works after one minute, with no deploy.
+- No log of ours holds the key. AWS CloudTrail notes that somebody read it, and not its value.
+
+## Reports and language requests
+
+A learner can report a question, or ask for a language. Neither needs an account. The app sends one message to our own address. A right message gets 204. A wrong one gets 400 or 413, with an empty body.
+
+A report goes to `POST /signal/report`. It holds these four fields, each one a text, and no other:
+
+| Field | What it holds |
+|---|---|
+| `id` | A random number that the device makes for this report alone: 96 bits, as 16 characters of URL-safe base64 |
+| `item` | The question, in the form of `itemOf` in `app/core.js`: the course, the list, the step with its direction, and `1`. Example: `en-GB-nl-NL/market-s1-write/1` |
+| `answer` | What the learner typed, at most 200 characters. That is more than twice the longest answer of a lesson. It can be empty |
+| `reason` | `my-answer`: my answer should be right. `question`: the question or its answer is wrong. `other`: something else is wrong with it |
+
+The table `vocabulator-reports` keeps a report with two more fields:
+
+| Field | What it holds |
+|---|---|
+| `day` | The day that the report came in, in UTC |
+| `expires` | The day 90 days later, in seconds since 1970. DynamoDB deletes the report after it. AWS says that this typically takes a few days, and it promises no time. Each reader leaves out a report that has expired |
+
+- A list that is still a draft in `build/lists.json` is on no device, so a report about it is refused.
+- The `id` is the number of the report for good. A correction in `content/corrections/` names it, and the app finds the outcome by it in the lesson file `corrections`.
+- The same `id` twice is stored once, and the first one stays. So a device can send a report again when it got no answer.
+- A day takes 200 reports, at most 5 of one question, and at most 3 of one question with one answer. After that the answer is 429. The throttle gives 429 too, so the device tries again after five minutes, and after a second 429 on the next day. Build, write, speak and listen of a sentence are one question, and its two directions are two. Answers that differ in capitals or punctuation are one answer.
+- The table also holds these counts, each with its own last day: `day#2027-01-02` for the day, `day#2027-01-02#en-GB-nl-NL/market-s1-write` for a question, and the same with `#` and a part of a hash for an answer. They have no `item`, and they say nothing about who sent a report.
+- An answer can hold something that a person typed by mistake. No log holds it, and the table has no backup that keeps it longer.
+
+A request goes to `POST /signal/request`, with two fields and no other:
+
+| Field | What it holds |
+|---|---|
+| `speak`, `learn` | Two different languages from `signal/languages.json`, as BCP 47 tags. Example: `en-GB` and `cy` |
+
+The function adds one to the count of that pair in the table of totals, in the item `L#en-GB>cy`, and drops the message. A pair that is a course already is refused. Anybody can ask many times, so read a count as interest.
+
 ## Refreshing outside data
 
-These scripts read downloads that aren't kept here:
-
-- `build/levels.mjs` reads the NT2Lex, EFLLex, ELELex and FLELex tables
-- `build/defs.py` reads Wiktionary entries from kaikki.org
-- `build/spell.mjs` and `build/studio-spelling.mjs` read the OpenTaal word list
+[The pipeline](pipeline/README.md) fetches the open sources by one command and makes the files that the repository holds of them.

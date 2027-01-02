@@ -11,7 +11,7 @@ import * as playwright from 'playwright';
 import { canonical } from '../../app/core.js';
 import { day } from '../../app/count.js';
 import { make } from '../../app/strings.js';
-import { lists } from '../../build/source.mjs';
+import { lists } from '../../build/content.mjs';
 import { back, publish } from '../../publish/release.mjs';
 import { folderStore } from '../../publish/store.mjs';
 import { typeOf } from '../../publish/types.mjs';
@@ -51,10 +51,10 @@ function release(mark) {
   edit('sw.js', s => { const [, list] = s.match(/FILES = (\{.*?\n\});/s), files = Object.fromEntries(Object.keys(JSON.parse(list)).map(n => [n, hash(n)])); return s.replace(/VERSION = '\w+'/, `VERSION = '${mark}'`).replace(list, JSON.stringify(files, null, 1)); });
   return root;
 }
-const marks = page => page.evaluate(() => [document.documentElement.dataset.page, document.documentElement.dataset.script, getComputedStyle(document.documentElement).getPropertyValue('--release').trim(), document.querySelector('.book b').textContent.replace('Market ', '')].join(''));
+const marks = page => page.evaluate(() => [document.documentElement.dataset.page, document.documentElement.dataset.script, getComputedStyle(document.documentElement).getPropertyValue('--release').trim(), document.querySelector('.book[data-l=market] b').textContent.replace('Market ', '')].join(''));
 const stored = page => page.evaluate(async () => { const { active } = await navigator.serviceWorker.ready; if (active.state !== 'activated') await new Promise(ok => active.addEventListener('statechange', () => active.state === 'activated' && ok())); });
 const ready = page => page.locator('.book').first().waitFor();
-const openMarket = page => page.locator('[data-l=market]').click();
+const openMarket = page => page.locator('.book[data-l=market]').click();
 
 async function lesson(page) { await page.locator('#go').click(); return steps(page); }
 async function steps(page) {
@@ -94,8 +94,8 @@ for (const engine of ['chromium', 'firefox', 'webkit']) {
     await net.stop(); await cut(context, page, true); net.asked.length = 0;
     await page.reload(); await ready(page);
     assert.equal(await page.locator('#offl').innerText(), en('offline'));
-    await page.locator('[data-l=late]').getByText(en('needsnet')).waitFor();
-    await page.locator('[data-l=late]').click(); await page.getByText(en('missing')).first().waitFor();
+    await page.locator('.book[data-l=late]').getByText(en('needsnet')).waitFor();
+    await page.locator('.book[data-l=late]').click(); await page.getByText(en('missing')).first().waitFor();
     await openMarket(page);
     const steps = await lesson(page);
     assert.equal(steps, 8);
@@ -143,7 +143,7 @@ for (const engine of ['chromium', 'firefox', 'webkit']) {
 
   run('the way back to a release with no service worker reaches the device too, and the progress stays', async ({ net, page }) => {
     const store = folderStore(net.root), old = release('A');
-    rmSync(join(old, 'sw.js')); writeFileSync(join(old, 'app.js'), readFileSync(join(old, 'app.js'), 'utf8').replace('arrive().then(renew); serve();', 'arrive();'));
+    rmSync(join(old, 'sw.js')); writeFileSync(join(old, 'app.js'), readFileSync(join(old, 'app.js'), 'utf8').replace(/ serve\(\); (?=\{ const wish)/, ' '));
     await publish(store, old, A); await publish(store, release('B'), B);
     await page.goto(net.home); await ready(page); await stored(page); await page.reload(); await ready(page); assert.equal(await marks(page), 'BBBB');
     await openMarket(page); await lesson(page);
@@ -192,6 +192,18 @@ for (const engine of ['chromium', 'firefox', 'webkit']) {
     await net.start(); await cut(context, page, false);
   });
 
+  run('a learner who meets a new release with no connection still has every list and the open lesson, and the new files come later', async ({ net, page, context }) => {
+    const swap = to => page.evaluate(async to => { const c = await caches.open('vocabulator-packs'), all = (await c.keys()).map(r => r.url); if (to) for (const u of all.filter(u => /(definitions|levels)-nl-NL|items-en-GB-nl-NL-market/.test(u))) { await c.put(u.replace(/\.[0-9a-f]+\./, `.${to}.`), await c.match(u)); await c.delete(u); } return (await c.keys()).map(r => r.url).filter(u => u.includes('.0123456789.')).length; }, to);
+    await page.goto(net.home); await ready(page); await openMarket(page); await page.locator('#go').click(); await page.locator('#ans').fill('half an answer'); await page.waitForTimeout(300); await stored(page);
+    // The device holds the files of the release before, under other names.
+    assert.equal(await swap('0123456789'), 3); await net.stop(); await cut(context, page, true);
+    await page.reload(); await page.locator('#ans').waitFor(); assert.equal(await page.locator('#ans').inputValue(), 'half an answer');
+    await page.locator('#nav a[href="#learn"]').click(); await ready(page); await page.locator('.book[data-l=market]').getByText(en('here')).waitFor(); await page.locator('#nav a[href="#words"]').click(); await page.getByRole('heading', { name: `${market.title.en}, A1`, exact: true }).waitFor(); await page.locator('#nav a[href="#learn"]').click();
+    await openMarket(page); await page.locator('.learnt .tw').first().waitFor(); assert.equal(await lesson(page), 8);
+    await net.start(); await cut(context, page, false); await page.reload(); await page.locator('#nav a').first().waitFor(); await page.waitForFunction(async () => !(await (await caches.open('vocabulator-packs')).keys()).some(r => r.url.includes('.0123456789.')));
+    await page.locator('#nav a[href="#learn"]').click(); await openMarket(page); await page.locator('.learnt .tw').first().waitFor();
+  });
+
   const totals = memory();
   run('a visit that opens from the service worker counts one time, and one with no connection arrives one time when it is back', async ({ net, page, context }) => {
     const now = Date.now(), today = `D#${day(new Date(now))}`, next = new Date(now + 864e5), tomorrow = `D#${day(next)}`, settle = async check => { for (let i = 0; i < 100 && !check(); i++) await page.waitForTimeout(50); assert.ok(check(), JSON.stringify(totals.t)); await page.waitForTimeout(400); };
@@ -229,7 +241,8 @@ chromium('lesson files and progress that an earlier version kept in IndexedDB ar
   const wanted = JSON.parse(readFileSync(join(dist, 'catalogue.json'), 'utf8')), names = [...wanted.encoding.filter(e => /^(definitions|levels)-nl/.test(e.name)), ...wanted.hasPart[0].encoding.filter(e => /^(lexicon-(en-GB|nl-NL)|items-en-GB-nl-NL)-/.test(e.name))].map(e => e.contentUrl);
   await page.evaluate(async files => { const db = await new Promise(ok => { const r = indexedDB.open('vocabulator', 2); r.onupgradeneeded = () => ['packs', 'log', 'kv', 'text'].forEach(s => r.result.createObjectStore(s)); r.onsuccess = () => ok(r.result); }); const t = db.transaction(['packs', 'kv'], 'readwrite'); for (const [u, text] of files) t.objectStore('packs').put(text, u); t.objectStore('kv').put({ ui: 'en', home: 'en', target: 'nl', offline: true, dev: 'abcdefgh' }, 'settings'); await new Promise(ok => { t.oncomplete = ok; }); db.close(); }, names.map(u => [u, readFileSync(join(dist, u), 'utf8')]));
   await page.goto(net.home); await ready(page); await openMarket(page); await page.locator('#go').waitFor();
-  assert.deepEqual(net.asked.filter(p => p.startsWith('/packs/')), []); assert.equal(await page.locator('#offl').isVisible(), false);
+  // The corrections are new to such a device.
+  assert.deepEqual(net.asked.filter(p => p.startsWith('/packs/') && !p.includes('/corrections.')), []); assert.equal(await page.locator('#offl').isVisible(), false);
   assert.deepEqual(await page.evaluate(async () => { const db = await new Promise(ok => { const r = indexedDB.open('vocabulator'); r.onsuccess = () => ok(r.result); }), t = db.transaction(['packs', 'kv']), all = (s, f) => new Promise(ok => { const r = f(t.objectStore(s)); r.onsuccess = () => ok(r.result); }); const left = await all('packs', o => o.count()), s = await all('kv', o => o.get('settings')); return [left, s.dev, 'offline' in s]; }), [0, 'abcdefgh', false]);
 });
 

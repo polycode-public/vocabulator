@@ -2,11 +2,15 @@
 
 A free, offline-first Dutch course for British English speakers. Its address is https://vocabulator.polycode.co.uk.
 
-It is a preview. The page [About this preview](https://vocabulator.polycode.co.uk/#about) says what that means.
+The course teaches the whole of level A1 in 28 lists of words, each with 28 exercises. Six short lists come beside it. Spanish, French and English as languages to learn have the six short lists alone.
+
+It is still a preview, and no native speaker has read the Dutch. The page [About this preview](https://vocabulator.polycode.co.uk/#about) says what that means.
 
 ## Something wrong?
 
-A wrong answer in the app has a link that opens an issue with the question filled in. You can also [open one yourself](https://github.com/polycode-public/vocabulator/issues/new?template=wrong-question.yml). An issue is public, and you need a GitHub account.
+**A question or an answer in a lesson:** tap **Report this question** in the app, after your answer. The app shows the message before it goes, and you need no account.
+
+**The app itself:** [open an issue](https://github.com/polycode-public/vocabulator/issues/new?template=app-problem.yml). An issue is public, and you need a GitHub account.
 
 ## Where things are
 
@@ -43,4 +47,4 @@ npx serve .
 
 ## Licences
 
-Copyright (C) 2026 Polycode Limited. The code is under AGPL-3.0-only ([LICENSE](LICENSE)). The exercises, the word lists and the posts are under CC BY-SA 4.0 ([LICENSE-CONTENT](LICENSE-CONTENT)). Outside sources keep their own licences: see [LICENSES.md](LICENSES.md). The CEFR word levels are CC BY-NC-SA 4.0, for non-commercial use only.
+Copyright (C) 2026 Polycode Limited. The code is under AGPL-3.0-only ([LICENSE](LICENSE)). The exercises, the word lists 1 to 6 and the posts are under CC BY-SA 4.0 ([LICENSE-CONTENT](LICENSE-CONTENT)). Outside sources keep their own licences: see [LICENSES.md](LICENSES.md). The CEFR word levels and the word lists 7 to 34 are CC BY-NC-SA 4.0, for non-commercial use only.

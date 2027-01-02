@@ -206,7 +206,8 @@ if [ -n "$budget_now" ]; then
     return Number(b.BudgetLimit?.Amount) === Number(w.BudgetLimit.Amount) && b.BudgetLimit.Unit === w.BudgetLimit.Unit
       && b.TimeUnit === w.TimeUnit && b.BudgetType === w.BudgetType && f(b) === f(w) ? "yes" : "no"; })(d.Budget)' "$budget")
   read_or_none NotFoundException aws_as budgets describe-notifications-for-budget --account-id "$ACCOUNT" --budget-name "$BUDGET" --region us-east-1
-  notification_right=$(printf '%s' "$answer" | pick '(w => (d.Notifications || []).some(n => Object.keys(w).every(k => n[k] === w[k])) ? "yes" : "no")(JSON.parse(a[0]))' "$NOTIFICATION")
+  # AWS leaves the type of the threshold out when it is a percentage.
+  notification_right=$(printf '%s' "$answer" | pick '(w => (d.Notifications || []).map(n => ({ ThresholdType: "PERCENTAGE", ...n })).some(n => Object.keys(w).every(k => n[k] === w[k])) ? "yes" : "no")(JSON.parse(a[0]))' "$NOTIFICATION")
   if [ "$notification_right" = yes ]; then
     read_or_none NotFoundException aws_as budgets describe-subscribers-for-notification --account-id "$ACCOUNT" --budget-name "$BUDGET" --notification "$NOTIFICATION" --region us-east-1
     subscriber_right=$(printf '%s' "$answer" | pick '(d.Subscribers || []).some(s => s.SubscriptionType === "EMAIL" && s.Address === a[0]) ? "yes" : "no"' "$mail")

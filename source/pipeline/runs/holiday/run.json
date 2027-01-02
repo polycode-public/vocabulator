@@ -1,0 +1,719 @@
+{
+ "list": "holiday",
+ "plan": {
+  "kind": "full",
+  "level": "A1",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "travel",
+  "channel": "letters",
+  "title": {
+   "en": "Sun and sea",
+   "nl": "Zon en zee"
+  },
+  "can": {
+   "en": "I can write from my holiday about the weather and the place.",
+   "nl": "Ik kan vanaf mijn vakantie over het weer en de plaats schrijven."
+  },
+  "words": [
+   {
+    "concept": "sun",
+    "pos": "noun",
+    "en": "the sun",
+    "nl": "de zon"
+   },
+   {
+    "concept": "winter",
+    "pos": "noun",
+    "en": "the winter",
+    "nl": "de winter"
+   },
+   {
+    "concept": "summer",
+    "pos": "noun",
+    "en": "the summer",
+    "nl": "de zomer"
+   },
+   {
+    "concept": "beach",
+    "pos": "noun",
+    "en": "the beach",
+    "nl": "het strand"
+   },
+   {
+    "concept": "sea",
+    "pos": "noun",
+    "en": "the sea",
+    "nl": "de zee"
+   },
+   {
+    "concept": "island",
+    "pos": "noun",
+    "en": "the island",
+    "nl": "het eiland"
+   },
+   {
+    "concept": "country",
+    "pos": "noun",
+    "en": "the country",
+    "nl": "het land"
+   },
+   {
+    "concept": "holiday",
+    "pos": "noun",
+    "en": "the holiday",
+    "nl": "de vakantie"
+   },
+   {
+    "concept": "journey",
+    "pos": "noun",
+    "en": "the journey",
+    "nl": "de reis"
+   },
+   {
+    "concept": "month",
+    "pos": "noun",
+    "en": "the month",
+    "nl": "de maand"
+   },
+   {
+    "concept": "rain",
+    "pos": "verb",
+    "en": "to rain",
+    "nl": "regenen"
+   },
+   {
+    "concept": "shine",
+    "pos": "verb",
+    "en": "to shine",
+    "nl": "schijnen"
+   },
+   {
+    "concept": "stay",
+    "pos": "verb",
+    "en": "to stay",
+    "nl": "blijven"
+   },
+   {
+    "concept": "see",
+    "pos": "verb",
+    "en": "to see",
+    "nl": "zien"
+   },
+   {
+    "concept": "cold",
+    "pos": "adjective",
+    "en": "cold",
+    "nl": "koud"
+   },
+   {
+    "concept": "soft",
+    "pos": "adjective",
+    "en": "soft, mild",
+    "nl": "zacht"
+   },
+   {
+    "concept": "everywhere",
+    "pos": "adverb",
+    "en": "everywhere",
+    "nl": "overal"
+   },
+   {
+    "concept": "outside",
+    "pos": "adverb",
+    "en": "outside (going there)",
+    "nl": "naar buiten"
+   },
+   {
+    "concept": "after",
+    "pos": "preposition",
+    "en": "after",
+    "nl": "na"
+   },
+   {
+    "concept": "ago",
+    "pos": "adverb",
+    "en": "ago",
+    "nl": "geleden"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 4,
+  "judge": 2,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 89853,
+   "seconds": 80,
+   "prompt": 4
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 31701,
+   "seconds": 28,
+   "prompt": 2,
+   "with": [
+    "restaurant",
+    "sport"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 31014,
+   "seconds": 27,
+   "prompt": 2,
+   "with": [
+    "restaurant",
+    "sport"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 12587,
+   "seconds": 5,
+   "prompt": 2,
+   "with": [
+    "online",
+    "sport"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 12494,
+   "seconds": 5,
+   "prompt": 2,
+   "with": [
+    "online",
+    "sport"
+   ]
+  }
+ ],
+ "items": {
+  "w:sun": {
+   "tries": [
+    {
+     "hash": "5a27896bea84e384",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:winter": {
+   "tries": [
+    {
+     "hash": "99450f885d61d53d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:summer": {
+   "tries": [
+    {
+     "hash": "e082e0521da386f0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:beach": {
+   "tries": [
+    {
+     "hash": "665dc6a8472ee575",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:sea": {
+   "tries": [
+    {
+     "hash": "2bf144136c7736af",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:island": {
+   "tries": [
+    {
+     "hash": "b14241d58f45e7bd",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:country": {
+   "tries": [
+    {
+     "hash": "f75e1cd45ba53643",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:holiday": {
+   "tries": [
+    {
+     "hash": "a31139ccf5d49a1c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:journey": {
+   "tries": [
+    {
+     "hash": "4f4cc8868d04da3a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:month": {
+   "tries": [
+    {
+     "hash": "68a5b5efcad1f5f9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:rain": {
+   "tries": [
+    {
+     "hash": "18d5be01686e4285",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:shine": {
+   "tries": [
+    {
+     "hash": "e0959051fbf9c6e5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:stay": {
+   "tries": [
+    {
+     "hash": "703632310a380e74",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:see": {
+   "tries": [
+    {
+     "hash": "0534fda27424e3d7",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:cold": {
+   "tries": [
+    {
+     "hash": "fe56221f1e0f1c0a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:soft": {
+   "tries": [
+    {
+     "hash": "c6fce6e7ad1aa151",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:everywhere": {
+   "tries": [
+    {
+     "hash": "aa96fa6088fa8f0b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:outside": {
+   "tries": [
+    {
+     "hash": "974091d41585767e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:after": {
+   "tries": [
+    {
+     "hash": "77cb4ce213e85cac",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:ago": {
+   "tries": [
+    {
+     "hash": "d911013ac99d5320",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "4de73d6ae8d6e975",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "330c83e3e84efe27",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "3fa0bf7c8f3f6cc5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "ed6dc68a4cddc3e1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“We are going to stay on the island for a month” is not accepted; the second English pattern must be “… {for} [a|one] month”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“We are going to stay on the island for a month” is missing: the second English pattern needs “{for}”. Also “We gaan een maand op het eiland blijven” (“gaan blijven”) is unidiomatic in the Netherlands and should be dropped or be “gaan … verblijven”."
+      }
+     }
+    },
+    {
+     "hash": "096858fc780561a1",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "d4b77d55c711d4fe",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "0617fb221a7a4ea6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "bc8a0e789667059e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "a78c31a2f92b085d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "598a1baf83038af0",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "198d022d3dfcb607",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "6021306d71eca245",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}

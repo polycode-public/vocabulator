@@ -1,25 +1,11 @@
 // The Lambda function behind POST /signal/count. It adds to totals and reads none.
-// An event holds the visitor's address in its headers, so nothing here logs an event, a header or a body.
 import { setTimeout as wait } from 'node:timers/promises';
 import { additions } from './counts.mjs';
+import { serve } from './http.mjs';
 
-const LONGEST = 2000;
-const reply = statusCode => ({ statusCode, headers: { 'cache-control': 'no-store' }, body: '' });
-
-export const make = ({ store, now = () => new Date() }) => async event => {
-  try {
-    if (event.requestContext?.http?.method !== 'POST' || event.rawPath !== '/signal/count') return reply(404);
-    const body = event.isBase64Encoded ? Buffer.from(event.body ?? '', 'base64').toString() : event.body ?? '';
-    if (body.length > LONGEST) return reply(413);
-    let list;
-    try { list = additions(JSON.parse(body), now()); } catch { return reply(400); }
-    await store.addAll(list);
-    return reply(204);
-  } catch (error) {
-    console.error(error.name);
-    return reply(500);
-  }
-};
+export const make = ({ store, now = () => new Date() }) => serve({
+  'POST /signal/count': { read: message => additions(message, now()), act: async list => { await store.addAll(list); return 204; } },
+});
 
 /** One update for each item of the table, with every addition to it. */
 export function updates(TableName, list) {

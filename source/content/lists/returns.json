@@ -1,0 +1,86 @@
+{
+  "id": "returns",
+  "kind": "short",
+  "level": "A2",
+  "topic": "shopping",
+  "channel": "letters",
+  "title": {
+    "en": "Returning a purchase",
+    "nl": "Een aankoop terugbrengen",
+    "es": "Devolver una compra",
+    "fr": "Retourner un achat"
+  },
+  "can": {
+    "en": "I can write that something I bought does not fit, and ask to exchange it or to get my money back.",
+    "nl": "Ik kan schrijven dat iets wat ik heb gekocht niet past, en vragen om het te ruilen of mijn geld terug te krijgen.",
+    "es": "Puedo escribir que algo que compré no me queda bien y pedir un cambio o la devolución del dinero.",
+    "fr": "Je peux écrire qu’un achat ne me va pas et demander un échange ou un remboursement."
+  },
+  "words": [
+    { "concept": "size", "pos": "noun", "en": "the size", "nl": "de maat", "es": "la talla", "fr": "la taille" },
+    { "concept": "shoes", "pos": "noun", "en": "the shoes", "nl": "de schoenen", "es": "los zapatos", "fr": "les chaussures" },
+    { "concept": "exchange", "pos": "verb", "en": "to exchange", "nl": "ruilen", "es": "cambiar", "fr": "échanger" },
+    { "concept": "broken", "pos": "adjective", "en": "broken", "nl": "kapot", "es": "roto", "fr": "cassé" },
+    { "concept": "receipt", "pos": "noun", "en": "the receipt", "nl": "de bon", "es": "el recibo", "fr": "le reçu" },
+    { "concept": "refund", "pos": "noun", "en": "the refund", "nl": "de terugbetaling", "es": "el reembolso", "fr": "le remboursement" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["[I would like|I'd like|I want] [a refund|my money back]"],
+      "nl": ["Ik wil graag [mijn geld terug|een terugbetaling]", "Ik zou graag [mijn geld terug|een terugbetaling] willen"],
+      "es": ["[Quisiera|Me gustaría|Querría|Quiero] un reembolso"],
+      "fr": ["[Je voudrais|J’aimerais|Je souhaite|Je veux] [un remboursement|être remboursé|être remboursée]"]
+    },
+    {
+      "id": "s2",
+      "en": ["[The|These] shoes are too small"],
+      "nl": ["[De|Deze] schoenen zijn te klein"],
+      "es": ["[Los|Estos] zapatos son demasiado pequeños", "[Los|Estos] zapatos me quedan pequeños"],
+      "fr": ["[Les|Ces] chaussures sont trop petites"],
+      "tips": {
+        "en-es": "“Demasiado” stays the same before an adjective; the adjective takes the plural: “pequeños”.",
+        "fr-es": "« Demasiado » reste invariable devant l’adjectif ; c’est l’adjectif qui s’accorde.",
+        "en-fr": "“Chaussures” is feminine plural, so “petit” becomes “petites”.",
+        "es-fr": "«Chaussures» es femenino, al revés que «zapatos»: «petites».",
+        "es-en": "El adjetivo inglés no cambia en plural: «small», nunca «smalls».",
+        "fr-en": "L’adjectif anglais ne prend jamais de -s : « small ».",
+        "en-nl": "After “zijn” the adjective stays bare: “te klein”. The -e appears in front of a noun: “de kleine schoenen”."
+      }
+    },
+    {
+      "id": "s3",
+      "en": ["[I have lost|I've lost|I lost] [the|my] receipt"],
+      "nl": ["Ik ben [de|mijn] [bon|kassabon] [kwijt|verloren|kwijtgeraakt]", "Ik heb [de|mijn] [bon|kassabon] verloren"],
+      "es": ["[He perdido|Perdí] [el|mi] [recibo|tique|ticket]"],
+      "fr": ["J’ai perdu [le|mon] [reçu|ticket|ticket de caisse]"]
+    },
+    {
+      "id": "s4",
+      "en": ["[Can|Could|May] I [exchange|swap|change] them?"],
+      "nl": ["[Kan|Mag] ik [ze|deze|die] ruilen?"],
+      "es": ["¿[Puedo|Podría] cambiarlos?", "¿Los [puedo|podría] cambiar?"],
+      "fr": ["[Puis-je|Est-ce que je peux|Je peux|Pourrais-je] les échanger ?"]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Hello,\nI bought these shoes on Monday. They are too small. I have the receipt and I would like a bigger size.\nThank you,\nLucía",
+      "nl": "Hallo,\nIk heb deze schoenen maandag gekocht. Ze zijn te klein. Ik heb de bon en ik wil graag een grotere maat.\nBedankt,\nLucía",
+      "es": "Hola:\nCompré estos zapatos el lunes. Son demasiado pequeños. Tengo el recibo y quisiera una talla más grande.\nGracias,\nLucía",
+      "fr": "Bonjour,\nJ’ai acheté ces chaussures lundi. Elles sont trop petites. J’ai le reçu et je voudrais une taille plus grande.\nMerci,\nLucía"
+    },
+    "question": {
+      "en": "What does Lucía want?",
+      "nl": "Wat wil Lucía?",
+      "es": "¿Qué quiere Lucía?",
+      "fr": "Que veut Lucía ?"
+    },
+    "options": {
+      "en": ["A bigger size", "A refund", "A receipt"],
+      "nl": ["Een grotere maat", "Haar geld terug", "Een bon"],
+      "es": ["Una talla más grande", "Un reembolso", "Un recibo"],
+      "fr": ["Une taille plus grande", "Un remboursement", "Un reçu"]
+    }
+  }
+}

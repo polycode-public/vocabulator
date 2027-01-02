@@ -1,15 +1,15 @@
 import { createHash } from 'node:crypto';
-import { HEARD, PASSAGE, WRITTEN } from './answers.mjs';
+import { HEARD, HELLO, PASSAGE, WRITTEN } from './answers.mjs';
 import { filesIn } from '../publish/store.mjs';
 import { checkPage, expect, LOCAL, PROTOTYPE, SITE_DIR, test } from './site.mjs';
 
-async function answer(page) {
+async function answer(page, { heard, passage } = { heard: HEARD, passage: PASSAGE }) {
   const main = page.locator('#main'), title = await main.getByRole('heading', { level: 2 }).first().innerText();
   const button = name => main.getByRole('button', { name, exact: true });
   if (title === 'Read and answer') {
-    await button(PASSAGE).click();
+    await button(passage).click();
   } else if (title === 'Write what you hear') {
-    await main.getByRole('textbox').fill(HEARD);
+    await main.getByRole('textbox').fill(heard);
   } else {
     const prompt = await main.locator('.say').innerText(), right = WRITTEN[prompt];
     expect(right, `source/smoke/answers.mjs has an answer to "${prompt}"`).toBeTruthy();
@@ -68,6 +68,31 @@ test('a learner finishes a lesson and finds the progress after a reload, also wi
   await expect(page.getByText('No connection', { exact: true })).toBeVisible();
   await findProgress();
   await context.setOffline(false);
+});
+
+test('a learner finishes a lesson of the full course and gets all of it with "Download all"', async ({ page, request, site }) => {
+  const catalogue = await (await request.get(new URL('catalogue.json', site).href)).json(), course = catalogue.hasPart.filter(l => l.isPartOf);
+  test.skip(!course.length, 'The way back can restore a release from before the full course');
+  await page.goto(site);
+  await page.locator('#now').getByRole('button', { name: /^Hello/ }).click();
+  await page.getByRole('button', { name: 'Start lesson' }).click();
+  const next = page.getByRole('button', { name: 'Continue', exact: true });
+  for (let step = 1; step <= 8; step++) {
+    await expect(page.locator('#xn')).toHaveText(`${step} of 8`);
+    await answer(page, HELLO);
+    await expect(page.locator('#mark').getByRole('heading'), `mark of step ${step}`).toHaveText('Right');
+    await next.click();
+    await expect(next).toBeHidden();
+  }
+  await expect(page.locator('#main')).toContainText('8 of 8 right');
+  await checkPage(page);
+  await page.getByRole('button', { name: 'All lists', exact: true }).click();
+  await page.getByRole('button', { name: /^Download all/ }).click();
+  await expect(page.locator('#job')).toHaveText('All lists are on this device', { timeout: 90_000 });
+  const held = new Set(await page.evaluate(async () => (await (await caches.open('vocabulator-packs')).keys()).map(r => new URL(r.url).pathname.slice(1))));
+  const needed = catalogue.hasPart.flatMap(l => l.encoding).filter(e => /^(items-en-GB-nl-NL|lexicon-(en-GB|nl-NL))-/.test(e.name)).map(e => e.contentUrl);
+  expect(needed.length).toBe(catalogue.hasPart.length * 3);
+  expect(needed.filter(u => !held.has(u))).toEqual([]);
 });
 
 test('each lesson file has the SHA-256 that the catalogue gives', async ({ request, site }) => {

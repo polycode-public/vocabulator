@@ -1,0 +1,132 @@
+{
+  "id": "party",
+  "kind": "full",
+  "level": "A1",
+  "topic": "leisure",
+  "channel": "letters",
+  "courses": ["en-nl"],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "title": { "en": "The party", "nl": "Het feest" },
+  "can": {
+    "en": "I can invite people to a party and thank them for a present.",
+    "nl": "Ik kan mensen voor een feest uitnodigen en voor een cadeau bedanken."
+  },
+  "words": [
+    { "concept": "party", "pos": "noun", "en": "the party", "nl": "het feest" },
+    { "concept": "dance-party", "pos": "noun", "en": "the dance party", "nl": "het dansfeest" },
+    { "concept": "present", "pos": "noun", "en": "the present, the gift", "nl": "het cadeau" },
+    { "concept": "cake", "pos": "noun", "en": "the cake", "nl": "de taart" },
+    { "concept": "chocolate", "pos": "noun", "en": "the chocolate (also “de chocolade”)", "nl": "de chocola" },
+    { "concept": "kiss", "pos": "noun", "en": "the kiss", "nl": "de kus" },
+    { "concept": "relationship", "pos": "noun", "en": "the relationship", "nl": "de relatie" },
+    { "concept": "farewell", "pos": "noun", "en": "the goodbye, the farewell", "nl": "het afscheid" },
+    { "concept": "invite", "pos": "verb", "en": "to invite", "nl": "uitnodigen" },
+    { "concept": "marry", "pos": "verb", "en": "to marry, to get married", "nl": "trouwen" },
+    { "concept": "thank-someone", "pos": "verb", "en": "to thank (somebody)", "nl": "bedanken" },
+    { "concept": "bring", "pos": "verb", "en": "to bring", "nl": "brengen" },
+    { "concept": "all", "pos": "pronoun", "en": "all (of them)", "nl": "allemaal" },
+    { "concept": "everyone", "pos": "pronoun", "en": "everyone, everybody", "nl": "iedereen" },
+    { "concept": "you-plural", "pos": "pronoun", "en": "you (more than one person)", "nl": "jullie" },
+    { "concept": "each-other", "pos": "pronoun", "en": "each other", "nl": "elkaar" },
+    { "concept": "for", "pos": "preposition", "en": "for, before", "nl": "voor" },
+    { "concept": "perfect", "pos": "adjective", "en": "perfect", "nl": "perfect" },
+    { "concept": "oh", "pos": "interjection", "en": "oh (Dutch: “o” or “oh”)", "nl": "o" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["Oh, the [present|gift] is perfect!"],
+      "nl": ["[O|Oh], het [cadeau|cadeautje] is perfect!"]
+    },
+    {
+      "id": "s2",
+      "en": ["There [is|will be] cake and chocolate for [everyone|everybody|all]."],
+      "nl": [
+        "Er is taart en [chocola|chocolade] voor iedereen.",
+        "Er is voor iedereen taart en [chocola|chocolade].",
+        "Voor iedereen is er taart en [chocola|chocolade]."
+      ]
+    },
+    {
+      "id": "s3",
+      "en": ["[I am inviting|I invite|I will invite] you {all} to my party."],
+      "nl": ["Ik nodig [u|je|jou|jullie] uit voor mijn [feest|feestje].", "Ik nodig [u|je|jou|jullie] voor mijn [feest|feestje] uit.", "Ik nodig jullie allemaal uit voor mijn [feest|feestje]."],
+      "tips": { "en-nl": "“Uitnodigen” splits in two: “nodig” comes early in the sentence, and “uit” comes later." }
+    },
+    {
+      "id": "s4",
+      "en": ["My daughter [is getting married|gets married|will get married|is going to get married|is marrying|marries|will marry] in June."],
+      "nl": [
+        "Mijn dochter [trouwt|gaat trouwen] in juni.",
+        "Mijn dochter gaat in juni trouwen.",
+        "In juni trouwt mijn dochter.",
+        "In juni gaat mijn dochter trouwen."
+      ]
+    },
+    {
+      "id": "s5",
+      "en": ["The dance party [starts|begins|will start|will begin|is starting|is beginning] {on} Saturday at nine {o'clock}."],
+      "nl": [
+        "Het [dansfeest|dansfeestje] [begint|start] [zaterdag|op zaterdag] om negen uur.",
+        "[Zaterdag|Op zaterdag] [begint|start] het [dansfeest|dansfeestje] om negen uur."
+      ],
+      "tips": { "en-nl": "Dutch often leaves out “on” before a day: “zaterdag” alone is enough." }
+    },
+    {
+      "id": "s6",
+      "en": ["My father [is bringing|will bring|brings|is taking|will take|takes] the cake to the party."],
+      "nl": ["Mijn vader brengt de taart {mee} naar het [feest|feestje].", "Mijn vader neemt de taart mee naar het [feest|feestje].", "Mijn vader zal de taart naar het [feest|feestje] brengen."]
+    },
+    {
+      "id": "s7",
+      "en": ["In [the Netherlands|Holland], we give [each other|one another] three kisses."],
+      "nl": [
+        "In Nederland geven [we|wij] elkaar drie [kussen|zoenen|kusjes|zoentjes].",
+        "[We|Wij] geven elkaar in Nederland drie [kussen|zoenen|kusjes|zoentjes]."
+      ]
+    },
+    {
+      "id": "s8",
+      "en": ["[Thank you all|Thanks all|Thank you, everyone,|Thanks, everyone,|Thank you, everybody,|Thanks, everybody,|Thank you to everyone|Thanks to everyone|Thank you to all of you] for the [presents|gifts]!"],
+      "nl": ["[Allemaal|Iedereen|Jullie allemaal] bedankt voor de [cadeaus|cadeautjes]!", "[Bedankt|Dank jullie wel|Dank je wel] allemaal voor de [cadeaus|cadeautjes]!", "Bedankt iedereen voor de [cadeaus|cadeautjes]!"]
+    },
+    {
+      "id": "s9",
+      "en": ["We have been [in a relationship|together] for two years {now}."],
+      "nl": [
+        "[We|Wij] hebben [al|nu] twee jaar een relatie.",
+        "[We|Wij] hebben nu al twee jaar een relatie.",
+        "[We|Wij] hebben twee jaar een relatie.",
+        "Al twee jaar hebben [we|wij] een relatie.",
+        "[We|Wij] zijn [al|nu] twee jaar samen."
+      ],
+      "tips": { "en-nl": "It is still true now, so Dutch uses the present: “wij hebben”. English says “we have been”." }
+    },
+    {
+      "id": "s10",
+      "en": ["We [are saying|are going to say|say|will say|will be saying] [goodbye|farewell] to Bart {on} Friday."],
+      "nl": [
+        "[We|Wij] nemen [vrijdag|op vrijdag] afscheid van Bart.",
+        "[Vrijdag|Op vrijdag] nemen [we|wij] afscheid van Bart.",
+        "[We|Wij] gaan [vrijdag|op vrijdag] afscheid nemen van Bart.",
+        "[Vrijdag|Op vrijdag] gaan [we|wij] afscheid nemen van Bart."
+      ],
+      "tips": { "en-nl": "English says goodbye “to” somebody. Dutch takes it “from” somebody: “afscheid nemen van”." }
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Dear Mr Visser, Thank you for your present. The children think the chocolate is delicious! Everyone danced, and Grandma's cake was perfect too. My son is getting married in Utrecht in June. I would like to invite you to that party. Kind regards, Anna",
+      "nl": "Beste meneer Visser, Dank u wel voor uw cadeau. De kinderen vinden de chocola heel lekker! Iedereen heeft gedanst en de taart van oma was ook perfect. Mijn zoon trouwt in juni in Utrecht. Ik wil u graag uitnodigen voor dat feest. Met vriendelijke groet, Anna"
+    },
+    "question": {
+      "en": "What was Mr Visser's present?",
+      "nl": "Wat was het cadeau van meneer Visser?"
+    },
+    "options": {
+      "en": ["Chocolate", "A cake", "A book"],
+      "nl": ["Chocola", "Een taart", "Een boek"]
+    }
+  }
+}

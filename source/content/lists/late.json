@@ -1,0 +1,86 @@
+{
+  "id": "late",
+  "kind": "short",
+  "level": "A2",
+  "topic": "corporate",
+  "channel": "texting",
+  "title": {
+    "en": "Running late",
+    "nl": "Ik kom te laat",
+    "es": "Llego tarde",
+    "fr": "En retard"
+  },
+  "can": {
+    "en": "I can write that I am late, why, and when I will arrive.",
+    "nl": "Ik kan schrijven dat ik te laat ben, waarom, en wanneer ik aankom.",
+    "es": "Puedo escribir que llego tarde, por qué y cuándo llegaré.",
+    "fr": "Je peux écrire que je suis en retard, pourquoi, et quand j’arriverai."
+  },
+  "words": [
+    { "concept": "start", "pos": "verb", "en": "to start", "nl": "beginnen", "es": "empezar", "fr": "commencer" },
+    { "concept": "wait", "pos": "verb", "en": "to wait", "nl": "wachten", "es": "esperar", "fr": "attendre" },
+    { "concept": "late", "pos": "adverb", "en": "late", "nl": "te laat", "es": "tarde", "fr": "en retard" },
+    { "concept": "minute", "pos": "noun", "en": "the minute", "nl": "de minuut", "es": "el minuto", "fr": "la minute" },
+    { "concept": "train", "pos": "noun", "en": "the train", "nl": "de trein", "es": "el tren", "fr": "le train" },
+    { "concept": "sorry", "pos": "interjection", "en": "sorry", "nl": "sorry", "es": "perdón", "fr": "désolé" }
+  ],
+  "pairs": [
+    {
+      "id": "s1",
+      "en": ["[Sorry|I'm sorry|I am sorry|Apologies] [I'm|I am] [running|] late", "[Sorry|I'm sorry] [I'll|I will] be late"],
+      "nl": ["[Sorry|Het spijt me|Excuses], ik [kom|ben] [te laat|wat later|iets later]"],
+      "es": ["[Perdón|Perdona|Lo siento|Disculpa], [llego|voy a llegar] tarde", "[Perdón|Perdona|Lo siento|Disculpa], voy con retraso"],
+      "fr": ["[Désolé|Désolée|Pardon], [je suis|je serai|je vais être] en retard"],
+      "tips": {
+        "en-es": "Spanish “arrives late”: “llego tarde”. “Soy tarde” is a word-for-word slip.",
+        "fr-es": "L’espagnol dit « llego tarde » (j’arrive tard), jamais « soy tarde ».",
+        "en-fr": "“En retard” means late for something. “Tard” means late in the day.",
+        "es-fr": "«En retard» es con retraso; «tard» es tarde en el día.",
+        "es-en": "En inglés se usa «be»: «I’m late», no «I arrive late» en un mensaje.",
+        "fr-en": "« Running late » : on est en route, avec du retard.",
+        "en-nl": "“Te laat” means “too late” word for word. It is the everyday way to say “late”."
+      }
+    },
+    {
+      "id": "s2",
+      "en": ["My train is [delayed|late|running late]"],
+      "nl": ["Mijn trein [heeft vertraging|is vertraagd|is te laat]"],
+      "es": ["Mi tren [tiene|lleva|va con|viene con] retraso", "Mi tren está retrasado"],
+      "fr": ["Mon train [est en retard|a du retard]"]
+    },
+    {
+      "id": "s3",
+      "en": ["[Start|Begin] the meeting without me"],
+      "nl": ["[Begin|Start] de vergadering {maar|alvast} zonder mij", "Begin {maar|alvast} zonder mij met de vergadering"],
+      "es": ["[Empezad|Empiecen|Empieza|Comenzad|Comiencen] la reunión sin mí"],
+      "fr": ["[Commencez|Commence] la réunion sans moi"]
+    },
+    {
+      "id": "s4",
+      "en": ["[I'll|I will] [be there|arrive|get there] in [ten|10] [minutes|mins|min]"],
+      "nl": ["Ik ben er over [tien|10] [minuten|min]", "Over [tien|10] [minuten|min] ben ik er", "Ik ben over [tien|10] [minuten|min] [daar|bij jullie]"],
+      "es": ["[Llego|Llegaré|Estaré allí|Estoy allí] [en|dentro de] [diez|10] [minutos|min]"],
+      "fr": ["[J’arrive|J’arriverai|Je serai là|Je suis là] dans [dix|10] [minutes|min]"]
+    }
+  ],
+  "passage": {
+    "text": {
+      "en": "Hi Marc, the train is late again. Please start without me. I’ll be there at quarter past nine.",
+      "nl": "Hoi Marc, de trein is weer te laat. Begin maar zonder mij. Ik ben er om kwart over negen.",
+      "es": "Hola, Marc: el tren llega tarde otra vez. Empezad sin mí, por favor. Llego a las nueve y cuarto.",
+      "fr": "Salut Marc, le train est encore en retard. Commencez sans moi, merci. J’arrive à neuf heures et quart."
+    },
+    "question": {
+      "en": "What should Marc do?",
+      "nl": "Wat moet Marc doen?",
+      "es": "¿Qué tiene que hacer Marc?",
+      "fr": "Que doit faire Marc ?"
+    },
+    "options": {
+      "en": ["Start the meeting", "Wait at the office", "Take a train"],
+      "nl": ["De vergadering beginnen", "Op kantoor wachten", "Een trein nemen"],
+      "es": ["Empezar la reunión", "Esperar en la oficina", "Coger un tren"],
+      "fr": ["Commencer la réunion", "Attendre au bureau", "Prendre un train"]
+    }
+  }
+}

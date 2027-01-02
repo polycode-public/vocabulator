@@ -41,6 +41,21 @@
         "arn:aws:cloudformation:eu-west-2:687443513271:stack/vocabulator-*/*",
         "arn:aws:cloudformation:us-east-1:687443513271:stack/vocabulator-*/*"
       ]
+    },
+    {
+      "Sid": "ReadTheAlarms",
+      "Effect": "Allow",
+      "Action": "cloudwatch:DescribeAlarms",
+      "Resource": [
+        "arn:aws:cloudwatch:eu-west-2:687443513271:alarm:vocabulator-*",
+        "arn:aws:cloudwatch:us-east-1:687443513271:alarm:vocabulator-*"
+      ]
+    },
+    {
+      "Sid": "ReadTheReports",
+      "Effect": "Allow",
+      "Action": "dynamodb:Scan",
+      "Resource": "arn:aws:dynamodb:eu-west-2:687443513271:table/vocabulator-reports"
     }
   ]
 }

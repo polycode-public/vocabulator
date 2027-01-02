@@ -1,0 +1,4 @@
+{
+ "note": "The languages that a learner can ask for, as BCP 47 tags. A language of the app has the tag of its file in app/languages/.",
+ "tags": ["af", "am", "ar", "az", "be", "bg", "bn", "bs", "ca", "cs", "cy", "da", "de", "el", "en-GB", "es-ES", "et", "eu", "fa", "fi", "fil", "fr-FR", "fy", "ga", "gl", "gu", "he", "hi", "hr", "hu", "hy", "id", "is", "it", "ja", "ka", "kk", "km", "kn", "ko", "ku", "lb", "lt", "lv", "mk", "ml", "mn", "mr", "ms", "mt", "my", "nb", "ne", "nl-NL", "nn", "pa", "pap", "pl", "ps", "pt-BR", "pt-PT", "ro", "ru", "sk", "sl", "so", "sq", "sr", "srn", "sv", "sw", "ta", "te", "th", "ti", "tr", "uk", "ur", "uz", "vi", "xh", "yo", "zh-Hans", "zh-Hant", "zu"]
+}

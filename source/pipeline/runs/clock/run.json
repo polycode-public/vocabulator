@@ -1,0 +1,951 @@
+{
+ "list": "clock",
+ "plan": {
+  "kind": "full",
+  "level": "A1",
+  "courses": [
+   "en-nl"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "credit": "The choice of the words is adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514",
+  "topic": "time",
+  "channel": "texting",
+  "title": {
+   "en": "What time is it?",
+   "nl": "Hoe laat is het?"
+  },
+  "can": {
+   "en": "I can say what time it is and make an appointment.",
+   "nl": "Ik kan zeggen hoe laat het is en een afspraak maken."
+  },
+  "words": [
+   {
+    "concept": "hour",
+    "pos": "noun",
+    "en": "the hour",
+    "nl": "het uur"
+   },
+   {
+    "concept": "minute",
+    "pos": "noun",
+    "en": "the minute",
+    "nl": "de minuut"
+   },
+   {
+    "concept": "quarter",
+    "pos": "noun",
+    "en": "the quarter",
+    "nl": "het kwart"
+   },
+   {
+    "concept": "appointment",
+    "pos": "noun",
+    "en": "the appointment",
+    "nl": "de afspraak"
+   },
+   {
+    "concept": "half-past-four",
+    "pos": "adverb",
+    "en": "half past four",
+    "nl": "half vijf"
+   },
+   {
+    "concept": "half-past-five",
+    "pos": "adverb",
+    "en": "half past five",
+    "nl": "half zes"
+   },
+   {
+    "concept": "eleven",
+    "pos": "numeral",
+    "en": "eleven",
+    "nl": "elf"
+   },
+   {
+    "concept": "in-the-morning",
+    "pos": "adverb",
+    "en": "in the morning",
+    "nl": "’s morgens"
+   },
+   {
+    "concept": "start",
+    "pos": "verb",
+    "en": "to begin",
+    "nl": "beginnen"
+   },
+   {
+    "concept": "come",
+    "pos": "verb",
+    "en": "to come",
+    "nl": "komen"
+   },
+   {
+    "concept": "last",
+    "pos": "verb",
+    "en": "to last",
+    "nl": "duren"
+   },
+   {
+    "concept": "late-not-early",
+    "pos": "adjective",
+    "en": "late",
+    "nl": "laat"
+   },
+   {
+    "concept": "early",
+    "pos": "adjective",
+    "en": "early",
+    "nl": "vroeg"
+   },
+   {
+    "concept": "ready",
+    "pos": "adjective",
+    "en": "ready",
+    "nl": "klaar"
+   },
+   {
+    "concept": "at-a-time",
+    "pos": "preposition",
+    "en": "at (a time)",
+    "nl": "om"
+   },
+   {
+    "concept": "until",
+    "pos": "preposition",
+    "en": "until",
+    "nl": "tot"
+   },
+   {
+    "concept": "too",
+    "pos": "adverb",
+    "en": "too",
+    "nl": "te"
+   },
+   {
+    "concept": "almost",
+    "pos": "adverb",
+    "en": "almost",
+    "nl": "bijna"
+   },
+   {
+    "concept": "about",
+    "pos": "adverb",
+    "en": "about, roughly",
+    "nl": "ongeveer"
+   },
+   {
+    "concept": "right-away",
+    "pos": "adverb",
+    "en": "right away",
+    "nl": "meteen"
+   }
+  ]
+ },
+ "prompts": {
+  "writer": 3,
+  "judge": 3,
+  "corrector": 3
+ },
+ "models": {
+  "writer": "claude-opus-5-6",
+  "judge": "sonnet",
+  "corrector": "claude-opus-5-6"
+ },
+ "agents": [
+  {
+   "role": "writer",
+   "model": "claude-opus-5-6",
+   "tokens": 83597,
+   "seconds": 46,
+   "prompt": 3
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 28035,
+   "seconds": 23,
+   "prompt": 2,
+   "with": [
+    "numbers",
+    "week"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 27252,
+   "seconds": 18,
+   "prompt": 2,
+   "with": [
+    "numbers",
+    "week"
+   ]
+  },
+  {
+   "role": "corrector",
+   "model": "claude-opus-5-6",
+   "tokens": 79902,
+   "seconds": 14,
+   "prompt": 2
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 46101,
+   "seconds": 15,
+   "prompt": 2,
+   "with": [
+    "numbers",
+    "week"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 45394,
+   "seconds": 12,
+   "prompt": 2,
+   "with": [
+    "numbers",
+    "week"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 24146,
+   "seconds": 5,
+   "prompt": 2,
+   "with": [
+    "cafe",
+    "numbers"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 24562,
+   "seconds": 8,
+   "prompt": 2,
+   "with": [
+    "cafe",
+    "numbers"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 35736,
+   "seconds": 6,
+   "prompt": 2,
+   "with": [
+    "numbers"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 35407,
+   "seconds": 3,
+   "prompt": 2,
+   "with": [
+    "numbers"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 24485,
+   "seconds": 7,
+   "prompt": 3,
+   "with": [
+    "breakfast",
+    "kingsday"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 24241,
+   "seconds": 5,
+   "prompt": 3,
+   "with": [
+    "breakfast",
+    "kingsday"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 36044,
+   "seconds": 6,
+   "prompt": 3,
+   "with": [
+    "breakfast"
+   ]
+  },
+  {
+   "role": "judge",
+   "model": "sonnet",
+   "tokens": 36153,
+   "seconds": 7,
+   "prompt": 3,
+   "with": [
+    "breakfast"
+   ]
+  }
+ ],
+ "items": {
+  "w:hour": {
+   "tries": [
+    {
+     "hash": "db4c3e742a2bdf58",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:minute": {
+   "tries": [
+    {
+     "hash": "17bd275c52846458",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:quarter": {
+   "tries": [
+    {
+     "hash": "73623bbd3530bbdc",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:appointment": {
+   "tries": [
+    {
+     "hash": "324cbafc0c3ed745",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:half-past-four": {
+   "tries": [
+    {
+     "hash": "fe1e453256e394de",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“Half four” is missing; many British speakers would give it first for “half vijf”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "635932be5c951c2d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:half-past-five": {
+   "tries": [
+    {
+     "hash": "e3e2b65d168d29f3",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“Half five” is missing; many British speakers would give it first for “half zes”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "d087ceb35f7f148c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:eleven": {
+   "tries": [
+    {
+     "hash": "069e5a9daa83d781",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:in-the-morning": {
+   "tries": [
+    {
+     "hash": "b90892948827fb9a",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:start": {
+   "tries": [
+    {
+     "hash": "329d3651d07cd5e9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“To start” is missing; it is at least as natural as “to begin” for “beginnen” and many natives would give it first."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "72939d5e6bc7c7b6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:come": {
+   "tries": [
+    {
+     "hash": "5be067490166eff2",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:last": {
+   "tries": [
+    {
+     "hash": "c0b4df1ef6d58b67",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“To take” is missing; it is the usual English for “duren” (“het duurt een uur” is “it takes an hour”)."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "f439362fa9193a8d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:late-not-early": {
+   "tries": [
+    {
+     "hash": "28021ed9df0b3d0e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:early": {
+   "tries": [
+    {
+     "hash": "3701142fa3ce6cb5",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:ready": {
+   "tries": [
+    {
+     "hash": "6327ed8b2ba07090",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:at-a-time": {
+   "tries": [
+    {
+     "hash": "5a9400b0d50e306d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:until": {
+   "tries": [
+    {
+     "hash": "6b478516ddffd04e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:too": {
+   "tries": [
+    {
+     "hash": "00b8ce78ffcbe64e",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:almost": {
+   "tries": [
+    {
+     "hash": "f9b80d7d6b3458cb",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“Nearly” is missing; it is as common as “almost” for “bijna”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "c7fb47510775d31d",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:about": {
+   "tries": [
+    {
+     "hash": "a7c178c6e5d8c4ac",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "w:right-away": {
+   "tries": [
+    {
+     "hash": "c28f828f3f4a04db",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“Straight away” and “immediately” are missing; many British speakers would give one of them first for “meteen”."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "9cec3675bf87c387",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s1": {
+   "tries": [
+    {
+     "hash": "f8aac23f3dbc5fff",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s2": {
+   "tries": [
+    {
+     "hash": "13ed0354d23359e6",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s3": {
+   "tries": [
+    {
+     "hash": "0a551a2b779ced13",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "The English accepts “When”, but the Dutch lacks the equally common “Wanneer begint het feest?”."
+      }
+     }
+    },
+    {
+     "hash": "eaa27a388e8be57b",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "502382a680c34ea8",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s4": {
+   "tries": [
+    {
+     "hash": "cdefbf79840c80ff",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "“We’re going to eat/have dinner” (matching the accepted “Wij gaan … eten”) and “We’ll have dinner” are missing."
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "409e74ee8835ccba",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s5": {
+   "tries": [
+    {
+     "hash": "cc946cd401a5c0df",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s6": {
+   "tries": [
+    {
+     "hash": "8286cf3dcbb7b3f4",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "a3b6fd16a94ff2db",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    },
+    {
+     "hash": "bc3fe15d29ac7609",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyn",
+       "reason": "The English answers lack “What's the time?”, which many British speakers would give first for “Hoe laat is het?”; it must be accepted beside “What time is it?”."
+      },
+      "b": {
+       "marks": "yyyyn",
+       "reason": "“What time is it?” is the only accepted question; “What's the time?”, which many British speakers would give first for “Hoe laat is het?”, is missing and must be added."
+      }
+     }
+    },
+    {
+     "hash": "2e2db5b8b59b7eb9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s7": {
+   "tries": [
+    {
+     "hash": "469448a23be94be9",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s8": {
+   "tries": [
+    {
+     "hash": "2010800cceb5bd2f",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s9": {
+   "tries": [
+    {
+     "hash": "ef1a9e511547b09c",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "s10": {
+   "tries": [
+    {
+     "hash": "b434bdd4a8e96c66",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  },
+  "passage": {
+   "tries": [
+    {
+     "hash": "1fa04d274f633781",
+     "life": 1,
+     "verdicts": {
+      "a": {
+       "marks": "yyyyy"
+      },
+      "b": {
+       "marks": "yyyyy"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dropped": []
+}
