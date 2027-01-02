@@ -15,6 +15,7 @@
     "bundle": "npm run build && cd mcp && npx -y @anthropic-ai/mcpb@2.1.2 pack . ../vocabulator.mcpb"
   },
   "devDependencies": {
+    "axe-core": "4.14.1",
     "libxml2-wasm": "0.7.2",
     "playwright": "1.66.1"
   }

@@ -289,6 +289,13 @@
   "la_pick": "Elige un idioma",
   "la_have": "La aplicación ya tiene este curso.",
   "la_send": "Enviar la petición",
-  "la_done": "Tu petición sale en cuanto haya conexión."
+  "la_done": "Tu petición sale en cuanto haya conexión.",
+  "pg_lesson": "Progreso de la lección",
+  "pg_dl": "Progreso de la descarga",
+  "w_pick": "Elige primero una respuesta.",
+  "ti_in": "Tu respuesta",
+  "ti_pool": "Palabras para elegir",
+  "ti_none": "Todavía no hay palabras.",
+  "acc": "Accesibilidad"
  }
 }

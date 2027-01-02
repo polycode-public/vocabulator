@@ -289,6 +289,13 @@
   "la_pick": "Kies een taal",
   "la_have": "De app heeft deze cursus al.",
   "la_send": "Verstuur het verzoek",
-  "la_done": "Je verzoek gaat weg zodra er verbinding is."
+  "la_done": "Je verzoek gaat weg zodra er verbinding is.",
+  "pg_lesson": "Voortgang van de les",
+  "pg_dl": "Voortgang van de download",
+  "w_pick": "Kies eerst een antwoord.",
+  "ti_in": "Jouw antwoord",
+  "ti_pool": "Woorden om uit te kiezen",
+  "ti_none": "Nog geen woorden.",
+  "acc": "Toegankelijkheid"
  }
 }

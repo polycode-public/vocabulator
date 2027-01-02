@@ -91,8 +91,8 @@ async function lesson(page) {
   await page.locator('[data-l=market]').click();
   await page.locator('#go').click();
   for (let i = 0; i < 20; i++) {
-    await page.locator('#act').or(page.getByText(en('donehead'))).first().waitFor();
-    if (await page.getByText(en('donehead')).count()) return shown;
+    await page.locator('#act').or(page.locator('main').getByText(en('donehead'))).first().waitFor();
+    if (await page.locator('main').getByText(en('donehead')).count()) return shown;
     const title = await page.locator('.lesson h2').first().innerText(), prompt = await page.locator('.say').count() ? await page.locator('.say').first().innerText() : '', s = market.sents.find(x => [x.t.en, x.t.nl].some(y => canonical(y) === prompt));
     let mark = 'ok';
     if (title === en('q_passage')) await page.locator('.opts button').getByText(market.read.o.en[0], { exact: true }).click();
@@ -114,7 +114,7 @@ async function journey(t, change) {
   const site = await serve(t, change), page = await device(t, site), secrets = { 'what the learner typed': TYPED };
   const shown = await lesson(page);
   await page.evaluate(() => { location.hash = 'more'; }); await page.locator('#ls2').selectOption('cy'); await page.locator('#lg2').click(); await page.locator('#bx').waitFor();
-  await go(page, 'learn'); await page.locator('#dl').click(); await page.getByText(en('allhere'), { exact: true }).waitFor();
+  await go(page, 'learn'); await page.locator('#dl').click(); await page.locator('main').getByText(en('allhere'), { exact: true }).waitFor();
   await go(page, 'share');
   await page.locator('#cp').click();
   const link = await page.evaluate(() => navigator.clipboard.readText()), [, hash] = link.split('#');

@@ -289,6 +289,13 @@
   "la_pick": "Choose a language",
   "la_have": "The app has this course already.",
   "la_send": "Send the request",
-  "la_done": "Your request goes out as soon as there is a connection."
+  "la_done": "Your request goes out as soon as there is a connection.",
+  "pg_lesson": "Lesson progress",
+  "pg_dl": "Download progress",
+  "w_pick": "Choose an answer first.",
+  "ti_in": "Your answer",
+  "ti_pool": "Words to choose from",
+  "ti_none": "No words yet.",
+  "acc": "Accessibility"
  }
 }

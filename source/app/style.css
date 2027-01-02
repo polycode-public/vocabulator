@@ -55,7 +55,7 @@ label{font-weight:700;display:grid;gap:6px}
 .banner{width:100%;height:clamp(110px,19vw,220px);object-fit:cover;border-radius:18px;display:block}.branded .book svg{background:color-mix(in srgb,var(--c) 82%,#fff)}
 .embed nav,.embed #cog{display:none}.embed main{padding-block:18px 30px}.embed .top{padding-block:8px}
 .tw{max-width:100%;text-align:start;overflow-wrap:anywhere;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline dotted;text-underline-offset:.18em;text-decoration-thickness:1.5px}.tw:hover{text-decoration-style:solid}
-#sheet{position:fixed;inset:auto 0 0;margin:auto;max-width:640px;max-height:70vh;overflow:auto;background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-bottom:0;border-radius:18px 18px 0 0;padding:20px 22px calc(20px + env(safe-area-inset-bottom,0px));z-index:6;display:grid;gap:12px}
+#sheet{position:fixed;inset:auto 0 0;margin:auto;max-width:640px;max-height:70vh;overflow:auto;background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-bottom:0;border-radius:18px 18px 0 0;padding:0;width:100%;z-index:6}#sheet>div{padding:20px 22px calc(20px + env(safe-area-inset-bottom,0px));display:grid;gap:12px}#sheet::backdrop{background:#0006}
 .posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 22px}.posts button{border:0;background:none;padding:0;text-align:start;cursor:pointer;display:grid;gap:8px;align-content:start}.posts b{font:700 22px/1.12 var(--head)}.pic{display:grid;place-items:center;text-align:center;aspect-ratio:16/10;background:var(--plum);color:#fff;border-radius:14px;padding:16px;font:700 clamp(19px,2.4vw,27px)/1.15 var(--head)}.posts button:nth-child(even) .pic{background:var(--pink);color:var(--onpink)}.pic .ck{height:100%;max-height:150px}
 .post{display:grid;gap:26px;max-width:860px;margin:auto;width:100%}.lede{font-size:21px;margin-top:10px}.ep{display:grid;gap:14px}.stage{aspect-ratio:16/9;background:var(--plum);color:#fff;border-radius:16px;overflow:hidden;display:grid}#scene{display:flex;align-items:center;justify-content:center;gap:5%;padding:5%;text-align:center}#scene>div{flex:0 1 auto}#scene .ck{width:32%;flex:none}#scene .nl{font:700 clamp(23px,4.6vw,44px)/1.12 var(--head)}#scene p{margin:0 0 .3em;font-size:clamp(16px,2.4vw,22px)}
 .ctl input{flex:1 1 160px;accent-color:var(--blue);min-height:44px}.ctl span{min-width:3em;text-align:end}#qz{display:grid;gap:14px}.body{display:grid;gap:14px}.body table{border-collapse:collapse;width:100%}.body td{padding-block:10px;padding-inline:0 12px;border-top:1px solid var(--line)}
@@ -74,3 +74,18 @@ main .sw input:checked{background:var(--blue)}#sheet .grow{flex:1 1 0}
 body{overflow-wrap:break-word}.book div{hyphens:auto}
 .fp{display:grid;gap:10px;justify-items:start}.fp h2{margin:0}#fp{font-variant-numeric:tabular-nums;letter-spacing:.04em}
 .report{display:grid;gap:12px;border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent);padding-top:14px}.report label{font-weight:400}pre{margin:0;padding:12px 14px;border-radius:10px;background:var(--bg);font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}#la pre{background:var(--pale)}
+#mark:not(:empty){display:grid;gap:12px}
+/* A word to tap stands close to the next one, so each has the 24 pixels that a finger needs. */
+.tw{display:inline-block;min-width:24px;min-height:24px;text-align:center}.li a{display:inline-block;min-height:24px}
+/* The field to open a file is not seen, so its label shows the focus. */
+label.btn:focus-within{outline:3px solid var(--blue);outline-offset:2px}
+/* What is chosen shows by a shape too, and not by its colour alone. */
+nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.opts button[aria-pressed=true]{box-shadow:inset 8px 0 0 var(--blue)}.opts button[dir=rtl][aria-pressed=true]{box-shadow:inset -8px 0 0 var(--blue)}
+.sw input{box-shadow:inset 0 0 0 2px var(--soft)}header .sw input{box-shadow:inset 0 0 0 2px var(--onpink)}
+@media(forced-colors:active){.sw input{appearance:auto;width:24px;height:24px}.sw input::after{display:none}.bar i,.meter i,.mk i,.day i,.fq s{forced-color-adjust:none}.bar,.meter{border:1px solid}}
+/* A message lies over the end of the page for a moment. What has the focus is scrolled clear of it. */
+html{scroll-padding-block:12px 110px}main{padding-bottom:110px}
+@media(prefers-reduced-motion:reduce){*::before,*::after{transition:none!important;animation:none!important}}
+a.brand{min-height:44px}
+#offl:empty{position:absolute;border:0;padding:0}

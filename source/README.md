@@ -4,6 +4,7 @@ The product. Nothing here writes outside this folder.
 
 | Folder | What it holds |
 |---|---|
+| `accessibility/` | The checks of the app against WCAG 2.2 AA, and the text of the page on accessibility |
 | `app/` | The browser app: plain JavaScript modules, styles and brands. `languages/` holds the words of each language that marking needs, and `fsrs.js` the schedule of the reviews. The build adds `catalogue.json`, `packs/` and `preview/` |
 | `build/` | Quirk posts, and the scripts that turn the content into files. `lists.json` is the permanent register of lists and steps |
 | `channel/` | Script, captions and description for each of six videos, written by the build |

@@ -31,10 +31,10 @@ for (const [engine, absent] of ENGINES) {
     await page.waitForFunction(async n => (await (await caches.open('vocabulator-packs')).keys()).length >= n, before.size + 5);
     await context.setOffline(true);
     open();
-    await page.getByText(en('dl_wait'), { exact: true }).waitFor();
+    await page.locator('main').getByText(en('dl_wait'), { exact: true }).waitFor();
     const middle = new Set(await held(page)), sofar = asked.length;
     await context.setOffline(false);
-    await page.getByText(en('allhere'), { exact: true }).waitFor({ timeout: 40000 });
+    await page.locator('main').getByText(en('allhere'), { exact: true }).waitFor({ timeout: 40000 });
     for (const u of packs(asked.slice(sofar))) assert.ok(!middle.has(u), `${u} was there and was asked for again`);
     for (const u of packs(asked.slice(0, sofar)).filter(u => before.has(u))) assert.equal(asked.filter(x => x === u).length, 1, u);
   });
@@ -49,7 +49,7 @@ for (const [engine, absent] of ENGINES) {
     await context.unroute('**/packs/**', undefined, { behavior: 'ignoreErrors' }).catch(() => {});
     const again = await context.newPage();
     await again.goto(s.url);
-    await again.getByText(en('allhere'), { exact: true }).waitFor({ timeout: 15000 }).catch(async e => { throw Error(`${e.message}\n${await again.locator('main').innerText()}\n${(await held(again)).length}`); });
+    await again.locator('main').getByText(en('allhere'), { exact: true }).waitFor({ timeout: 15000 }).catch(async e => { throw Error(`${e.message}\n${await again.locator('main').innerText()}\n${(await held(again)).length}`); });
   });
 }
 
@@ -109,13 +109,13 @@ test('a download that does not fit says so before it starts', async t => {
 test('a browser that cannot tell its free space downloads all the same', async t => {
   const { page } = await device(t, s, { ...plain, init: () => { delete StorageManager.prototype.estimate; } });
   await all(page).click();
-  await page.getByText(en('allhere'), { exact: true }).waitFor();
+  await page.locator('main').getByText(en('allhere'), { exact: true }).waitFor();
 });
 
 test('a store that fills up stops the download, and what came stays', async t => {
   const { page } = await device(t, s, { ...plain, init: () => { const { put } = Cache.prototype; let n = 0; Cache.prototype.put = function (...a) { if (++n > 6) throw new DOMException('no room', 'QuotaExceededError'); return put.apply(this, a); }; } });
   await all(page).click();
-  await page.getByText(en('dl_full'), { exact: true }).waitFor();
+  await page.locator('main').getByText(en('dl_full'), { exact: true }).waitFor();
   assert.ok((await held(page)).length >= 5);
 });
 
@@ -123,7 +123,7 @@ test('a file with a wrong hash is refused, the others arrive, and the app says h
   const { page, context } = await device(t, s, plain);
   await context.route('**/packs/items-en-GB-nl-NL-late*', r => r.fulfill({ body: '{}' }));
   await all(page).click();
-  await page.getByText(en('dl_bad', { n: 1 }), { exact: true }).waitFor({ timeout: 20000 });
+  await page.locator('main').getByText(en('dl_bad', { n: 1 }), { exact: true }).waitFor({ timeout: 20000 });
   assert.equal((await held(page)).filter(u => u.includes('items-en-GB-nl-NL-late')).length, 0);
   assert.equal((await held(page)).filter(u => u.includes('items-en-GB-nl-NL')).length, 5);
 });
@@ -165,7 +165,7 @@ test('the storage page removes the audio alone, or one list with its audio, and 
   assert.ok(!(await held(page)).includes(NAME));
   assert.ok((await held(page)).some(u => u.includes('items-en-GB-nl-NL-market')));
   await page.locator('[data-d=market]').click();
-  await page.getByText(en('nothing'), { exact: true }).waitFor();
+  await page.locator('main').getByText(en('nothing'), { exact: true }).waitFor();
   assert.ok(!(await held(page)).some(u => u.includes('-market')));
   await view(page, 'progress');
   assert.match(await page.locator('.nums').innerText(), /^1\s+answers/);
@@ -188,7 +188,7 @@ test('the progress goes only after a second tap on its own button', async t => {
   await page.locator('#er').click();
   await page.locator('.parts').getByText(en('st_log')).waitFor({ state: 'detached' });
   await view(page, 'progress');
-  await page.getByText(en('none'), { exact: true }).waitFor();
+  await page.locator('main').getByText(en('none'), { exact: true }).waitFor();
 });
 
 const { defaultBrowserType: _, ...phone } = devices['iPhone 15'];

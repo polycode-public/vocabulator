@@ -42,9 +42,12 @@ function plot(days, v) {
   $('#x').innerHTML = [0, Math.floor(days.length / 2), days.length - 1].map(i => `<span>${nice(days[i])}</span>`).join('');
   const all = [...document.querySelectorAll('#bars button')], tip = $('#tip');
   tip.hidden = true;
+  // The figure stays while the pointer is on the plot, and Escape takes it away (WCAG 1.4.13).
+  $('.plot').onpointerleave = () => { tip.hidden = true; };
+  document.onkeydown = e => { if (e.key === 'Escape') tip.hidden = true; };
   all.forEach((b, i) => {
     b.onpointerenter = b.onfocus = () => { tip.hidden = false; tip.innerHTML = `<b>${n(v[i])}</b> ${v[i] === 1 ? 'visitor' : 'visitors'}, ${nice(days[i], { weekday: 'short', day: 'numeric', month: 'short' })}`; const at = b.getBoundingClientRect(), p = $('.plot').getBoundingClientRect(); tip.style.left = `${Math.max(0, Math.min(p.width - tip.offsetWidth, at.left - p.left + at.width / 2 - tip.offsetWidth / 2))}px`; };
-    b.onpointerleave = b.onblur = () => { tip.hidden = true; };
+    b.onblur = () => { tip.hidden = true; };
     b.onkeydown = e => { const next = all[i + ({ ArrowLeft: -1, ArrowRight: 1 }[e.key] || 0)]; if (next && next !== b) { next.tabIndex = 0; b.tabIndex = -1; next.focus(); } };
   });
 }

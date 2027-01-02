@@ -15,6 +15,7 @@ const OWN = new Set(readdirSync(here('stats')));
 for (const f of OWN) cpSync(here('stats/' + f), to(f));
 cpSync(here('privacy/privacy.html'), to('privacy.html'));
 writeFileSync(to('LICENSES.html'), page(readFileSync(here('../LICENSES.md'), 'utf8')));
+writeFileSync(to('accessibility.html'), page(readFileSync(here('accessibility/statement.md'), 'utf8')));
 // The service worker stores the app by this list. The lesson files are not in it: the page stores those that the learner opens.
 const names = readdirSync(dist, { recursive: true, withFileTypes: true }).filter(f => f.isFile()).map(f => `${f.parentPath}/${f.name}`.slice(fileURLToPath(dist).length).replace(/^\/+/, '')), hash = b => createHash('sha256').update(b).digest('hex');
 const files = Object.fromEntries(names.filter(f => !f.startsWith('packs/') && f !== 'sw.js' && !OWN.has(f) && !f.endsWith('-OFL.txt')).sort().map(f => [f, hash(readFileSync(to(f)))]));

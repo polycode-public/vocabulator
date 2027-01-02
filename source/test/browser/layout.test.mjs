@@ -49,7 +49,7 @@ for (const [width, height] of SCREENS) {
     await context.route('**/packs/**', r => r.abort());
     await view(page, 'storage');
     await page.locator('#ev').click();
-    await page.locator('#job [role=status]').waitFor();
+    await page.locator('#job .js').waitFor();
     await look(page, 'a download that waits');
     await context.setOffline(true);
     await page.locator('#offl').waitFor();
