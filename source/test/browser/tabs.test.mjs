@@ -25,7 +25,18 @@ for (const [engine, absent] of ENGINES) {
     await view(page, 'progress');
     await page.locator('[data-u]').nth(3).waitFor();
   });
+
+  test(`${engine}: "Erase all progress" takes the answers of another page too, and that page does not bring them back`, { skip: absent }, async t => {
+    const { page, context } = await device(t, s, { engine, log: old() }), other = await second(context);
+    await start(other); await skip(other);
+    await erase(page);
+    const { log, text } = await stored(page);
+    assert.deepEqual([log, text], [0, 0]);
+    await view(other, 'progress');
+    await other.getByText(en('none')).waitFor();
+  });
 }
+
 test('a store that is full says so, and the lesson goes on with the next question', async t => {
   const { page } = await device(t, s, { init: () => { const { put } = IDBObjectStore.prototype; IDBObjectStore.prototype.put = function (...a) { if (self.full && ['log', 'text', 'kv'].includes(this.name)) throw new DOMException('no room', 'QuotaExceededError'); return put.apply(this, a); }; } });
   await start(page);
