@@ -55,7 +55,7 @@ The build then puts the sound in the catalogue, and the deploy puts the files on
 
 ## What was understood
 
-106 of the 106 lists have their sound, 27.1 MB together. 1,779 of 1,792 sentences (99.3%) and 2,075 of 2,085 words are understood. `heard.json` has the numbers of each list, as the machine that made it heard them.
+Each of the 106 lists has its sound, 27.1 MB together. 1,779 of 1,792 sentences (99.3%) and 2,075 of 2,085 words are understood. `heard.json` has the numbers of each list, as the machine that made it heard them.
 
 A word or a sentence that is left out has no recording, and the app uses a voice of the device. A sentence of a passage is in, because the passage plays as one.
 

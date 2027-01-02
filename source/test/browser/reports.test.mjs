@@ -240,9 +240,10 @@ test('a report waits after a full day and after a fault of the server, and any o
 test('a withdrawn question is asked no more, counts for nothing, and its report says so', async t => {
   const log = answers(['market-s1-read', 'ok'], ['market-s1-write', 'no', 'word']), id = 'q3Zx0_-9AbCdEfGh', net = await address(t, release([fix('withdraw')], { [id]: { outcome: 'withdraw', change: 'market-price' }, 'Yb7-kP2mRt5_wXzA': { outcome: 'none' } }));
   const entry = (key, reportId) => ({ key, kind: 'report', state: 'sent', after: 0, text: JSON.stringify({ id: reportId, item: `${COURSE}/market-s1-write/1`, answer: '', reason: 'question' }) });
-  const { page } = await device(t, net, { log });
+  // The reports go into the store from a page that is not the app. An open app shows the news about them at once, and never again.
+  const { page } = await device(t, net, { log, path: 'LICENSES.html' });
   await page.evaluate(all => new Promise(ok => { const r = indexedDB.open('vocabulator'); r.onsuccess = () => { const x = r.result.transaction('kv', 'readwrite'); x.objectStore('kv').put(all, 'sent'); x.oncomplete = () => { r.result.close(); ok(); }; }; }), [entry('a', id), entry('b', 'Yb7-kP2mRt5_wXzA')]);
-  await page.reload();
+  await page.goto(net.url);
   await page.locator('#news').waitFor();
   const news = await page.locator('#news').innerText();
   assert.ok(news.includes(en('oc_withdraw')) && news.includes(en('oc_none')));

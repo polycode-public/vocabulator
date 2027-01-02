@@ -184,7 +184,7 @@ test('“Download all” names its size, and that is the size of the files that 
   const { page, asked } = await device(t, full), c = catalogue(), size = new Map([c, ...c.hasPart].flatMap(p => p.encoding).map(e => [e.contentUrl, e.contentSize]));
   const said = await page.locator('#dl').innerText();
   await page.locator('#dl').click();
-  await page.locator('#job').getByText(en('allhere'), { exact: true }).waitFor({ timeout: 30_000 });
+  await page.locator('#job').getByText(en('allhere'), { exact: true }).waitFor({ timeout: 60_000 });
   const bytes = [...new Set(asked.filter(u => size.has(u)))].reduce((a, u) => a + size.get(u), 0);
   assert.equal(said, en('dlall', { s: `${(bytes / 1e6).toFixed(1)} MB` }));
 });

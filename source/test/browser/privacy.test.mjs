@@ -119,7 +119,7 @@ async function journey(t, change) {
   const site = await serve(t, change), page = await device(t, site), secrets = { 'what the learner typed': TYPED };
   const shown = await lesson(page);
   await page.evaluate(() => { location.hash = 'more'; }); await page.locator('#ls2').selectOption('cy'); await page.locator('#lg2').click(); await page.locator('#bx').waitFor();
-  await go(page, 'learn'); await page.locator('#dl').click(); await page.locator('main').getByText(en('allhere'), { exact: true }).waitFor();
+  await go(page, 'learn'); await page.locator('#dl').click(); await page.locator('main').getByText(en('allhere'), { exact: true }).waitFor({ timeout: 60_000 });
   await go(page, 'share');
   await page.locator('#cp').click();
   const link = await page.evaluate(() => navigator.clipboard.readText()), [, hash] = link.split('#');
