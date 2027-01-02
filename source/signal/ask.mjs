@@ -1,7 +1,7 @@
 // The Lambda function behind POST /signal/report and POST /signal/request. It writes, and it can read nothing.
 import { setTimeout as wait } from 'node:timers/promises';
 import { serve } from './http.mjs';
-import { report, REPORTS_A_DAY, request } from './reports.mjs';
+import { countsOf, report, request } from './reports.mjs';
 
 /** The device keeps a report after 429 and sends it again on another day. */
 export const make = ({ store, now = () => new Date() }) => serve({
@@ -9,15 +9,15 @@ export const make = ({ store, now = () => new Date() }) => serve({
   'POST /signal/request': { read: request, act: async pair => { await store.ask(pair); return 204; } },
 });
 
-/** Two updates that go together: the count of the day, up to its limit, and the report, when its id is new. */
-export const keeping = (TableName, { id, item, answer, reason, day, expires }, limit = REPORTS_A_DAY) => [
-  { Update: {
-    TableName, Key: { id: { S: `day#${day}` } },
+/** Updates that go together: each count up to its limit, and the report, when its id is new. */
+export const keeping = (TableName, { id, item, answer, reason, day, expires }) => [
+  ...countsOf({ item, answer, day }).map(([count, limit]) => ({ Update: {
+    TableName, Key: { id: { S: count } },
     UpdateExpression: 'SET #expires = :expires ADD #stored :one',
     ConditionExpression: 'attribute_not_exists(#stored) OR #stored < :limit',
     ExpressionAttributeNames: { '#expires': 'expires', '#stored': 'stored' },
     ExpressionAttributeValues: { ':expires': { N: String(expires) }, ':one': { N: '1' }, ':limit': { N: String(limit) } },
-  } },
+  } })),
   { Update: {
     TableName, Key: { id: { S: id } },
     UpdateExpression: 'SET #item = :item, #answer = :answer, #reason = :reason, #day = :day, #expires = :expires',
@@ -34,10 +34,10 @@ export async function dynamo({ reports, totals }, sdk) {
     async keep(r) {
       for (let tries = 1; ; tries++) {
         try { await client.send(new TransactWriteItemsCommand({ TransactItems: keeping(reports, r) })); return true; } catch (error) {
-          const [full, known] = (error.CancellationReasons ?? []).map(reason => reason.Code === 'ConditionalCheckFailed');
+          const refused = (error.CancellationReasons ?? []).map(reason => reason.Code === 'ConditionalCheckFailed'), known = refused.pop();
           if (known) return true;
-          if (full) return false;
-          // Two reports at the same moment add to the same day, and DynamoDB refuses one of them.
+          if (refused.includes(true)) return false;
+          // Two reports at the same moment add to the same count, and DynamoDB refuses one of them.
           if (error.name !== 'TransactionCanceledException' || tries === 5) throw error;
           await wait(Math.random() * 50 * 2 ** tries);
         }

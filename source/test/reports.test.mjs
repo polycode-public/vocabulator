@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { dynamo, keeping, make } from '../signal/ask.mjs';
-import { DAYS_KEPT, LONGEST_ANSWER, memory, REASONS, report, REPORTS_A_DAY, request } from '../signal/reports.mjs';
+import { questionOf } from '../pipeline/reports/questions.mjs';
+import { A_QUESTION_A_DAY, AN_ANSWER_A_DAY, countsOf, DAYS_KEPT, LONGEST_ANSWER, memory, REASONS, report, REPORTS_A_DAY, request } from '../signal/reports.mjs';
 
 const NOW = new Date('2027-01-02T15:04:05Z'), right = (more = {}) => ({ id: 'q3Zx0_-9AbCdEfGh', item: 'en-GB-nl-NL/market-s1-write/1', answer: 'Hoeveel kost het?', reason: 'my-answer', ...more });
 const event = (path, body, more = {}) => ({ requestContext: { http: { method: 'POST', sourceIp: '192.0.2.7' } }, rawPath: path, headers: { 'x-forwarded-for': '192.0.2.7' }, body: typeof body === 'string' ? body : JSON.stringify(body), ...more });
@@ -58,11 +59,32 @@ test('the same id twice is stored once, keeps the first report and gets the same
   assert.deepEqual(Object.values(store.reports).map(r => r.answer), ['first']);
 });
 
+const ITEMS = ['en-GB-nl-NL', 'nl-NL-en-GB'].flatMap(course => JSON.parse(readFileSync(new URL('../build/lists.json', import.meta.url))).slice(0, 6).flatMap(l => l.steps.map(s => `${course}/${l.id}-${s}/1`)));
+const sender = () => { const store = memory(), at = { now: NOW }, ask = make({ store, now: () => at.now }); let n = 0; return { store, at, send: async (more = {}) => (await ask(event('/signal/report', right({ id: id(n++), ...more })))).statusCode }; };
+
 test('a full day refuses the next report with 429, and the next day takes it', async () => {
-  const store = memory(); let now = NOW; const ask = make({ store, now: () => now }), send = async n => (await ask(event('/signal/report', right({ id: id(n) })))).statusCode;
-  for (let n = 0; n < REPORTS_A_DAY; n++) assert.equal(await send(n), 204);
-  assert.equal(await send(REPORTS_A_DAY), 429); assert.equal(Object.keys(store.reports).length, REPORTS_A_DAY);
-  now = new Date('2027-01-03T00:00:00Z'); assert.equal(await send(REPORTS_A_DAY), 204);
+  const s = sender(); let taken = 0; for (let n = 0; taken < REPORTS_A_DAY; n++) if (await s.send({ item: ITEMS[n % ITEMS.length], answer: `answer ${n}` }) === 204) taken++;
+  const free = ITEMS.find(i => !Object.values(s.store.reports).some(r => r.item === i)) ?? 'fr-FR-es-ES/late-s1-read/1'; assert.equal(await s.send({ item: free }), 429); assert.equal(Object.keys(s.store.reports).length, REPORTS_A_DAY);
+  s.at.now = new Date('2027-01-03T00:00:00Z'); assert.equal(await s.send({ item: free }), 204);
+});
+
+test('a day takes a few reports of one question, and fewer of one answer, and then other questions still fit', async () => {
+  const s = sender(), write = step => ({ item: `en-GB-nl-NL/market-${step}/1` });
+  for (let n = 0; n < AN_ANSWER_A_DAY; n++) assert.equal(await s.send({ answer: n ? ' hoeveel kost het' : 'Hoeveel kost het?', ...write('s2-write') }), 204); assert.equal(await s.send({ answer: 'HOEVEEL KOST HET', ...write('s2-write') }), 429);
+  // Another step of the same sentence, and a listening step, are the same question.
+  assert.equal(await s.send({ answer: 'a', ...write('s2-build') }), 204); assert.equal(await s.send({ answer: 'b', ...write('s2-listen') }), 204); assert.equal(await s.send({ answer: 'c', ...write('s2-write') }), 429); assert.equal(Object.keys(s.store.reports).length, A_QUESTION_A_DAY);
+  for (const other of [write('s2-read'), write('s1-write'), write('passage-passage'), { item: 'fr-FR-nl-NL/market-s2-write/1' }]) assert.equal(await s.send(other), 204, other.item);
+  // A device whose report is refused sends the same one on the next day, and one that was stored gets the same answer again.
+  assert.equal(await s.send({ id: id(0), answer: 'Hoeveel kost het?', ...write('s2-write') }), 204); const waits = { id: 'B'.repeat(16), answer: 'd', ...write('s2-write') }; assert.equal(await s.send(waits), 429); s.at.now = new Date('2027-01-03T00:00:00Z'); assert.equal(await s.send(waits), 204);
+});
+
+test('a flood needs 40 questions to fill a day, and until then a report of another question fits', async () => {
+  const s = sender(), questions = [...new Set(ITEMS.filter(i => /-(read|write|passage)\/1$/.test(i)))], flood = questions.slice(0, REPORTS_A_DAY / A_QUESTION_A_DAY - 1); assert.equal(flood.length, 39);
+  for (let n = 0; n < 2000; n++) await s.send({ item: flood[n % flood.length], answer: `x${n}` }); assert.equal(Object.keys(s.store.reports).length, 195); assert.equal(await s.send({ item: questions[39] }), 204);
+});
+
+test('the function and the studio have the same idea of one question, and a count holds no text of an answer', () => {
+  for (const item of [...ITEMS, 'en-GB-nl-NL/market-s2-listen/1']) { const [[day], [question], [answer]] = countsOf({ item, answer: 'Ana Voorbeeld', day: '2027-01-02' }); assert.deepEqual([day, question], ['day#2027-01-02', `day#2027-01-02#${questionOf(item).id}`]); assert.match(answer.slice(question.length), /^#[0-9a-f]{16}$/); }
 });
 
 test('a language request adds one to its pair, and holds nothing else', async () => {
@@ -87,18 +109,19 @@ function sdk(...reasons) {
 }
 const NO = 'ConditionalCheckFailed', NONE = 'None', BUSY = 'TransactionConflict', tables = { reports: 'vocabulator-reports', totals: 'vocabulator-totals' };
 
-test('the update that goes to DynamoDB has the last day on the report and on the count of its day, and each has its condition', async () => {
+test('the update that goes to DynamoDB has the last day on the report and on each count, and each has its condition', async () => {
   const fake = sdk(), r = report(right(), NOW); assert.equal(await (await dynamo(tables, fake)).keep(r), true);
-  const [{ TransactItems }] = fake.sent, [count, stored] = TransactItems.map(t => t.Update), last = { N: String(Date.parse('2027-04-02T00:00:00Z') / 1000) };
+  const [{ TransactItems }] = fake.sent, updates = TransactItems.map(t => t.Update), stored = updates.at(-1), last = { N: String(Date.parse('2027-04-02T00:00:00Z') / 1000) };
   assert.deepEqual(TransactItems, keeping('vocabulator-reports', r));
-  assert.deepEqual([count.Key, count.ConditionExpression, count.ExpressionAttributeValues], [{ id: { S: 'day#2027-01-02' } }, 'attribute_not_exists(#stored) OR #stored < :limit', { ':expires': last, ':one': { N: '1' }, ':limit': { N: '200' } }]);
+  const counts = [['day#2027-01-02', '200'], ['day#2027-01-02#en-GB-nl-NL/market-s1-write', '5'], [updates[2].Key.id.S, '3']]; assert.equal(updates.length, 4);
+  counts.forEach(([key, limit], i) => assert.deepEqual([updates[i].Key, updates[i].ConditionExpression, updates[i].ExpressionAttributeValues], [{ id: { S: key } }, 'attribute_not_exists(#stored) OR #stored < :limit', { ':expires': last, ':one': { N: '1' }, ':limit': { N: limit } }]));
   assert.deepEqual([stored.Key, stored.ConditionExpression, stored.ExpressionAttributeValues], [{ id: { S: 'q3Zx0_-9AbCdEfGh' } }, 'attribute_not_exists(#expires)', { ':item': { S: r.item }, ':answer': { S: r.answer }, ':reason': { S: 'my-answer' }, ':day': { S: '2027-01-02' }, ':expires': last }]);
 });
 
 test('DynamoDB says that the id is known, that the day is full, or that two reports met', async () => {
   const r = report(right(), NOW), keep = async (...reasons) => { const fake = sdk(...reasons); return [await (await dynamo(tables, fake)).keep(r), fake.sent.length]; };
-  assert.deepEqual(await keep([NONE, NO]), [true, 1]); assert.deepEqual(await keep([NO, NO]), [true, 1]); assert.deepEqual(await keep([NO, NONE]), [false, 1]); assert.deepEqual(await keep([BUSY, NONE], [BUSY, NONE]), [true, 3]);
-  await assert.rejects(keep(...Array(5).fill([BUSY, NONE])), { name: 'TransactionCanceledException' });
+  for (const known of [[NONE, NONE, NONE, NO], [NO, NO, NO, NO], [BUSY, NONE, NONE, NO]]) assert.deepEqual(await keep(known), [true, 1]); for (const full of [[NO, NONE, NONE, NONE], [NONE, NO, NONE, NONE], [NONE, NONE, NO, BUSY]]) assert.deepEqual(await keep(full), [false, 1]);
+  const busy = [BUSY, NONE, NONE, NONE]; assert.deepEqual(await keep(busy, busy), [true, 3]); await assert.rejects(keep(...Array(5).fill(busy)), { name: 'TransactionCanceledException' });
 });
 
 test('a fault of the table gives 500 with an empty body, and the log gets the name of the error alone', async t => {

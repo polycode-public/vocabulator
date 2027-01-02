@@ -1,5 +1,5 @@
 // Exercises as QTI 3.0 items, one XML text for each question. pipeline/qti.mjs proves the shapes against the official schema.
-import { canonical, expand } from '../app/core.js'; import { answersOf } from './content.mjs';
+import { canonical, expand } from '../app/core.js'; import { answersOf } from './shapes.mjs';
 export const x = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 export const writer = (files, tag) => (id, title, decl, body, tip, tpl) => { files[id + '.xml'] = `<?xml version="1.0" encoding="UTF-8"?>
 <qti-assessment-item xmlns="http://www.imsglobal.org/xsd/imsqtiasi_v3p0" identifier="${id}" title="${x(title)}" adaptive="false" time-dependent="false" xml:lang="${tag}">

@@ -24,7 +24,7 @@ import { COUNT_FILES, REPORT_FILES, signalCode, STATS_FILES } from './signal-cod
 import { CONTENT_SECURITY_POLICY, PERMISSIONS_POLICY } from './headers.mjs';
 import {
   ACCOUNT, ADDRESS, BUCKET, CERTIFICATE_REGION, COUNT_FUNCTION, HOME_REGION, logOf, PREVIEW, REPORT_FUNCTION, REPORTS_TABLE, STACKS,
-  STATS_FUNCTION, STATS_HEADER, STATS_KEY, TAGS, TOTALS_TABLE,
+  STATS_FUNCTION, STATS_HEADER, STATS_KEY, TAGS, THROTTLE, TOTALS_TABLE,
 } from './settings.mjs';
 
 const YEAR = Duration.days(365);
@@ -115,10 +115,10 @@ class SignalStack extends Stack {
     route(HttpMethod.POST, '/signal/count', new HttpLambdaIntegration('CountIntegration', count));
     const asks = new HttpLambdaIntegration('ReportIntegration', report);
     const routes = [...['/signal/report', '/signal/request'].flatMap(path => route(HttpMethod.POST, path, asks)), ...route(HttpMethod.GET, '/signal/stats', new HttpLambdaIntegration('StatsIntegration', stats))];
-    const stage = new HttpStage(this, 'Stage', { httpApi: api, stageName: '$default', autoDeploy: true, throttle: { rateLimit: 20, burstLimit: 40 } });
-    // People send these seldom, so a flood of them costs little, and nobody can try many keys. A route must exist before the stage can name it.
-    const slow = (rate, burst) => ({ ThrottlingRateLimit: rate, ThrottlingBurstLimit: burst });
-    stage.node.defaultChild.routeSettings = { 'POST /signal/report': slow(2, 10), 'POST /signal/request': slow(2, 10), 'GET /signal/stats': slow(1, 5) };
+    const stage = new HttpStage(this, 'Stage', { httpApi: api, stageName: '$default', autoDeploy: true, throttle: { rateLimit: THROTTLE.count[0], burstLimit: THROTTLE.count[1] } });
+    // The throttle of the stage is the one of the counts. Nobody can try many keys. A route must exist before the stage can name it.
+    const at = ([rate, burst]) => ({ ThrottlingRateLimit: rate, ThrottlingBurstLimit: burst });
+    stage.node.defaultChild.routeSettings = { 'POST /signal/report': at(THROTTLE.report), 'POST /signal/request': at(THROTTLE.request), 'GET /signal/stats': at(THROTTLE.stats) };
     stage.node.addDependency(...routes);
 
     const functions = { [COUNT_FUNCTION]: count, [REPORT_FUNCTION]: report, [STATS_FUNCTION]: stats }, hourly = { statistic: Stats.SUM, period: Duration.hours(1) };

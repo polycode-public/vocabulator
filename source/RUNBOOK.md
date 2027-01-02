@@ -22,8 +22,11 @@ gh workflow run daily.yml --repo polycode-public/vocabulator
 | The address: http://… does not lead to https | The site's distribution changed by hand, or it does not answer | Run the deploy workflow again |
 | The alarms: The alarm … is on | See the next table | See the next table |
 | The alarms: The alarm … is not there | The stacks were not deployed after a change, or somebody deleted the alarm | Run the deploy workflow again |
+| The issues of the reports: … | The issues with the label `learner-report` were not kept. They follow the line about the reports of learners, when there is one | Run the check again |
 | … The check did not run: … | The check itself failed. For the alarms, the role may have no right to read them | Read the message. For AccessDenied, run `source/infra/setup.sh --budget-mail <address>` again |
 | … cancelled, or skipped | A job did not finish | Run the check again |
+
+An issue with the label `learner-report` is no fault of the site. It is a question that learners reported, and `source/pipeline/reports/README.md` says what to do.
 
 To run the deploy workflow again:
 
@@ -46,8 +49,8 @@ aws cloudwatch describe-alarms --state-value ALARM --alarm-name-prefix vocabulat
 | `<function>-errors` | AWS could not run the function one time or more: it crashed, or it took over 10 seconds | Read its log, below |
 | `vocabulator-signal-faults` | The API answered 5xx one time or more. A function gives 500 for its own fault, for example when a table refuses it | Read the three logs, below |
 | `<function>-throttles` | AWS refused 10 runs or more, because too many came at the same time | Look at the calls. A device sends a count or a report again later, so a short time loses nothing |
-| `vocabulator-count-calls` | 5,000 calls or more | Many visitors, or a flood. Compare with the stats page. A flood makes the totals of that day wrong |
-| `vocabulator-report-calls` | 500 calls or more | As above. The table takes 200 reports a day and no more |
+| `vocabulator-count-calls` | 5,000 calls or more. The throttle lets through about 7,200 | More than 5,000 visitors in a day, or a flood. Compare with the stats page. A flood makes the totals of that day wrong. When the visitors are true, raise `THROTTLE` in `source/infra/lib/settings.mjs` and the limit in `alarms.mjs` |
+| `vocabulator-report-calls` | 500 calls or more | As above. The table takes 200 reports a day, 5 of one question and 3 of one answer. When they are false, choose “No change” in the studio, or leave them: they end after 90 days |
 | `vocabulator-stats-calls` | 200 calls or more | Somebody tries keys. The throttle holds them to one a second. Replace the key when somebody else may have it |
 | `vocabulator-certificate-expiry` | The certificate has less than 30 days left. It is in us-east-1 | Look at the certificate in AWS Certificate Manager in us-east-1. AWS renews it when its CNAME record is in the zone. Run the deploy workflow again when that record is gone |
 
@@ -81,6 +84,8 @@ A deploy goes back by itself when its journey fails. To go back by hand:
    ```
 4. Run the daily check, above, and see that it passes.
 5. Put the fix or the revert in `main`, because the next merge publishes again.
+
+**Keep `source/infra/lib/` as it is in a revert.** When a revert takes one of these out of the stacks, it stays in AWS and holds its name, and the deploy that brings it back later fails: the tables `vocabulator-totals` and `vocabulator-reports`, and the secret `vocabulator/stats-key`. When that has happened, take it into the stack with `cdk import`, as in "Remove a stack" below.
 
 `source/publish/README.md` says what a release holds, and how to record the release that you chose as the good one. The way back changes files alone: the stacks stay as they are.
 

@@ -19,5 +19,13 @@
     "client used words (customer)": "This list is published, so it stays as it is. No sentence has the word “klant”. The full course teaches it again.",
     "returns used words (broken)": "This list is published, so it stays as it is. No sentence has the word “kapot”. The full course teaches it again.",
     "late used words (wait)": "This list is published, so it stays as it is. No sentence has the word “wachten”. The full course teaches it again."
+  },
+  "judges": {
+    "market": "This list of the preview is older than the judges. Its published files never change.",
+    "groceries": "This list of the preview is older than the judges. Its published files never change.",
+    "firstday": "This list of the preview is older than the judges. Its published files never change.",
+    "client": "This list of the preview is older than the judges. Its published files never change.",
+    "returns": "This list of the preview is older than the judges. Its published files never change.",
+    "late": "This list of the preview is older than the judges. Its published files never change."
   }
 }

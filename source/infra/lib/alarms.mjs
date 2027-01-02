@@ -1,7 +1,7 @@
 // What each alarm watches. The stacks make them, and daily/alarms.mjs asks for each one by its name.
 import { CERTIFICATE_REGION, COUNT_FUNCTION, HOME_REGION, REPORT_FUNCTION, STATS_FUNCTION } from './settings.mjs';
 
-// More than this in one hour is unusual. The throttles let through 72,000 counts, 14,400 reports and requests, and 3,600 stats.
+// More than this in one hour is unusual, and it is less than the throttles of settings.mjs let through, so that a flood starts the alarm.
 const CALLS = { [COUNT_FUNCTION]: 5000, [REPORT_FUNCTION]: 500, [STATS_FUNCTION]: 200 };
 const named = (what, metric, limits) => Object.entries(limits).map(([name, threshold]) => ({ name: `${name}-${what}`, function: name, metric, threshold }));
 const each = threshold => Object.fromEntries(Object.keys(CALLS).map(name => [name, threshold]));

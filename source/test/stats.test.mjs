@@ -1,4 +1,4 @@
-import { test } from 'node:test'; import assert from 'node:assert/strict'; import { spawnSync } from 'node:child_process'; import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { delimiter, dirname, join } from 'node:path'; import { fileURLToPath } from 'node:url'; import * as K from '../app/count.js'; import { additions, memory } from '../signal/counts.mjs'; import { make } from '../signal/handler.mjs'; import { summary, table, text } from '../signal/totals.mjs';
+import { THROTTLE } from '../infra/lib/settings.mjs'; import { test } from 'node:test'; import assert from 'node:assert/strict'; import { spawnSync } from 'node:child_process'; import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { delimiter, dirname, join } from 'node:path'; import { fileURLToPath } from 'node:url'; import * as K from '../app/count.js'; import { additions, memory } from '../signal/counts.mjs'; import { make } from '../signal/handler.mjs'; import { summary, table, text } from '../signal/totals.mjs';
 let s = 5; const r = () => (s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32;
 test('unique visitors per day, week and month match the truth, with no identifier sent', async () => { const store = memory(), T = {}, seen = []; for (let i = 0; i < 500; i++) { const st = K.start(); for (let d = 0; d < 120; d++) if (r() < .15) { const x = K.day(new Date(Date.UTC(2026, 10, 1 + d))); for (let n = 0; n < 1 + r() * 3; n++) K.visit(st, { course: 'en-nl' }, x); for (const k of ['D#' + x, 'W#' + K.week(x), 'M#' + K.month(x)]) (T[k] ??= new Set()).add(i); if (r() < .5) await K.flush(st, async m => { seen.push(m); for (const a of additions(m, new Date(m.d))) await store.add(...a); }); } await K.flush(st, async m => { for (const a of additions(m, new Date(m.d))) await store.add(...a); }); }
   for (const [k, v] of Object.entries(T)) assert.equal(store.t[k].visitors, v.size, k); assert.ok(seen.every(m => Object.keys(m).every(k => ['d', 'n', 'visit'].includes(k)) && Object.keys(m.visit || {}).every(k => ['new', 'week', 'month', 'course'].includes(k)))); });
@@ -20,6 +20,20 @@ function strangers(m) {
     : !rule || !value || typeof value !== 'object' ? [at] : Object.keys(value).flatMap(k => walk(value[k], rule[k], `${at}.${k}`)));
   return walk(m, allowed, 'message');
 }
+
+test('a busy evening fits in the throttle of the API, and a message that it refuses arrives later, one time', async () => {
+  const store = memory(), [rate, burst] = THROTTLE.count; let now = Date.parse('2026-12-28T00:00:00Z'), room = burst, last = now, asked = 0, refused = 0;
+  const handle = make({ store, now: () => new Date(now) }), fetch = async (_, { body }) => { asked++; room = Math.min(burst, room + (now - last) / 1000 * rate); last = now; if (room < 1) { refused++; return { status: 429 }; } room--; return { status: (await handle(event(body))).statusCode }; };
+  const act = (s, name) => { K.visit(s, { course: 'en-nl' }, K.day(new Date(now))); if (name) K.event(s, name, K.day(new Date(now))); return K.deliver(s, { fetch }).catch(() => {}); };
+  const play = async steps => { for (const [at, s, name] of steps.sort((a, b) => a[0] - b[0])) { now = at; await act(s, name); } };
+  // 5,000 visitors in a day, a fifth of them in one hour of the evening. Each finishes a lesson, opens a quirk and shares.
+  const people = Array.from({ length: 5000 }, K.start), day1 = now, hour = 36e5;
+  await play(people.flatMap((s, i) => { const at = day1 + (i % 5 ? r() * 23 * hour : 19 * hour + r() * hour); return [[at, s], ...['lesson', 'quirk', 'share'].map((e, k) => [at + (k + 1) * 2e5, s, e])]; })); assert.equal(asked, 20000); assert.ok(refused / asked < .001, `${refused} refused`);
+  // A link in a class or on television: 1,000 new visitors in one minute. Most of them come again on the next day, and then nothing is missing.
+  const crowd = Array.from({ length: 1000 }, K.start), day2 = day1 + 24 * hour; refused = 0; await play(crowd.map(s => [day2 + 20 * hour + r() * 6e4, s])); assert.ok(refused > 500, `${refused} refused`);
+  await play([...people, ...crowd].map(s => [day2 + 26 * hour + r() * 12 * hour, s])); assert.deepEqual([...people, ...crowd].filter(s => Object.keys(s.queue).length).length, 0);
+  assert.deepEqual([store.t['D#2026-12-28'].visitors, store.t['D#2026-12-28'].lesson, store.t['D#2026-12-29'].visitors, store.t['D#2026-12-29'].new, store.t['D#2026-12-30'].visitors], [5000, 5000, 1000, 1000, 6000]);
+});
 
 test('a scripted week of four devices gives the totals of a count by hand, and no message holds an identifier', async () => {
   const store = memory(), sent = [];

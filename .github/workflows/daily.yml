@@ -88,8 +88,57 @@ jobs:
         name: Read the alarms
         run: node source/infra/daily/alarms.mjs
 
+  # It gives the next job the ids of questions and numbers. What a learner typed stays in this job's memory.
+  reports:
+    if: github.repository == 'polycode-public/vocabulator' && github.ref == 'refs/heads/main' && vars.AWS_DEPLOY_ROLE_ARN != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      wrong: ${{ steps.look.outputs.wrong }}
+      questions: ${{ steps.look.outputs.questions }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+      - name: Take the deploy role
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: eu-west-2
+      - id: look
+        name: Count the open reports
+        run: node source/infra/daily/reports.mjs
+
+  # It runs only after a good count, because a count that failed would close every issue.
+  questions:
+    needs: reports
+    if: github.repository == 'polycode-public/vocabulator' && github.ref == 'refs/heads/main' && vars.AWS_DEPLOY_ROLE_ARN != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+      - name: Keep the issues of the reports
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          QUESTIONS: ${{ needs.reports.outputs.questions }}
+        run: node source/infra/daily/report-issues.mjs
+
   issue:
-    needs: [smoke, address, alarms]
+    needs: [smoke, address, alarms, reports, questions]
     if: always() && github.repository == 'polycode-public/vocabulator' && github.ref == 'refs/heads/main' && vars.AWS_DEPLOY_ROLE_ARN != ''
     runs-on: ubuntu-latest
     timeout-minutes: 5

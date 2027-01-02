@@ -1,5 +1,7 @@
 # Pipeline
 
+Four things are here: the [open sources](#the-open-sources), the [checks by code](#the-checks-by-code), the [way of a list](#the-way-of-a-list) from a plan to two yeses, and the [reports of learners](reports/README.md). No script here calls a language model. A session of Claude Code starts the agents.
+
 ## The open sources
 
 One command fetches four open sources, checks each one against its pin, and makes the files that the repository holds. No test and no build needs the downloads. Run it from `source/`:
@@ -35,7 +37,7 @@ node pipeline/fetch.mjs pin
 
 ## The checks by code
 
-They are the first gate of each list. They read the records alone and need no connection. `npm test` runs them, and this command runs them for one list, or for all with no id:
+They are the first gate of each list, beside one more that compares the list with its plan. They read the records alone and need no connection. `npm test` runs them, and this command runs them for one list, or for all with no id:
 
 ```bash
 node pipeline/check.mjs <id>
@@ -59,3 +61,113 @@ Each message names the file and the place, and says what to correct.
 **QTI.** The licence of the schema allows use and says nothing of copies. So the repository has its addresses and hashes in `qti-schema.json`, and not its files. `node pipeline/qti.mjs` fetches it, puts every built question through it with `xmllint`, and keeps the shapes that it accepted in `qti-shapes.json`. The check compares shapes, so it needs no schema. A new kind of question needs that command again.
 
 **The word behind a form.** A level belongs to a dictionary word. The check finds it in three steps: the word itself in NT2Lex, then the page of the form in Wiktionary, then the rules of spelling for a regular form, such as “brengt” and “straten”. A form that none of them knows is named as a fault. It never passes in silence.
+
+## The way of a list
+
+A writer on Opus writes the list. The checks by code read it. Two judges on Sonnet, each with a clean context, read each question by itself. Two yeses pass a question. A fault goes back to a corrector once. After a second no the question is dropped, and a new one takes its place by the same way. When a place has lost three questions, a person looks at it.
+
+Most tokens of an agent are its fixed start. So one pair of judges reads the questions of up to three lists, at most 100 questions, in one file.
+
+The steps, from the folder `source/`:
+
+1. Put each list of the allotment in `../build/lists.json` as a draft. Do this **one time, before any writer starts**, and commit it. It is the one file that all lists share.
+
+   ```bash
+   node pipeline/write.mjs drafts
+   ```
+
+2. Plan your lists. The allotment gives the topic, the channel, the title and the words.
+
+   ```bash
+   node pipeline/write.mjs plan <id> <id> <id>
+   ```
+
+   A list with no allotment needs its words, and this also writes its draft:
+
+   ```bash
+   node pipeline/write.mjs plan <id> --level A1 --topic shopping --channel speech --words "de dag, lopen, …"
+   ```
+
+3. Ask for the next step of all your lists.
+
+   ```bash
+   node pipeline/write.mjs next <id> <id> <id>
+   ```
+
+4. It names the agents. Start each with the Agent tool: the model that it says, a clean context, and the one line that it gives as the whole prompt. Start all that it names at the same time. An agent gets nothing else from you: no opinion, no history, no hint of what was wrong before.
+
+5. When an agent ends, run the `used` command that stands under its name. The Agent tool gives the tokens and the time. For a writer and a corrector this also says that the file is ready, so `next` does not touch a list before it.
+
+   ```bash
+   node pipeline/write.mjs used <id or judges-…> <writer|judge|corrector> --model <model> --tokens <n> --seconds <n>
+   ```
+
+6. Go back to step 3, until it says `FINISHED` for each list. Commit the files that it names. **A finished list is a commit**, so a run that stops goes on from the next list.
+
+`next` never waits for a list that is late. It sends what is ready to the judges, and names the agents that are still at work. So ask when the agents that you started together have ended: lists that are ready together share their judges. An agent that stopped with no answer starts again with `next <id> --again`.
+
+`node pipeline/write.mjs status` shows each list and where it stands. It works that out from the files alone.
+
+### Several writers, several workers
+
+`plan`, `next` and `used` write only the files of the lists that they name: `../content/lists/<id>.json` and `runs/<id>/`. So three writers can work in one folder, and several workers can each have lists of their own. Three rules keep it so:
+
+- The drafts are in `lists.json` before anyone starts. `plan` refuses a list of the allotment that is not there.
+- Nobody changes `../content/exceptions.json` or runs `fetch.mjs pin` on the way. Do both one time, after the lists are joined.
+- `check.mjs <id>` leaves out a list of another writer that is half done. When two lists hold nearly the same sentence, the later number gives way, unless it is finished.
+
+Two workers do not see each other's lists. After the join, run `node pipeline/check.mjs` with no id, and then `next` for each list that it names. Then build one time with `node build/build.mjs --drafts`.
+
+### The allotment
+
+`allotment.mjs` reads it, and it alone knows the form. The file is `../content/allotment/a1.json` or `../levels/allotment/a1.json`, and its name is the level. It is a list of `{ n, id, title, topic, channel, can, words: [{ nl, pos, en, concept }] }`. `drafts` takes `n` as the number of the list when that number is free, and else the next free one.
+
+### What 28 lists cost
+
+One list of 31 questions was written and judged as a trial. An agent took 70,000 to 82,000 tokens, and about 66,000 of them are its fixed start.
+
+| Step | Agents | Tokens |
+|---|---|---|
+| Writers | 28 | 2.2 million |
+| First look of the judges, three lists at a time | 20 | 1.6 million |
+| Correctors, when each list needs one | 28 | 2.2 million |
+| Second look of the judges, three lists at a time | 20 | 1.4 million |
+| **All** | **96** | **7.4 million** |
+
+With judges for one list at a time it would be 12.3 million. A question that is dropped costs one more corrector and one more look.
+
+### What the files hold
+
+| File | What it holds |
+|---|---|
+| `prompts/writer.md`, `judge.md`, `corrector.md`, `reports.md` | The prompts, each with a version in its first line. Raise it with each change |
+| `runs/<id>/run.json` | The plan, each verdict of each judge, the questions that were dropped, the models, the versions of the prompts, the tokens and the seconds. Judges that read for several lists count for each one by its share of the questions, and `with` names the others |
+| `runs/<trial>/trial.json` | A trial of the judges: the questions and the key |
+| `runs/<trial>/reports.json` | A trial of the judge of the reports, by kind |
+| `runs/scores.json` | What each judge scored in each trial |
+
+The files that an agent reads are made in a folder outside the repository, `vocabulator-pipeline` in the folder for temporary files. `VOCABULATOR_WORK` names another one. A judge's file holds the prompt and the questions. Each question has a number that means nothing, its level and its channel. The questions of the lists are mixed, in an order that differs for each judge, and no list is named. `next` takes the verdicts back to the record of each list.
+
+A verdict belongs to the exact text of a question. When somebody changes a question later, its two yeses no longer count, and `next` asks for new ones. An old list that gets a new answer needs them too.
+
+### The judges are tested
+
+A judge decides nothing until it has named 95% of the planted faults of a trial. Run a trial for each new version of the judge's prompt and each new model:
+
+```bash
+node pipeline/write.mjs plant trial-<name> --from <id,id,…>
+```
+
+It takes good questions, plants a fault in some of them, and names the two judges to start. The kinds are: a wrong article, a wrong verb form, a wrong word order, a meaning that differs, a number that differs, a wrong register, a word far above the level, an accepted answer that is wrong, and a common answer that is missing. Then:
+
+```bash
+node pipeline/write.mjs score trial-<name> --model <model id>
+```
+
+The questions that the maintainer decided on, after a report of a learner, join each trial. [What a decision teaches](reports/README.md#what-a-decision-teaches-the-other-judges) says how.
+
+A planted fault counts as named only when the judge puts its `n` at the right kind. The command also shows the good questions that the judge refused. Read those: some have a true fault.
+
+### What the tests hold to
+
+`npm test` fails when a list of the content holds a planted question, and when a list is published with no two yeses for each question, or with judges that no trial has shown to be good enough. The six lists of the preview are the exception: they are older than the judges. `exceptions.json` names them.

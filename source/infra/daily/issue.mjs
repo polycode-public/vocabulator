@@ -1,7 +1,7 @@
 // node source/infra/daily/issue.mjs     keeps one issue for the daily check: it opens it, leaves it, or closes it
 // JOBS holds the jobs of the workflow as GitHub gives them (toJSON(needs)). GITHUB_TOKEN may write issues.
 export const TITLE = 'The daily check of the site fails', LABEL = 'daily-check';
-const NAMES = { smoke: 'The journey on the site', address: 'The address', alarms: 'The alarms' };
+const NAMES = { smoke: 'The journey on the site', address: 'The address', alarms: 'The alarms', reports: 'The reports of learners', questions: 'The issues of the reports' };
 
 /** What failed, one line for each. A job that did not finish has failed too. */
 export const failures = jobs => Object.entries(jobs).filter(([, job]) => job.result !== 'success').flatMap(([name, job]) => {

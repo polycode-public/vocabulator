@@ -1,6 +1,7 @@
 // What a report and a language request can hold. The app and the studio read the same form, so a field is never added here alone.
+import { createHash } from 'node:crypto';
 import { readdirSync } from 'node:fs';
-import { where } from '../app/core.js';
+import { norm, where } from '../app/core.js';
 import lists from '../build/lists.json' with { type: 'json' };
 import known from './languages.json' with { type: 'json' };
 
@@ -12,6 +13,8 @@ export const REASONS = ['my-answer', 'question', 'other'];
 export const LONGEST_ANSWER = 200;
 /** A full day refuses the rest, so that a flood cannot fill the queue that a person reads. */
 export const REPORTS_A_DAY = 200;
+/** So a flood has to spread over 40 questions before it fills a day, and true reports of the other questions still fit until then. Three of one answer are enough to show that it is common. */
+export const A_QUESTION_A_DAY = 5, AN_ANSWER_A_DAY = 3;
 export const DAYS_KEPT = 90;
 
 // One file for each language of the app, and its name is the tag.
@@ -37,6 +40,13 @@ export function report(message, now = new Date(), register = lists) {
   return { id, item, answer, reason, day, expires: Date.parse(day) / 1000 + DAYS_KEPT * 86400 };
 }
 
+/** The counts that a report adds to, each with its limit: of the day, of the question on that day, and of the question with that answer.
+    The steps build, write, speak and listen of a sentence are one question, as in the studio. An answer is there as a hash alone. */
+export function countsOf({ item, answer, day }, limit = REPORTS_A_DAY) {
+  const [, section, step] = item.match(/^([^/]+\/[a-z]+)-([a-z0-9-]+)\/1$/), [part, way] = step.split('-'), question = `day#${day}#${section}-${part}${part === 'passage' ? '' : way === 'read' ? '-read' : '-write'}`;
+  return [[`day#${day}`, limit], [question, A_QUESTION_A_DAY], [`${question}#${createHash('sha256').update(norm(answer)).digest('hex').slice(0, 16)}`, AN_ANSWER_A_DAY]];
+}
+
 /** The pair that a request asks for, as the name of its count. */
 export function request(message) {
   const { speak, learn } = only(message, ['speak', 'learn']);
@@ -50,7 +60,8 @@ export function memory({ reports = {}, totals = {}, limit = REPORTS_A_DAY } = {}
     reports, totals,
     async keep(r) {
       if (reports[r.id]) return true;
-      if (Object.values(reports).filter(x => x.day === r.day).length >= limit) return false;
+      const kept = Object.values(reports).flatMap(x => countsOf(x)).map(([id]) => id);
+      if (countsOf(r, limit).some(([id, most]) => kept.filter(k => k === id).length >= most)) return false;
       reports[r.id] = r;
       return true;
     },

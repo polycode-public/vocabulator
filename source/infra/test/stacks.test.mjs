@@ -21,6 +21,11 @@ const code = Object.fromEntries(['vocabulator-count', 'vocabulator-report', 'voc
   .map(f => join(f.parentPath, f.name)).map(f => [f.slice(bundle.length + 1), readFileSync(f, 'utf8')]))]; }));
 const config = only(site, 'AWS::CloudFront::Distribution').Properties.DistributionConfig;
 
+test('the runbook names each thing that a revert of the stacks would leave behind with its name', () => {
+  const back = readFileSync(new URL('../../RUNBOOK.md', import.meta.url), 'utf8').match(/^## Go back to an earlier release$([\s\S]*?)^## /m)[1], kept = Object.values(signal.Resources).filter(r => /^Retain/.test(r.DeletionPolicy ?? '')).map(r => r.Properties.TableName ?? r.Properties.Name);
+  assert.equal(kept.length, 3); for (const name of kept) assert.ok(back.includes(`\`${name}\``), name);
+});
+
 /** The faults of a check on a copy of the templates, after one change. */
 function seeded(check, change) {
   const copy = structuredClone(templates), files = structuredClone(code), s = copy['vocabulator-site'], g = copy['vocabulator-signal'];
@@ -212,6 +217,11 @@ test('each function has its three alarms, the API and the certificate have one, 
   assert.deepEqual([expiry.Namespace, expiry.MetricName, expiry.Statistic, expiry.ComparisonOperator, expiry.Threshold], ['AWS/CertificateManager', 'DaysToExpiry', 'Minimum', 'LessThanThreshold', 30]);
 });
 
+test('a flood at the throttle starts the alarm on calls of each function within an hour', () => {
+  const stage = only(signal, 'AWS::ApiGatewayV2::Stage').Properties, rate = route => (stage.RouteSettings[route] ?? stage.DefaultRouteSettings).ThrottlingRateLimit * 3600, limit = name => named(signal, 'AWS::CloudWatch::Alarm', `${name}-calls`).Threshold;
+  for (const [name, route] of [['vocabulator-count', 'POST /signal/count'], ['vocabulator-report', 'POST /signal/report'], ['vocabulator-report', 'POST /signal/request'], ['vocabulator-stats', 'GET /signal/stats']]) assert.ok(limit(name) <= rate(route) * .75, name);
+});
+
 test('a table of reports that keeps them for longer than 90 days is refused', () => refuses(reportsKept, {
   'no time to live': ({ reports }) => { delete reports.TimeToLiveSpecification; },
   'a time to live that is off': ({ reports }) => { reports.TimeToLiveSpecification.Enabled = false; },
@@ -230,12 +240,12 @@ test('the reports are one on-demand table, by id', () => {
   assert.deepEqual([p.BillingMode, p.KeySchema], ['PAY_PER_REQUEST', [{ AttributeName: 'id', KeyType: 'HASH' }]]);
 });
 
-test('the API has four routes and a throttle, and all but the counts have a slower one', () => {
+test('the API has four routes, and each has its throttle', () => {
   const of = type => Object.entries(signal.Resources).filter(([, r]) => r.Type === type), routes = of('AWS::ApiGatewayV2::Route'), stage = only(signal, 'AWS::ApiGatewayV2::Stage');
   assert.deepEqual(routes.map(([, r]) => r.Properties.RouteKey).sort(), ['GET /signal/stats', 'POST /signal/count', 'POST /signal/report', 'POST /signal/request']);
-  assert.deepEqual(stage.Properties.DefaultRouteSettings, { ThrottlingRateLimit: 20, ThrottlingBurstLimit: 40 });
-  const slow = { ThrottlingRateLimit: 2, ThrottlingBurstLimit: 10 };
-  assert.deepEqual(stage.Properties.RouteSettings, { 'POST /signal/report': slow, 'POST /signal/request': slow, 'GET /signal/stats': { ThrottlingRateLimit: 1, ThrottlingBurstLimit: 5 } });
+  assert.deepEqual(stage.Properties.DefaultRouteSettings, { ThrottlingRateLimit: 2, ThrottlingBurstLimit: 20 });
+  const slow = { ThrottlingRateLimit: 2, ThrottlingBurstLimit: 10 }, slower = { ThrottlingRateLimit: 1, ThrottlingBurstLimit: 10 };
+  assert.deepEqual(stage.Properties.RouteSettings, { 'POST /signal/report': slower, 'POST /signal/request': slow, 'GET /signal/stats': { ThrottlingRateLimit: 1, ThrottlingBurstLimit: 5 } });
   // AWS refuses a stage that names a route before the route is there.
   for (const [id, r] of routes) if (stage.Properties.RouteSettings[r.Properties.RouteKey]) assert.ok(stage.DependsOn.includes(id), id);
   // Each route reaches its own function.
@@ -299,9 +309,9 @@ export class UpdateItemCommand { constructor(input) { this.input = input; } }` }
     async use(handler, sent) {
       const day = new Date().toISOString().slice(0, 10), post = (rawPath, body) => handler({ rawPath, requestContext: { http: { method: 'POST' } }, body: JSON.stringify(body) });
       assert.equal((await post('/signal/report', { id: 'AAAAAAAAAAAAAAAA', item: 'en-GB-nl-NL/market-s1-read/1', answer: 'x', reason: 'other' })).statusCode, 204);
-      const [count, report] = sent[0].TransactItems.map(i => i.Update), expires = { N: String(Date.parse(day) / 1000 + 90 * 86400) };
+      const [count, question, answer, report] = sent[0].TransactItems.map(i => i.Update), expires = { N: String(Date.parse(day) / 1000 + 90 * 86400) };
       assert.deepEqual([count.TableName, count.Key, report.TableName, report.Key], ['the-reports', { id: { S: `day#${day}` } }, 'the-reports', { id: { S: 'AAAAAAAAAAAAAAAA' } }]);
-      assert.deepEqual([count.ExpressionAttributeValues[':expires'], report.ExpressionAttributeValues[':expires']], [expires, expires]);
+      for (const u of [count, question, answer, report]) assert.deepEqual([u.TableName, u.ExpressionAttributeValues[':expires']], ['the-reports', expires]);
       assert.equal((await post('/signal/request', { speak: 'en-GB', learn: 'cy' })).statusCode, 204);
       assert.deepEqual([sent[1].TableName, sent[1].Key], ['the-totals', { pk: { S: 'L#en-GB>cy' } }]);
       assert.equal((await post('/signal/count', {})).statusCode, 404);

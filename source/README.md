@@ -143,7 +143,7 @@ A reader refuses a checksum that does not match, a number out of its range, a la
 
 ## Visit counts
 
-The app counts visits with no identifier. The device keeps the date of its last visit. On the first visit of a day it sends one message, and the function adds it to totals and drops it. No totals can be joined up into one person.
+The app counts visits with no identifier. The device keeps the date of its last visit. On the first visit of a day it sends one message, and one more for each event. The function adds them to totals and drops them. When the server refuses a message for now, the device keeps it and sends it later. No totals can be joined up into one person.
 
 A message can hold these fields and no other:
 
@@ -200,13 +200,13 @@ The table `vocabulator-reports` keeps a report with two more fields:
 | Field | What it holds |
 |---|---|
 | `day` | The day that the report came in, in UTC |
-| `expires` | The day 90 days later, in seconds since 1970. DynamoDB deletes the report after it, as a rule within two days |
+| `expires` | The day 90 days later, in seconds since 1970. DynamoDB deletes the report after it. AWS says that this typically takes a few days, and it promises no time. Each reader leaves out a report that has expired |
 
 - A list that is still a draft in `build/lists.json` is on no device, so a report about it is refused.
 - The `id` is the number of the report for good. A correction in `content/corrections/` names it, and the app finds the outcome by it in the lesson file `corrections`.
 - The same `id` twice is stored once, and the first one stays. So a device can send a report again when it got no answer.
-- A day takes 200 reports. After that the answer is 429, and the device can send the report on another day.
-- The table also holds one item for each day, `day#2027-01-02`, with the count of its reports. It has no `item`.
+- A day takes 200 reports, at most 5 of one question, and at most 3 of one question with one answer. After that the answer is 429, and the device can send the report on another day. Build, write, speak and listen of a sentence are one question, and its two directions are two. Answers that differ in capitals or punctuation are one answer.
+- The table also holds these counts, each with its own last day: `day#2027-01-02` for the day, `day#2027-01-02#en-GB-nl-NL/market-s1-write` for a question, and the same with `#` and a part of a hash for an answer. They have no `item`, and they say nothing about who sent a report.
 - An answer can hold something that a person typed by mistake. No log holds it, and the table has no backup that keeps it longer.
 
 A request goes to `POST /signal/request`, with two fields and no other:

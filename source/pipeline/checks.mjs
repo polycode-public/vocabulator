@@ -1,7 +1,7 @@
 /* The checks by code: the first gate of each list. They read the records, and need no connection and no downloads.
    Each message names the file and the place, and says what to correct. The limits stand in ../content/limits.json, and the exceptions, each with
    its reason, in ../content/exceptions.json. */
-import { existsSync, readFileSync } from 'node:fs'; import { gunzipSync } from 'node:zlib'; import { canonical, expand, learnLanguage, mark, norm } from '../app/core.js'; import { answersOf } from '../build/content.mjs'; import { entryOf } from '../build/lists.mjs'; import { headword, wordsIn } from '../build/words.mjs'; import { itemsOf } from '../build/qti.mjs'; import { shapeOf } from './shape.mjs'; import { plural } from './wiktionary.mjs';
+import { existsSync, readFileSync } from 'node:fs'; import { gunzipSync } from 'node:zlib'; import { canonical, expand, learnLanguage, mark, norm } from '../app/core.js'; import { answersOf } from '../build/shapes.mjs'; import { entryOf } from '../build/lists.mjs'; import { headword, wordsIn } from '../build/words.mjs'; import { itemsOf } from '../build/qti.mjs'; import { shapeOf } from './shape.mjs'; import { plural } from './wiktionary.mjs';
 const at = p => new URL('../' + p, import.meta.url), json = p => JSON.parse(readFileSync(at(p), 'utf8')), ORDER = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'], rank = l => ORDER.indexOf(l);
 const PARTS = ['terug', 'samen', 'over', 'door', 'voor', 'weg', 'mee', 'los', 'vast', 'bij', 'toe', 'aan', 'af', 'op', 'uit', 'in', 'om', 'na', 'neer', 'thuis', 'klaar', 'schoon', 'kwijt']; // the first part of a verb that a sentence can split: “ik breng het terug”
 

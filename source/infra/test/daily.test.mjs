@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { delimiter, join } from 'node:path';
 import { test } from 'node:test';
@@ -9,30 +8,17 @@ import { fileURLToPath } from 'node:url';
 import { wrongAddress } from '../daily/address.mjs';
 import { wrongAlarms } from '../daily/alarms.mjs';
 import { failures, LABEL, TITLE } from '../daily/issue.mjs';
+import { checked, FLOOD, keepQuestions, LABEL as REPORT, MOST, SENT } from '../daily/report-issues.mjs';
 import { ALARMS } from '../lib/alarms.mjs';
+import { gitHub as standIn } from './github.mjs';
 
 const program = name => fileURLToPath(new URL(`../daily/${name}.mjs`, import.meta.url));
 const run = (name, env) => new Promise(ok => { execFile(process.execPath, [program(name)], { env: { PATH: process.env.PATH, ...env } }, (error, out, err) => ok({ status: error?.code ?? 0, out, err })); });
 
-/** GitHub's API with issues and labels in memory. It refuses a call with no token, and one that it does not know. */
+/** The stand-in, and a day of the daily workflow on it. */
 async function gitHub(t) {
-  const issues = [], labels = [], calls = [], server = createServer(async (q, r) => {
-    let text = ''; for await (const part of q) text += part;
-    const body = text && JSON.parse(text), url = new URL(q.url, 'http://x'), path = url.pathname.replace('/repos/polycode-public/vocabulator', ''), answer = (status, value) => r.writeHead(status, { 'content-type': 'application/json' }).end(JSON.stringify(value));
-    if (q.headers.authorization !== 'Bearer a-token') return answer(401, {});
-    if (q.method !== 'GET') calls.push(`${q.method} ${path}`);
-    const [, number, comments] = path.match(/^\/issues\/(\d+)(\/comments)?$/) ?? [], issue = issues[number - 1];
-    if (q.method === 'GET' && path === '/issues') return answer(200, issues.filter(i => i.state === url.searchParams.get('state') && i.labels.includes(url.searchParams.get('labels'))));
-    if (q.method === 'POST' && path === '/labels') { if (labels.includes(body.name)) return answer(422, {}); labels.push(body.name); return answer(201, {}); }
-    if (q.method === 'POST' && path === '/issues') { issues.push({ number: issues.length + 1, state: 'open', comments: [], ...body }); return answer(201, issues.at(-1)); }
-    if (issue && comments && q.method === 'GET') return answer(200, issue.comments);
-    if (issue && comments && q.method === 'POST') { issue.comments.push(body); return answer(201, body); }
-    if (issue && q.method === 'PATCH') { Object.assign(issue, body); return answer(200, issue); }
-    answer(404, {});
-  });
-  await new Promise(ok => server.listen(0, '127.0.0.1', ok));
-  t.after(() => server.close());
-  const day = async (jobs, id = 1, token = 'a-token') => { calls.length = 0; return { ...await run('issue', { GITHUB_API_URL: `http://127.0.0.1:${server.address().port}`, GITHUB_REPOSITORY: 'polycode-public/vocabulator', GITHUB_SERVER_URL: 'https://github.com', GITHUB_RUN_ID: String(id), GITHUB_TOKEN: token, JOBS: JSON.stringify(jobs) }), calls: [...calls] }; };
+  const { issues, calls, url } = await standIn(t);
+  const day = async (jobs, id = 1, token = 'a-token') => { calls.length = 0; return { ...await run('issue', { GITHUB_API_URL: url, GITHUB_REPOSITORY: 'polycode-public/vocabulator', GITHUB_SERVER_URL: 'https://github.com', GITHUB_RUN_ID: String(id), GITHUB_TOKEN: token, JOBS: JSON.stringify(jobs) }), calls: [...calls] }; };
   return { issues, day };
 }
 const well = { smoke: { result: 'success', outputs: {} }, address: { result: 'success', outputs: { wrong: '[]' } }, alarms: { result: 'success', outputs: { wrong: '[]' } } };
@@ -103,11 +89,54 @@ test('the address needs both records, a certificate with three weeks left, and a
   for (const [text, fault] of Object.entries(faults)) { const wrong = await wrongAddress({ ...right, ...fault }, now); assert.equal(wrong.length, 1, text); assert.match(wrong[0], new RegExp(text)); }
 });
 
-test('the daily workflow gives the role to one job, runs on main of this repository alone, and writes issues in one job', () => {
-  const text = readFileSync(new URL('../../../.github/workflows/daily.yml', import.meta.url), 'utf8'), jobs = Object.fromEntries(text.split(/^jobs:\n/m)[1].split(/^ {2}(?=\w+:$)/m).slice(1).map(j => [j.match(/^\w+/)[0], j]));
-  assert.deepEqual(Object.keys(jobs), ['smoke', 'address', 'alarms', 'issue']); assert.match(text, /^permissions: \{\}$/m);
+test('the daily workflow gives the role to two jobs, runs on main of this repository alone, and no job has both the role and the issues', () => {
+  const text = readFileSync(new URL('../../../.github/workflows/daily.yml', import.meta.url), 'utf8'), jobs = Object.fromEntries(text.split(/^jobs:\n/m)[1].split(/^ {2}(?=\w+:$)/m).slice(1).map(j => [j.match(/^\w+/)[0], j.replace(/^ *#.*$/gm, '')]));
+  assert.deepEqual(Object.keys(jobs), ['smoke', 'address', 'alarms', 'reports', 'questions', 'issue']); assert.match(text, /^permissions: \{\}$/m);
   for (const [name, job] of Object.entries(jobs)) {
     assert.match(job, /^ {4}if: .*github\.repository == 'polycode-public\/vocabulator' && github\.ref == 'refs\/heads\/main' && vars\.AWS_DEPLOY_ROLE_ARN != ''$/m, name);
-    assert.equal(/id-token: write/.test(job), name === 'alarms', name); assert.equal(/issues: write/.test(job), name === 'issue', name); assert.doesNotMatch(job, /^ {4}environment:/m);
+    assert.equal(/id-token: write/.test(job), ['alarms', 'reports'].includes(name), name); assert.equal(/issues: write/.test(job), ['questions', 'issue'].includes(name), name); assert.doesNotMatch(job, /^ {4}environment:/m);
   }
+});
+
+const counts = (n, count = 1) => Array.from({ length: n }, (_, i) => ({ question: `en-GB-nl-NL/market-s${i + 1}-write`, count, reasons: { 'my-answer': count, question: 0, other: 0 } }));
+/** The program for the issues of the reports, on a list of issues in memory. */
+function desk() {
+  const issues = [], calls = [], api = async (method, path, body) => {
+    const [, n, comments] = path.match(/^\/issues\/(\d+)(\/comments)?$/) ?? [];
+    if (method !== 'GET') calls.push(`${method} ${path}`);
+    if (method === 'GET') return issues.filter(i => i.state === 'open').map(i => ({ ...i }));
+    if (path === '/labels') return {};
+    if (path === '/issues') { issues.push({ number: issues.length + 1, state: 'open', said: [], ...body }); return issues.at(-1); }
+    if (comments) issues[n - 1].said.push(body.body); else Object.assign(issues[n - 1], body);
+    return {};
+  };
+  return { issues, open: () => issues.filter(i => i.state === 'open').map(i => i.title), day: async (questions, all = questions.length) => { calls.length = 0; await keepQuestions({ api, all, questions, run: 'the run' }); return [...calls]; } };
+}
+
+test('each question with open reports has one issue, with its counts, and it closes when it has none', async () => {
+  const d = desk(); await d.day(counts(2));
+  assert.deepEqual([d.open(), d.issues[0].labels], [['Reports: en-GB-nl-NL/market-s1-write', 'Reports: en-GB-nl-NL/market-s2-write'], [REPORT]]); assert.match(d.issues[0].body, /\| My answer should be right \| 1 \|/);
+  assert.deepEqual(await d.day(counts(2)), []);
+  assert.deepEqual(await d.day(counts(2, 3)), ['PATCH /issues/1', 'PATCH /issues/2']); assert.match(d.issues[0].body, /3 reports have no outcome/);
+  assert.deepEqual(await d.day(counts(1, 3)), ['POST /issues/2/comments', 'PATCH /issues/2']); await d.day([]); assert.deepEqual(d.open(), []);
+});
+
+test('a flood has at most 20 issues of questions and one that says so, and that one closes when the flood is over', async () => {
+  const d = desk(); await d.day(counts(50)); assert.equal(d.open().length, MOST + 1); assert.match(d.issues.find(i => i.title === FLOOD).body, /^50 questions .* 30 have none/);
+  assert.deepEqual(await d.day(counts(50)), []); await d.day(counts(50).slice(5)); assert.equal(d.open().length, MOST + 1); assert.ok(d.open().includes('Reports: en-GB-nl-NL/market-s25-write'));
+  await d.day(counts(50).slice(30)); assert.equal(d.open().length, 20); assert.ok(!d.open().includes(FLOOD)); await d.day(counts(0)); assert.deepEqual(d.open(), []);
+});
+
+test('a flood of questions fits in the variable that carries them, and no issue closes when its question is left out', async () => {
+  const d = desk(), many = counts(SENT + 50).map((q, i) => ({ ...q, question: `en-GB-nl-NL/list${String.fromCharCode(97 + i / 50)}-s${i % 50 + 1}-write` })); await d.day(many.slice(-3)); assert.equal(d.open().length, 3);
+  // The three questions have fewer reports than the flood, so the count leaves them out.
+  await d.day(many.slice(0, SENT), many.length); assert.equal(d.open().length, MOST + 1); for (const q of many.slice(-3)) assert.ok(d.open().includes(`Reports: ${q.question}`)); assert.match(d.issues.find(i => i.title === FLOOD).body, /^350 questions .* 330 have none/);
+  const long = { question: `en-GB-nl-NL/${'a'.repeat(20)}-s10-write`, count: 18000, reasons: { 'my-answer': 18000, question: 18000, other: 18000 } }, value = JSON.stringify({ all: 18000, questions: Array(SENT).fill(long) });
+  // The last job of the workflow carries it inside another JSON text.
+  assert.ok(JSON.stringify(value).length < 2 ** 17 * .75, String(value.length)); await assert.rejects(keepQuestions({ api: async () => [], all: 0, questions: many, run: '' }), /another form/);
+});
+
+test('counts that hold anything else never become an issue', () => {
+  const [q] = counts(1); assert.deepEqual(checked([q]), [q]);
+  for (const bad of [{}, null, [{ ...q, answer: 'x' }], [{ ...q, question: 'en-GB-nl-NL/market-s1-write Ana' }], [{ ...q, count: '1' }], [{ ...q, reasons: { Ana: 1 } }], [{ ...q, reasons: { other: 'Ana' } }]]) assert.throws(() => checked(bad), /another form/);
 });

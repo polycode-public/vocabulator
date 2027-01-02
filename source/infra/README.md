@@ -77,7 +77,7 @@ The app sends `POST /signal/count` to our own address. CloudFront passes it to t
 |---|---|
 | The table `vocabulator-totals` | One item for each day (`D#2026-12-30`), week (`W#2026-W53`) and month (`M#2026-12`). It holds numbers alone |
 | The function `vocabulator-count` | At most 5 runs at the same time. It may add to the table, and cannot read it |
-| The API `vocabulator-signal` | Four routes, with a throttle of 20 requests a second and a burst of 40 |
+| The API `vocabulator-signal` | Four routes. The one of the counts has a throttle of 2 requests a second and a burst of 20. `lib/settings.mjs` holds each throttle |
 | The log `/aws/lambda/vocabulator-count` | The names of the function's own errors, and the runtime's lines on each run. AWS deletes them after 14 days |
 
 - CloudFront passes on no cookie, no query string and no header that names the browser. It always adds the visitor's address in `X-Forwarded-For`. The function never reads that header, and no part writes it down.
@@ -85,18 +85,24 @@ The app sends `POST /signal/count` to our own address. CloudFront passes it to t
 - A function's code is a copy of a few source files, so a test and a synth need no build. `lib/signal-code.mjs` names them.
 - `AWS_PROFILE=polycode-sandbox node source/signal/totals.mjs` prints the totals. `source/README.md` says what they mean.
 
+**What the throttle carries.** A visitor sends one message for the visit and one for each event of a day. 5,000 visitors a day with three events each send 20,000, and about one a second in the busiest hour. A device keeps a message that is refused and sends it at the next event, at the next start or when the connection comes back, for up to 31 days. `../test/stats.test.mjs` plays such a day, and a crowd of 1,000 in one minute: no visit is lost, and none counts twice.
+
+**What a flood costs.** A day at the full throttle is 172,800 messages. By the prices of eu-west-2 on 1 January 2027, that is about 1.10 USD a day: 0.77 for the tables, 0.20 for the API, and the rest for the function and its log. CloudFront also takes its price for each request. Messages that arrive at the same moment refuse each other, and DynamoDB also charges for a transaction that it refuses. In pairs the part of the tables can double, to about 1.90 USD a day in all, and five at a time can cost about 2.60. AWS calls its throttle a target, with no promise that it holds. A flood also makes the totals of its days wrong, because nothing in a message says who sent it.
+
 ## The reports and the language requests
 
 `source/README.md` has the fields of a report and of a request.
 
 | Part | What it is |
 |---|---|
-| The table `vocabulator-reports` | One item for each report and one for each day. Each item ends by itself after 90 days. It has no backup, because a backup would hold a report for longer |
+| The table `vocabulator-reports` | One item for each report, and one for each count of a day, of a question and of an answer. Each item ends by itself after 90 days. It has no backup, because a backup would hold a report for longer |
 | The function `vocabulator-report` | At most 2 runs at the same time. It may add to the reports, and to the items `L#…` of the totals. It can read neither |
-| The two routes | A throttle of 2 requests a second each, and a burst of 10 |
+| The two routes | A throttle of 1 request a second for the reports and 2 for the language requests, each with a burst of 10 |
 | The log `/aws/lambda/vocabulator-report` | As the log of the other function |
 
-**What a flood costs.** A day at the full throttle is 172,800 messages on each route. By the prices of eu-west-2 on 1 January 2027, that is at most about 1.30 USD a day: 0.64 for the tables, 0.40 for the API, and the rest for the function and its log. CloudFront also takes its price for each request, as for any address of the site. The table takes 200 reports of a flood and no more. For the rest of that day, a real report then waits on its device.
+**What a flood costs.** A day at the full throttle is 86,400 reports and 172,800 requests. By the prices of eu-west-2 on 1 January 2027, that is about 1.15 USD a day: 0.64 for the tables, 0.30 for the API, and the rest for the function and its log. CloudFront also takes its price for each request. DynamoDB also charges for a transaction that it refuses, and two reports at the same moment refuse each other, so a flood in pairs can cost about 1.70 USD a day. AWS calls its throttle a target, with no promise that it holds.
+
+**What a flood can still do.** A day takes 200 reports, 5 of one question and 3 of one answer to it. So a flood has to spread over 40 questions before the day is full, and until then a true report of any other question is stored. Somebody who sends false reports for 40 questions right after midnight in UTC still fills that day, and the next one in the same way. And 5 false reports are enough to close one question for a day. A true report then waits on its device. Nothing in a report says who sent it, so no limit can tell the two apart. The studio shows the false ones as groups with at most 3 reports for each day.
 
 ## The stats
 

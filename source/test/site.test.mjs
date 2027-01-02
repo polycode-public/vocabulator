@@ -1,6 +1,7 @@
 import { test } from 'node:test'; import assert from 'node:assert/strict'; import { createHash } from 'node:crypto'; import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import * as K from '../app/count.js'; import { strings, UI } from '../app/strings.js';
 const dist = new URL('../dist/', import.meta.url), read = f => readFileSync(new URL(f, dist), 'utf8'), files = readdirSync(dist, { recursive: true, withFileTypes: true }).filter(f => f.isFile()).map(f => `${f.parentPath}/${f.name}`.slice(dist.pathname.length).replace(/^\/+/, ''));
+const privacy = () => readFileSync(new URL('../privacy/privacy.html', import.meta.url), 'utf8');
 const cat = JSON.parse(read('catalogue.json')), named = [cat, ...cat.hasPart].flatMap(p => p.encoding);
 test('the site holds every file that the catalogue names, with the right hash and size, and no other pack', () => {
   assert.ok(named.length > 0); for (const m of named) { const b = readFileSync(new URL(m.contentUrl, dist)), h = createHash('sha256').update(b).digest('hex'); assert.equal(h, m.sha256, m.name); assert.equal(b.length, m.contentSize, m.name); assert.ok(m.contentUrl.includes(`.${h.slice(0, 10)}.`), m.contentUrl); }
@@ -20,6 +21,9 @@ test('the licences page shows each row of LICENSES.md', () => { const h = read('
 test('counts are on, one file of the app alone names /signal, and the switch in the code stops it', async () => { const calls = [], fetch = async u => { calls.push(u); return { status: 204 }; }, s = K.event(K.visit(K.start(), { course: 'en-nl' }), 'lesson');
   assert.equal(K.COUNTS_ON, true); await K.deliver(s, { on: false, fetch }); assert.deepEqual(calls, []); assert.equal(Object.keys(s.queue).length, 1); await K.deliver(s, { fetch }); assert.deepEqual(calls, ['/signal/count']);
   assert.deepEqual(files.filter(f => /\.(js|html)$/.test(f) && /\/signal\/|sendBeacon/.test(read(f))).sort(), ['count.js', 'stats.js']); });
+test('the privacy page says who reads a report, and what of it becomes public', () => { const page = privacy(); assert.ok(existsSync(new URL('../pipeline/prompts/reports.md', import.meta.url))); assert.match(page, /Anthropic gets these two/); // the judge of the reports is an agent of Claude
+  const [, item] = page.match(/What becomes public:<\/b>(.*?)<\/li>/); for (const x of [/your answer is right, we add it to the lesson, and it stays/, /how many reports a question has/, /the random number of each report/]) assert.match(item, x); });
+test('the privacy page gives no exact day for the end of a report, because AWS promises none', () => { const page = privacy(); assert.match(page, /deleted 90 days later\. That can take a few days more/); assert.doesNotMatch(page, /two days/); });
 test('the app holds no stand-in for a model or a download', () => { for (const f of files.filter(f => /\.(js|html|css)$/.test(f))) assert.doesNotMatch(read(f), /self\.claude|claude\.use/, f); });
 test('each page names the icon in its three forms, and a browser that asks for /favicon.ico gets it', () => { for (const f of files.filter(f => f.endsWith('.html'))) for (const icon of ['favicon.ico', 'favicon.svg', 'apple-touch-icon.png']) { assert.match(read(f), new RegExp(`<link rel="(apple-touch-)?icon" href="/?${icon.replace('.', '\\.')}"`), `${f} ${icon}`); assert.ok(existsSync(new URL(icon, dist)), icon); } });
 /* what a page or a stylesheet loads by itself; a link that a person taps can go to another host */
