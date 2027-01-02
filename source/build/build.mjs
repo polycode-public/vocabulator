@@ -4,7 +4,7 @@
 // A data folder adds lists/*.json, corrections/*.json and languages/*.json, and its lists.json takes the place of the one here. A language or a
 // list needs data files alone. A draft of lists.json stays out, unless --drafts asks for it: a learner must never hold a number that can change.
 import { writeFileSync, readFileSync, readdirSync, existsSync, rmSync, mkdirSync } from 'node:fs'; import { createHash } from 'node:crypto'; import { pathToFileURL } from 'node:url'; import { parseArgs } from 'node:util'; import { resolve } from 'node:path';
-import { answersOf, known, readCorrections, readLists, readSchemes } from './content.mjs'; import { posts, vtt } from './posts.mjs'; import { expand, canonical } from '../app/core.js'; import { checkRegister, entryOf, readRegister } from './lists.mjs';
+import { answersOf, known, readCorrections, readLists, readSchemes } from './content.mjs'; import { posts, vtt } from './posts.mjs'; import { expand, canonical } from '../app/core.js'; import { contentWords, headsOf } from './words.mjs'; import { checkRegister, entryOf, readRegister } from './lists.mjs';
 const { values: arg } = parseArgs({ options: { out: { type: 'string' }, data: { type: 'string' }, drafts: { type: 'boolean' } } }), folder = p => pathToFileURL(resolve(p) + '/'), app = new URL('../app/', import.meta.url), out = arg.out ? folder(arg.out) : app, data = arg.data && folder(arg.data);
 const jsonIn = dir => existsSync(dir) ? readdirSync(dir).filter(f => f.endsWith('.json')).sort().map(f => JSON.parse(readFileSync(new URL(f, dir), 'utf8'))) : [];
 const languages = [new URL('languages/', app), ...(data ? [new URL('languages/', data)] : [])].flatMap(jsonIn);
@@ -12,7 +12,7 @@ const own = data && new URL('lists.json', data), register = checkRegister(readRe
 const schemes = readSchemes(), content = new URL('../content/', import.meta.url), written = readLists([new URL('lists/', content), ...(data ? [new URL('lists/', data)] : [])], known(schemes, languages.map(l => l.tag.split('-')[0]))), entries = new Map(written.map(l => [l.id, entryOf(l, register)]));
 for (const e of register) if (!entries.has(e.id) && !e.draft) throw Error(`${e.id} is published, and content/lists/ has no such list`);
 const drafts = written.filter(l => entries.get(l.id).draft), lists = written.filter(l => arg.drafts || !entries.get(l.id).draft).sort((a, b) => entries.get(a.id).n - entries.get(b.id).n);
-const LV = JSON.parse(readFileSync(new URL('levels.json', import.meta.url), 'utf8')), CEFR = ['A1', 'A2', 'B1', 'B2', 'C1'];
+const record = p => JSON.parse(readFileSync(new URL('../' + p, import.meta.url), 'utf8')), LV = record('levels/preview.json'), CEFR = ['A1', 'A2', 'B1', 'B2', 'C1'];
 const TAG = Object.fromEntries(languages.map(l => [l.tag.split('-')[0], l.tag])), ARTICLES = Object.fromEntries(languages.map(l => [l.tag.split('-')[0], l.articles || {}])), NS = 'https://vocabulator.polycode.co.uk/';
 if (Object.keys(TAG).length !== languages.length) throw Error('two language files share a language');
 const L = Object.keys(TAG), writtenIn = l => L.filter(g => l.title[g]);
@@ -32,6 +32,8 @@ const lexicon = (l, g) => JSON.stringify({ '@context': CTX, '@id': `${NS}lexicon
     return { '@id': `cw:entry/${g}/${w.id}`, '@type': 'ontolex:LexicalEntry', 'rdfs:label': { '@value': label, '@language': TAG[g] }, 'lexinfo:partOfSpeech': { '@id': 'lexinfo:' + w.pos }, ...(gen ? { 'lexinfo:gender': { '@id': 'lexinfo:' + gen } } : {}),
       'ontolex:canonicalForm': { '@type': 'ontolex:Form', 'ontolex:writtenRep': { '@value': label.slice(art.length), '@language': TAG[g] } }, 'ontolex:evokes': { '@id': 'cw:concept/' + w.id, '@type': 'ontolex:LexicalConcept' } }; }) }, null, 1);
 
+/* A word that no list of the preview has gets its level from all of NT2Lex, by its Dutch headword. */
+const NT2 = record('levels/nl-NL.json').words; for (const { concept, word } of headsOf(lists)) LV.nl.words[concept] ??= { lemma: word, perMillion: NT2[word]?.perMillion ?? null, level: NT2[word]?.level ?? null };
 /* levels, in a file of their own because the source licence is CC BY-NC-SA: remove the file and the app still runs */
 const listLevel = (l, g) => { const w = l.words.map(w => LV[g].words[w.id]?.level).filter(Boolean); return !w.length ? undefined : CEFR.find((_, i) => w.filter(x => CEFR.indexOf(x) <= i).length >= w.length * 2 / 3); };
 const levels = g => JSON.stringify({ '@context': { ...CTX }, '@id': `${NS}levels/${TAG[g]}`, '@type': 'dct:Dataset', 'dct:license': { '@id': NCSA }, 'dct:source': { '@id': LV[g].url, 'rdfs:label': LV[g].name }, 'dct:description': 'Adapted: word classes added together; a word takes the lowest level with at least 5 uses per million.',
@@ -72,7 +74,9 @@ const label = o => L.filter(g => o[g]).map(g => ({ '@value': o[g], '@language': 
 /* corrections: what learners' reports changed. The file is there with no correction too, so a reader needs no second case. */
 const COURSES = L.flatMap(h => L.filter(t => t !== h).map(t => `${TAG[h]}-${TAG[t]}`)), fixes = [new URL('corrections/', content), ...(data ? [new URL('corrections/', data)] : [])].flatMap(d => readCorrections({ register, courses: COURSES }, d));
 const corrections = JSON.stringify({ format: 1, license: BYSA, changes: fixes.filter(c => c.kind !== 'none').map(c => ({ id: c.id, kind: c.kind, list: c.list, step: c.step, course: c.course, direction: c.direction, ...(c.kind === 'accept' ? { answer: c.answer } : {}) })), reports: Object.fromEntries(fixes.flatMap(c => c.reports.map(n => [n, c.kind === 'none' ? { outcome: 'none' } : { outcome: c.kind, change: c.id }]))) }, null, 1);
-const extra = [put('posts-en-GB-nl-NL', 'jsonld', 'application/ld+json', postPack, { license: BYSA }), put('definitions-nl-NL', 'json', 'application/json', readFileSync(new URL('defs/nl.json', import.meta.url), 'utf8'), { inLanguage: 'nl-NL', license: BYSA }), put('schemes', 'jsonld', 'application/ld+json', skos, { license: BYSA }), put('corrections', 'json', 'application/json', corrections, { license: BYSA })];
+/* definitions: of the words that these lists and posts use, so that a learner downloads no others */
+const DEFS = record('content/definitions/nl-NL.json'), used = [...contentWords(lists, posts)].filter(w => DEFS.words[w]).sort(), definitions = JSON.stringify({ source: DEFS.source, license: BYSA, changes: DEFS.changes, address: DEFS.address, revisions: Object.fromEntries(used.map(w => [w, DEFS.words[w].revision])), words: Object.fromEntries(used.map(w => [w, DEFS.words[w].entries])) }, null, 0);
+const extra = [put('posts-en-GB-nl-NL', 'jsonld', 'application/ld+json', postPack, { license: BYSA }), put('definitions-nl-NL', 'json', 'application/json', definitions, { inLanguage: 'nl-NL', license: BYSA }), put('schemes', 'jsonld', 'application/ld+json', skos, { license: BYSA }), put('corrections', 'json', 'application/json', corrections, { license: BYSA })];
 const lv = L.filter(g => LV[g]).map(g => put(`levels-${TAG[g]}`, 'jsonld', 'application/ld+json', levels(g), { inLanguage: TAG[g], license: NCSA }));
 const parts = lists.map(l => { const { n, steps } = entries.get(l.id), here = writtenIn(l), lex = Object.fromEntries(here.map(g => [g, put(`lexicon-${TAG[g]}-${l.id}`, 'jsonld', 'application/ld+json', lexicon(l, g), { inLanguage: TAG[g], license: BYSA })])), pairs = [];
   for (const h of here) for (const t of here) if (h !== t) pairs.push(put(`items-${TAG[h]}-${TAG[t]}-${l.id}`, 'json', 'application/json', q(h, t, l), { inLanguage: TAG[h], about: { '@type': 'Language', alternateName: TAG[t] }, license: BYSA }));

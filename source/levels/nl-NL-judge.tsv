@@ -1,0 +1,11 @@
+# Adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514. CC BY-NC-SA 4.0, for non-commercial use only.
+# Words of the lists with no level. The judges place them, and nothing here guesses.
+# word	list	reason
+kilo	market	NT2Lex has under 5 uses per million at each level: 0.9, 0, 2.1, 0, 0
+tomaat	market	NT2Lex has under 5 uses per million at each level: 0, 0, 0.1, 0, 0
+factuur	client	NT2Lex does not have it
+levering	client	NT2Lex has under 5 uses per million at each level: 0, 0, 0, 0.3, 0
+bijvoegen	client	NT2Lex has under 5 uses per million at each level: 0, 0, 0, 0.3, 0
+bon	returns	NT2Lex does not have it
+terugbetaling	returns	NT2Lex has under 5 uses per million at each level: 0, 0, 0, 0.3, 0
+sorry	late	NT2Lex does not have it

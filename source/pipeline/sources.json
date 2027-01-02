@@ -1,0 +1,7 @@
+{
+  "nt2lex": { "url": "https://raw.githubusercontent.com/anaistack/NT2Lex/fd13ab6f27a547fa45a66b32f80f398e797b37f5/resource/NT2Lex-CGN-v01.tsv", "sha256": "0acae87e65a6ceb4237dcf23c5576488338570f3431ac52e159b6fce9e1a0515", "version": "1.0, NT2Lex-CGN", "licence": "CC BY-NC-SA 4.0" },
+  "opentaal": { "url": "https://raw.githubusercontent.com/OpenTaal/opentaal-wordlist/b250510dda431785f962019167d1415198ff3905/wordlist.txt", "sha256": "12e5fb5e3c73840b583b30016926d1f63a75e9bf1652a3a6634b2ba7c49ad7be", "version": "2.20.23", "licence": "CC BY 3.0" },
+  "opentaal-licence": { "url": "https://raw.githubusercontent.com/OpenTaal/opentaal-wordlist/b250510dda431785f962019167d1415198ff3905/LICENSE.txt", "sha256": "4633afec7da0033afad9271d3d4e2d5e531c255339517d65ffe15fbf6e4292d8", "version": "2.20.23", "licence": "CC BY 3.0" },
+  "wiktionary": { "url": "https://en.wiktionary.org/w/api.php", "pins": "wiktionary-pins.tsv", "version": "each page by its revision", "licence": "CC BY-SA 4.0" },
+  "tatoeba": { "url": "https://downloads.tatoeba.org/exports/per_language/", "files": ["nld/nld_sentences_detailed.tsv.bz2", "eng/eng_sentences_detailed.tsv.bz2", "nld/nld-eng_links.tsv.bz2"], "pins": "tatoeba/nl-en.tsv", "version": "each sentence by its number", "licence": "CC BY 2.0 FR" }
+}

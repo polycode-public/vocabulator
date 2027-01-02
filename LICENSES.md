@@ -6,9 +6,10 @@ The code is under AGPL-3.0-only. The full text is in the file `LICENSE`. The exe
 
 | Part | Source | Licence |
 |---|---|---|
-| Definitions (`definitions-nl-NL`) | Wiktionary contributors, via kaikki.org, shortened | CC BY-SA 4.0 |
-| Word levels (`levels-*`) | NT2Lex (Tack, François, Desmet and Fairon, 2018), EFLLex, ELELex, FLELex, adapted: word classes added together, one level picked per word | CC BY-NC-SA 4.0, non-commercial use only |
-| Spelling check | OpenTaal word list | CC BY 3.0 |
+| Definitions (`definitions-nl-NL`) | [English Wiktionary](https://en.wiktionary.org) contributors, each page at the revision that `source/pipeline/wiktionary-pins.tsv` names. Our changes: up to three meanings a word, old and rare meanings left out, the names of forms in plain words | CC BY-SA 4.0 |
+| Word levels (`levels-*`) | NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), EFLLex, ELELex, FLELex, adapted: word classes added together, one level picked per word | CC BY-NC-SA 4.0, non-commercial use only |
+| Spelling check | OpenTaal word list, version 2.20.23, [opentaal.org](https://opentaal.org). Our change: packed with gzip. Its licence text is beside it | CC BY 3.0 |
+| Sentences for writers, not on the site | [Tatoeba](https://tatoeba.org), each sentence with its number and its author. Our change: a choice of short sentences with the words of the course | CC BY 2.0 FR |
 | Exercises, word lists and posts (`items-*`, `lexicon-*`, `posts-*`) | Written with Claude for the Vocabulator sample. Not yet reviewed by a native speaker | CC BY-SA 4.0 |
 | Server code | Vocabulator | AGPL-3.0-only |
 | App, build and MCP server code | Vocabulator | AGPL-3.0-only |
@@ -24,7 +25,7 @@ The fonts are the complete, unchanged files of their authors. Neither licence re
 
 The word levels are for non-commercial use only. These files hold them, and no other file does:
 
-- `source/build/levels.json`, the source
+- the files in `source/levels/`, the source
 - `levels-*.jsonld` in the `packs/` folder of the site and of the MCP server, made by the build
 - `source/app/preview/levels.json`, made by the build for a review copy
 - `prototype/preview/levels.json`, in the accepted design
@@ -33,6 +34,8 @@ The app and the lessons work without these files.
 
 Where the adapted data sits in this repository:
 
-- CC BY-SA 4.0: `source/build/defs/nl.json`, the built `definitions-nl-NL` file, and the definitions inside `prototype/preview/extras.json`
-- CC BY-NC-SA 4.0: `source/build/levels.json`, the built `levels-*` files, and `prototype/preview/levels.json`
+- CC BY-SA 4.0: `source/content/definitions/nl-NL.json`, the built `definitions-nl-NL` file, and the definitions inside `prototype/preview/extras.json`
+- CC BY-NC-SA 4.0: the files in `source/levels/`, the built `levels-*` files, and `prototype/preview/levels.json`
+- CC BY 3.0: `source/pipeline/opentaal/`
+- CC BY 2.0 FR: `source/pipeline/tatoeba/`
 - MIT: `source/app/qrcode.js` and `prototype/qrcode.js`, by Kazuhiko Arase, and `source/app/fsrs.js`, by Open Spaced Repetition, with the licence text in the file

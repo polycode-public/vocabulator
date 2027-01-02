@@ -4,6 +4,7 @@ source/app/packs/
 source/app/preview/
 source/app/catalogue.json
 source/dist/
+source/pipeline/downloads/
 source/mcp/data/
 source/mcp/core.js
 source/mcp/fsrs.js

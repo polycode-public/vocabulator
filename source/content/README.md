@@ -7,6 +7,7 @@ The records that the lessons are built from. People and agents write them, and a
 | `lists/<id>.json` | One list: its words, its sentence pairs and its passage |
 | `topics.json`, `channels.json`, `levels.json` | What a list can be tagged with, with a label in each language of the app. The build writes them out as SKOS |
 | `kinds.json` | The two sizes of a list, and the steps of each, in the order that a learner meets them |
+| `definitions/nl-NL.json` | What the Dutch words mean, from Wiktionary. A command makes it: see [the pipeline](../pipeline/README.md) |
 | `corrections/<name>.json` | What the learners' reports changed in lists that are published |
 
 `npm run build` checks each record, and its messages name the file and the place. `../build/records.mjs` holds the checks.

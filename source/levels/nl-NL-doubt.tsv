@@ -1,0 +1,94 @@
+# Adapted from NT2Lex 1.0 (Tack, François, Desmet and Fairon, 2018), https://aclanthology.org/W18-0514. CC BY-NC-SA 4.0, for non-commercial use only.
+# Words at A1 that may be no lesson word, with the reason. None is written off: a person or a judge decides.
+# word	word classes	reason
+'s	BW(), LID(bep)	a part of fixed phrases such as “’s avonds”; at A1 it stands in one text alone
+'s morgen	BW() N(soort), LID(bep) N(soort)	more than one word
+aan het	VZ(init) LID(bep)	more than one word
+afscheid	N(soort)	at A1 it stands in one text alone
+amerikaanse	ADJ()	a form of “Amerikaans”, with a capital
+beet	ADJ(), N(soort)	most often a part of a fixed phrase, “beet hebben” or “beetpakken”
+bekend	ADJ()	at A1 it stands in one text alone
+benzine	N(soort)	at A1 it stands in one text alone
+bij elkaar	VZ(init) VNW(recip,pron)	more than one word
+bloes	N(soort)	at A1 it stands in one text alone
+boos	ADJ()	at A1 it stands in one text alone
+calorie	N(soort)	at A1 it stands in one text alone
+chauffeur	N(soort)	at A1 it stands in one text alone
+chocola	N(soort)	at A1 it stands in one text alone
+dank	N(soort)	at A1 it stands in one text alone
+dertig	TW(hoofd)	at A1 it stands in one text alone
+dicht bij	ADJ() VZ(init)	more than one word
+dollar	N(soort)	at A1 it stands in one text alone
+drie uur	TW(hoofd) N(soort)	more than one word; at A1 it stands in one text alone
+drug	N(soort)	at A1 it stands in one text alone
+engels	ADJ()	a name of a language or a people, with a capital
+faust	N(soort)	a name
+formulier	N(soort)	at A1 it stands in one text alone
+frisdrank	N(soort)	at A1 it stands in one text alone
+geel	ADJ()	at A1 it stands in one text alone
+geschiedenisboek	N(soort)	at A1 it stands in one text alone
+gewoon	ADJ(), BW()	at A1 it stands in one text alone
+godsdienstles	N(soort)	at A1 it stands in one text alone
+goedenavond	TSW()	at A1 it stands in one text alone
+groentewinkel	N(soort)	at A1 it stands in one text alone
+half vijf	ADJ() TW(hoofd)	more than one word
+half zes	ADJ() TW(hoofd)	more than one word
+hallo	N(soort), TSW()	at A1 it stands in one text alone
+interessant	ADJ()	at A1 it stands in one text alone
+inwonen	WW()	a part of “wonen in”, read as one verb
+jij	ADJ(), N(soort), VNW(pers,pron)	NT2Lex also has it as a noun and an adjective by mistake. The pronoun is a lesson word
+jongen	N(soort)	at A1 it stands in one text alone
+juni	SPEC(deeleigen)	NT2Lex has it as a part of a name alone; at A1 it stands in one text alone
+kleur	N(soort)	at A1 it stands in one text alone
+kloppen	WW()	at A1 it stands in one text alone
+koninklijk	ADJ()	at A1 it stands in one text alone
+los angeles	SPEC(deeleigen) SPEC(deeleigen)	a name; more than one word; NT2Lex has it as a part of a name alone
+luchtvaartmaatschappij	N(soort)	at A1 it stands in one text alone
+maandag	SPEC(deeleigen)	NT2Lex has it as a part of a name alone
+meest	N(soort), VNW(onbep,grad)	at A1 it stands in one text alone
+naar buiten	VZ(init) VZ(fin)	more than one word
+nederlands	ADJ()	a name of a language or a people, with a capital
+negen uur	TW(hoofd) N(soort)	more than one word
+nerveus	ADJ()	at A1 it stands in one text alone
+nodigen	WW()	a part of “uitnodigen”, which is split in a sentence
+o	N(soort), TSW()	a letter, or the cry “o”
+ontmoeten	WW()	at A1 it stands in one text alone
+openbaar	ADJ(), N(soort)	at A1 it stands in one text alone
+papier	ADJ(), N(soort)	at A1 it stands in one text alone
+pizza	N(soort)	at A1 it stands in one text alone
+plezier	N(soort)	at A1 it stands in one text alone
+project	N(soort)	at A1 it stands in one text alone
+radio	N(soort)	at A1 it stands in one text alone
+schooldag	N(soort)	at A1 it stands in one text alone
+september	SPEC(deeleigen)	NT2Lex has it as a part of a name alone
+sommig	VNW(onbep,det)	used in the forms “sommige” and “sommigen”
+taxi	N(soort)	at A1 it stands in one text alone
+taxichauffeur	N(soort)	at A1 it stands in one text alone
+tegen de	VZ(init) LID(bep)	more than one word
+terminal	N(soort)	at A1 it stands in one text alone
+tien uur	TW(hoofd) N(soort)	more than one word
+toe	VZ(fin)	a part of a fixed phrase or of a split verb, such as “naar … toe”
+tot en met	VZ(init) VG(neven) VZ(init)	more than one word
+twee uur	TW(hoofd) N(soort)	more than one word
+uniform	ADJ(), N(soort)	at A1 it stands in one text alone
+verbazen	WW()	at A1 it stands in one text alone
+verbranden	WW()	at A1 it stands in one text alone
+vervoer	N(soort)	at A1 it stands in one text alone
+vier uur	TW(hoofd) N(soort)	more than one word
+vijf uur	TW(hoofd) N(soort)	more than one word
+vliegticket	N(soort)	at A1 it stands in one text alone
+vloer	N(soort)	at A1 it stands in one text alone
+volgen	ADJ(), WW()	its adjective “volgend” is counted with the verb
+volgens	N(soort), VZ(init)	at A1 it stands in one text alone
+vrijdag	SPEC(deeleigen)	NT2Lex has it as a part of a name alone
+vullen	WW()	at A1 it stands in one text alone
+waarop	BW()	at A1 it stands in one text alone
+wakke	ADJ()	a wrong lemma: the form belongs to “wakker”
+zaterdag	SPEC(deeleigen)	NT2Lex has it as a part of a name alone
+zes uur	TW(hoofd) N(soort)	more than one word
+zeven uur	TW(hoofd) N(soort)	more than one word
+zich	VNW(refl,pron)	a reflexive word that no list can teach alone
+ziens	BW()	a part of “tot ziens”
+zomerschool	N(soort)	at A1 it stands in one text alone
+zondag	SPEC(deeleigen)	NT2Lex has it as a part of a name alone
+zwembad	N(soort)	at A1 it stands in one text alone

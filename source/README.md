@@ -5,11 +5,13 @@ The product. Nothing here writes outside this folder.
 | Folder | What it holds |
 |---|---|
 | `app/` | The browser app: plain JavaScript modules, styles and brands. `languages/` holds the words of each language that marking needs, and `fsrs.js` the schedule of the reviews. The build adds `catalogue.json`, `packs/` and `preview/` |
-| `build/` | Quirk posts, open definitions, word levels, and the scripts that turn the content into files. `lists.json` is the permanent register of lists and steps |
+| `build/` | Quirk posts, and the scripts that turn the content into files. `lists.json` is the permanent register of lists and steps |
 | `channel/` | Script, captions and description for each of six videos, written by the build |
 | `content/` | The lessons as records: lists, topics, channels, levels and corrections. [Its own README](content/README.md) says how to write them |
 | `dist/` | The site, made by `npm run site`. It holds everything that the address serves, and nothing else |
+| `levels/` | The levels of Dutch words, from NT2Lex. CC BY-NC-SA 4.0, for non-commercial use only |
 | `mcp/` | The MCP server for AI assistants |
+| `pipeline/` | The open sources: one command fetches them, checks them and makes our files. [Its README](pipeline/README.md) says how |
 | `signal/` | The server functions for the visit counts, the reports and the language requests, and the program that prints the totals |
 | `stats/` | The private stats page |
 | `test/` | Tests for marking, progress formats, branding, episodes, counting, the site and the MCP server |
@@ -217,8 +219,4 @@ The function adds one to the count of that pair in the table of totals, in the i
 
 ## Refreshing outside data
 
-These scripts read downloads that aren't kept here:
-
-- `build/levels.mjs` reads the NT2Lex, EFLLex, ELELex and FLELex tables
-- `build/defs.py` reads Wiktionary entries from kaikki.org
-- `build/spell.mjs` and `build/studio-spelling.mjs` read the OpenTaal word list
+[The pipeline](pipeline/README.md) fetches the open sources by one command and makes the files that the repository holds of them.

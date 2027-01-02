@@ -1,4 +1,4 @@
-// Word levels from the CEFRLex family. Run by hand: node build/levels.mjs <folder with the downloaded files>
+// Word levels from the CEFRLex family. Run by hand: node pipeline/preview-levels.mjs <folder with the downloaded files>
 // Output is adapted material under CC BY-NC-SA 4.0 and stays in its own file. Changes made: word classes added together, one level picked per word.
 import { readFileSync, writeFileSync } from 'node:fs';
 const dir = process.argv[2], L = ['A1', 'A2', 'B1', 'B2', 'C1'];
@@ -14,5 +14,5 @@ for (const [g, [f, col, name, url]] of Object.entries(SRC)) { const rows = readF
   const all = new Map(); for (const r of rows) { const w = r[0].toLowerCase().replace('œ', 'oe'), v = all.get(w) || [0, 0, 0, 0, 0]; k.forEach((c, i) => v[i] += +r[c] || 0); all.set(w, v); }
   const level = v => L.find((l, i) => v && v[i] >= 5) || null, count = {}; for (const v of all.values()) { const l = level(v); if (l) count[l] = (count[l] || 0) + 1; }
   out[g] = { name, url, count, words: Object.fromEntries(ids.map((id, i) => { const w = lemma[g].split(' ')[i], v = all.get(w); return [id, { lemma: w, perMillion: v ? v.map(x => +x.toFixed(1)) : null, level: level(v) }]; })) }; }
-writeFileSync(new URL('levels.json', import.meta.url), JSON.stringify(out, null, 1));
+writeFileSync(new URL('../levels/preview.json', import.meta.url), JSON.stringify(out, null, 1));
 for (const g in out) console.log(g, out[g].count, 'no level:', Object.entries(out[g].words).filter(([, v]) => !v.level).map(([k]) => k).join(' '));
