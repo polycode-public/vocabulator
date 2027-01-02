@@ -82,7 +82,7 @@ test('no text that a learner sees is written in the program', () => {
 });
 test('the page before the program starts has only texts of the English file', () => {
   const html = app('index.html').replace(/<svg.*?<\/svg>/gs, ''), known = new Set([...Object.values(english.text), 'Polycode Vocabulator']);
-  const seen = [...html.replace(/<(script|style|title).*?<\/\1>/gs, '').matchAll(/>([^<>]*\p{L}{2}[^<>]*)</gu), ...html.matchAll(/aria-label="([^"]+)"/g)].map(m => m[1].trim());
+  const seen = [...html.split(/<(?:script|style|title)\b.*?<\/(?:script|style|title)>/s).join(' ').matchAll(/>([^<>]*\p{L}{2}[^<>]*)</gu), ...html.matchAll(/aria-label="([^"]+)"/g)].map(m => m[1].trim());
   assert.ok(seen.length >= 3);
   for (const s of seen) assert.ok(known.has(s), s);
 });
