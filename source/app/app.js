@@ -50,7 +50,9 @@ let log = await db.all('log'), have = new Set(await packs.keys()), lesson = awai
 // A file that the catalogue replaced goes when the new one is here, so a list that was on the device comes back by itself. A file with no successor goes now.
 const stem = u => u.replace(/\.[0-9a-f]+\.\w+$/, ''), listed = new Map([cat, ...cat.hasPart].flatMap(p => p.encoding.map(e => [e.contentUrl, e]))), heir = new Map([...listed.values()].map(e => [stem(e.contentUrl), e]));
 const discard = async u => { await packs.del(u); have.delete(u); }, stale = [...have].filter(u => !listed.has(u)); for (const u of stale) if (!heir.has(stem(u))) await discard(u);
-async function renew() { for (const u of stale) if (have.has(u)) { try { await pull(heir.get(stem(u))); await discard(u); } catch { return; } } }
+async function renew() { for (const u of stale) if (have.has(u)) { try { await pull(heir.get(stem(u))); await discard(u); for (const k in cache) delete cache[k]; DEF = null; } catch { return; } } }
+// Until then the old file does its work: a learner can meet a new release for the first time with no connection, and every list is still there.
+const before = p => [...have].find(u => !listed.has(u) && stem(u) === stem(p.contentUrl)), there = p => have.has(p.contentUrl) || !!before(p);
 if (lesson && !LISTS.some(l => l.id === lesson.l)) { lesson = null; await db.del('kv', 'lesson'); }
 if (log.some(e => e.verb.id === C.VERB.answered && e.result.response !== undefined)) { // version 1 log: rebuild it once in the new form, keeping typed text beside it
   const old = log.filter(e => e.verb.id === C.VERB.answered).sort((a, b) => a.timestamp < b.timestamp ? -1 : 1); set.dev = C.newDevice(); log = [];
@@ -77,7 +79,7 @@ addEventListener('online', send);
 
 /* ---------- packs ---------- */
 const packsFor = (l, h = set.home, g = set.target) => [...cat.encoding.filter(e => e.name === 'definitions-' + TAG[g]), ...l.enc].filter(e => e.name.startsWith('definitions') || e.name === `lexicon-${TAG[g]}-${l.id}` || e.name === `lexicon-${TAG[h]}-${l.id}` || e.name === `items-${TAG[h]}-${TAG[g]}-${l.id}`);
-const isHere = l => packsFor(l).every(p => have.has(p.contentUrl)), size = ps => ps.reduce((a, p) => a + p.contentSize, 0);
+const isHere = l => packsFor(l).every(there), size = ps => ps.reduce((a, p) => a + p.contentSize, 0);
 // Review copy: packs arrive in groups. Without the meta tag each pack is fetched on its own.
 const grouped = !!$('meta[name=packs]'), group = {};
 async function fetchPack(p, how, signal) { const get = async u => { const r = await fetch(u, { cache: how, signal }); if (!r.ok) throw fault(r.status === 429 || r.status >= 500 ? 'net' : 'refused', r.status); return r; };
@@ -92,12 +94,12 @@ async function pull(p, signal) { const u = p.contentUrl;
     try { await packs.put(u, bytes); } catch (e) { throw fault(e?.name === 'QuotaExceededError' ? 'full' : 'refused', e?.name); } have.add(u); })();
   flying.set(u, go); try { await go; } finally { flying.delete(u); } }
 // A browser can lose a stored file, and Safari can list one that it does not have after a page was closed during a download. So a file that cannot be read is fetched again.
-async function readPack(p) { const u = p.contentUrl; let x = await packs.get(u); if (x === undefined) { have.delete(u); await pull(p); x = await packs.get(u); } return x; }
+async function readPack(p) { const u = p.contentUrl; let x = await packs.get(u); if (x === undefined) { have.delete(u); const old = before(p); if (old) return packs.get(old); await pull(p); x = await packs.get(u); } return x; }
 const recount = async () => { const there = new Set(await packs.keys()); for (const u of have) if (!there.has(u)) have.delete(u); for (const u of there) if (listed.has(u)) have.add(u); };
 /* What a file is. The catalogue has lessons now. A file of the type audio belongs to the list that names it, and a model is asked for by itself. */
 const kindOf = p => /^audio\//.test(p.encodingFormat) ? 'audio' : p.name.startsWith('model-') ? 'model' : 'lesson', saver = () => !!navigator.connection?.saveData; // not each browser tells of data saver
 const audioFor = (l, g = set.target) => l.enc.filter(p => kindOf(p) === 'audio' && p.inLanguage === TAG[g]);
-const ensure = async l => { const need = !isHere(l); await Promise.all(packsFor(l).map(p => pull(p))); if (need) count('download'); };
+const ensure = async l => { const need = !isHere(l); await Promise.all(packsFor(l).filter(p => !there(p)).map(p => pull(p))); if (need) count('download'); };
 const fetchAudio = l => { if (!saver()) for (const p of audioFor(l)) pull(p).catch(() => {}); }; // the text opens the list, and nobody waits for the audio
 
 /* ---------- download all: one at a time, and it goes on after a lost connection or a closed page ----------
@@ -121,7 +123,7 @@ function drawJob() { const e = $('#job'); if (!e) return; const scope = e.datase
 const jobBox = scope => `<div class="job" id="job" data-scope="${scope}"></div>`;
 /* levels come in their own file, under their own licence. Without it the app still works and shows no levels. */
 const CEFR = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'], LEV = {};
-async function levels() { const g = set.target; if (LEV[g]) return; const p = cat.encoding.find(e => e.name === 'levels-' + TAG[g]); try { await pull(p); const d = JSON.parse(await readPack(p)); LEV[g] = { list: d['cw:list'], src: d['dct:source']['rdfs:label'], w: Object.fromEntries(d['@graph'].map(w => [w['@id'].split('/').pop(), { level: w['cw:level'], f: w['frac:frequency'].map(x => x['rdf:value']) }])) }; } catch {} }
+async function levels() { const g = set.target; if (LEV[g]) return; const p = cat.encoding.find(e => e.name === 'levels-' + TAG[g]); try { if (!there(p)) await pull(p); const d = JSON.parse(await readPack(p)); LEV[g] = { list: d['cw:list'], src: d['dct:source']['rdfs:label'], w: Object.fromEntries(d['@graph'].map(w => [w['@id'].split('/').pop(), { level: w['cw:level'], f: w['frac:frequency'].map(x => x['rdf:value']) }])) }; } catch {} }
 const levelOf = l => LEV[set.target]?.list[l.id] || '';
 const cache = {};
 async function load(l, home = set.home, target = set.target) { const k = `${home}${target}${l.id}`; if (cache[k]) return cache[k]; const txt = await Promise.all(packsFor(l, home, target).map(p => readPack(p).then(x => [p.name, JSON.parse(x)]))), by = n => txt.find(([m]) => m.startsWith(n))[1];
@@ -139,7 +141,7 @@ const views = { learn, words, quirks, progress, share, storage, more, about, les
 const route = () => { const h = location.hash.slice(1); return views[h] && (h !== 'lesson' || lesson) ? h : 'learn'; };
 let playing = null;
 /* ---------- tap a word: the definition is stored here, the links go out ---------- */
-let DEF = null; async function defs() { if (DEF || set.target !== 'nl') return; const p = cat.encoding.find(e => e.name === 'definitions-nl-NL'); if (p && have.has(p.contentUrl)) { try { DEF = JSON.parse(await readPack(p)).words; } catch {} } }
+let DEF = null; async function defs() { if (DEF || set.target !== 'nl') return; const p = cat.encoding.find(e => e.name === 'definitions-nl-NL'); if (p && there(p)) { try { DEF = JSON.parse(await readPack(p)).words; } catch {} } }
 const tap = x => set.target === 'nl' && DEF ? esc(x).replace(/[\p{L}][\p{L}’-]*/gu, w => DEF[w.toLowerCase()] ? `<button class="tw" data-w="${w.toLowerCase()}">${w}</button>` : w) : esc(x);
 const LINKS = w => { const e = encodeURIComponent(w); return [['Wiktionary', `https://en.wiktionary.org/wiki/${e}#Dutch`], ['WikiWoordenboek', `https://nl.wiktionary.org/wiki/${e}`], ['Algemeen Nederlands Woordenboek', `https://anw.ivdnt.org/article/${e}`], ['Wikipedia', `https://nl.wikipedia.org/wiki/Special:Search?search=${e}`]]; };
 function define(w) { $('#sheet')?.remove(); const back = document.activeElement, d = document.createElement('div'), e = DEF?.[w]; d.id = 'sheet'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', w); const root = e?.find(x => x.formOf)?.formOf;
@@ -266,7 +268,7 @@ async function judge(heard, r, it, m, l) { if (C.mark(heard, it.accept, { side: 
 
 /* ---------- quirks: an article, a timed episode, its questions and its sources ---------- */
 let postId = null; const POSTS = {};
-async function posts() { const n = `posts-${TAG[set.home]}-${TAG[set.target]}`, p = cat.encoding.find(e => e.name === n); if (!p) return null; if (!POSTS[n]) { await pull(p); const d = cat.encoding.find(e => e.name === 'definitions-' + TAG[set.target]); if (d) await pull(d); await defs(); POSTS[n] = JSON.parse(await readPack(p)).blogPost; } return POSTS[n]; }
+async function posts() { const n = `posts-${TAG[set.home]}-${TAG[set.target]}`, p = cat.encoding.find(e => e.name === n); if (!p) return null; if (!POSTS[n]) { if (!there(p)) await pull(p); const d = cat.encoding.find(e => e.name === 'definitions-' + TAG[set.target]); if (d && !there(d)) await pull(d); await defs(); POSTS[n] = JSON.parse(await readPack(p)).blogPost; } return POSTS[n]; }
 const clockFace = x => { const [h, m] = x.split(':').map(Number), a = m * 6, b = (h % 12) * 30 + m / 2; return `<svg viewBox="0 0 200 200" class="ck" role="img" aria-label="${x}"><circle cx="100" cy="100" r="94" fill="#fff"/><circle cx="100" cy="100" r="94" fill="none" stroke="var(--blue)" stroke-width="8"/>${[...Array(12)].map((_, i) => `<path d="M100 16v${i % 3 ? 9 : 18}" stroke="#222" stroke-width="${i % 3 ? 3 : 6}" transform="rotate(${i * 30} 100 100)"/>`).join('')}<path d="M100 108V52" stroke="#222" stroke-width="11" stroke-linecap="round" transform="rotate(${b} 100 100)"/><path d="M100 112V28" stroke="var(--blue)" stroke-width="7" stroke-linecap="round" transform="rotate(${a} 100 100)"/><circle cx="100" cy="100" r="8" fill="#222"/></svg>`; };
 async function quirks() { playing?.end(); let ps; try { ps = await posts(); } catch { main.innerHTML = `<p>${t('missing')}</p>`; return; } if (!ps) { main.innerHTML = `<h1>${t('quirks')}</h1><p>${t('qk_none')}</p>`; return; } const p = ps.find(x => x.identifier === postId); if (p) return post(p);
   main.innerHTML = `<h1>${t('qk_t')}</h1><div class="posts" lang="en-GB" dir="ltr">${ps.map(p => { const l = EP.parseVtt(p.video.captions).find(x => x.nl), c = p.video.clock[0]; return `<button data-q="${p.identifier}"><span class="pic" lang="nl-NL" dir="ltr">${c ? clockFace(c[1]) : esc(l.nl)}</span><b>${esc(p.headline)}</b><span>${esc(p.abstract)}</span></button>`; }).join('')}</div>`; $$('[data-q]').forEach(b => b.onclick = () => { postId = b.dataset.q; quirks(); window.scrollTo(0, 0); }); }
@@ -353,8 +355,8 @@ async function finish(l) { count('lesson'); guard(); const s = lesson, to = goOn
 /* ---------- progress ---------- */
 /** The question of an answer, from the files on this device. A list whose files are gone gives its name. */
 async function questionOf(item) { const [, h, g, id] = item.match(/^([a-z]{2,3})-[A-Z]{2}-([a-z]{2,3})-[A-Z]{2}\/(.+)\/\d+$/) || []; if (!id) return '';
-  if (id.startsWith('q-')) { const p = cat.encoding.find(p => p.name === `posts-${TAG[h]}-${TAG[g]}`); if (!p || !have.has(p.contentUrl)) return t('quirks'); const files = Object.assign({}, ...JSON.parse(await readPack(p)).blogPost.map(x => x.files)); return new DOMParser().parseFromString(files[id + '.xml'] || '<x/>', 'application/xml').documentElement.getAttribute('title') || t('quirks'); }
-  const l = LISTS.find(l => id.startsWith(l.id + '-')), [sid, mode] = l ? id.slice(l.id.length + 1).split('-') : []; if (!l) return ''; if (!packsFor(l, h, g).every(p => have.has(p.contentUrl))) return l.title(set.ui);
+  if (id.startsWith('q-')) { const p = cat.encoding.find(p => p.name === `posts-${TAG[h]}-${TAG[g]}`); if (!p || !there(p)) return t('quirks'); const files = Object.assign({}, ...JSON.parse(await readPack(p)).blogPost.map(x => x.files)); return new DOMParser().parseFromString(files[id + '.xml'] || '<x/>', 'application/xml').documentElement.getAttribute('title') || t('quirks'); }
+  const l = LISTS.find(l => id.startsWith(l.id + '-')), [sid, mode] = l ? id.slice(l.id.length + 1).split('-') : []; if (!l) return ''; if (!packsFor(l, h, g).every(there)) return l.title(set.ui);
   const it = (await load(l, h, g)).items[sid], task = t('q_' + (mode || sid), { t: name(g), h: name(h) }); return !it || mode === 'listen' ? task : `${task}: ${it.q || (mode === 'read' ? it.read : it.write).prompt}`; }
 async function progress() { const f = standingNow(), moved = log.some(e => e.verb.id === C.VERB.progressed), D = [...Array(14)].map((_, i) => new Date(Date.now() - (13 - i) * 864e5).toISOString().slice(0, 10)), mx = Math.max(1, ...D.map(d => f.days[d] || 0)), gone = new Set(log.filter(e => e.verb.id === C.VERB.voided).map(e => e.object.id)), rec = log.filter(e => e.verb.id === C.VERB.answered).slice(-8).reverse(), txt = Object.fromEntries(await Promise.all(rec.map(async e => [e.id, await db.get('text', e.id)]))), asked = Object.fromEntries(await Promise.all(rec.map(async e => [e.id, await questionOf(C.itemOf(e)).catch(() => '')]))), pre = `${TAG[set.home]}-${TAG[set.target]}/`;
   if (!f.total && !Object.keys(f.sections).length) { main.innerHTML = `<h1>${t('progress')}</h1><p>${t('none')}</p>`; return; }

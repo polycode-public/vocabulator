@@ -192,6 +192,18 @@ for (const engine of ['chromium', 'firefox', 'webkit']) {
     await net.start(); await cut(context, page, false);
   });
 
+  run('a learner who meets a new release with no connection still has every list and the open lesson, and the new files come later', async ({ net, page, context }) => {
+    const swap = to => page.evaluate(async to => { const c = await caches.open('vocabulator-packs'), all = (await c.keys()).map(r => r.url); if (to) for (const u of all.filter(u => /(definitions|levels)-nl-NL|items-en-GB-nl-NL-market/.test(u))) { await c.put(u.replace(/\.[0-9a-f]+\./, `.${to}.`), await c.match(u)); await c.delete(u); } return (await c.keys()).map(r => r.url).filter(u => u.includes('.0123456789.')).length; }, to);
+    await page.goto(net.home); await ready(page); await openMarket(page); await page.locator('#go').click(); await page.locator('#ans').fill('half an answer'); await page.waitForTimeout(300); await stored(page);
+    // The device holds the files of the release before, under other names.
+    assert.equal(await swap('0123456789'), 3); await net.stop(); await cut(context, page, true);
+    await page.reload(); await page.locator('#ans').waitFor(); assert.equal(await page.locator('#ans').inputValue(), 'half an answer');
+    await page.locator('#nav a[href="#learn"]').click(); await ready(page); await page.locator('[data-l=market]').getByText(en('here')).waitFor(); await page.getByRole('heading', { name: 'A1', exact: true }).waitFor();
+    await openMarket(page); await page.locator('.learnt .tw').first().waitFor(); assert.equal(await lesson(page), 8);
+    await net.start(); await cut(context, page, false); await page.reload(); await page.locator('#nav a').first().waitFor(); await page.waitForFunction(async () => !(await (await caches.open('vocabulator-packs')).keys()).some(r => r.url.includes('.0123456789.')));
+    await page.locator('#nav a[href="#learn"]').click(); await openMarket(page); await page.locator('.learnt .tw').first().waitFor();
+  });
+
   const totals = memory();
   run('a visit that opens from the service worker counts one time, and one with no connection arrives one time when it is back', async ({ net, page, context }) => {
     const now = Date.now(), today = `D#${day(new Date(now))}`, next = new Date(now + 864e5), tomorrow = `D#${day(next)}`, settle = async check => { for (let i = 0; i < 100 && !check(); i++) await page.waitForTimeout(50); assert.ok(check(), JSON.stringify(totals.t)); await page.waitForTimeout(400); };
