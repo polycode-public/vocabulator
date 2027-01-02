@@ -79,6 +79,7 @@
   "ep_ytfail": "YouTube isn’t available here. The drawn version is still ready.",
   "df_none": "No definition is stored for this word.",
   "df_src": "Definition from Wiktionary contributors, shortened, CC BY-SA 4.0. Stored on this device.",
+  "df_own": "Our own definition, CC BY-SA 4.0. Stored on this device.",
   "df_out": "Look further",
   "df_tap": "Tap a word for its meaning.",
   "df_pl": "plural {x}",

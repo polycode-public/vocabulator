@@ -79,6 +79,7 @@
   "ep_ytfail": "YouTube n’est pas disponible ici. La version dessinée reste prête.",
   "df_none": "Pas de définition enregistrée pour ce mot.",
   "df_src": "Définition des contributeurs du Wiktionnaire, abrégée, CC BY-SA 4.0. Enregistrée sur cet appareil.",
+  "df_own": "Notre propre définition, CC BY-SA 4.0. Enregistrée sur cet appareil.",
   "df_out": "Aller plus loin",
   "df_tap": "Touchez un mot pour voir son sens.",
   "df_pl": "pluriel {x}",

@@ -1,7 +1,7 @@
 {
  "source": "Polycode Limited",
  "license": "https://creativecommons.org/licenses/by-sa/4.0/",
- "why": "Words of the lists and the posts that have no page on English Wiktionary. We wrote these definitions, and the text of each says so to the learner.",
+ "why": "Words of the lists and the posts that have no page on English Wiktionary. We wrote these definitions, and the note below each one says so to the learner.",
  "words": {
   "dansfeestje": {"entries": [{"pos": "noun", "gloss": ["small or friendly form of dansfeest"], "formOf": "dansfeest"}]},
   "engelstalige": {"entries": [{"pos": "adjective", "gloss": ["in the English language (form of “Engelstalig” before a noun)"]}]},
