@@ -77,7 +77,7 @@ test('a download takes what the app reads, the corrections too, and its button n
     await page.locator('#dx').waitFor({ state: 'detached' });
     const came = packs(asked).slice(before).map(u => files.get(u)), names = came.map(e => e.name);
     assert.equal(says, en(text, { s: label(came.reduce((sum, e) => sum + e.contentSize, 0)) }));
-    assert.ok(names.includes('corrections')); assert.ok(!names.includes('schemes'));
+    assert.ok((await held(page)).some(u => u.includes('/corrections.'))); assert.ok(!names.includes('schemes'));
     assert.deepEqual((await held(page)).sort(), [...new Set(packs(asked))].sort());
   }
 });

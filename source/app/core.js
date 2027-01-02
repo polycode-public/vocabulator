@@ -228,6 +228,9 @@ export function gaps(log) {                        // each device numbers its an
    falls on the same day on each device. A step can also be only "reached": a QR code says that, and nothing more.
    All three export formats come from this, so a coarser one never contradicts a finer one. */
 const byId = new WeakMap(), listOf = (lists, id) => { let m = byId.get(lists); if (!m) byId.set(lists, m = new Map(lists.map(l => [l.id, l]))); return m.get(id); };
+/* A correction can take a question out of a list. Its steps keep their place, and they hold nothing, ask nothing and count for nothing. "withdrawn" of a
+   list is { course: a set of places }. It comes with the release, and never with a link, a code or a file. */
+const isOut = (lists, section, i) => { const [course, id] = section.split('/'); return !!listOf(lists, id)?.withdrawn?.[course]?.has(i); };
 const alias = s => s === 'passage' ? 'passage-passage' : s.replace(/-listen$/, '-write'); // the same step, asked in the way the device allows
 const fsrs = new FSRS6Algorithm([...FSRS6_DEFAULT_WEIGHTS], true, FSRS6_MODEL_BOUNDS), GRADE = { ok: Rating.Good, near: Rating.Hard, no: Rating.Again }, KNOWN = .9, LONGEST = 365; // the share still known at a review, and the longest wait in days
 // Stability has 4,096 codes, even in its logarithm, from 0.01 to 4,000 days. Under half a day the wait is one day anyway, and from 365 days on
@@ -252,25 +255,47 @@ const whole = (x, top) => Number.isInteger(x) && x >= 0 && x <= top, isStep = x 
 const stepIn = (x, day) => !x || !isStep(x) ? null : x.length === 4 ? { s: x[0], d: x[1], seen: x[2], day: x[3] } : { seed: true, seen: 0, day };
 export function fold(log, lists) {                 // progress is always worked out from the log, in the order of time
   const days = {}, all = merge(log), gone = new Set(all.filter(e => e.verb.id === VERB.voided).map(e => e.object.id)), S = {}, items = {}; let right = 0, known = 0, total = 0;
-  const stepsOf = k => listOf(lists, k.split('/')[1])?.steps || [], at = k => (S[k] ??= stepsOf(k).map(() => null));
+  const stepsOf = k => listOf(lists, k.split('/')[1])?.steps || [], out = (k, i) => isOut(lists, k, i), at = k => (S[k] ??= stepsOf(k).map(() => null));
   for (const e of all) { const day = dayOf(clockOf(e));
-    if (e.verb.id === VERB.progressed) { const k = e.object.id.slice((NS + 'list/').length), n = stepsOf(k).length, told = e.result?.extensions?.[STATE]; if (Array.isArray(told)) told.slice(0, n).forEach((x, i) => { const st = stepIn(x, day), old = S[k]?.[i]; if (st && (!old || newer(st, old))) at(k)[i] = st; }); continue; }
+    if (e.verb.id === VERB.progressed) { const k = e.object.id.slice((NS + 'list/').length), n = stepsOf(k).length, told = e.result?.extensions?.[STATE]; if (Array.isArray(told)) told.slice(0, n).forEach((x, i) => { const st = !out(k, i) && stepIn(x, day), old = S[k]?.[i]; if (st && (!old || newer(st, old))) at(k)[i] = st; }); continue; }
     if (e.verb.id !== VERB.answered || gone.has(e.id)) continue;
-    const res = resOf(e), item = itemOf(e), w = where(item, lists); if (whyOf(e) !== 'empty') { known++; if (res !== 'no') right++; } days[e.timestamp.slice(0, 10)] = (days[e.timestamp.slice(0, 10)] || 0) + 1;
+    const res = resOf(e), item = itemOf(e), w = where(item, lists); if (w && out(w.section, w.step)) continue; if (whyOf(e) !== 'empty') { known++; if (res !== 'no') right++; } days[e.timestamp.slice(0, 10)] = (days[e.timestamp.slice(0, 10)] || 0) + 1;
     items[item] = { last: res }; if (!w) total++; else if (whyOf(e) !== 'empty') { const st = at(w.section); st[w.step] = nextState(st[w.step], res, day); } }
-  const sections = {}; for (const [k, steps] of Object.entries(S)) { let mark = 0; while (steps[mark]) mark++; sections[k] = { steps, mark }; total += steps.reduce((a, x) => a + (x?.seen || 0), 0); }
+  const sections = {}; for (const [k, steps] of Object.entries(S)) { let mark = 0; while (steps[mark] || out(k, mark)) mark++; sections[k] = { steps, mark }; total += steps.reduce((a, x) => a + (x?.seen || 0), 0); }
   return { sections, items, days, right, known, total };
 }
 export const standing = (log, lists) => Object.fromEntries(Object.entries(fold(log, lists).sections).map(([k, v]) => [k, v.steps.map(s => s && (s.seed ? 1 : [s.s, s.d, s.seen, s.day]))]));
 /* What an import adds: one "progressed" statement per list, holding only the steps that move this device forward. Nothing to add, nothing written. */
 export function learnFrom(log, dev, found, lists, now = Date.now()) { const mine = fold(log, lists).sections, news = []; let moved = 0;
-  for (const [section, steps] of Object.entries(found)) { const st = mine[section]?.steps || [], add = steps.map((x, i) => !x || !isStep(x) ? 0 : x === 1 ? (st[i] ? 0 : 1) : newer(stepIn(x), st[i]) ? x : 0); const n = add.filter(Boolean).length; if (n) { moved += n; const r = append(log, dev, { section, steps: add }, now); log = r.log; news.push(r.event); } }
+  for (const [section, steps] of Object.entries(found)) { const st = mine[section]?.steps || [], add = steps.map((x, i) => !x || !isStep(x) || isOut(lists, section, i) ? 0 : x === 1 ? (st[i] ? 0 : 1) : newer(stepIn(x), st[i]) ? x : 0); const n = add.filter(Boolean).length; if (n) { moved += n; const r = append(log, dev, { section, steps: add }, now); log = r.log; news.push(r.event); } }
   return { log, news, moved, lists: news.length }; }
 export function fingerprint(x) {                   // short stable hash for comparing two devices on screen
   const sort = v => v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map(k => [k, sort(v[k])])) : v;
   let h = 0x811c9dc5; for (const c of JSON.stringify(sort(x))) h = Math.imul(h ^ c.codePointAt(0), 0x01000193) >>> 0;
   return h.toString(16).padStart(8, '0');
 }
+
+/* ---------- corrections: what the reports of learners changed in lists that are published ----------
+   A change names a list, a step and a course. Build, write, speak and listen of one sentence are one question, and read is another.
+   content/README.md describes the file. A reader that meets another format leaves the file alone. */
+const questionOf = (course, list, step) => { const [sid, mode] = step.split('-'); return `${course}/${list}-${sid}-${sid === 'passage' ? 'passage' : mode === 'read' ? 'read' : 'write'}`; };
+const questionOfItem = item => { const m = item.match(/^([a-z]{2,3}-[A-Z]{2}-[a-z]{2,3}-[A-Z]{2})\/([a-z]+)-(.+)\/\d+$/); return m && questionOf(m[1], m[2], m[3]); };
+export const changesIn = file => file?.format === 1 && Array.isArray(file.changes) ? file.changes : [];
+/** Puts the withdrawn steps on the lists. The same changes two times give the same lists. */
+export function withdraw(lists, changes) { const out = new Set(changes.filter(c => c.kind === 'withdraw').map(c => questionOf(c.course, c.list, c.step)));
+  for (const l of lists) { l.withdrawn = {}; for (const c of changes) if (c.kind === 'withdraw' && c.list === l.id) l.withdrawn[c.course] = new Set(l.steps.flatMap((s, i) => out.has(questionOf(c.course, l.id, s)) ? [i] : [])); } return lists; }
+export const isWithdrawn = (changes, course, list, step) => changes.some(c => c.kind === 'withdraw' && questionOf(c.course, c.list, c.step) === questionOf(course, list, step));
+/** The answers that the changes add to the question of a step. */
+export const addedAnswers = (changes, course, list, step) => { const q = questionOf(course, list, step); return changes.filter(c => c.kind === 'accept' && questionOf(c.course, c.list, c.step) === q).map(c => c.answer); };
+/* Marks the learner's own old answers again. "texts" has what was typed, by the id of the statement, and only the device where it was typed has it. A wrong
+   answer that a change makes right is taken back, and a right one of today takes its place. A later day wins on each other device too, so a link, a code or a
+   file from before the correction never brings the wrong one back. That is also why a step waits for tomorrow when it has an answer of today. */
+export function markAgain(log, dev, texts, changes, lists, now = Date.now()) { const added = new Map(), news = []; for (const c of changes) if (c.kind === 'accept') { const q = questionOf(c.course, c.list, c.step); added.set(q, [...added.get(q) || [], c.answer]); } if (!added.size) return { log, news };
+  const gone = new Set(log.filter(e => e.verb.id === VERB.voided).map(e => e.object.id)), { sections } = fold(log, lists), day = dayOf(now / 1000), old = log.filter(e => e.verb.id === VERB.answered && !gone.has(e.id) && resOf(e) !== 'ok' && texts[e.id]);
+  for (const e of old) { const item = itemOf(e), q = questionOfItem(item), w = added.has(q) && where(item, lists); if (!w || isOut(lists, w.section, w.step) || sections[w.section]?.steps[w.step]?.day >= day) continue;
+    const [, home, target] = item.match(/^([a-z]{2,3})-[A-Z]{2}-([a-z]{2,3})-/), read = q.endsWith('-read'), r = mark(texts[e.id], added.get(q), { side: read ? 'h' : 't', lang: read ? home : target }); if (r.res !== 'ok') continue;
+    for (const body of [voided(e.id), answered({ item, res: 'ok', why: r.why, ms: secsOf(e) * 1000 })]) { const a = append(log, dev, body, now); log = a.log; news.push(a.event); } texts[news.at(-1).id] = texts[e.id]; }
+  return { log, news }; }
 
 /* ---------- the two links, one per course ----------
    b2.<course>.<data>  bookmark, for a QR code: the furthest point of each list.

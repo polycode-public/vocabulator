@@ -203,33 +203,10 @@ test('the page about the preview fits a phone in every app language', async t =>
   }
 });
 
-test('the link after a wrong answer fills in the question, the list and the course, and never what the learner wrote', async t => {
-  const { page, errors } = await visit(t);
-  await page.locator('[data-l=market]').click();
-  await button(page, en('start')).click();
-  const seen = [];
-  for (let i = 0; i < 8; i++) {
-    const task = await page.locator('.lesson h2').first().innerText(), prompt = task === en('q_passage') ? await page.locator('.lesson h3').innerText() : await page.locator('.say').innerText();
-    await answer(page, true);
-    await page.locator('.fb.no').waitFor();
-    assert.ok((await page.locator('.fb').innerText()).includes(en('is_note')));
-    const link = page.locator('#is'), url = new URL(await link.getAttribute('href')), q = Object.fromEntries(url.searchParams);
-    assert.equal(url.origin + url.pathname, 'https://github.com/polycode-public/vocabulator/issues/new');
-    assert.deepEqual([await link.getAttribute('target'), await link.getAttribute('rel')], ['_blank', 'noopener']);
-    // The whole address is known, so nothing else can be in it.
-    assert.deepEqual({ ...q, title: q.title.replace(/(s\d|passage), \w+$/, '') }, { template: 'wrong-question.yml', title: 'Wrong question: market, ', question: `${task}: ${prompt}`, list: 'At the market (market)', course: 'Dutch from English (en-GB-nl-NL)' });
-    for (const k of Object.keys(q)) if (!['template', 'title'].includes(k)) assert.ok(fields.includes(k), `the form has a field ${k}`);
-    for (const word of [ANSWER, '4711', 'It is free']) assert.ok(!decodeURIComponent(url.search.replaceAll('+', ' ')).includes(word), word);
-    seen.push(task);
-    await next(page);
-  }
-  assert.equal(new Set(seen).size, 5, 'each kind of step was tried');
-  assert.deepEqual(errors, []);
-});
-
-test('the link on the page about the preview names the course alone', async t => {
+test('the link on the page about the preview opens the choice of issues on GitHub, and a step has no such link', async t => {
   const { page } = await visit(t, '#about');
-  assert.deepEqual(Object.fromEntries(new URL(await page.locator('#is').getAttribute('href')).searchParams), { template: 'wrong-question.yml', course: 'Dutch from English (en-GB-nl-NL)' });
+  assert.equal(await page.locator('#is').getAttribute('href'), 'https://github.com/polycode-public/vocabulator/issues/new/choose');
+  assert.deepEqual([await page.locator('#is').getAttribute('target'), await page.locator('#is').getAttribute('rel')], ['_blank', 'noopener']);
 });
 
 test('the issue form sets its label and asks for no name and no mail address', () => {

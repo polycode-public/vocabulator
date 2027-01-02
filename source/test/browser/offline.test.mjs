@@ -143,7 +143,7 @@ for (const engine of ['chromium', 'firefox', 'webkit']) {
 
   run('the way back to a release with no service worker reaches the device too, and the progress stays', async ({ net, page }) => {
     const store = folderStore(net.root), old = release('A');
-    rmSync(join(old, 'sw.js')); writeFileSync(join(old, 'app.js'), readFileSync(join(old, 'app.js'), 'utf8').replace('arrive().then(renew); serve();', 'arrive();'));
+    rmSync(join(old, 'sw.js')); writeFileSync(join(old, 'app.js'), readFileSync(join(old, 'app.js'), 'utf8').replace(/ serve\(\); (?=\{ const wish)/, ' '));
     await publish(store, old, A); await publish(store, release('B'), B);
     await page.goto(net.home); await ready(page); await stored(page); await page.reload(); await ready(page); assert.equal(await marks(page), 'BBBB');
     await openMarket(page); await lesson(page);
@@ -229,7 +229,8 @@ chromium('lesson files and progress that an earlier version kept in IndexedDB ar
   const wanted = JSON.parse(readFileSync(join(dist, 'catalogue.json'), 'utf8')), names = [...wanted.encoding.filter(e => /^(definitions|levels)-nl/.test(e.name)), ...wanted.hasPart[0].encoding.filter(e => /^(lexicon-(en-GB|nl-NL)|items-en-GB-nl-NL)-/.test(e.name))].map(e => e.contentUrl);
   await page.evaluate(async files => { const db = await new Promise(ok => { const r = indexedDB.open('vocabulator', 2); r.onupgradeneeded = () => ['packs', 'log', 'kv', 'text'].forEach(s => r.result.createObjectStore(s)); r.onsuccess = () => ok(r.result); }); const t = db.transaction(['packs', 'kv'], 'readwrite'); for (const [u, text] of files) t.objectStore('packs').put(text, u); t.objectStore('kv').put({ ui: 'en', home: 'en', target: 'nl', offline: true, dev: 'abcdefgh' }, 'settings'); await new Promise(ok => { t.oncomplete = ok; }); db.close(); }, names.map(u => [u, readFileSync(join(dist, u), 'utf8')]));
   await page.goto(net.home); await ready(page); await openMarket(page); await page.locator('#go').waitFor();
-  assert.deepEqual(net.asked.filter(p => p.startsWith('/packs/')), []); assert.equal(await page.locator('#offl').isVisible(), false);
+  // The corrections are new to such a device.
+  assert.deepEqual(net.asked.filter(p => p.startsWith('/packs/') && !p.includes('/corrections.')), []); assert.equal(await page.locator('#offl').isVisible(), false);
   assert.deepEqual(await page.evaluate(async () => { const db = await new Promise(ok => { const r = indexedDB.open('vocabulator'); r.onsuccess = () => ok(r.result); }), t = db.transaction(['packs', 'kv']), all = (s, f) => new Promise(ok => { const r = f(t.objectStore(s)); r.onsuccess = () => ok(r.result); }); const left = await all('packs', o => o.count()), s = await all('kv', o => o.get('settings')); return [left, s.dev, 'offline' in s]; }), [0, 'abcdefgh', false]);
 });
 

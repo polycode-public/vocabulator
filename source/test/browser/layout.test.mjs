@@ -83,6 +83,7 @@ for (const [width, height] of SCREENS) {
       await page.locator('.fb').waitFor();
       seen.add(await page.locator('.fb').evaluate(e => e.className));
       await look(page, `${kind}, marked`);
+      if (first) { await page.locator('#rp').click(); await page.locator('#rs').waitFor(); await look(page, `${kind}, with the report`); }
       await next(page);
     }
     await page.locator('.lesson h1').waitFor();
