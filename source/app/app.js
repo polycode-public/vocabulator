@@ -19,10 +19,15 @@ const packs = shelf ? { has: async u => !!await shelf.match(packUrl(u)), get: as
 if (shelf) for (const u of await db.keys('packs')) { try { await packs.put(u, await db.get('packs', u)); await db.del('packs', u); } catch { break; } } // files that an earlier version kept in IndexedDB move over one time
 
 /* ---------- state ---------- */
-const set = Object.assign({ ui: 'en', home: 'en', target: 'nl', online: false, dev: C.newDevice() }, await db.get('kv', 'settings'));
+const kept = await db.get('kv', 'settings'), set = Object.assign({ ui: 'en', home: 'en', target: 'nl', online: false, dev: C.newDevice() }, kept);
 delete set.offline; Object.defineProperty(set, 'offline', { get: () => !navigator.onLine }); // the browser knows, so it is no setting: it is not listed, and so never saved
 delete set.al; delete set.af; await db.del('kv', 'outbox'); // nothing reads a request for a language or a stored report, so the device keeps none
-const save = async () => { try { await db.put('kv', 'settings', set); } catch {} }; main.innerHTML = `<p>${make(set.ui)('loading')}</p>`; Object.assign(document.documentElement, pageOf(set.ui));
+/* Two open pages share the settings. Each writes what it changed itself, and takes the rest from the store, but the course and the languages on its own screen stay. */
+const OWN = ['ui', 'home', 'target', 'brand'], was = { ...kept }; let saves = Promise.resolve();
+const agree = write => saves = saves.then(async () => { const now = await db.get('kv', 'settings') || {}, out = { ...now }, old = {};
+  for (const k of new Set([now, set, was].flatMap(Object.keys))) { if (k === 'offline') delete out[k]; else if (set[k] !== was[k]) { if (!write) continue; old[k] = was[k]; was[k] = out[k] = set[k]; if (out[k] === undefined) delete out[k]; } else if (!OWN.includes(k) && now[k] !== set[k]) { was[k] = set[k] = now[k]; if (now[k] === undefined) delete set[k]; } }
+  if (write) try { await db.put('kv', 'settings', out); } catch { Object.assign(was, old); } }).catch(() => {});
+const save = () => agree(true); main.innerHTML = `<p>${make(set.ui)('loading')}</p>`; Object.assign(document.documentElement, pageOf(set.ui));
 /* ---------- branding and embedding: ?brand=riverside&embed=1&list=market ----------
    A brand is a reviewed entry in brands.json. The address can only name one, so nobody can dress the app up with a crafted link. */
 const Q = new URLSearchParams(location.search), EMBED = Q.get('embed') === '1', BRANDS = await fetch('brands/brands.json').then(r => r.json()).then(b => (db.put('kv', 'brands', b), b)).catch(() => db.get('kv', 'brands')) || [{ id: 'vocabulator', name: 'Polycode Vocabulator', public: true }];
@@ -75,7 +80,7 @@ const ASKED = navigator.globalPrivacyControl || navigator.doNotTrack === '1'; le
 const counting = () => K.COUNTS_ON && !ASKED && set.count !== false;
 // Two open pages share one stored tally. Each change reads it again in its turn, so no visit counts twice. A turn that does not come is given up, and the lesson goes on.
 const inTurn = f => navigator.locks ? navigator.locks.request('tally', { signal: AbortSignal.timeout(3000) }, f) : turn = turn.then(f, f);
-const change = f => inTurn(async () => { if (!counting()) return; tally = await db.get('kv', 'tally') || K.start(); const r = f(tally); await db.put('kv', 'tally', tally); return r; });
+const change = f => inTurn(async () => { await agree(); if (!counting()) return; tally = await db.get('kv', 'tally') || K.start(); const r = f(tally); await db.put('kv', 'tally', tally); return r; });
 async function forget() { tally = K.start(); try { await inTurn(() => db.del('kv', 'tally')); } catch {} }
 async function send() { if (grouped || set.offline || navigator.onLine === false || !counting()) return; try { await K.deliver(change); } catch {} } // the review copy sends nothing
 async function count(name) { if (!counting()) return; try { await change(s => { K.visit(s, { course: `${set.home}-${set.target}`, app: set.ui, brand: brand.id, from: EMBED ? 'embed' : installed() ? 'home' : 'browser' }); if (name) K.event(s, name); }); } catch {} send(); }

@@ -37,6 +37,19 @@ for (const [engine, absent] of ENGINES) {
   });
 }
 
+test('the count that is off in one page is off in the other, and a later setting there does not turn it on', async t => {
+  const { page, context } = await device(t, s), other = await second(context), sent = [];
+  await view(page, 'about'); await page.locator('#ck').uncheck();
+  await page.waitForTimeout(200);
+  context.on('request', r => { if (r.url().includes('/signal/count')) sent.push(r.postData()); });
+  await start(other); await view(other, 'quirks'); await other.locator('[data-q]').first().click(); await other.locator('article.post').waitFor(); await other.waitForTimeout(300);
+  await view(other, 'more'); await other.locator('#su').selectOption('nl'); await other.getByRole('heading', { name: 'Instellingen' }).waitFor();
+  assert.deepEqual(sent, []);
+  const { set } = await stored(other);
+  assert.deepEqual([set.count, set.ui], [false, 'nl']);
+  assert.match(set.dev, /^[0-9a-f]{8}$/);
+});
+
 test('a store that is full says so, and the lesson goes on with the next question', async t => {
   const { page } = await device(t, s, { init: () => { const { put } = IDBObjectStore.prototype; IDBObjectStore.prototype.put = function (...a) { if (self.full && ['log', 'text', 'kv'].includes(this.name)) throw new DOMException('no room', 'QuotaExceededError'); return put.apply(this, a); }; } });
   await start(page);
