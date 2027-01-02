@@ -25,7 +25,9 @@ export async function openStore({ online = false, site = SITE, wait = 8000 } = {
   let cat = bundled;
   if (online) try {
     const now = JSON.parse(await get('catalogue.json'));
-    if (now.version !== FORM || !now.hasPart.length || !entries(now).every(e => e.name && PACK.test(e.contentUrl) && /^[0-9a-f]{64}$/.test(e.sha256))) throw Error('the catalogue has a form that this version does not know');
+    // The sound of a list stands beside its lessons, in another folder. An assistant has no use for it.
+    for (const p of [now, ...now.hasPart]) p.encoding = p.encoding.filter(e => PACK.test(e.contentUrl));
+    if (now.version !== FORM || !now.hasPart.length || !entries(now).every(e => e.name && /^[0-9a-f]{64}$/.test(e.sha256))) throw Error('the catalogue has a form that this version does not know');
     cat = now;
   } catch { note = 'The live site did not give its lessons, so these are the lessons that came with this program. They can be older.'; }
 

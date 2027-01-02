@@ -1,0 +1,50 @@
+[
+ {
+  "name": "audio/nl-NL-hello.mp3",
+  "type": "audio/mpeg",
+  "size": 186169,
+  "sha256": "31f7ae0bdf0ef22f33c7537adbaa23a0e904fbb8a89b607a98434b34737c15c5",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-hello.mp3"
+ },
+ {
+  "name": "audio/nl-NL-cafe.mp3",
+  "type": "audio/mpeg",
+  "size": 197558,
+  "sha256": "767e98964a45162fa5a18af72cbfd7926ed486c34babe4cdc1c8204f02cddee7",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-cafe.mp3"
+ },
+ {
+  "name": "audio/nl-NL-clock.mp3",
+  "type": "audio/mpeg",
+  "size": 216947,
+  "sha256": "8e2c0b4e1cae609fc2071045ebb98fd083288c690149f216736eddd3b74dadcc",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-clock.mp3"
+ },
+ {
+  "name": "audio/nl-NL-family.mp3",
+  "type": "audio/mpeg",
+  "size": 205822,
+  "sha256": "e13960f311df599ef48e237ba982bd11ac36db6afb715a620338189054cd418f",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-family.mp3"
+ },
+ {
+  "name": "audio/nl-NL-numbers.mp3",
+  "type": "audio/mpeg",
+  "size": 236101,
+  "sha256": "bca4f3af6e903999ad10709e6d046cb232e695eedc9c613411a7f41f2ba95049",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-numbers.mp3"
+ },
+ {
+  "name": "audio/nl-NL-week.mp3",
+  "type": "audio/mpeg",
+  "size": 243759,
+  "sha256": "b86c4fb7279a10c22ebba7db2d056ab3bdbaf934c0eb395d63bd1dcd20c5ce15",
+  "licence": "CC-BY-NC-SA-4.0",
+  "from": "https://github.com/polycode-public/vocabulator/releases/download/audio-1/nl-NL-week.mp3"
+ }
+]

@@ -15,7 +15,7 @@ import { connect, unzip, write } from './mcp-client.mjs';
 const json = p => JSON.parse(readFileSync(new URL(p, import.meta.url), 'utf8')), cat = json('../app/catalogue.json'), text = (files, name) => new Map(files).get(name).toString();
 
 test('the package holds the server, each lesson file that it reads, and the licences, and nothing else', () => {
-  const names = packageFiles().map(([f]) => f), read = [cat, ...cat.hasPart].flatMap(p => p.encoding).filter(e => e.name !== 'schemes').map(e => `data/${e.contentUrl}`);
+  const names = packageFiles().map(([f]) => f), read = [cat, ...cat.hasPart].flatMap(p => p.encoding).filter(e => e.name !== 'schemes' && e.contentUrl.startsWith('packs/')).map(e => `data/${e.contentUrl}`);
   assert.deepEqual(names.filter(f => f.startsWith('data/packs/')).sort(), read.sort());
   assert.deepEqual(names.filter(f => !f.startsWith('data/packs/')).sort(), ['LICENSE', 'LICENSE-CONTENT', 'LICENSES.md', 'README.md', 'core.js', 'data/catalogue.json', ...cat.inLanguage.map(l => `data/languages/${l}.json`), 'fsrs.js', 'guide.md', 'package.json', 'server.mjs', 'store.mjs', 'texts.mjs'].sort());
   const own = JSON.parse(text(packageFiles(), 'package.json')), listed = f => own.files.some(x => f === x || f.startsWith(`${x}/`)) || ['package.json', 'README.md', 'LICENSE'].includes(f);

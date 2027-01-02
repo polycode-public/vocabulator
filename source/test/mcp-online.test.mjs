@@ -62,13 +62,19 @@ test('a file with a wrong hash is refused: the bundled one takes its place with 
 });
 test('a site that is gone, silent or of another form leaves the bundled lessons, and the learner is told', async t => {
   const { cat } = JSON.parse(JSON.stringify({ cat: JSON.parse(read('catalogue.json')) }));
-  for (const how of ['gone', 'silent', 'another form', 'a path outside']) {
-    const s = await site(t, later(c => { if (how === 'another form') c.version = '3'; if (how === 'a path outside') c.encoding[0].contentUrl = 'https://example.com/x'; })); if (how === 'gone') await s.close(); if (how === 'silent') s.how = 'silent';
+  for (const how of ['gone', 'silent', 'another form', 'no hash']) {
+    const s = await site(t, later(c => { if (how === 'another form') c.version = '3'; if (how === 'no hash') delete c.encoding[0].sha256; })); if (how === 'gone') await s.close(); if (how === 'silent') s.how = 'silent';
     const store = await openStore({ online: true, site: s.url, wait: 300 });
     assert.deepEqual(store.catalogue, cat, how); assert.match(store.note(), /live site did not give its lessons/);
   }
   const { call } = await connect(t, { server, env: { VOCABULATOR_URL: 'http://127.0.0.1:9/', VOCABULATOR_ONLINE: 'on' } });
   assert.match((await call('list_lessons')).said[0], /^Tell the learner: The live site did not give/);
+});
+test('the sound of a list, and an address outside the lesson files, are left out and never asked for', async t => {
+  const s = await site(t, later(c => { c.hasPart.at(-1).encoding.push({ name: 'audio-nl-NL-brand', contentUrl: 'large/audio/nl-NL-brand.0123456789.mp3', sha256: '0'.repeat(64) }); c.encoding.push({ name: 'posts-other', contentUrl: 'https://example.com/x', sha256: '0'.repeat(64) }); })), store = await openStore({ online: true, site: s.url });
+  assert.equal(store.note(), '');
+  assert.ok(store.catalogue.hasPart.some(l => l.identifier === 'brand'));
+  for (const n of ['audio-nl-NL-brand', 'posts-other']) assert.equal(nameOf(store.catalogue, n), undefined);
 });
 test('a site that stops in the middle costs one wait, and what was read stays', async t => {
   const s = await site(t, later()), store = await openStore({ online: true, site: s.url, wait: 300 }), of = n => nameOf(store.catalogue, n);

@@ -1,0 +1,106 @@
+{
+ "hello": {
+  "sha256": "31f7ae0bdf0ef22f33c7537adbaa23a0e904fbb8a89b607a98434b34737c15c5",
+  "text": "a5957d6ccd1c34930be9bfda3337ffdce3e372470e8812851b9ea981d499bccd",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   21,
+   21
+  ],
+  "sentences": [
+   15,
+   15
+  ],
+  "doubts": []
+ },
+ "cafe": {
+  "sha256": "767e98964a45162fa5a18af72cbfd7926ed486c34babe4cdc1c8204f02cddee7",
+  "text": "1f7c1e890814f39ff862fa4a0a5f4250ad420d20650166766967170ce980c06e",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   20
+  ],
+  "sentences": [
+   14,
+   15
+  ],
+  "doubts": [
+   {
+    "part": "p2",
+    "text": "Voor mij een thee, alsjeblieft.",
+    "heard": [
+     "Voormij een T alsjeblieft.",
+     "Voer mij een T alsjeblieft.",
+     "Voor mij een T, alsjeblieft.",
+     "Voer mij een thee alsjeblieft."
+    ]
+   }
+  ]
+ },
+ "clock": {
+  "sha256": "8e2c0b4e1cae609fc2071045ebb98fd083288c690149f216736eddd3b74dadcc",
+  "text": "bead567bcbb24415b85f801f12b7d40ca0f5f4f81e8012420e7f7ad039c2f57d",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   20
+  ],
+  "sentences": [
+   16,
+   16
+  ],
+  "doubts": []
+ },
+ "family": {
+  "sha256": "e13960f311df599ef48e237ba982bd11ac36db6afb715a620338189054cd418f",
+  "text": "bbf9b4545fee3986e9131bc724cb9bb9948e2616d074d37d75229a3ade6dee46",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   20,
+   20
+  ],
+  "sentences": [
+   16,
+   16
+  ],
+  "doubts": []
+ },
+ "numbers": {
+  "sha256": "bca4f3af6e903999ad10709e6d046cb232e695eedc9c613411a7f41f2ba95049",
+  "text": "d0f7a72d71fe4bba12b57343a8066acbe78ee27f90565022d558b2271db49c8d",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   23,
+   24
+  ],
+  "sentences": [
+   15,
+   15
+  ],
+  "doubts": [
+   {
+    "part": "w.young",
+    "text": "jong",
+    "heard": [
+     "Het woord is jom.",
+     "Het woord is Jom."
+    ]
+   }
+  ]
+ },
+ "week": {
+  "sha256": "b86c4fb7279a10c22ebba7db2d056ab3bdbaf934c0eb395d63bd1dcd20c5ce15",
+  "text": "431270deecf07970d4359d1c8f3301bdd1f342c100656bb0403a6a1dc27485ff",
+  "voice": "nl_NL-pim-medium",
+  "words": [
+   24,
+   24
+  ],
+  "sentences": [
+   16,
+   16
+  ],
+  "doubts": []
+ }
+}
